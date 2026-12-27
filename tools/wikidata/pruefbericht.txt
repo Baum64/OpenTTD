@@ -1,7 +1,13 @@
 Quelle: Wikidata (CC0), Abruf vom 2026-12-27
-285 Eintraege in der Rohantwort, 285 gueltig, 150 uebernommen
-Kleinste uebernommene Stadt: Euskirchen (59977)
+1601 Eintraege in der Rohantwort, 1600 Staedte und Gemeinden ab 10000 Einwohnern uebernommen
 
+PRUEFEN Aue [Q57948]: neueste Einwohnerzahl ist von 2017-12-31
+PRUEFEN Bad Langensalza [Q518368]: mehrere Werte zum 2025-12-31: [16639, 17626], genommen 16639
 PRUEFEN Berlin [Q64]: mehrere Werte zum 2025-12-31: [3700577, 3913644], genommen 3700577
+PRUEFEN Geeste [Q547090]: mehrere Werte zum 2025-12-31: [12186, 12554], genommen 12554
+PRUEFEN Langen [Q512667]: neueste Einwohnerzahl ist von 2014-01-02
 PRUEFEN Leipzig [Q2079]: mehrere Werte zum 2025-12-31: [615932, 633592], genommen 615932
 PRUEFEN Lippstadt [Q3943]: mehrere Werte zum 2025-12-31: [68383, 72804], genommen 68383
+PRUEFEN Malente [Q522056]: mehrere Werte zum 2025-12-31: [10842, 11301], genommen 10842
+PRUEFEN Neuruppin [Q16085]: mehrere Werte zum 2025-12-31: [31887, 33107], genommen 31887
+PRUEFEN Wurster Nordseeküste [Q2595304]: mehrere Werte zum 2025-12-31: [16755, 17451], genommen 17451

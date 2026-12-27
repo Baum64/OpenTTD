@@ -17,6 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ORDNER = pathlib.Path(__file__).resolve().parent
 ROHDATEI = ORDNER / "cache" / "staedte_roh.json"
@@ -32,11 +33,13 @@ USER_AGENT = "city-data-import/1.0 (Python urllib)"
 # Auswahl ueber den Amtlichen Gemeindeschluessel (P439). Der Weg ueber den Typ
 # "Stadt" (P31) uebersah Staedte wie Aalen, bei denen andere Typen Vorrang haben.
 ABFRAGE_AUSWAHL = """
-SELECT DISTINCT ?stadt WHERE {
+SELECT ?stadt (SAMPLE(?schluessel) AS ?ags) WHERE {
   ?stadt wdt:P439 ?schluessel ; wdt:P17 wd:Q183 ; wdt:P1082 ?ew .
-  FILTER(?ew >= 40000)
-}
+  FILTER(?ew >= 10000)
+} GROUP BY ?stadt
 """
+MINDESTENS = 10000   # Einwohner; passend zum Filter oben
+PAKET = 300          # Staedte je Detailabfrage
 # Alle Einwohnerangaben mit Datum und Rang; die Auswertung passiert in Python.
 ABFRAGE_DETAILS = """
 SELECT ?stadt ?name ?name_mul ?ew ?datum ?rang ?koord ?koordrang ?ende WHERE {
@@ -78,11 +81,16 @@ def rohdaten_holen(neu):
         return json.loads(ROHDATEI.read_text(encoding="utf-8"))
 
     auswahl = json.loads(abfragen(ABFRAGE_AUSWAHL))["results"]["bindings"]
-    ids = sorted("wd:" + z["stadt"]["value"].rsplit("/", 1)[1] for z in auswahl)
-    roh = abfragen(ABFRAGE_DETAILS % " ".join(ids))
-    daten = json.loads(roh)  # erst pruefen, dann speichern
+    schluessel = {z["stadt"]["value"].rsplit("/", 1)[1]: z["ags"]["value"] for z in auswahl}
+    ids = sorted(schluessel)
+    abfrageliste = [ABFRAGE_DETAILS % " ".join("wd:" + i for i in ids[a:a + PAKET])
+                    for a in range(0, len(ids), PAKET)]
+    with ThreadPoolExecutor(3) as gleichzeitig:  # Wikidata erlaubt hoechstens fuenf
+        pakete = [json.loads(p) for p in gleichzeitig.map(abfragen, abfrageliste)]
+    daten = {"schluessel": schluessel,
+             "results": {"bindings": [z for p in pakete for z in p["results"]["bindings"]]}}
     ROHDATEI.parent.mkdir(exist_ok=True)
-    ROHDATEI.write_bytes(roh)
+    ROHDATEI.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
     print(f"Neu abgefragt und gespeichert: {ROHDATEI}")
     return daten
 
@@ -95,7 +103,7 @@ def abstand_km(a, b):
     return 2 * 6371 * math.asin(math.sqrt(h))
 
 
-def auswerten(daten, anzahl, heute):
+def auswerten(daten, heute):
     """Fasst die Zeilen je Stadt zusammen; liefert (staedte, meldungen)."""
     gruppen = {}
     for zeile in daten["results"]["bindings"]:
@@ -114,7 +122,8 @@ def auswerten(daten, anzahl, heute):
     staedte, meldungen = [], []
     for qid, g in gruppen.items():
         kennung = f"{g['name'] or '(ohne Namen)'} [{qid}]"
-        if g["ende"]:
+        # Ein Aufloesungsdatum vor der neuesten Einwohnerzahl ist ein Datenfehler.
+        if g["ende"] and g["ende"][:10] >= max((e[0] for e in g["ew"]), default=""):
             meldungen.append(f"AUSGELASSEN {kennung}: aufgeloest am {g['ende'][:10]}")
             continue
         datiert = [e for e in g["ew"] if e[0] and e[0] <= heute.isoformat()]
@@ -138,7 +147,9 @@ def auswerten(daten, anzahl, heute):
         if not (5.8 <= laenge <= 15.1 and 47.2 <= breite <= 55.1):
             meldungen.append(f"AUSGELASSEN {kennung}: Koordinate {breite}, {laenge} liegt nicht in Deutschland")
             continue
-        staedte.append({"wikidata": qid, "name": g["name"], "einwohner": ew, "stand": stand,
+        if ew < MINDESTENS:
+            continue
+        staedte.append({"wikidata": qid, "gemeindeschluessel": daten["schluessel"][qid], "name": g["name"], "einwohner": ew, "stand": stand,
                         "breite": breite, "laenge": laenge})
 
     # Dubletten: gleicher Name in weniger als 15 km Abstand; der groessere Eintrag bleibt.
@@ -150,25 +161,23 @@ def auswerten(daten, anzahl, heute):
             meldungen.append(f"DUBLETTE {s['name']} [{s['wikidata']}] entfaellt zugunsten von {doppelt['wikidata']}")
         else:
             eindeutig.append(s)
-    return eindeutig[:anzahl], meldungen, len(gruppen), len(eindeutig)
+    return eindeutig, meldungen, len(gruppen)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--neu", action="store_true", help="Wikidata erneut abfragen")
-    parser.add_argument("--anzahl", type=int, default=150, help="Zahl der groessten Staedte (Standard: 150)")
     args = parser.parse_args()
 
     daten = rohdaten_holen(args.neu)
     abruf = datetime.date.fromtimestamp(ROHDATEI.stat().st_mtime)
-    staedte, meldungen, roh, gueltig = auswerten(daten, args.anzahl, abruf)
-    if len(staedte) < args.anzahl:
-        sys.exit(f"Nur {len(staedte)} statt {args.anzahl} Staedte gefunden, nichts geschrieben.")
+    staedte, meldungen, roh = auswerten(daten, abruf)
+    if len(staedte) < 1000:
+        sys.exit(f"Nur {len(staedte)} Staedte gefunden, das ist unplausibel wenig. Nichts geschrieben.")
 
     AUSGABE.write_text(json.dumps(staedte, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     kopf = [f"Quelle: Wikidata (CC0), Abruf vom {abruf}",
-            f"{roh} Eintraege in der Rohantwort, {gueltig} gueltig, {len(staedte)} uebernommen",
-            f"Kleinste uebernommene Stadt: {staedte[-1]['name']} ({staedte[-1]['einwohner']})", ""]
+            f"{roh} Eintraege in der Rohantwort, {len(staedte)} Staedte und Gemeinden ab {MINDESTENS} Einwohnern uebernommen", ""]
     BERICHT.write_text("\n".join(kopf + sorted(meldungen)) + "\n", encoding="utf-8")
     print("\n".join(kopf + sorted(meldungen)))
 
