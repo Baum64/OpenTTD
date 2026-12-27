@@ -6,10 +6,14 @@ Felder; Feld (z, s) hat die Ecken (z, s) bis (z+1, s+1). Nachbarecken duerfen si
 um hoechstens eine Stufe unterscheiden.
 
 Vorgehen: Die Flusslinien werden zu einem Netz ohne Schleifen, das zum Meer
-entwaessert. Die Wasserhoehe steigt flussaufwaerts und nur auf geraden Stuecken.
+entwaessert. Die Wasserhoehe steigt flussaufwaerts und nur dort, wo eine Schleuse
+passt (DoBuildLock): ein Gefaellefeld, davor und dahinter je zwei ebene Wasserfelder
+in gerader Linie. Schiffbare Fluesse werden verbreitert, damit ein Hafen, der selbst
+ein Wasserfeld belegt, sie nicht versperrt.
 Widersprechen sich zwei Gewaesser an einer Ecke, wird das hoehere abgesenkt.
 """
 
+import heapq
 from collections import deque
 
 import numpy as np
@@ -18,6 +22,9 @@ RAND = 3             # Felder Abstand zum Kartenrand
 MIN_LAENGE = 5       # kuerzere Seitenarme entstehen nur durch die Rasterung
 LUECKE = 15          # so weit darf ein Fluss in den Daten vor der Kueste enden
 MUENDUNGSLUECKE = 8  # so weit darf eine Muendung vom naechsten Gewaesser entfernt sein
+BREITE = 2           # Felder Breite der schiffbaren Fluesse
+DURCHSTICH = 80      # so weit darf ein abgetrennter Meeresteil vom offenen Meer entfernt sein
+OFFENES_MEER = 5000  # Felder; kleinere Wasserflaechen gelten nur am Kartenrand als offenes Meer
 RICHTUNGEN = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
 
@@ -64,7 +71,7 @@ class Netz:
     def __init__(self, stufen, fluesse, seen):
         self.stufen = stufen
         eck = np.stack([stufen[:-1, :-1], stufen[:-1, 1:], stufen[1:, :-1], stufen[1:, 1:]])
-        self.meer = eck.max(axis=0) == 0
+        self.meer = meeresfelder(stufen)
         self.tief = np.maximum(eck.min(axis=0), 1)
         self.see_von = {}
         self.felder = {}
@@ -224,6 +231,32 @@ class Netz:
             self.ordnung.extend(self.kinder[k])
         assert len(self.ordnung) == len(netz)
 
+    def _gerade_zufahrt(self, k, ab):
+        """Prueft, ob um das Feld k eine Schleuse mit gerader Zufahrt passt.
+
+        ab ist das Feld flussabwaerts. Liefert die Knoten, die eben bleiben muessen.
+        """
+        dz, ds = k[0] - ab[0], k[1] - ab[1]
+        kinder = self.kinder[k]
+        if len(kinder) != 1 or self.eltern[kinder[0]][1] != (k[0] + dz, k[1] + ds):
+            return None
+        unten, zufahrt_unten = ab, (ab[0] - dz, ab[1] - ds)
+        oben, zufahrt_oben = (k[0] + dz, k[1] + ds), (k[0] + 2 * dz, k[1] + 2 * ds)
+        eben = []
+        for feld, aussen in ((unten, zufahrt_unten), (oben, zufahrt_oben)):
+            knoten, weiter = self.knoten(feld), self.knoten(aussen)
+            if knoten is None or knoten[0] == "see":
+                # Im See oder Meer genuegt es, dass beide Felder Wasser sind.
+                if not all(self.meer[f] or self.knoten(f) == knoten for f in (feld, aussen)):
+                    return None
+                continue
+            verbunden = (weiter is not None and knoten in self.kinder and weiter in self.kinder
+                         and ((self.eltern[knoten] or (None,))[0] == weiter or (self.eltern[weiter] or (None,))[0] == knoten))
+            if len(self.kinder[knoten]) != 1 or not (verbunden or self.meer[aussen]):
+                return None
+            eben += [knoten] + ([weiter] if weiter is not None else [])
+        return eben
+
     def hoehen_festlegen(self):
         """Bestimmt die Hoehe jeder Gewaesserecke; liefert {ecke: stufe}."""
         ziel = {k: self._hoehe(k) for k in self.ordnung}
@@ -243,7 +276,7 @@ class Netz:
                         hoeher, tiefer = (k, alt) if wert > alt else (besitzer[ecke], wert)
                         senken[hoeher] = min(senken.get(hoeher, 99), tiefer)
 
-            oben = {}
+            oben, geneigt = {}, set()
             for k in self.ordnung:
                 e = self.eltern[k]
                 if e:
@@ -254,14 +287,13 @@ class Netz:
                     unten, eigenes, ab = ziel[k], None, None
                 oben[k] = unten
                 werte = {ecke: unten for f in self.felder[k] for ecke in ecken(f)}
-                if k[0] != "see" and ziel[k] > unten and eigenes and len(self.kinder[k]) == 1:
-                    kind = self.kinder[k][0]
-                    gegenueber = (2 * k[0] - ab[0], 2 * k[1] - ab[1])
-                    if self.eltern[kind][1] == gegenueber:
-                        untere = set(ecken(ab))
-                        schraeg = {ecke: unten if ecke in untere else unten + 1 for ecke in ecken(k)}
-                        if all(fest.get(ecke, wert) == wert for ecke, wert in schraeg.items()):
-                            werte, oben[k] = schraeg, unten + 1
+                zufahrt = self._gerade_zufahrt(k, ab) if k[0] != "see" and ziel[k] > unten and eigenes else None
+                if zufahrt is not None and not geneigt.intersection(zufahrt):
+                    untere = set(ecken(ab))
+                    schraeg = {ecke: unten if ecke in untere else unten + 1 for ecke in ecken(k)}
+                    if all(fest.get(ecke, wert) == wert for ecke, wert in schraeg.items()):
+                        werte, oben[k] = schraeg, unten + 1
+                        geneigt.add(k)
                 setzen(k, werte)
             if not senken:
                 gitter = np.full(self.stufen.shape, 99)
@@ -273,16 +305,138 @@ class Netz:
                         k = besitzer[ecke]
                         senken[k] = min(senken.get(k, 99), int(grenze[ecke]))
             if not senken:
+                self.oben, self.geneigt = oben, geneigt
                 return fest
             for k, wert in senken.items():
                 ziel[k] = min(ziel[k], wert)
         raise SystemExit("Gewaesserhoehen lassen sich nicht widerspruchsfrei festlegen")
 
 
-def einpassen(stufen, fluesse, seen):
-    """Liefert (neue Stufen, Maske der Wasserfelder oberhalb des Meeres, Bericht)."""
+def meeresfelder(stufen):
+    """Felder, die das Spiel selbst als Meer flutet: alle vier Ecken auf Stufe 0."""
+    eck = np.stack([stufen[:-1, :-1], stufen[:-1, 1:], stufen[1:, :-1], stufen[1:, 1:]])
+    return eck.max(axis=0) == 0
+
+
+def _naechstes_meer(meer, schiffbar):
+    """Meeresfelder, an denen schiffbare Fluesse ankommen, auch wenn ihre Linie kurz davor endet."""
+    weg = huelle(np.where(meer, 0, 9999))
+    ziele, offen = set(), {f for f in schiffbar if f[0] < len(meer) and f[1] < len(meer)}
+    while offen:
+        gruppe = [offen.pop()]
+        for f in gruppe:
+            for n in nachbarn(f):
+                if n in offen:
+                    offen.remove(n)
+                    gruppe.append(n)
+        f = min(gruppe, key=lambda f: (weg[f], f))
+        if weg[f] <= LUECKE:
+            while weg[f]:
+                f = min(nachbarn(f), key=lambda n: (weg[n], n))
+            ziele.add(f)
+    return ziele
+
+
+def muendungen_oeffnen(stufen, schiffbar):
+    """Verbindet Flussmuendungen auf Meereshoehe mit dem offenen Meer.
+
+    Im Hoehenmodell haengen Trichtermuendungen wie an Elbe und Weser stellenweise nur
+    ueber eine Feldecke mit der Nordsee zusammen. Dort kommt kein Schiff durch.
+    """
+    meer = meeresfelder(stufen)
+    innen = range(RAND, len(stufen) - RAND - 1)
+    anschluss = _naechstes_meer(meer, schiffbar)
+    offen, teile = np.zeros_like(meer), []
+    gesehen = np.zeros_like(meer)
+    for start in map(tuple, np.argwhere(meer).tolist()):  # Python-Zahlen, sonst ist "in innen" langsam
+        if gesehen[start]:
+            continue
+        teil, reihe, am_rand = [start], [start], False
+        gesehen[start] = True
+        while reihe:
+            for n in nachbarn(reihe.pop()):
+                if n[0] not in innen or n[1] not in innen:
+                    am_rand = True
+                elif meer[n] and not gesehen[n]:
+                    gesehen[n] = True
+                    teil.append(n)
+                    reihe.append(n)
+        if am_rand or len(teil) >= OFFENES_MEER:
+            offen[tuple(np.transpose(teil))] = True
+        else:
+            start = [f for f in teil if f in anschluss] \
+                or [f for f in teil if f in schiffbar or any(n in schiffbar for n in nachbarn(f))]
+            if start:
+                teile.append((teil, start[:1]))
+
+    neu, durchstiche, zugeschuettet = stufen.copy(), 0, 0
+    graben = set()
+    for teil, start in sorted(teile, key=lambda t: len(t[0]), reverse=True):
+        # Kuerzester Weg zum offenen Meer, bevorzugt im Flusslauf und im Wasser.
+        kosten, vor = dict.fromkeys(start, 0), {}
+        reihe = [(0, f) for f in start]
+        ziel = None
+        while reihe:
+            k, f = heapq.heappop(reihe)
+            if offen[f]:
+                ziel = f
+                break
+            if k > kosten[f] or k > DURCHSTICH:
+                continue
+            for n in nachbarn(f):
+                if n[0] not in innen or n[1] not in innen:
+                    continue
+                kn = k + (0.01 if meer[n] else 1 if n in schiffbar else 3)
+                if kn < kosten.get(n, 9999):
+                    kosten[n], vor[n] = kn, f
+                    heapq.heappush(reihe, (kn, n))
+        if ziel is None:
+            # Kein Meer in der Naehe: sonst hielte das Flussnetz die Senke fuer seine Muendung.
+            for f in teil:
+                for ecke in ecken(f):
+                    neu[ecke] = max(neu[ecke], 1)
+            zugeschuettet += 1
+            continue
+        durchstiche += 1
+        offen[tuple(np.transpose(teil))] = True
+        while ziel in vor:
+            graben.add(ziel)
+            offen[ziel] = True
+            ziel = vor[ziel]
+        graben.add(ziel)
+    graben |= {f for f in schiffbar if f[0] in innen and f[1] in innen and offen[f]}
+    for z, s in graben:
+        neu[z:z + BREITE + 1, s:s + BREITE + 1] = 0
+    return huelle(neu), f"{durchstiche} Muendungen zum Meer geoeffnet, {zugeschuettet} Senken geschlossen"
+
+
+def verbreitern(netz, fest, schiffbar):
+    """Ergaenzt neben schiffbaren Fluessen Wasserfelder gleicher Hoehe, wo es passt."""
+    neu = set()
+    for k in netz.ordnung:
+        if k not in schiffbar or k in netz.geneigt:
+            continue
+        wert = netz.oben[k]
+        for a in range(BREITE):
+            for b in range(BREITE):
+                feld = (k[0] + a, k[1] + b)
+                if feld in neu or feld in netz.eltern or feld in netz.see_von or netz.meer[feld]:
+                    continue
+                nah = ((abs(i) + abs(j), fest.get((z + i, s + j))) for z, s in ecken(feld)
+                       for i in range(-3, 4) for j in range(abs(i) - 3, 4 - abs(i)))
+                if all(andere is None or abs(andere - wert) <= weite for weite, andere in nah):
+                    fest.update(dict.fromkeys(ecken(feld), wert))
+                    neu.add(feld)
+    return neu
+
+
+def einpassen(stufen, fluesse, seen, schiffbar=frozenset()):
+    """Liefert (neue Stufen, Maske der Wasserfelder oberhalb des Meeres, Bericht, Netz)."""
+    vorher = stufen
+    stufen, oeffnungen = muendungen_oeffnen(stufen, schiffbar)
     netz = Netz(stufen, fluesse, seen)
     fest = netz.hoehen_festlegen()
+    breiter = verbreitern(netz, fest, schiffbar)
 
     gitter = np.full(stufen.shape, -99)
     for ecke, wert in fest.items():
@@ -295,8 +449,8 @@ def einpassen(stufen, fluesse, seen):
 
     wasser = np.zeros(stufen.shape, dtype=bool)
     schraege = 0
-    for k in netz.ordnung:
-        for z, s in netz.felder[k]:
+    for felder in [netz.felder[k] for k in netz.ordnung] + [breiter]:
+        for z, s in felder:
             a, b, c, d = neu[z, s], neu[z, s + 1], neu[z + 1, s], neu[z + 1, s + 1]
             eben = a == b == c == d
             geneigt = (a == b and c == d and abs(a - c) == 1) or (a == c and b == d and abs(a - b) == 1)
@@ -305,9 +459,9 @@ def einpassen(stufen, fluesse, seen):
             wasser[z, s] = max(a, b, c, d) > 0  # Stufe 0 flutet das Spiel selbst als Meer
     seefelder = sum(len(netz.felder[k]) for k in netz.ordnung if k[0] == "see")
     bericht = (f"Gewaesser: {int(wasser.sum())} Felder, davon {seefelder} in {sum(k[0] == 'see' for k in netz.ordnung)} Seen "
-               f"und {schraege} mit Gefaelle; {netz.ohne_meer} Gewaesser ohne Abfluss; "
-               f"{netz.runden} Rechendurchgaenge; groesste Gelaendeaenderung {int(np.abs(neu - stufen).max())} Stufen")
-    return neu, wasser, bericht
+               f"und {schraege} mit Gefaelle (alle schleusentauglich); {len(breiter)} zur Verbreiterung; {netz.ohne_meer} Gewaesser ohne Abfluss; "
+               f"{netz.runden} Rechendurchgaenge; groesste Gelaendeaenderung {int(np.abs(neu - vorher).max())} Stufen; {oeffnungen}")
+    return neu, wasser, bericht, netz
 
 
 def rechtecke(wasser):

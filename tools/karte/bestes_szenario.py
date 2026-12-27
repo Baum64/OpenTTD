@@ -5,8 +5,8 @@ import pathlib
 import shutil
 import sys
 
-arbeit, ausgabe = map(pathlib.Path, sys.argv[1:3])
-soll = {s["name"]: s for s in json.loads((ausgabe / "deutschland_staedte.json").read_text(encoding="utf-8"))}
+arbeit, karte, groesse = pathlib.Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+soll = {s["name"]: s for s in json.loads(pathlib.Path(karte + "_staedte.json").read_text(encoding="utf-8"))}
 laeufe = []
 for ordner in sorted(arbeit.glob("lauf*"), key=lambda p: int(p.name[4:])):
     szenario = ordner / "karte.scn"
@@ -15,7 +15,7 @@ for ordner in sorted(arbeit.glob("lauf*"), key=lambda p: int(p.name[4:])):
         continue
     e = json.loads((ordner / "staedte_ergebnis.json").read_text(encoding="utf-8"))
     anteil = {s["name"]: s["population"] / soll[s["name"]]["population"] for s in e["staedte"]}
-    versatz = max(max(abs(s["x"] - int(soll[s["name"]]["x"] * 2047)), abs(s["y"] - int(soll[s["name"]]["y"] * 2047)))
+    versatz = max(max(abs(s["x"] - int(soll[s["name"]]["x"] * (groesse - 1))), abs(s["y"] - int(soll[s["name"]]["y"] * (groesse - 1))))
                   for s in e["staedte"])
     klein = {n: a for n, a in anteil.items() if a < 0.9}
     print(f"{ordner.name}: {len(anteil)}/{len(soll)} Staedte, {e['schilder']} Schilder, {e['ueberbrueckt']} Flussfelder bebaut, groesster Versatz {versatz} Felder, "
@@ -25,5 +25,5 @@ for ordner in sorted(arbeit.glob("lauf*"), key=lambda p: int(p.name[4:])):
 if not laeufe:
     sys.exit("Kein Lauf erfolgreich")
 _, name, szenario = min(laeufe)
-shutil.copy(szenario, ausgabe / "deutschland.scn")
-print(f"Uebernommen: {name} -> {ausgabe / 'deutschland.scn'}")
+shutil.copy(szenario, karte + ".scn")
+print(f"Uebernommen: {name} -> {karte}.scn")

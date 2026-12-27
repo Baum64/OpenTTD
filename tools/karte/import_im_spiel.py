@@ -2,6 +2,7 @@
 
 SCHRITT=gewaesser  laedt die Hoehenkarte im Editor und setzt Fluesse und Seen mit
                    demselben Befehl wie das Flusswerkzeug des Editors (CmdBuildCanal).
+                   Entfernt ausserdem Felsen im Meer nahe der Kueste.
 SCHRITT=staedte    importiert die Staedte mit derselben Funktion wie der Knopf
                    "Aus Datei laden" (LoadTownData).
 
@@ -18,6 +19,7 @@ import gdb
 ORDNER = os.environ["ARBEITSORDNER"]
 DATEI = os.path.join(ORDNER, os.environ["DATEI"])
 SCHRITT = os.environ["SCHRITT"]
+KUESTENNAH = 3  # Felder; naeher an Land werden Felsen im Meer entfernt
 
 
 def ganzzahl(wert):
@@ -37,16 +39,38 @@ def pool(name):
     return [z.dereference() for z in zeiger if int(z.cast(gdb.lookup_type("unsigned long")))]
 
 
-def wasserfelder(breite):
-    """Liest aus dem Kartenspeicher, welche Felder Fluss sind."""
+def kartenspeicher(breite):
+    """Liest die Felder Typ, m1 und m5 aller Kartenfelder."""
     feld = gdb.lookup_type("Tile::TileBase")
     lage = {f.name: f.bitpos // 8 for f in feld.fields()}
     start = int(gdb.parse_and_eval("(unsigned long)&Tile::base_tiles[0]"))
     daten = bytes(gdb.selected_inferior().read_memory(start, breite * breite * feld.sizeof))
-    typen, m1 = daten[lage["type"]::feld.sizeof], daten[lage["m1"]::feld.sizeof]
+    return [daten[lage[name]::feld.sizeof] for name in ("type", "m1", "m5")]
+
+
+def wasserfelder(breite):
+    """Liest aus dem Kartenspeicher, welche Felder Fluss sind."""
+    typen, m1, _ = kartenspeicher(breite)
     wasser = int(gdb.parse_and_eval("(int)TileType::Water"))
     fluss = int(gdb.parse_and_eval("(int)WaterClass::River"))
     return {i for i, t in enumerate(typen) if t >> 4 == wasser and m1[i] >> 5 & 3 == fluss}
+
+
+def kuestenfelsen(breite):
+    """Felsen im Meer nahe am Land. Schiffe kommen dort nicht durch, das Spiel verteilt sie zufaellig."""
+    typen, _, m5 = kartenspeicher(breite)
+    wasser = int(gdb.parse_and_eval("(int)TileType::Water"))
+    frei, fels = (int(gdb.parse_and_eval(f"(int)WaterTileType::{name}")) for name in ("Clear", "ClearRocks"))
+
+    def meer(i):
+        return typen[i] >> 4 == wasser and m5[i] >> 4 in (frei, fels)
+
+    nah = range(-KUESTENNAH, KUESTENNAH + 1)
+    felsen = (i for i, t in enumerate(typen) if t >> 4 == wasser and m5[i] >> 4 == fels)
+    # Am Kartenrand liegen Sonderfelder; dort fahren ohnehin keine Schiffe.
+    innen = range(KUESTENNAH + 1, breite - KUESTENNAH - 1)
+    return [i for i in felsen if i % breite in innen and i // breite in innen
+            and not all(meer(i + a + b * breite) for a in nah for b in nah)]
 
 
 def gewaesser_setzen(breite):
@@ -60,14 +84,22 @@ def gewaesser_setzen(breite):
     speicher = gdb.selected_inferior()
     speicher.write_memory(platz, ausfuehren.to_bytes(8, "little"))
     befehl = ("CmdBuildCanal(*(DoCommandFlags *)$platz, *(TileIndex *)($platz + 16), "
-              "*(TileIndex *)($platz + 32), WaterClass::River, false)")
+              "*(TileIndex *)($platz + 32), WaterClass::{}, false)")
+
+    def setzen(von, bis, art):
+        speicher.write_memory(platz + 16, von.to_bytes(4, "little"))
+        speicher.write_memory(platz + 32, bis.to_bytes(4, "little"))
+        gdb.parse_and_eval(befehl.format(art))
+
     for z1, s1, z2, s2 in streifen:
-        speicher.write_memory(platz + 16, (s1 * breite + z1).to_bytes(4, "little"))
-        speicher.write_memory(platz + 32, (s2 * breite + z2).to_bytes(4, "little"))
-        gdb.parse_and_eval(befehl)
+        setzen(s1 * breite + z1, s2 * breite + z2, "River")
+    felsen = kuestenfelsen(breite)
+    for feld in felsen:
+        setzen(feld, feld, "Sea")
     soll = {s * breite + z for z1, s1, z2, s2 in streifen for z in range(z1, z2 + 1) for s in range(s1, s2 + 1)}
     ist = wasserfelder(breite)
     return {"soll": len(soll), "gesetzt": len(soll & ist), "zusaetzlich": len(ist - soll),
+            "felsen": len(felsen), "felsen_uebrig": len(kuestenfelsen(breite)),
             "fehlend": sorted((i % breite, i // breite) for i in soll - ist)[:50]}
 
 
