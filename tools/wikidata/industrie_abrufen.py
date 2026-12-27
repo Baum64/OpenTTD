@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ruft Standorte von Kraftwerken, Raffinerien, Stahl- und Autowerken aus Wikidata ab.
+"""Ruft Standorte von Industrie und Rohstoffquellen aus Wikidata ab.
 
 Kohlekraftwerke werden nach Regel gewaehlt (Leistung, nicht stillgelegt). Bei den anderen
 Gruppen sind die Typangaben in Wikidata zu lueckenhaft: Dort steht die Auswahl fest in
@@ -32,7 +32,19 @@ AUSWAHL = {
     "autowerk": ["Q796355", "Q796359", "Q796356", "Q796361", "Q41793815", "Q1921368", "Q23902064",
                  "Q15142918", "Q75327597", "Q878315", "Q1796139", "Q2532300", "Q2532312", "Q2532338",
                  "Q774201", "Q1665931", "Q28966212", "Q5147848", "Q23317"],
+    "kohlebergwerk": [
+        "Q205775", "Q315371", "Q1674024",                 # Rheinland: Garzweiler, Hambach, Inden
+        "Q1119299", "Q1771820", "Q2387880", "Q2387872",   # Lausitz: Welzow, Nochten, Reichwalde, Jaenschwalde
+        "Q16968864", "Q16976142", "Q21293233",            # Profen, Schleenhain, Schoeningen
+        "Q820480", "Q820488", "Q184113", "Q820470", "Q820462", "Q820471",  # Ruhr
+        "Q820465", "Q820490", "Q1549985"],                # Ibbenbueren; Saar: Ensdorf, Goettelborn
+    # Teils Oelfelder, teils die Orte, nach denen das Feld heisst (Feld selbst ohne Koordinate).
+    "oelfeld": ["Q514150", "Q1715586", "Q897543", "Q621869", "Q808075", "Q374704", "Q633148", "Q1339123"],
+    # Eisenerz kommt heute ueber See: Hansaport Hamburg, Bremerhaven, Emden, Europoort Rotterdam.
+    "erzhafen": ["Q1583648", "Q850424", "Q883613", "Q1336552"],
 }
+# Der deutsche Steinkohlebergbau endete 2018. Hier zaehlt der Ort, nicht der heutige Betrieb.
+AUCH_STILLGELEGT = {"kohlebergwerk", "oelfeld", "erzhafen"}
 # Von Hand ergaenzt (Breite, Laenge), weil Wikidata keine Koordinate nennt.
 VON_HAND = {"Q2430478": (51.49, 6.735)}  # Thyssenkrupp Steel Europe, Duisburg-Bruckhausen
 
@@ -78,19 +90,19 @@ def main():
     for zeile in zeilen:
         w = {k: v["value"] for k, v in zeile.items()}
         qid = w["i"].rsplit("/", 1)[1]
-        name = w.get("name", qid)
+        name, art = w.get("name", qid), art_von.get(qid, "kraftwerk")
         ort = VON_HAND.get(qid) or punkt(w.get("koord")) or punkt(w.get("sitz"))
         if qid in KEINE_KOHLE:
             ausgelassen[qid] = KEINE_KOHLE[qid]
-        elif w.get("ende") or w.get("zustand") in ("stillgelegt", "abgerissen oder zerstört"):
+        elif art not in AUCH_STILLGELEGT and (w.get("ende") or w.get("zustand") in ("stillgelegt", "abgerissen oder zerstört")):
             ausgelassen[qid] = f"{name}: stillgelegt"
-        elif not ort or not (47.2 <= ort[0] <= 55.1 and 5.8 <= ort[1] <= 15.1):
+        elif not ort or not (47.2 <= ort[0] <= 55.1 and 4.0 <= ort[1] <= 15.1):
             ausgelassen[qid] = f"{name}: keine brauchbare Koordinate"
         elif float(w.get("mw", 0)) > 6000:
             ausgelassen[qid] = f"{name}: Leistung {w['mw']} unplausibel, vermutlich andere Einheit"
         else:
             alt = werke.get(qid, {})
-            werke[qid] = {"wikidata": qid, "name": name, "art": art_von.get(qid, "kraftwerk"),
+            werke[qid] = {"wikidata": qid, "name": name, "art": art,
                           "breite": round(ort[0], 5), "laenge": round(ort[1], 5)}
             if "mw" in w:
                 werke[qid]["leistung_mw"] = max(float(w["mw"]), alt.get("leistung_mw", 0))

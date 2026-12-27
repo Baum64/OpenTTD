@@ -133,6 +133,167 @@
   "laenge": 12.4872
  },
  {
+  "wikidata": "Q850424",
+  "name": "Bremer Häfen",
+  "art": "erzhafen",
+  "breite": 53.57,
+  "laenge": 8.544
+ },
+ {
+  "wikidata": "Q883613",
+  "name": "Emder Hafen",
+  "art": "erzhafen",
+  "breite": 53.34444,
+  "laenge": 7.2
+ },
+ {
+  "wikidata": "Q1336552",
+  "name": "Europoort",
+  "art": "erzhafen",
+  "breite": 51.94333,
+  "laenge": 4.1425
+ },
+ {
+  "wikidata": "Q1583648",
+  "name": "Hansaport",
+  "art": "erzhafen",
+  "breite": 53.51485,
+  "laenge": 9.93224
+ },
+ {
+  "wikidata": "Q820465",
+  "name": "Bergwerk Ibbenbüren",
+  "art": "kohlebergwerk",
+  "breite": 52.2872,
+  "laenge": 7.73806
+ },
+ {
+  "wikidata": "Q820462",
+  "name": "Bergwerk Lippe",
+  "art": "kohlebergwerk",
+  "breite": 51.6019,
+  "laenge": 7.07592
+ },
+ {
+  "wikidata": "Q820470",
+  "name": "Bergwerk Lohberg-Osterfeld",
+  "art": "kohlebergwerk",
+  "breite": 51.5828,
+  "laenge": 6.76389
+ },
+ {
+  "wikidata": "Q820471",
+  "name": "Bergwerk Ost",
+  "art": "kohlebergwerk",
+  "breite": 51.6517,
+  "laenge": 7.76194
+ },
+ {
+  "wikidata": "Q820480",
+  "name": "Bergwerk Prosper-Haniel",
+  "art": "kohlebergwerk",
+  "breite": 51.5189,
+  "laenge": 6.95972
+ },
+ {
+  "wikidata": "Q820490",
+  "name": "Bergwerk Saar",
+  "art": "kohlebergwerk",
+  "breite": 49.31917,
+  "laenge": 6.77667
+ },
+ {
+  "wikidata": "Q820488",
+  "name": "Bergwerk West",
+  "art": "kohlebergwerk",
+  "breite": 51.4958,
+  "laenge": 6.54806
+ },
+ {
+  "wikidata": "Q1549985",
+  "name": "Grube Göttelborn",
+  "art": "kohlebergwerk",
+  "breite": 49.3436,
+  "laenge": 7.03833
+ },
+ {
+  "wikidata": "Q205775",
+  "name": "Tagebau Garzweiler",
+  "art": "kohlebergwerk",
+  "breite": 51.06389,
+  "laenge": 6.50194
+ },
+ {
+  "wikidata": "Q315371",
+  "name": "Tagebau Hambach",
+  "art": "kohlebergwerk",
+  "breite": 50.91083,
+  "laenge": 6.50278
+ },
+ {
+  "wikidata": "Q1674024",
+  "name": "Tagebau Inden",
+  "art": "kohlebergwerk",
+  "breite": 50.8794,
+  "laenge": 6.3225
+ },
+ {
+  "wikidata": "Q2387872",
+  "name": "Tagebau Jänschwalde",
+  "art": "kohlebergwerk",
+  "breite": 51.8325,
+  "laenge": 14.54667
+ },
+ {
+  "wikidata": "Q1771820",
+  "name": "Tagebau Nochten",
+  "art": "kohlebergwerk",
+  "breite": 51.4571,
+  "laenge": 14.5747
+ },
+ {
+  "wikidata": "Q16968864",
+  "name": "Tagebau Profen",
+  "art": "kohlebergwerk",
+  "breite": 51.13333,
+  "laenge": 12.16667
+ },
+ {
+  "wikidata": "Q2387880",
+  "name": "Tagebau Reichwalde",
+  "art": "kohlebergwerk",
+  "breite": 51.3964,
+  "laenge": 14.6782
+ },
+ {
+  "wikidata": "Q21293233",
+  "name": "Tagebau Schöningen",
+  "art": "kohlebergwerk",
+  "breite": 52.14056,
+  "laenge": 10.9925
+ },
+ {
+  "wikidata": "Q16976142",
+  "name": "Tagebau Vereinigtes Schleenhain",
+  "art": "kohlebergwerk",
+  "breite": 51.1167,
+  "laenge": 12.3833
+ },
+ {
+  "wikidata": "Q1119299",
+  "name": "Tagebau Welzow-Süd",
+  "art": "kohlebergwerk",
+  "breite": 51.5994,
+  "laenge": 14.2789
+ },
+ {
+  "wikidata": "Q184113",
+  "name": "Zeche Walsum",
+  "art": "kohlebergwerk",
+  "breite": 51.5289,
+  "laenge": 6.71444
+ },
+ {
   "wikidata": "Q315254",
   "name": "Kraftwerk Neurath",
   "art": "kraftwerk",
@@ -403,6 +564,62 @@
   "breite": 53.56666,
   "laenge": 9.72528,
   "leistung_mw": 250.0
+ },
+ {
+  "wikidata": "Q808075",
+  "name": "Barenburg (Ölfeld)",
+  "art": "oelfeld",
+  "breite": 52.63884,
+  "laenge": 8.78782
+ },
+ {
+  "wikidata": "Q897543",
+  "name": "Bramberge",
+  "art": "oelfeld",
+  "breite": 52.6192,
+  "laenge": 7.3526
+ },
+ {
+  "wikidata": "Q514150",
+  "name": "Emlichheim",
+  "art": "oelfeld",
+  "breite": 52.61667,
+  "laenge": 6.85
+ },
+ {
+  "wikidata": "Q621869",
+  "name": "Georgsdorf",
+  "art": "oelfeld",
+  "breite": 52.56667,
+  "laenge": 7.08306
+ },
+ {
+  "wikidata": "Q633148",
+  "name": "Hankensbüttel",
+  "art": "oelfeld",
+  "breite": 52.73306,
+  "laenge": 10.59972
+ },
+ {
+  "wikidata": "Q374704",
+  "name": "Nienhagen",
+  "art": "oelfeld",
+  "breite": 52.55618,
+  "laenge": 10.1044
+ },
+ {
+  "wikidata": "Q1715586",
+  "name": "Rühle",
+  "art": "oelfeld",
+  "breite": 52.6728,
+  "laenge": 7.25278
+ },
+ {
+  "wikidata": "Q1339123",
+  "name": "Voigtei",
+  "art": "oelfeld",
+  "breite": 52.6064,
+  "laenge": 8.92278
  },
  {
   "wikidata": "Q812511",
