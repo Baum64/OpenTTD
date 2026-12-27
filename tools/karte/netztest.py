@@ -67,7 +67,7 @@ def planen(k, werke, o):
         return [*tabellen, zug(STAHL, 5, o.zuege, voll=voll),
                 zug(STAHL_PEINE, 5, o.zuege, voll=voll, anschluss="Stahl", nachtrag=nachtrag)]
     if o.versuch == "zweigleisig":
-        return [*tabellen, *doppelgleis.netz_planen(k, werke, STAHL, STAHL_PEINE, 5, o.zuege, voll, o.bahnsteige)]
+        return [*tabellen, *doppelgleis.netz_planen(k, werke, STAHL, STAHL_PEINE, 5, o.zuege, voll, o.bahnsteige, o.durchgang, o.zweiter_zielbahnhof)]
     tabellen.append(liefertest.kette_planen(k, werke, *STAHL))
     strasse_eintragen(k, "Stahl")
     return [*tabellen, zug(STAHL_PEINE, 5, o.zuege, queren=True)]
@@ -83,6 +83,8 @@ def main():
     p.add_argument("--ausweichgleise", type=int, default=3, help="Zahl der Ausweichgleise bei ausweichen")
     p.add_argument("--bahnsteige", type=int, choices=[2, 4], nargs=2, default=[2, 2], metavar=("QUELLE", "ZIEL"),
                    help="Bahnsteige je Bahnhof bei zweigleisig, 2 oder 4")
+    p.add_argument("--durchgang", action="store_true", help="Zielbahnhof zum Durchfahren mit Wendeschleife, bei zweigleisig")
+    p.add_argument("--zweiter-zielbahnhof", action="store_true", help="eigener Zielbahnhof fuer die Linie aus Peine, bei zweigleisig")
     o = p.parse_args()
     karte.region_setzen(o.region)
     name = "_".join(["netztest", *(a.strip("-") for a in sys.argv[1:])])

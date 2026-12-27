@@ -149,17 +149,18 @@ class Bahnhof:
         return f"[{self.ecke[0]}, {self.ecke[1]}, {masse[0]}, {masse[1]}]"
 
 
-def bahnhoefe(k, werk, laenge, art=Bahnhof):
-    """Alle ebenen Bauplaetze hoechstens zwei Felder neben dem Werk."""
+def bahnhoefe(k, werk, laenge, art=Bahnhof, rand=2):
+    """Alle ebenen Bauplaetze hoechstens rand Felder neben dem Werk. Das Einzugsgebiet reicht 4 Felder weit."""
     _, x0, y0, w, h = werk
-    for x in range(x0 - laenge - 3, x0 + w + laenge + 3):
-        for y in range(y0 - laenge - 3, y0 + h + laenge + 3):
+    weit = laenge + rand + 1
+    for x in range(x0 - weit, x0 + w + weit):
+        for y in range(y0 - weit, y0 + h + weit):
             if not k.bauplatz(x, y):
                 continue
             for r in RICHTUNGEN:
                 for p in ((r[1], r[0]), (-r[1], -r[0])):
                     b = art(x, y, r, p, laenge)
-                    if any(x0 - 2 <= a < x0 + w + 2 and y0 - 2 <= c < y0 + h + 2 for a, c in b.steige) \
+                    if any(x0 - rand <= a < x0 + w + rand and y0 - rand <= c < y0 + h + rand for a, c in b.steige) \
                             and all(k.bauplatz(*f) for f in b.felder) and k.befahrbar(*b.anschluss):
                         yield b
 
