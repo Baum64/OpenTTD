@@ -352,11 +352,11 @@ Je eine Größe geändert, sonst zweigleisig mit Durchgangsbahnhof und 12 Zügen
 | Änderung | Deutschland | Niedersachsen |
 | --- | --- | --- |
 | keine | 56 | 56 |
-| fast nur eine Linie (16 Züge Salzgitter, 1 Zug Peine) | 56 | 55 |
+| fast nur eine Linie (16 Züge Salzgitter, 1 Zug Peine) | 56 | 54 |
 | fast nur eine Linie (1 Zug Salzgitter, 16 Züge Peine) | 56 | 55 |
 | Signale alle 2 statt 6 Felder, auch direkt hinter Weichen | 56 | 56 |
 | Steigungen ohne Wirkung | 56 | 56 |
-| träge Beschleunigung (`train_acceleration_model = 0`) | 33 | 26 |
+| träge Beschleunigung (`train_acceleration_model = 0`) | 33 | 28 |
 | zwei Loks je Zug (8 statt 9 Wagen) | 60 | 60 |
 | Züge und Bahnsteige 3 statt 5 Felder lang | 66 | 66 |
 
@@ -365,7 +365,7 @@ Je eine Größe geändert, sonst zweigleisig mit Durchgangsbahnhof und 12 Zügen
 - Der Stau vor der Peiner Einmündung ist nur die Stelle, an der sich das zeigt, nicht die Ursache.
 - Mehr Ladung bringt keine der Änderungen: Kurze Züge fassen 100 statt 180 t, zwei Loks lassen 160 t. Laderaum im Jahr:
   6.600, 9.600 und unverändert rund 10.000 t. Zwei Loks senken zudem den Gewinn.
-- Für den heutigen Stahl (rund 600 bis 1.100 t im Jahr je Werk) reicht das weit. Wer mehr braucht, baut getrennte
+- Für den heutigen Stahl (rund 500 bis 1.400 t im Jahr je Werk) reicht das weit. Wer mehr braucht, baut getrennte
   Gleise mit eigenen Bahnhöfen; unter Last ist das nicht gemessen.
 
 ### Bahnübergänge
