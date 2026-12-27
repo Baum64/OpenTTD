@@ -1,0 +1,1202 @@
+[
+ {
+  "wikidata": "Q64",
+  "name": "Berlin",
+  "einwohner": 3700577,
+  "stand": "2025-12-31",
+  "breite": 52.516666666,
+  "laenge": 13.383333333
+ },
+ {
+  "wikidata": "Q1055",
+  "name": "Hamburg",
+  "einwohner": 1869473,
+  "stand": "2025-12-31",
+  "breite": 53.55,
+  "laenge": 10.0
+ },
+ {
+  "wikidata": "Q1726",
+  "name": "München",
+  "einwohner": 1505036,
+  "stand": "2025-12-31",
+  "breite": 48.1375,
+  "laenge": 11.575
+ },
+ {
+  "wikidata": "Q365",
+  "name": "Köln",
+  "einwohner": 1025523,
+  "stand": "2025-12-31",
+  "breite": 50.942222222,
+  "laenge": 6.957777777
+ },
+ {
+  "wikidata": "Q1794",
+  "name": "Frankfurt am Main",
+  "einwohner": 760656,
+  "stand": "2025-12-31",
+  "breite": 50.110555555,
+  "laenge": 8.682222222
+ },
+ {
+  "wikidata": "Q1718",
+  "name": "Düsseldorf",
+  "einwohner": 619444,
+  "stand": "2025-12-31",
+  "breite": 51.225555555,
+  "laenge": 6.776666666
+ },
+ {
+  "wikidata": "Q2079",
+  "name": "Leipzig",
+  "einwohner": 615932,
+  "stand": "2025-12-31",
+  "breite": 51.3406321,
+  "laenge": 12.3747329
+ },
+ {
+  "wikidata": "Q1022",
+  "name": "Stuttgart",
+  "einwohner": 609365,
+  "stand": "2025-12-31",
+  "breite": 48.7775,
+  "laenge": 9.18
+ },
+ {
+  "wikidata": "Q1295",
+  "name": "Dortmund",
+  "einwohner": 600880,
+  "stand": "2025-12-31",
+  "breite": 51.513888888,
+  "laenge": 7.465277777
+ },
+ {
+  "wikidata": "Q24879",
+  "name": "Bremen",
+  "einwohner": 588413,
+  "stand": "2025-12-31",
+  "breite": 53.075833333,
+  "laenge": 8.807222222
+ },
+ {
+  "wikidata": "Q2066",
+  "name": "Essen",
+  "einwohner": 573618,
+  "stand": "2025-12-31",
+  "breite": 51.450833333,
+  "laenge": 7.013055555
+ },
+ {
+  "wikidata": "Q1731",
+  "name": "Dresden",
+  "einwohner": 562764,
+  "stand": "2025-12-31",
+  "breite": 51.0493286,
+  "laenge": 13.7381437
+ },
+ {
+  "wikidata": "Q2090",
+  "name": "Nürnberg",
+  "einwohner": 531159,
+  "stand": "2025-12-31",
+  "breite": 49.453888888,
+  "laenge": 11.0775
+ },
+ {
+  "wikidata": "Q1715",
+  "name": "Hannover",
+  "einwohner": 522803,
+  "stand": "2025-12-31",
+  "breite": 52.374444444,
+  "laenge": 9.738611111
+ },
+ {
+  "wikidata": "Q2100",
+  "name": "Duisburg",
+  "einwohner": 500810,
+  "stand": "2025-12-31",
+  "breite": 51.432222222,
+  "laenge": 6.761111111
+ },
+ {
+  "wikidata": "Q2103",
+  "name": "Bochum",
+  "einwohner": 358880,
+  "stand": "2025-12-31",
+  "breite": 51.483333333,
+  "laenge": 7.216666666
+ },
+ {
+  "wikidata": "Q2107",
+  "name": "Wuppertal",
+  "einwohner": 357243,
+  "stand": "2025-12-31",
+  "breite": 51.266666666,
+  "laenge": 7.183333333
+ },
+ {
+  "wikidata": "Q2112",
+  "name": "Bielefeld",
+  "einwohner": 331419,
+  "stand": "2025-12-31",
+  "breite": 52.016666666,
+  "laenge": 8.533333333
+ },
+ {
+  "wikidata": "Q586",
+  "name": "Bonn",
+  "einwohner": 323587,
+  "stand": "2025-12-31",
+  "breite": 50.735277777,
+  "laenge": 7.102222222
+ },
+ {
+  "wikidata": "Q2119",
+  "name": "Mannheim",
+  "einwohner": 319536,
+  "stand": "2025-12-31",
+  "breite": 49.487777777,
+  "laenge": 8.466111111
+ },
+ {
+  "wikidata": "Q1040",
+  "name": "Karlsruhe",
+  "einwohner": 309247,
+  "stand": "2025-12-31",
+  "breite": 49.016666666,
+  "laenge": 8.4
+ },
+ {
+  "wikidata": "Q2742",
+  "name": "Münster",
+  "einwohner": 306368,
+  "stand": "2025-12-31",
+  "breite": 51.9625,
+  "laenge": 7.625555555
+ },
+ {
+  "wikidata": "Q2749",
+  "name": "Augsburg",
+  "einwohner": 301786,
+  "stand": "2025-12-31",
+  "breite": 48.368888888,
+  "laenge": 10.897777777
+ },
+ {
+  "wikidata": "Q1721",
+  "name": "Wiesbaden",
+  "einwohner": 288584,
+  "stand": "2025-12-31",
+  "breite": 50.0825,
+  "laenge": 8.24
+ },
+ {
+  "wikidata": "Q2758",
+  "name": "Mönchengladbach",
+  "einwohner": 267176,
+  "stand": "2025-12-31",
+  "breite": 51.2,
+  "laenge": 6.433333333
+ },
+ {
+  "wikidata": "Q2765",
+  "name": "Gelsenkirchen",
+  "einwohner": 266199,
+  "stand": "2025-12-31",
+  "breite": 51.510277777,
+  "laenge": 7.094166666
+ },
+ {
+  "wikidata": "Q1017",
+  "name": "Aachen",
+  "einwohner": 263703,
+  "stand": "2025-12-31",
+  "breite": 50.776207,
+  "laenge": 6.083788
+ },
+ {
+  "wikidata": "Q2773",
+  "name": "Braunschweig",
+  "einwohner": 252811,
+  "stand": "2025-12-31",
+  "breite": 52.269166666,
+  "laenge": 10.521111111
+ },
+ {
+  "wikidata": "Q1707",
+  "name": "Kiel",
+  "einwohner": 251842,
+  "stand": "2025-12-31",
+  "breite": 54.323333333,
+  "laenge": 10.139444444
+ },
+ {
+  "wikidata": "Q2795",
+  "name": "Chemnitz",
+  "einwohner": 247252,
+  "stand": "2025-12-31",
+  "breite": 50.8323531,
+  "laenge": 12.918914
+ },
+ {
+  "wikidata": "Q1733",
+  "name": "Magdeburg",
+  "einwohner": 244494,
+  "stand": "2025-12-31",
+  "breite": 52.1315889,
+  "laenge": 11.6399609
+ },
+ {
+  "wikidata": "Q2833",
+  "name": "Freiburg im Breisgau",
+  "einwohner": 238299,
+  "stand": "2025-12-31",
+  "breite": 47.995,
+  "laenge": 7.85
+ },
+ {
+  "wikidata": "Q2805",
+  "name": "Krefeld",
+  "einwohner": 230738,
+  "stand": "2025-12-31",
+  "breite": 51.333333333,
+  "laenge": 6.566666666
+ },
+ {
+  "wikidata": "Q2814",
+  "name": "Halle (Saale)",
+  "einwohner": 226186,
+  "stand": "2025-12-31",
+  "breite": 51.482777777,
+  "laenge": 11.969722222
+ },
+ {
+  "wikidata": "Q1720",
+  "name": "Mainz",
+  "einwohner": 223888,
+  "stand": "2025-12-31",
+  "breite": 49.999444444,
+  "laenge": 8.273611111
+ },
+ {
+  "wikidata": "Q1729",
+  "name": "Erfurt",
+  "einwohner": 217159,
+  "stand": "2025-12-31",
+  "breite": 50.978055555,
+  "laenge": 11.028888888
+ },
+ {
+  "wikidata": "Q2843",
+  "name": "Lübeck",
+  "einwohner": 217061,
+  "stand": "2025-12-31",
+  "breite": 53.869722222,
+  "laenge": 10.686388888
+ },
+ {
+  "wikidata": "Q2838",
+  "name": "Oberhausen",
+  "einwohner": 213178,
+  "stand": "2025-12-31",
+  "breite": 51.4699,
+  "laenge": 6.8514
+ },
+ {
+  "wikidata": "Q2861",
+  "name": "Rostock",
+  "einwohner": 204929,
+  "stand": "2025-12-31",
+  "breite": 54.083333333,
+  "laenge": 12.133333333
+ },
+ {
+  "wikidata": "Q2865",
+  "name": "Kassel",
+  "einwohner": 196799,
+  "stand": "2025-12-31",
+  "breite": 51.315777777,
+  "laenge": 9.497916666
+ },
+ {
+  "wikidata": "Q2871",
+  "name": "Hagen",
+  "einwohner": 189983,
+  "stand": "2025-12-31",
+  "breite": 51.359444444,
+  "laenge": 7.475
+ },
+ {
+  "wikidata": "Q1711",
+  "name": "Potsdam",
+  "einwohner": 185137,
+  "stand": "2025-12-31",
+  "breite": 52.4009309,
+  "laenge": 13.0591397
+ },
+ {
+  "wikidata": "Q1724",
+  "name": "Saarbrücken",
+  "einwohner": 182859,
+  "stand": "2025-12-31",
+  "breite": 49.233333333,
+  "laenge": 7.0
+ },
+ {
+  "wikidata": "Q2880",
+  "name": "Hamm",
+  "einwohner": 179108,
+  "stand": "2025-12-31",
+  "breite": 51.681388888,
+  "laenge": 7.819166666
+ },
+ {
+  "wikidata": "Q2910",
+  "name": "Ludwigshafen am Rhein",
+  "einwohner": 177355,
+  "stand": "2025-12-31",
+  "breite": 49.481111111,
+  "laenge": 8.435277777
+ },
+ {
+  "wikidata": "Q2936",
+  "name": "Oldenburg",
+  "einwohner": 177055,
+  "stand": "2025-12-31",
+  "breite": 53.143888888,
+  "laenge": 8.213888888
+ },
+ {
+  "wikidata": "Q2899",
+  "name": "Mülheim an der Ruhr",
+  "einwohner": 171674,
+  "stand": "2025-12-31",
+  "breite": 51.4275,
+  "laenge": 6.8825
+ },
+ {
+  "wikidata": "Q2938",
+  "name": "Leverkusen",
+  "einwohner": 168299,
+  "stand": "2025-12-31",
+  "breite": 51.033333333,
+  "laenge": 6.983333333
+ },
+ {
+  "wikidata": "Q2973",
+  "name": "Darmstadt",
+  "einwohner": 168253,
+  "stand": "2025-12-31",
+  "breite": 49.866666666,
+  "laenge": 8.65
+ },
+ {
+  "wikidata": "Q2916",
+  "name": "Osnabrück",
+  "einwohner": 166257,
+  "stand": "2025-12-31",
+  "breite": 52.278888888,
+  "laenge": 8.043055555
+ },
+ {
+  "wikidata": "Q2942",
+  "name": "Solingen",
+  "einwohner": 164621,
+  "stand": "2025-12-31",
+  "breite": 51.171944444,
+  "laenge": 7.084722222
+ },
+ {
+  "wikidata": "Q2904",
+  "name": "Herne",
+  "einwohner": 156266,
+  "stand": "2025-12-31",
+  "breite": 51.54258,
+  "laenge": 7.21897
+ },
+ {
+  "wikidata": "Q2966",
+  "name": "Heidelberg",
+  "einwohner": 156092,
+  "stand": "2025-12-31",
+  "breite": 49.4093582,
+  "laenge": 8.694724
+ },
+ {
+  "wikidata": "Q2971",
+  "name": "Paderborn",
+  "einwohner": 155906,
+  "stand": "2025-12-31",
+  "breite": 51.716666666,
+  "laenge": 8.766666666
+ },
+ {
+  "wikidata": "Q2948",
+  "name": "Neuss",
+  "einwohner": 153767,
+  "stand": "2025-12-31",
+  "breite": 51.200277777,
+  "laenge": 6.693888888
+ },
+ {
+  "wikidata": "Q2978",
+  "name": "Regensburg",
+  "einwohner": 151517,
+  "stand": "2025-12-31",
+  "breite": 49.016666666,
+  "laenge": 12.083333333
+ },
+ {
+  "wikidata": "Q3004",
+  "name": "Ingolstadt",
+  "einwohner": 140799,
+  "stand": "2025-12-31",
+  "breite": 48.763055555,
+  "laenge": 11.425
+ },
+ {
+  "wikidata": "Q3046",
+  "name": "Pforzheim",
+  "einwohner": 134422,
+  "stand": "2025-12-31",
+  "breite": 48.8908846,
+  "laenge": 8.7029532
+ },
+ {
+  "wikidata": "Q2999",
+  "name": "Würzburg",
+  "einwohner": 133753,
+  "stand": "2025-12-31",
+  "breite": 49.794444444,
+  "laenge": 9.929444444
+ },
+ {
+  "wikidata": "Q3042",
+  "name": "Offenbach am Main",
+  "einwohner": 133195,
+  "stand": "2025-12-31",
+  "breite": 50.1,
+  "laenge": 8.766666666
+ },
+ {
+  "wikidata": "Q715",
+  "name": "Heilbronn",
+  "einwohner": 132516,
+  "stand": "2025-12-31",
+  "breite": 49.140428,
+  "laenge": 9.217953
+ },
+ {
+  "wikidata": "Q3075",
+  "name": "Fürth",
+  "einwohner": 131344,
+  "stand": "2025-12-31",
+  "breite": 49.478333333,
+  "laenge": 10.990277777
+ },
+ {
+  "wikidata": "Q3033",
+  "name": "Göttingen",
+  "einwohner": 130521,
+  "stand": "2025-12-31",
+  "breite": 51.533888888,
+  "laenge": 9.935555555
+ },
+ {
+  "wikidata": "Q3012",
+  "name": "Ulm",
+  "einwohner": 130288,
+  "stand": "2025-12-31",
+  "breite": 48.398611111,
+  "laenge": 9.991111111
+ },
+ {
+  "wikidata": "Q3014",
+  "name": "Wolfsburg",
+  "einwohner": 129813,
+  "stand": "2025-12-31",
+  "breite": 52.423055555,
+  "laenge": 10.787222222
+ },
+ {
+  "wikidata": "Q3085",
+  "name": "Reutlingen",
+  "einwohner": 119040,
+  "stand": "2025-12-31",
+  "breite": 48.483333333,
+  "laenge": 9.216666666
+ },
+ {
+  "wikidata": "Q2706",
+  "name": "Bremerhaven",
+  "einwohner": 118502,
+  "stand": "2025-12-31",
+  "breite": 53.55,
+  "laenge": 8.583333333
+ },
+ {
+  "wikidata": "Q3069",
+  "name": "Bottrop",
+  "einwohner": 118482,
+  "stand": "2025-12-31",
+  "breite": 51.52325,
+  "laenge": 6.925269444
+ },
+ {
+  "wikidata": "Q3126",
+  "name": "Erlangen",
+  "einwohner": 116450,
+  "stand": "2025-12-31",
+  "breite": 49.5925,
+  "laenge": 11.005
+ },
+ {
+  "wikidata": "Q3050",
+  "name": "Recklinghausen",
+  "einwohner": 114851,
+  "stand": "2025-12-31",
+  "breite": 51.616666666,
+  "laenge": 7.2
+ },
+ {
+  "wikidata": "Q3097",
+  "name": "Remscheid",
+  "einwohner": 113333,
+  "stand": "2025-12-31",
+  "breite": 51.1798706,
+  "laenge": 7.1943544
+ },
+ {
+  "wikidata": "Q3104",
+  "name": "Koblenz",
+  "einwohner": 113020,
+  "stand": "2025-12-31",
+  "breite": 50.359722222,
+  "laenge": 7.597777777
+ },
+ {
+  "wikidata": "Q3117",
+  "name": "Bergisch Gladbach",
+  "einwohner": 111174,
+  "stand": "2025-12-31",
+  "breite": 50.991666666,
+  "laenge": 7.136666666
+ },
+ {
+  "wikidata": "Q3150",
+  "name": "Jena",
+  "einwohner": 109353,
+  "stand": "2025-12-31",
+  "breite": 50.927222222,
+  "laenge": 11.586388888
+ },
+ {
+  "wikidata": "Q3138",
+  "name": "Trier",
+  "einwohner": 105054,
+  "stand": "2025-12-31",
+  "breite": 49.75565,
+  "laenge": 6.63935
+ },
+ {
+  "wikidata": "Q3200",
+  "name": "Salzgitter",
+  "einwohner": 104433,
+  "stand": "2025-12-31",
+  "breite": 52.150277777,
+  "laenge": 10.359305555
+ },
+ {
+  "wikidata": "Q3167",
+  "name": "Siegen",
+  "einwohner": 102450,
+  "stand": "2025-12-31",
+  "breite": 50.875555555,
+  "laenge": 8.016666666
+ },
+ {
+  "wikidata": "Q3132",
+  "name": "Moers",
+  "einwohner": 101298,
+  "stand": "2025-12-31",
+  "breite": 51.459166666,
+  "laenge": 6.619722222
+ },
+ {
+  "wikidata": "Q3758",
+  "name": "Kaiserslautern",
+  "einwohner": 100247,
+  "stand": "2025-12-31",
+  "breite": 49.444722222,
+  "laenge": 7.768888888
+ },
+ {
+  "wikidata": "Q3771",
+  "name": "Gütersloh",
+  "einwohner": 99854,
+  "stand": "2025-12-31",
+  "breite": 51.9,
+  "laenge": 8.383333333
+ },
+ {
+  "wikidata": "Q3802",
+  "name": "Hanau",
+  "einwohner": 98582,
+  "stand": "2025-12-31",
+  "breite": 50.132777777,
+  "laenge": 8.916944444
+ },
+ {
+  "wikidata": "Q3185",
+  "name": "Hildesheim",
+  "einwohner": 98207,
+  "stand": "2025-12-31",
+  "breite": 52.15,
+  "laenge": 9.95
+ },
+ {
+  "wikidata": "Q1709",
+  "name": "Schwerin",
+  "einwohner": 97922,
+  "stand": "2025-12-31",
+  "breite": 53.628888888,
+  "laenge": 11.415
+ },
+ {
+  "wikidata": "Q3798",
+  "name": "Flensburg",
+  "einwohner": 95568,
+  "stand": "2025-12-31",
+  "breite": 54.781944444,
+  "laenge": 9.436666666
+ },
+ {
+  "wikidata": "Q3786",
+  "name": "Esslingen am Neckar",
+  "einwohner": 95419,
+  "stand": "2025-12-31",
+  "breite": 48.740555555,
+  "laenge": 9.310833333
+ },
+ {
+  "wikidata": "Q3750",
+  "name": "Gera",
+  "einwohner": 95162,
+  "stand": "2025-12-31",
+  "breite": 50.87818,
+  "laenge": 12.08242
+ },
+ {
+  "wikidata": "Q3214",
+  "name": "Cottbus",
+  "einwohner": 95140,
+  "stand": "2025-12-31",
+  "breite": 51.760805555,
+  "laenge": 14.331861111
+ },
+ {
+  "wikidata": "Q1884",
+  "name": "Düren",
+  "einwohner": 94539,
+  "stand": "2025-12-31",
+  "breite": 50.8031684,
+  "laenge": 6.4820806
+ },
+ {
+  "wikidata": "Q622",
+  "name": "Ludwigsburg",
+  "einwohner": 93002,
+  "stand": "2025-12-31",
+  "breite": 48.8975,
+  "laenge": 9.191944444
+ },
+ {
+  "wikidata": "Q3806",
+  "name": "Tübingen",
+  "einwohner": 92607,
+  "stand": "2025-12-31",
+  "breite": 48.52,
+  "laenge": 9.055555555
+ },
+ {
+  "wikidata": "Q3764",
+  "name": "Witten",
+  "einwohner": 91474,
+  "stand": "2025-12-31",
+  "breite": 51.433333333,
+  "laenge": 7.333333333
+ },
+ {
+  "wikidata": "Q1130",
+  "name": "Iserlohn",
+  "einwohner": 91317,
+  "stand": "2025-12-31",
+  "breite": 51.383333333,
+  "laenge": 7.666666666
+ },
+ {
+  "wikidata": "Q3865",
+  "name": "Villingen-Schwenningen",
+  "einwohner": 89766,
+  "stand": "2025-12-31",
+  "breite": 48.063152,
+  "laenge": 8.4929618
+ },
+ {
+  "wikidata": "Q3791",
+  "name": "Ratingen",
+  "einwohner": 88914,
+  "stand": "2025-12-31",
+  "breite": 51.3,
+  "laenge": 6.85
+ },
+ {
+  "wikidata": "Q3874",
+  "name": "Gießen",
+  "einwohner": 88544,
+  "stand": "2025-12-31",
+  "breite": 50.583333333,
+  "laenge": 8.666666666
+ },
+ {
+  "wikidata": "Q3852",
+  "name": "Worms",
+  "einwohner": 86921,
+  "stand": "2025-12-31",
+  "breite": 49.6302618,
+  "laenge": 8.3620898
+ },
+ {
+  "wikidata": "Q3813",
+  "name": "Marl",
+  "einwohner": 86899,
+  "stand": "2025-12-31",
+  "breite": 51.666666666,
+  "laenge": 7.116666666
+ },
+ {
+  "wikidata": "Q3834",
+  "name": "Konstanz",
+  "einwohner": 86691,
+  "stand": "2025-12-31",
+  "breite": 47.663333333,
+  "laenge": 9.175277777
+ },
+ {
+  "wikidata": "Q3778",
+  "name": "Zwickau",
+  "einwohner": 86405,
+  "stand": "2025-12-31",
+  "breite": 50.718888888,
+  "laenge": 12.496111111
+ },
+ {
+  "wikidata": "Q3822",
+  "name": "Lünen",
+  "einwohner": 85844,
+  "stand": "2025-12-31",
+  "breite": 51.616666666,
+  "laenge": 7.516666666
+ },
+ {
+  "wikidata": "Q3846",
+  "name": "Minden",
+  "einwohner": 83598,
+  "stand": "2025-12-31",
+  "breite": 52.288333333,
+  "laenge": 8.916666666
+ },
+ {
+  "wikidata": "Q3928",
+  "name": "Norderstedt",
+  "einwohner": 83196,
+  "stand": "2025-12-31",
+  "breite": 53.706388888,
+  "laenge": 10.010277777
+ },
+ {
+  "wikidata": "Q3840",
+  "name": "Velbert",
+  "einwohner": 82166,
+  "stand": "2025-12-31",
+  "breite": 51.340048,
+  "laenge": 7.041629
+ },
+ {
+  "wikidata": "Q3907",
+  "name": "Delmenhorst",
+  "einwohner": 81274,
+  "stand": "2025-12-31",
+  "breite": 53.050555555,
+  "laenge": 8.631666666
+ },
+ {
+  "wikidata": "Q3879",
+  "name": "Neumünster",
+  "einwohner": 80145,
+  "stand": "2025-12-31",
+  "breite": 54.071388888,
+  "laenge": 9.99
+ },
+ {
+  "wikidata": "Q3902",
+  "name": "Viersen",
+  "einwohner": 78227,
+  "stand": "2025-12-31",
+  "breite": 51.25557,
+  "laenge": 6.39168
+ },
+ {
+  "wikidata": "Q3890",
+  "name": "Rheine",
+  "einwohner": 77552,
+  "stand": "2025-12-31",
+  "breite": 52.283333333,
+  "laenge": 7.433333333
+ },
+ {
+  "wikidata": "Q3936",
+  "name": "Bamberg",
+  "einwohner": 77218,
+  "stand": "2025-12-31",
+  "breite": 49.891666666,
+  "laenge": 10.891666666
+ },
+ {
+  "wikidata": "Q3900",
+  "name": "Troisdorf",
+  "einwohner": 75742,
+  "stand": "2025-12-31",
+  "breite": 50.816111111,
+  "laenge": 7.155555555
+ },
+ {
+  "wikidata": "Q3905",
+  "name": "Gladbeck",
+  "einwohner": 75647,
+  "stand": "2025-12-31",
+  "breite": 51.57134,
+  "laenge": 6.98267
+ },
+ {
+  "wikidata": "Q3857",
+  "name": "Wilhelmshaven",
+  "einwohner": 75324,
+  "stand": "2025-12-31",
+  "breite": 53.528611111,
+  "laenge": 8.105555555
+ },
+ {
+  "wikidata": "Q3828",
+  "name": "Dessau-Roßlau",
+  "einwohner": 75035,
+  "stand": "2025-12-31",
+  "breite": 51.833333,
+  "laenge": 12.233333
+ },
+ {
+  "wikidata": "Q3886",
+  "name": "Dorsten",
+  "einwohner": 74783,
+  "stand": "2025-12-31",
+  "breite": 51.66,
+  "laenge": 6.964166666
+ },
+ {
+  "wikidata": "Q3920",
+  "name": "Lüneburg",
+  "einwohner": 74502,
+  "stand": "2025-12-31",
+  "breite": 53.2525,
+  "laenge": 10.414444444
+ },
+ {
+  "wikidata": "Q3912",
+  "name": "Arnsberg",
+  "einwohner": 74479,
+  "stand": "2025-12-31",
+  "breite": 51.396666666,
+  "laenge": 8.064444444
+ },
+ {
+  "wikidata": "Q3922",
+  "name": "Detmold",
+  "einwohner": 74438,
+  "stand": "2025-12-31",
+  "breite": 51.937777777,
+  "laenge": 8.883333333
+ },
+ {
+  "wikidata": "Q3931",
+  "name": "Brandenburg an der Havel",
+  "einwohner": 73945,
+  "stand": "2025-12-31",
+  "breite": 52.414138888,
+  "laenge": 12.554083333
+ },
+ {
+  "wikidata": "Q3869",
+  "name": "Marburg",
+  "einwohner": 73571,
+  "stand": "2025-12-31",
+  "breite": 50.816666666,
+  "laenge": 8.766666666
+ },
+ {
+  "wikidata": "Q3942",
+  "name": "Aschaffenburg",
+  "einwohner": 73326,
+  "stand": "2025-12-31",
+  "breite": 49.9740542,
+  "laenge": 9.1493636
+ },
+ {
+  "wikidata": "Q3917",
+  "name": "Bocholt",
+  "einwohner": 73048,
+  "stand": "2025-12-31",
+  "breite": 51.833333333,
+  "laenge": 6.616666666
+ },
+ {
+  "wikidata": "Q3923",
+  "name": "Bayreuth",
+  "einwohner": 72919,
+  "stand": "2025-12-31",
+  "breite": 49.948055555,
+  "laenge": 11.578333333
+ },
+ {
+  "wikidata": "Q3898",
+  "name": "Castrop-Rauxel",
+  "einwohner": 72353,
+  "stand": "2025-12-31",
+  "breite": 51.55,
+  "laenge": 7.316666666
+ },
+ {
+  "wikidata": "Q3974",
+  "name": "Landshut",
+  "einwohner": 71922,
+  "stand": "2025-12-31",
+  "breite": 48.539722222,
+  "laenge": 12.150833333
+ },
+ {
+  "wikidata": "Q3893",
+  "name": "Lüdenscheid",
+  "einwohner": 70810,
+  "stand": "2025-12-31",
+  "breite": 51.21977,
+  "laenge": 7.6273
+ },
+ {
+  "wikidata": "Q3943",
+  "name": "Lippstadt",
+  "einwohner": 68383,
+  "stand": "2025-12-31",
+  "breite": 51.666666666,
+  "laenge": 8.35
+ },
+ {
+  "wikidata": "Q3994",
+  "name": "Kempten",
+  "einwohner": 67916,
+  "stand": "2025-12-31",
+  "breite": 47.733333333,
+  "laenge": 10.316666666
+ },
+ {
+  "wikidata": "Q3951",
+  "name": "Aalen",
+  "einwohner": 67675,
+  "stand": "2025-12-31",
+  "breite": 48.837222222,
+  "laenge": 10.093611111
+ },
+ {
+  "wikidata": "Q3967",
+  "name": "Neuwied",
+  "einwohner": 67201,
+  "stand": "2025-12-31",
+  "breite": 50.428611111,
+  "laenge": 7.461388888
+ },
+ {
+  "wikidata": "Q3971",
+  "name": "Herford",
+  "einwohner": 67074,
+  "stand": "2025-12-31",
+  "breite": 52.114569444,
+  "laenge": 8.673430555
+ },
+ {
+  "wikidata": "Q3933",
+  "name": "Celle",
+  "einwohner": 66930,
+  "stand": "2025-12-31",
+  "breite": 52.625555555,
+  "laenge": 10.0825
+ },
+ {
+  "wikidata": "Q3939",
+  "name": "Dinslaken",
+  "einwohner": 66869,
+  "stand": "2025-12-31",
+  "breite": 51.566666666,
+  "laenge": 6.733333333
+ },
+ {
+  "wikidata": "Q3959",
+  "name": "Kerpen",
+  "einwohner": 66377,
+  "stand": "2025-12-31",
+  "breite": 50.871944444,
+  "laenge": 6.696111111
+ },
+ {
+  "wikidata": "Q4031",
+  "name": "Rüsselsheim am Main",
+  "einwohner": 66028,
+  "stand": "2025-12-31",
+  "breite": 49.995,
+  "laenge": 8.411944444
+ },
+ {
+  "wikidata": "Q4007",
+  "name": "Rosenheim",
+  "einwohner": 65808,
+  "stand": "2025-12-31",
+  "breite": 47.856111111,
+  "laenge": 12.128888888
+ },
+ {
+  "wikidata": "Q3963",
+  "name": "Fulda",
+  "einwohner": 65755,
+  "stand": "2025-12-31",
+  "breite": 50.552777777,
+  "laenge": 9.6775
+ },
+ {
+  "wikidata": "Q3973",
+  "name": "Grevenbroich",
+  "einwohner": 65605,
+  "stand": "2025-12-31",
+  "breite": 51.088333333,
+  "laenge": 6.5875
+ },
+ {
+  "wikidata": "Q3955",
+  "name": "Weimar",
+  "einwohner": 65566,
+  "stand": "2025-12-31",
+  "breite": 50.981111111,
+  "laenge": 11.329444444
+ },
+ {
+  "wikidata": "Q3952",
+  "name": "Plauen",
+  "einwohner": 64893,
+  "stand": "2025-12-31",
+  "breite": 50.495,
+  "laenge": 12.138333333
+ },
+ {
+  "wikidata": "Q4037",
+  "name": "Schwäbisch Gmünd",
+  "einwohner": 63930,
+  "stand": "2025-12-31",
+  "breite": 48.8,
+  "laenge": 9.8
+ },
+ {
+  "wikidata": "Q3978",
+  "name": "Dormagen",
+  "einwohner": 63619,
+  "stand": "2025-12-31",
+  "breite": 51.0964,
+  "laenge": 6.84
+ },
+ {
+  "wikidata": "Q4044",
+  "name": "Offenburg",
+  "einwohner": 63437,
+  "stand": "2025-12-31",
+  "breite": 48.470833333,
+  "laenge": 7.940833333
+ },
+ {
+  "wikidata": "Q4120",
+  "name": "Neu-Ulm",
+  "einwohner": 62843,
+  "stand": "2025-12-31",
+  "breite": 48.383333333,
+  "laenge": 10.0
+ },
+ {
+  "wikidata": "Q4051",
+  "name": "Friedrichshafen",
+  "einwohner": 62781,
+  "stand": "2025-12-31",
+  "breite": 47.654166666,
+  "laenge": 9.479166666
+ },
+ {
+  "wikidata": "Q3989",
+  "name": "Bergheim",
+  "einwohner": 61976,
+  "stand": "2025-12-31",
+  "breite": 50.954061111,
+  "laenge": 6.641238888
+ },
+ {
+  "wikidata": "Q4060",
+  "name": "Hürth",
+  "einwohner": 61732,
+  "stand": "2025-12-31",
+  "breite": 50.8775,
+  "laenge": 6.876111111
+ },
+ {
+  "wikidata": "Q4019",
+  "name": "Sindelfingen",
+  "einwohner": 61428,
+  "stand": "2025-12-31",
+  "breite": 48.713333333,
+  "laenge": 9.002777777
+ },
+ {
+  "wikidata": "Q4011",
+  "name": "Wesel",
+  "einwohner": 60717,
+  "stand": "2025-12-31",
+  "breite": 51.658611111,
+  "laenge": 6.617777777
+ },
+ {
+  "wikidata": "Q3985",
+  "name": "Herten",
+  "einwohner": 60707,
+  "stand": "2025-12-31",
+  "breite": 51.6,
+  "laenge": 7.133333333
+ },
+ {
+  "wikidata": "Q4001",
+  "name": "Garbsen",
+  "einwohner": 60007,
+  "stand": "2025-12-31",
+  "breite": 52.418333333,
+  "laenge": 9.598055555
+ },
+ {
+  "wikidata": "Q4074",
+  "name": "Euskirchen",
+  "einwohner": 59977,
+  "stand": "2025-12-31",
+  "breite": 50.661277777,
+  "laenge": 6.787255555
+ }
+]

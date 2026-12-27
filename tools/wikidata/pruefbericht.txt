@@ -1,0 +1,7 @@
+Quelle: Wikidata (CC0), Abruf vom 2026-12-27
+285 Eintraege in der Rohantwort, 285 gueltig, 150 uebernommen
+Kleinste uebernommene Stadt: Euskirchen (59977)
+
+PRUEFEN Berlin [Q64]: mehrere Werte zum 2025-12-31: [3700577, 3913644], genommen 3700577
+PRUEFEN Leipzig [Q2079]: mehrere Werte zum 2025-12-31: [615932, 633592], genommen 615932
+PRUEFEN Lippstadt [Q3943]: mehrere Werte zum 2025-12-31: [68383, 72804], genommen 68383
