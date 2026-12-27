@@ -38,6 +38,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
+../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen, nur Erz und Stahl; auch: deutschland
 ```
 
 Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
@@ -131,7 +132,7 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Spiel die Fabriken, hier also die Autowerke.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
 - Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
-  Drei Lieferketten sind mit Lkw getestet, siehe „Lieferkettentest“.
+  Drei Lieferketten sind mit Lkw getestet, zwei davon auch mit Zügen, siehe „Lieferkettentest“ und „Zugtest“.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
@@ -206,9 +207,29 @@ Werte aus dem vierten Wirtschaftsjahr, Geld in Pfund. „Einsatz“ sind Straße
 
 - Das Stahlwerk macht aus dem Erz Stahl, das Autowerk aus dem Stahl Güter (870 und 445 Einheiten im vierten Jahr).
 - Der Gewinn enthält Betriebskosten der Lkw, aber nicht Zinsen und Unterhalt der Haltestellen.
-- Nicht getestet: Züge, Schiffe zum Werk, die Güter ab Wolfsburg und alle übrigen Werke.
+- Nicht getestet: Schiffe zum Werk, die Güter ab Wolfsburg und alle übrigen Werke.
 - Die Fördermengen ändern sich zufällig, die Zahlen schwanken deshalb von Lauf zu Lauf.
 - Kreditrahmen angehoben und Pannen aus, wie beim Schiffstest.
+
+## Zugtest (Stand 27.12.2026, bestanden)
+`zugtest.py` baut je Kette eine eingleisige Strecke mit zwei Bahnsteigen und Pfadsignalen an beiden Enden.
+Gewinn im Mittel der Wirtschaftsjahre 2 bis 4, weil er je Jahr um ganze Zugfahrten springt. Geld in Pfund,
+„Einsatz“ sind Strecke und Fahrzeuge. Die Lkw-Werte sind aus dem Lieferkettentest gleich berechnet.
+
+| Karte | Kette | Weg | Züge | Einsatz Zug | Gewinn Zug | Einsatz Lkw | Gewinn Lkw |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Niedersachsen | Erz | 20 Felder | 1 | 35.092 | 17.370 | 37.151 | 15.226 |
+| Niedersachsen | Stahl | 140 Felder | 2 | 86.951 | 73.688 | 177.059 | 73.269 |
+| Deutschland | Erz | 6 Felder | 1 | 33.487 | 2.688 | 18.802 | 5.160 |
+| Deutschland | Stahl | 118 Felder | 2 | 84.245 | 39.430 | 87.798 | 34.523 |
+
+- Die Test-KI kauft die stärkste Lok (A4, 128 km/h). Mit der billigsten (Kirby Paul Tank, 64 km/h) bringt das Erz
+  auf der Deutschlandkarte 4.156 im Jahr bei 19.425 Einsatz, der Stahl in Niedersachsen aber nur rund 45.800.
+- Die Bezahlung hängt an der Entfernung der Bahnhöfe. Auf der Deutschlandkarte liegen Haverlahwiese und Salzgitter
+  so nah beieinander, dass Bahnhöfe direkt am Werk kaum Erlös bringen.
+- Mit ein bis drei Stahlzügen verglichen (Niedersachsen): zwei bringen am meisten, drei fahren ohne Stau.
+- Unterhalt für Gleise ist im Spiel ausgeschaltet (`infrastructure_maintenance`) und deshalb nicht enthalten.
+- Nicht getestet: Kohle mit Zügen, Bahnübergänge (kamen auf den Strecken nicht vor), Netze mit mehreren Linien.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
