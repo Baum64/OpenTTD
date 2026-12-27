@@ -22,12 +22,13 @@ BUILD = karte.ORDNER.parent.parent / "build"
 # Industrienummern des gemaessigten Klimas (src/table/build_industry.h)
 TYPEN = {"kraftwerk": 1, "raffinerie": 4, "autowerk": 6, "stahlwerk": 8,
          "kohlebergwerk": 0, "oelfeld": 11, "erzhafen": 18,
-         "holzwerk": 2, "wald": 3, "bauernhof": 9}
+         "holzwerk": 2, "wald": 3, "bauernhof": 9, "erzgrube": 18}
 # Rohstoffe kommen nach den Werken und weichen ihnen aus: Das Spiel verlangt mehr als 14 Felder Abstand
 # zwischen Bergwerk und Kraftwerk, Oelfeld und Raffinerie, Erzmine und Stahlwerk, Wald und Saegewerk,
-# Bauernhof und Fabrik. Holz und Hoefe folgen zuletzt, damit die uebrigen Standorte bleiben, wo sie sind.
-ROHSTOFFE = {"kohlebergwerk", "oelfeld", "erzhafen", "wald", "bauernhof"}
-STUFE = {"kohlebergwerk": 1, "oelfeld": 1, "erzhafen": 1, "holzwerk": 2, "wald": 3, "bauernhof": 3}
+# Bauernhof und Fabrik. Neue Arten bekommen die hoechste Stufe, damit die uebrigen Standorte bleiben, wo sie sind.
+ROHSTOFFE = {"kohlebergwerk", "oelfeld", "erzhafen", "wald", "bauernhof", "erzgrube"}
+STUFE = {"kohlebergwerk": 1, "oelfeld": 1, "erzhafen": 1, "holzwerk": 2, "wald": 3, "bauernhof": 3,
+         "erzgrube": 4}
 # Waelder und Agrarregionen sind grosse Flaechen, die Koordinate ist nur ihre Mitte.
 UMKREIS = {"wald": 50, "bauernhof": 50}
 HINWEIS_AB = 8  # Felder Abstand zum echten Standort
