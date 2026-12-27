@@ -305,17 +305,44 @@ Lieferungen beider Linien je Jahr (Mittel der Jahre 2 bis 4).
 | Niedersachsen | zweigleisig | 17 | 34 | 44 |
 | Niedersachsen | zweigleisig, 4 Bahnsteige überall | – | 33 | 40 |
 | Deutschland | 3 Ausweichgleise | – | 15 | – |
-| Deutschland | zweigleisig | – | – | 56 |
+| Niedersachsen | zweigleisig, Durchgangsbahnhof | 16 | 32 | 56 |
+| Niedersachsen | zweigleisig, Durchgangsbahnhof mit 4 Bahnsteigen | – | – | 47 |
+| Niedersachsen | zweigleisig, zweiter Zielbahnhof | 17 | 34 | 54 |
+| Deutschland | zweigleisig | 21 | 42 | 56 |
+| Deutschland | zweigleisig, Durchgangsbahnhof | – | 40 | 56 |
 
 - Ab etwa vier Zügen je Linie wächst der Verkehr nicht mehr mit der Zugzahl. Die Züge stauen sich dann vor dem
   Zielbahnhof bis auf die Strecke zurück.
 - Vier statt zwei Bahnsteige (`--bahnsteige QUELLE ZIEL`) helfen nicht: Alle Züge müssen durch dasselbe Gleiskreuz, und
-  entladen ist schnell. Auch mit sechs Zügen je Linie, die auf volle Ladung warten, änderte sich nichts. Mehr Verkehr
-  brauchte eine zweite Einfahrt oder einen zweiten Zielbahnhof (nicht getestet).
+  entladen ist schnell. Auch mit sechs Zügen je Linie, die auf volle Ladung warten, änderte sich nichts.
+- Durchgangsbahnhof und zweiter Zielbahnhof heben die Grenze in Niedersachsen um rund ein Viertel, siehe unten.
 - Bei zwei Linien und der heutigen Stahlmenge lohnt sich zweigleisig gegenüber getrennten Gleisen noch nicht: gleicher
   Gewinn im Rahmen der Schwankung, etwas höherer Einsatz. Der Vorteil kommt mit mehr Zügen oder Linien.
 - Die Planung nutzt je Strecke nur zwei Fahrtrichtungen, Umwege um große Hindernisse findet sie nicht.
 - Belastungstests (`--pendeln`, `dauerbetrieb`) haben fast unbegrenzt Kredit.
+
+### Durchgangsbahnhof und zweiter Zielbahnhof
+Beides am Ziel Wolfsburg und auf der zweigleisigen Strecke.
+- `--durchgang`: Die Züge fahren ein, hinten wieder aus und über eine Wendeschleife am Bahnhof vorbei zurück. Platzbedarf
+  mit 2 Bahnsteigen: 4 Felder breit, rund 18 Felder lang.
+- `--zweiter-zielbahnhof`: Die Peiner Linie zweigt vor dem Ziel wieder ab. Neben dem ersten Bahnhof war am Werk kein
+  Platz zum Einbiegen, deshalb darf der zweite bis 4 Felder vom Werk entfernt liegen (Einzugsgebiet).
+  Auf der Deutschlandkarte fand die Planung keinen Platz dafür.
+
+Normaler Betrieb mit 2 Zügen je Linie, Gewinn beider Linien, Mittel der Jahre 2 bis 4, in Pfund:
+
+| Karte | Ziel | Einsatz | Gewinn im Jahr |
+| --- | --- | --- | --- |
+| Niedersachsen | Kopfbahnhof | 184.754 | 137.573 |
+| Niedersachsen | Durchgangsbahnhof | 186.925 | 163.561 |
+| Niedersachsen | zweiter Zielbahnhof | 189.458 | 132.529 |
+| Deutschland | Kopfbahnhof | 176.790 | 83.525 |
+| Deutschland | Durchgangsbahnhof | 192.512 | 77.288 |
+
+- Bei so wenigen Zügen liegen die Unterschiede im Bereich der zufälligen Fördermengen. Der Nutzen zeigt sich nur
+  unter Last (Tabelle oben).
+- Auf der Deutschlandkarte bringt der Durchgangsbahnhof auch unter Last nichts. Was dort bei rund 56 Lieferungen
+  begrenzt, ist nicht untersucht.
 
 ### Bahnübergänge
 Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ heißt nicht gemessen.
@@ -330,7 +357,7 @@ Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ hei�
 - Unfälle gab es nur mit Pannen, vermutlich weil Lkw auf dem Übergang liegen bleiben. Die Szenarien stehen auf
   „reduziert“. Auf dicht befahrenen Straßen deshalb Brücken bauen.
 - Im Stahlversuch queren die Züge selten (rund fünf Fahrten im Jahr), im Härtetest etwa viermal so oft.
-- Nicht getestet: Bahnübergänge in Städten, Durchgangsbahnhöfe, zweiter Zielbahnhof.
+- Nicht getestet: Bahnübergänge in Städten, Durchgangsbahnhöfe an den Quellen.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
