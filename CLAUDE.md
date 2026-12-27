@@ -122,14 +122,14 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   denn der Steinkohlebergbau endete 2018. Öl: 8 Felder in Niedersachsen. Eisenerz: Erzminen als Importterminals in
   Hamburg, Bremerhaven, Emden und Rotterdam-Europoort (nur Deutschlandkarte, versorgt Duisburg über den Rhein).
 - Erzgruben: Konrad, Haverlahwiese, Lengede-Broistedt, Bülten-Adenstedt, Damme und Wohlverwahrt-Nammen, auch
-  stillgelegte. Sie versorgen Salzgitter, Peine und Georgsmarienhütte ohne Umweg über die Häfen. Bisher nur in
-  `niedersachsen_industrie.scn`; in `deutschland_industrie.scn` kommen sie beim nächsten Lauf von `industrie_bauen.py` dazu.
+  stillgelegte. Sie versorgen Salzgitter, Peine und Georgsmarienhütte ohne Umweg über die Häfen. In beiden
+  Industrie-Szenarien.
 - Holz: 37 Wälder und 21 Sägewerke. Wikidata führt unter „Sägewerk“ fast nur alte Mühlen, deshalb stehen die
   Sägewerke an Orten mit großen Säge- und Holzwerkstoffwerken (Auswahl von Hand, Koordinate des Ortes).
 - Landwirtschaft: 37 Bauernhöfe, je einer in der Mitte einer Agrarregion. Abnehmer für Getreide und Vieh sind im
   Spiel die Fabriken, hier also die Autowerke.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
-- Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 202, Niedersachsen 84), alle Quellen fördern.
+- Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
   Transporte von der Quelle zum Werk sind noch nicht getestet.
 
 ## Datenquellen
@@ -152,7 +152,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Quer gebaute Depots können einen zwei Felder breiten Strom sperren.
 - `<Region>.scn` enthält keine Industrie, nur `<Region>_industrie.scn`.
 - Der Wald „Schwarzwald“ steht 17 km neben der Mitte des Gebirges, weil dort alles zu steil ist.
-- Erz ist auf der Deutschlandkarte knapp: vier Terminals für zwölf Stahlwerke. Unbelieferte Quellen schrumpfen nach den normalen Spielregeln.
+- Erz ist auf der Deutschlandkarte knapp: vier Terminals und sechs Gruben für zwölf Stahlwerke,
+  die Gruben alle im Norden. Unbelieferte Quellen schrumpfen nach den normalen Spielregeln.
 - Ölfelder außerhalb Niedersachsens fehlen (Mittelplate, Landau, Römerberg, Lütow). Raffinerien im Süden und Osten
   haben deshalb sehr weite Wege.
 - Das Spiel benennt Industrien nach der nächsten Stadt der Karte, nicht nach dem echten Werk.
