@@ -28,14 +28,27 @@ Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
 
+Regionen: `niedersachsen` (1024 Felder, zum Entwickeln) und `deutschland` (2048 Felder).
+
 ```bash
-../.venv/bin/python tools/wikidata/staedte_abrufen.py   # --neu fragt Wikidata erneut ab
-../.venv/bin/python tools/karte/erzeuge_karte.py        # Höhenkarte, Gewässer, Städtedatei, Vorschau, Prüfung
-tools/karte/szenario_bauen.sh 16                        # setzt Wasser im echten Spiel, dann 16 Städteimporte
+../.venv/bin/python tools/wikidata/staedte_abrufen.py              # --neu fragt Wikidata erneut ab
+../.venv/bin/python tools/karte/erzeuge_karte.py niedersachsen     # Höhenkarte, Gewässer, Städte, Vorschau, Prüfung
+tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasser im echten Spiel, dann 8 Städteimporte
+../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ```
 
-Danach aus `tools/karte/ausgabe/` nach `~/.local/share/openttd/` kopieren: `deutschland.scn` und
-`deutschland_ohne_staedte.scn` nach `scenario/`, `deutschland.png` und `deutschland_staedte.json` nach `scenario/heightmap/`.
+Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
+Für `deutschland` 12 bis 24 Importläufe nehmen; die Ergebnisse schwanken stark.
+Nach jedem Neubau die Schiffstests wiederholen.
+
+Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/` kopieren: `*.scn` nach
+`scenario/`, `<Region>.png` und `<Region>_staedte.json` nach `scenario/heightmap/`.
+
+### Neue Region (zum Beispiel Österreich)
+1. Eintrag in `REGIONEN` in `erzeuge_karte.py`: Mitte in EPSG:3035, Kantenlänge, Kartengröße, Städteauswahl.
+2. Städte: Die Abfrage nutzt den deutschen Gemeindeschlüssel (P439). Österreich hat eine eigene
+   Gemeindekennziffer (P964), die Abfrage muss dafür erweitert werden.
+3. Höhenkacheln und Kontrollstädte für das neue Gebiet ergänzen, Strecken in `schiffstest.py` eintragen.
 
 ## Importwege (aus dem Quellcode)
 - **Höhenkarte** (`src/heightmap.cpp`): PNG oder BMP, wird auf 8 Bit Graustufen reduziert, höchstens
@@ -51,17 +64,29 @@ Danach aus `tools/karte/ausgabe/` nach `~/.local/share/openttd/` kopieren: `deut
 - **Flüsse und Seen** (`src/water_cmd.cpp`, `CmdBuildCanal`): keine Importdatei vorgesehen, aber der Editor
   darf Flussfelder in jeder Höhe setzen. Das Feld muss eben sein oder genau in eine Richtung abfallen.
   `import_im_spiel.py` ruft diesen Befehl per gdb im unveränderten Spiel auf.
+- **Schiffe** (`src/water_cmd.cpp`, `src/station_cmd.cpp`): Sie fahren nur auf ebenem Wasser. Eine Schleuse
+  braucht ein Gefällefeld mit gerader Zufahrt auf beiden Seiten. Ein Hafen braucht einen Hang zum Wasser
+  (sonst Ufer anheben) und belegt selbst ein Wasserfeld.
+- **Felsen im Meer** (`WaterTileType::ClearRocks`): Das Spiel verteilt sie beim Laden der Höhenkarte zufällig,
+  Schiffe kommen nicht hindurch.
 - Kartengröße: 64 bis 4096 Felder je Seite, nur Zweierpotenzen.
 
 ## Entscheidungen
-- 2048 × 2048 Felder, 900 × 900 km, 439,5 m je Feld. Bei 1024 lägen die Ruhrgebietsstädte zu eng.
+- Deutschland: 2048 × 2048 Felder, 900 × 900 km, 439,5 m je Feld. Bei 1024 lägen die Ruhrgebietsstädte zu eng.
+- Niedersachsen: 1024 × 1024 Felder, 360 × 360 km, 351,6 m je Feld. Städte ab 20.000 Einwohnern, im Umland
+  ab 75.000. Gleicher Code wie Deutschland, dadurch schneller zu testen.
 - Projektion EPSG:3035: flächentreu und für ganz Europa geeignet. Höhenkarte und Städte rechnen damit.
 - 30 Höhenstufen (Voreinstellung im Spiel), Mittelgebirge gegenüber den Alpen angehoben (Exponent 0,7).
 - Einwohner im Spiel = echte Einwohner / 100. Ab 200.000 echten Einwohnern gilt eine Stadt als Großstadt.
 - Städteauswahl über den Amtlichen Gemeindeschlüssel (P439). Über den Typ „Stadt“ fehlte Aalen.
 - Gewässer ohne C++-Änderung: `gewaesser.py` formt Täler und ebene Seeflächen, das Spiel setzt das Wasser.
-  Jeder Fluss läuft bergab bis zum Meer oder Kartenrand und ist ein Feld breit. Zufallsflüsse sind aus
+  Jeder Fluss läuft bergab bis zum Meer oder Kartenrand. Gefälle liegt nur dort, wo eine Schleuse passt. Zufallsflüsse sind aus
   (`amount_of_rivers = 0`). Wasser kommt vor den Städten, damit diese Brücken bauen.
+- Große Ströme sind zwei Felder breit, sonst würde ein Hafen sie versperren. Nebenflüsse bleiben ein Feld breit.
+- Mündungen großer Ströme werden zum offenen Meer durchgestochen. In den Höhendaten waren Elbe und Weser
+  dort unterbrochen. Felsen bis drei Felder vor der Küste entfernt `import_im_spiel.py`.
+- Verworfen: zu kleine Städte nach dem Import mit `CmdExpandTown` vergrößern. Sie sind eingeschlossen und
+  wachsen auch damit nicht.
 - Verworfen: Gelände um Städte einebnen. Der Vorteil lag im Bereich des Zufalls.
 
 ## Datenquellen
@@ -79,12 +104,28 @@ Danach aus `tools/karte/ausgabe/` nach `~/.local/share/openttd/` kopieren: `deut
   `deutschland_ohne_staedte.scn`.
 - Natural Earth enthält nur größere Flüsse und Seen, es fehlt zum Beispiel der Lech. Kanäle fehlen ganz.
 - In Tschechien verbinden die Daten zwei Flussgebiete; Moldau und Sázava liegen dort 3 bis 6 Stufen zu tief.
-- Flussfelder mit Gefälle (rund 400) brauchen für Schiffe vermutlich Schleusen. Nicht getestet.
+- Schleusen und Häfen baut der Spieler. Die Szenarien enthalten keine.
+- Schiffe sind nur auf Rhein, Elbe und Weser getestet, nicht auf Donau, Oder, Main und Nebenflüssen.
+- Quer gebaute Depots können einen zwei Felder breiten Strom sperren.
 - Das Szenario enthält keine Industrie. Der Editor erzeugt sie nicht von selbst.
+
+## Schiffstest (Stand 27.12.2026, bestanden)
+`schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
+Schiff pendelt zwischen Nachbarorten, eines fährt die ganze Strecke in eine Richtung.
+
+| Karte | Strecke | Schleusen | Fahrzeit bei 32 km/h |
+| --- | --- | --- | --- |
+| Deutschland | Basel–Den Helder | 6 | 1757 Tage |
+| Deutschland | Dresden–Cuxhaven | 4 | 1218 Tage |
+| Niedersachsen | Hann. Münden–Bremerhaven | 4 | 897 Tage |
+| Niedersachsen | Wittenberge–Cuxhaven | 2 | 582 Tage |
+
+Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
-2. Schiffsverkehr auf Rhein und Elbe testen (Schleusen, Brückenhöhen).
+2. Fahrzeiten festlegen: Lange Strecken dauern Spieljahre. Kürzere Strecken, schnellere Schiffe oder ein
+   langsamerer Kalender sind möglich.
 3. Umgang mit den Zwillingsstädten (Ulm/Neu-Ulm, Mannheim/Ludwigshafen) festlegen.
 
 ## Ideen für später (noch nicht begonnen)
