@@ -1,0 +1,25 @@
+Ausschnitt: EPSG:3035, Rechtswert 4090000 bis 4450000, Hochwert 3110000 bis 3470000
+1024 x 1024 Felder, 351.6 m je Feld, Landanteil 88.8%
+Gewaesser: 13246 Felder, davon 1377 in 7 Seen und 51 mit Gefaelle (alle schleusentauglich); 3657 zur Verbreiterung; 6 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 5 Stufen; 2 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
+
+128 Staedte, kleinste: Uetze
+Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
+  Hamburg  X= 248 Y= 657  53.551 N 10.002 O  0.64 km  15 m = Stufe 2
+  Bremen   X= 397 Y= 429  53.075 N 8.806 O  0.14 km  11 m = Stufe 1
+  Hannover X= 620 Y= 606  52.376 N 9.739 O  0.22 km  56 m = Stufe 3
+  Osnabrück X= 646 Y= 277  52.278 N 8.045 O  0.20 km  67 m = Stufe 3
+  Göttingen X= 887 Y= 644  51.533 N 9.936 O  0.19 km  154 m = Stufe 5
+Entfernungen (Karte gegen Erdoberflaeche):
+  Hannover-Hamburg: 132.0 km / 132.0 km
+  Hannover-Bremen: 100.1 km / 100.3 km
+  Hannover-Osnabrück: 116.0 km / 115.8 km
+  Hannover-Göttingen: 94.8 km / 94.4 km
+  Hamburg-Bremen: 95.8 km / 95.0 km
+  Hamburg-Osnabrück: 193.5 km / 192.7 km
+  Hamburg-Göttingen: 224.7 km / 224.4 km
+  Bremen-Osnabrück: 102.6 km / 102.5 km
+  Bremen-Göttingen: 188.1 km / 188.0 km
+  Osnabrück-Göttingen: 154.4 km / 154.1 km
+Hoechster Punkt der Region: 907 m bei 51.781 N 10.496 O
+Stadtpaare unter dem Mindestabstand von 20 Feldern: Garbsen-Seelze (7), Peine-Ilsede (18)
+ERGEBNIS: alle Kontrollen bestanden

@@ -1,8 +1,9 @@
 Ausschnitt: EPSG:3035, Rechtswert 3901000 bis 4801000, Hochwert 2668000 bis 3568000
 2048 x 2048 Felder, 439.5 m je Feld, Landanteil 85.4%
-Gewaesser: 63576 Felder, davon 19391 in 48 Seen und 395 mit Gefaelle; 27 Gewaesser ohne Abfluss; 2 Rechendurchgaenge; groesste Gelaendeaenderung 12 Stufen
+Gewaesser: 84897 Felder, davon 19391 in 48 Seen und 335 mit Gefaelle (alle schleusentauglich); 21345 zur Verbreiterung; 27 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 12 Stufen; 5 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
 
 HINWEIS Konstanz: Feld liegt laut Natural Earth nicht auf deutschem Land
+150 Staedte, kleinste: Euskirchen
 Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
   Berlin   X= 671 Y=1478  52.517 N 13.386 O  1.35 km  36 m = Stufe 2
   Hamburg  X= 422 Y= 955  53.549 N 9.998 O  0.39 km  9 m = Stufe 1
@@ -20,6 +21,6 @@ Entfernungen (Karte gegen Erdoberflaeche):
   Köln-München: 456.9 km / 456.8 km
   Köln-Dresden: 475.7 km / 476.1 km
   München-Dresden: 359.5 km / 359.7 km
-Hoechster Punkt in Deutschland: 2706 m bei 47.420 N 10.988 O (Zugspitze: 2962 m, 47.421 N 10.985 O)
+Hoechster Punkt der Region: 2706 m bei 47.420 N 10.988 O
 Stadtpaare unter dem Mindestabstand von 20 Feldern: Ulm-Neu-Ulm (4), Mannheim-Ludwigshafen am Rhein (7), Frankfurt am Main-Offenbach am Main (15), Oberhausen-Mülheim an der Ruhr (15), Recklinghausen-Herten (15), Bochum-Herne (16), Herne-Castrop-Rauxel (18), Düsseldorf-Neuss (19), Marl-Herten (19)
 ERGEBNIS: alle Kontrollen bestanden
