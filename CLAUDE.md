@@ -39,7 +39,8 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
-../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, uebergang, dauerbetrieb; danach Pannenstufe 0 bis 2
+../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, zweigleisig, uebergang, dauerbetrieb
+                                                                   # danach: Pannenstufe 0 bis 2, Züge je Linie, pendeln
 ```
 
 Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
@@ -191,7 +192,7 @@ Der langsamere Kalender ändert daran nichts. Eingestellt sind 25 %. Damit lohnt
 Teilstrecke für Kohle, Güter und Passagiere. Verlust bleibt nur auf ganzer Länge: Basel–Den Helder mit Gütern oder
 Passagieren, Dresden–Cuxhaven mit Gütern.
 
-Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
+Nur für den Test schaltet gdb die Pannen aus. Der Kreditrahmen ist der normale (300.000).
 
 ## Lieferkettentest (Stand 27.12.2026, bestanden)
 `liefertest.py` liest die Karte aus dem Spiel, sucht Straßenwege, und eine Test-KI baut Straßen, Haltestellen und Lkw.
@@ -210,7 +211,7 @@ Werte aus dem vierten Wirtschaftsjahr, Geld in Pfund. „Einsatz“ sind Straße
 - Der Gewinn enthält Betriebskosten der Lkw, aber nicht Zinsen und Unterhalt der Haltestellen.
 - Nicht getestet: Schiffe zum Werk, die Güter ab Wolfsburg und alle übrigen Werke.
 - Die Fördermengen ändern sich zufällig, die Zahlen schwanken deshalb von Lauf zu Lauf.
-- Kreditrahmen angehoben und Pannen aus, wie beim Schiffstest.
+- Pannen aus. Kreditrahmen normal (300.000); das Konto blieb in allen Gewinnmessungen in Niedersachsen im Plus.
 
 ## Zugtest (Stand 27.12.2026, bestanden)
 `zugtest.py` baut je Kette eine eingleisige Strecke mit zwei Bahnsteigen und Pfadsignalen an beiden Enden.
@@ -249,18 +250,39 @@ Peiner Strecke ein und nutzt denselben Zielbahnhof. Gewinn beider Linien zusamme
 
 | Karte | Gleise | Davon gemeinsam | Einsatz | Gewinn im Jahr |
 | --- | --- | --- | --- | --- |
-| Niedersachsen | gemeinsam | 96 Felder | 159.429 | 81.894 |
+| Niedersachsen | gemeinsam, eingleisig | 96 Felder | 159.429 | 81.894 |
 | Niedersachsen | getrennt | – | 173.609 | 145.863 |
-| Deutschland | gemeinsam | 80 Felder | 155.503 | 75.116 |
+| Niedersachsen | gemeinsam, zweigleisig | wie oben | 184.754 | 137.573 |
+| Deutschland | gemeinsam, eingleisig | 80 Felder | 155.503 | 75.116 |
 | Deutschland | getrennt | – | 168.963 | 88.349 |
+| Deutschland | gemeinsam, zweigleisig | wie oben | 176.790 | 83.525 |
 
 - Alle Züge finden ihr Ziel, keiner blockiert den anderen dauerhaft.
-- Das gemeinsame Gleis ist eingleisig und ohne Zwischensignale: Es fährt immer nur ein Zug. Das spart rund 14.000
+- Das eingleisige Stück hat keine Zwischensignale: Es fährt immer nur ein Zug. Das spart rund 14.000
   beim Bau, kostet in Niedersachsen aber gut 40 % des Gewinns. Mit nur einem Zug je Linie sind es dort 71.545 im Jahr
   bei 94.204 Einsatz.
-- Mit reduzierten Pannen sinkt der Gewinn des gemeinsamen Gleises in Niedersachsen auf 58.873.
-- Je Linie höchstens zwei Züge, sonst können sich Züge an vollen Bahnhöfen gegenseitig blockieren (Überlegung,
-  nicht getestet).
+- Mit reduzierten Pannen in Niedersachsen: eingleisig 58.873, getrennt 122.515, zweigleisig 119.400.
+- Eingleisig höchstens zwei Züge je Linie: Mit vier blockierten sich im Versuch alle Züge dauerhaft.
+
+### Zweigleisige Strecke
+`doppelgleis.py` plant ein Gleis je Richtung mit Einbahn-Pfadsignalen im Abstand einer Zuglänge. Die Peiner Linie mündet
+zweigleisig ein, am Zielbahnhof verbindet ein Gleiskreuz beide Bahnsteige mit beiden Gleisen.
+
+Wie viel Verkehr die Strecke schafft, zeigt `pendeln`: Die Züge warten nicht auf volle Ladung. Gezählt sind die
+Lieferungen beider Linien je Jahr (Mittel der Jahre 2 bis 4).
+
+| Karte | Gleise | 2 Züge je Linie | 4 | 8 |
+| --- | --- | --- | --- | --- |
+| Niedersachsen | eingleisig | 5 | blockiert | – |
+| Niedersachsen | zweigleisig | 17 | 34 | 44 |
+| Deutschland | zweigleisig | – | – | 56 |
+
+- Ab etwa vier Zügen je Linie wächst der Verkehr nicht mehr mit der Zugzahl. Vermutlich ist dann der Zielbahnhof mit
+  zwei Bahnsteigen die Grenze.
+- Bei zwei Linien und der heutigen Stahlmenge lohnt sich zweigleisig gegenüber getrennten Gleisen noch nicht: gleicher
+  Gewinn im Rahmen der Schwankung, etwas höherer Einsatz. Der Vorteil kommt mit mehr Zügen oder Linien.
+- Die Planung nutzt je Strecke nur zwei Fahrtrichtungen, Umwege um große Hindernisse findet sie nicht.
+- Belastungstests (`pendeln`, `dauerbetrieb`) haben fast unbegrenzt Kredit.
 
 ### Bahnübergänge
 Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ heißt nicht gemessen.
@@ -275,7 +297,7 @@ Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ hei�
 - Unfälle gab es nur mit Pannen, vermutlich weil Lkw auf dem Übergang liegen bleiben. Die Szenarien stehen auf
   „reduziert“. Auf dicht befahrenen Straßen deshalb Brücken bauen.
 - Im Stahlversuch queren die Züge selten (rund fünf Fahrten im Jahr), im Härtetest etwa viermal so oft.
-- Nicht getestet: zweigleisige Strecken, Ausweichgleise, Bahnübergänge in Städten.
+- Nicht getestet: Ausweichgleise, größere Bahnhöfe, Bahnübergänge in Städten.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
