@@ -9,16 +9,16 @@ arbeit, ausgabe = map(pathlib.Path, sys.argv[1:3])
 soll = {s["name"]: s for s in json.loads((ausgabe / "deutschland_staedte.json").read_text(encoding="utf-8"))}
 laeufe = []
 for ordner in sorted(arbeit.glob("lauf*"), key=lambda p: int(p.name[4:])):
-    szenario = ordner / "karte.png"
-    if not (ordner / "ergebnis.json").exists() or szenario.read_bytes()[:4] not in (b"OTTX", b"OTTZ", b"OTTS"):
+    szenario = ordner / "karte.scn"
+    if not (ordner / "staedte_ergebnis.json").exists() or szenario.read_bytes()[:4] not in (b"OTTX", b"OTTZ", b"OTTS"):
         print(f"{ordner.name}: fehlgeschlagen, siehe {ordner / 'log.txt'}")
         continue
-    e = json.loads((ordner / "ergebnis.json").read_text(encoding="utf-8"))
+    e = json.loads((ordner / "staedte_ergebnis.json").read_text(encoding="utf-8"))
     anteil = {s["name"]: s["population"] / soll[s["name"]]["population"] for s in e["staedte"]}
     versatz = max(max(abs(s["x"] - int(soll[s["name"]]["x"] * 2047)), abs(s["y"] - int(soll[s["name"]]["y"] * 2047)))
                   for s in e["staedte"])
     klein = {n: a for n, a in anteil.items() if a < 0.9}
-    print(f"{ordner.name}: {len(anteil)}/{len(soll)} Staedte, {e['schilder']} Schilder, groesster Versatz {versatz} Felder, "
+    print(f"{ordner.name}: {len(anteil)}/{len(soll)} Staedte, {e['schilder']} Schilder, {e['ueberbrueckt']} Flussfelder bebaut, groesster Versatz {versatz} Felder, "
           "zu klein: " + (", ".join(f"{n} {a:.0%}" for n, a in klein.items()) or "keine"))
     verlust = sum(1 - min(a, 1) for a in anteil.values()) + 10 * (len(soll) - len(anteil))
     laeufe.append((verlust, ordner.name, szenario))
