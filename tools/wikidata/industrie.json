@@ -133,6 +133,265 @@
   "laenge": 12.4872
  },
  {
+  "wikidata": "Q169276",
+  "name": "Allgäu",
+  "art": "bauernhof",
+  "breite": 47.53946,
+  "laenge": 10.19257
+ },
+ {
+  "wikidata": "Q375953",
+  "name": "Altes Land",
+  "art": "bauernhof",
+  "breite": 53.5333,
+  "laenge": 9.66667
+ },
+ {
+  "wikidata": "Q442655",
+  "name": "Altmark",
+  "art": "bauernhof",
+  "breite": 52.71667,
+  "laenge": 11.4
+ },
+ {
+  "wikidata": "Q506043",
+  "name": "Angeln",
+  "art": "bauernhof",
+  "breite": 54.66667,
+  "laenge": 9.66667
+ },
+ {
+  "wikidata": "Q883889",
+  "name": "Calenberger Land",
+  "art": "bauernhof",
+  "breite": 52.31667,
+  "laenge": 9.6
+ },
+ {
+  "wikidata": "Q149861",
+  "name": "Dithmarschen",
+  "art": "bauernhof",
+  "breite": 54.12533,
+  "laenge": 8.99884
+ },
+ {
+  "wikidata": "Q20741",
+  "name": "Eiderstedt",
+  "art": "bauernhof",
+  "breite": 54.35,
+  "laenge": 8.83333
+ },
+ {
+  "wikidata": "Q32002824",
+  "name": "Fehmarn",
+  "art": "bauernhof",
+  "breite": 54.47278,
+  "laenge": 11.14889
+ },
+ {
+  "wikidata": "Q316444",
+  "name": "Goldene Aue",
+  "art": "bauernhof",
+  "breite": 51.445,
+  "laenge": 11.04583
+ },
+ {
+  "wikidata": "Q1558873",
+  "name": "Gäuboden",
+  "art": "bauernhof",
+  "breite": 48.83333,
+  "laenge": 12.71667
+ },
+ {
+  "wikidata": "Q707665",
+  "name": "Hallertau",
+  "art": "bauernhof",
+  "breite": 48.63472,
+  "laenge": 11.77472
+ },
+ {
+  "wikidata": "Q692712",
+  "name": "Hegau",
+  "art": "bauernhof",
+  "breite": 47.795,
+  "laenge": 8.75
+ },
+ {
+  "wikidata": "Q896058",
+  "name": "Hellwegbörden",
+  "art": "bauernhof",
+  "breite": 51.43324,
+  "laenge": 7.66159
+ },
+ {
+  "wikidata": "Q1618449",
+  "name": "Hildesheimer Börde",
+  "art": "bauernhof",
+  "breite": 52.19361,
+  "laenge": 10.03056
+ },
+ {
+  "wikidata": "Q1623749",
+  "name": "Hohenlohe",
+  "art": "bauernhof",
+  "breite": 49.2511,
+  "laenge": 9.6007
+ },
+ {
+  "wikidata": "Q1776776",
+  "name": "Klützer Winkel",
+  "art": "bauernhof",
+  "breite": 53.9577,
+  "laenge": 11.1223
+ },
+ {
+  "wikidata": "Q835695",
+  "name": "Kraichgau",
+  "art": "bauernhof",
+  "breite": 49.11667,
+  "laenge": 8.71667
+ },
+ {
+  "wikidata": "Q523001",
+  "name": "Land Hadeln",
+  "art": "bauernhof",
+  "breite": 53.753,
+  "laenge": 8.841
+ },
+ {
+  "wikidata": "Q446478",
+  "name": "Magdeburger Börde",
+  "art": "bauernhof",
+  "breite": 52.16667,
+  "laenge": 11.16667
+ },
+ {
+  "wikidata": "Q701658",
+  "name": "Mecklenburgische Seenplatte",
+  "art": "bauernhof",
+  "breite": 53.275,
+  "laenge": 12.66306
+ },
+ {
+  "wikidata": "Q1700",
+  "name": "Münsterland",
+  "art": "bauernhof",
+  "breite": 51.96294,
+  "laenge": 7.62869
+ },
+ {
+  "wikidata": "Q445609",
+  "name": "Niederrhein",
+  "art": "bauernhof",
+  "breite": 51.57778,
+  "laenge": 6.56917
+ },
+ {
+  "wikidata": "Q538553",
+  "name": "Nördlinger Ries",
+  "art": "bauernhof",
+  "breite": 48.86667,
+  "laenge": 10.58333
+ },
+ {
+  "wikidata": "Q445702",
+  "name": "Oberschwaben",
+  "art": "bauernhof",
+  "breite": 48.33306,
+  "laenge": 10.5
+ },
+ {
+  "wikidata": "Q2013591",
+  "name": "Ochsenfurter Gau",
+  "art": "bauernhof",
+  "breite": 49.6,
+  "laenge": 10.0
+ },
+ {
+  "wikidata": "Q26577",
+  "name": "Oderbruch",
+  "art": "bauernhof",
+  "breite": 52.7,
+  "laenge": 14.25
+ },
+ {
+  "wikidata": "Q320641",
+  "name": "Oldenburger Münsterland",
+  "art": "bauernhof",
+  "breite": 52.7833,
+  "laenge": 8.0167
+ },
+ {
+  "wikidata": "Q165269",
+  "name": "Ostfriesland",
+  "art": "bauernhof",
+  "breite": 53.47,
+  "laenge": 7.49
+ },
+ {
+  "wikidata": "Q316858",
+  "name": "Prignitz",
+  "art": "bauernhof",
+  "breite": 53.0,
+  "laenge": 12.0
+ },
+ {
+  "wikidata": "Q2122845",
+  "name": "Querfurter Platte",
+  "art": "bauernhof",
+  "breite": 51.3226,
+  "laenge": 11.6384
+ },
+ {
+  "wikidata": "Q176279",
+  "name": "Rheiderland",
+  "art": "bauernhof",
+  "breite": 53.2333,
+  "laenge": 7.3
+ },
+ {
+  "wikidata": "Q3237",
+  "name": "Rügen",
+  "art": "bauernhof",
+  "breite": 54.45,
+  "laenge": 13.4
+ },
+ {
+  "wikidata": "Q567318",
+  "name": "Thüringer Becken",
+  "art": "bauernhof",
+  "breite": 51.13278,
+  "laenge": 10.97177
+ },
+ {
+  "wikidata": "Q338635",
+  "name": "Uckermark",
+  "art": "bauernhof",
+  "breite": 53.1167,
+  "laenge": 13.5
+ },
+ {
+  "wikidata": "Q22602",
+  "name": "Vorderpfalz",
+  "art": "bauernhof",
+  "breite": 49.30119,
+  "laenge": 8.44351
+ },
+ {
+  "wikidata": "Q149731",
+  "name": "Wendland",
+  "art": "bauernhof",
+  "breite": 52.96645,
+  "laenge": 11.15032
+ },
+ {
+  "wikidata": "Q702755",
+  "name": "Wetterau",
+  "art": "bauernhof",
+  "breite": 50.28333,
+  "laenge": 8.95
+ },
+ {
   "wikidata": "Q850424",
   "name": "Bremer Häfen",
   "art": "erzhafen",
@@ -159,6 +418,153 @@
   "art": "erzhafen",
   "breite": 53.51485,
   "laenge": 9.93224
+ },
+ {
+  "wikidata": "Q311543",
+  "name": "Baruth/Mark",
+  "art": "holzwerk",
+  "breite": 52.04637,
+  "laenge": 13.5014
+ },
+ {
+  "wikidata": "Q572615",
+  "name": "Beeskow",
+  "art": "holzwerk",
+  "breite": 52.17217,
+  "laenge": 14.24658
+ },
+ {
+  "wikidata": "Q5642",
+  "name": "Brilon",
+  "art": "holzwerk",
+  "breite": 51.39556,
+  "laenge": 8.56778
+ },
+ {
+  "wikidata": "Q625281",
+  "name": "Bromskirchen",
+  "art": "holzwerk",
+  "breite": 51.095,
+  "laenge": 8.62694
+ },
+ {
+  "wikidata": "Q529842",
+  "name": "Creuzburg",
+  "art": "holzwerk",
+  "breite": 51.05139,
+  "laenge": 10.24472
+ },
+ {
+  "wikidata": "Q1464629",
+  "name": "Friesau",
+  "art": "holzwerk",
+  "breite": 50.4975,
+  "laenge": 11.6392
+ },
+ {
+  "wikidata": "Q3771",
+  "name": "Gütersloh",
+  "art": "holzwerk",
+  "breite": 51.9,
+  "laenge": 8.38333
+ },
+ {
+  "wikidata": "Q506856",
+  "name": "Hausach",
+  "art": "holzwerk",
+  "breite": 48.28528,
+  "laenge": 8.17972
+ },
+ {
+  "wikidata": "Q503181",
+  "name": "Herzberg am Harz",
+  "art": "holzwerk",
+  "breite": 51.65556,
+  "laenge": 10.33944
+ },
+ {
+  "wikidata": "Q506108",
+  "name": "Kodersdorf",
+  "art": "holzwerk",
+  "breite": 51.24,
+  "laenge": 14.89
+ },
+ {
+  "wikidata": "Q519663",
+  "name": "Kösching",
+  "art": "holzwerk",
+  "breite": 48.81667,
+  "laenge": 11.5
+ },
+ {
+  "wikidata": "Q8730",
+  "name": "Lampertswalde",
+  "art": "holzwerk",
+  "breite": 51.31667,
+  "laenge": 13.66667
+ },
+ {
+  "wikidata": "Q494299",
+  "name": "Landsberg am Lech",
+  "art": "holzwerk",
+  "breite": 48.05277,
+  "laenge": 10.86893
+ },
+ {
+  "wikidata": "Q539645",
+  "name": "Leutkirch im Allgäu",
+  "art": "holzwerk",
+  "breite": 47.82556,
+  "laenge": 10.02222
+ },
+ {
+  "wikidata": "Q15977",
+  "name": "Meppen",
+  "art": "holzwerk",
+  "breite": 52.69064,
+  "laenge": 7.29097
+ },
+ {
+  "wikidata": "Q703670",
+  "name": "Nettgau",
+  "art": "holzwerk",
+  "breite": 52.64,
+  "laenge": 10.90306
+ },
+ {
+  "wikidata": "Q83215",
+  "name": "Oberrot",
+  "art": "holzwerk",
+  "breite": 49.01528,
+  "laenge": 9.67083
+ },
+ {
+  "wikidata": "Q547170",
+  "name": "Plößberg",
+  "art": "holzwerk",
+  "breite": 49.78333,
+  "laenge": 12.30833
+ },
+ {
+  "wikidata": "Q278312",
+  "name": "Vilshofen an der Donau",
+  "art": "holzwerk",
+  "breite": 48.63306,
+  "laenge": 13.18833
+ },
+ {
+  "wikidata": "Q507412",
+  "name": "Wilburgstetten",
+  "art": "holzwerk",
+  "breite": 49.02806,
+  "laenge": 10.39194
+ },
+ {
+  "wikidata": "Q7030",
+  "name": "Wismar",
+  "art": "holzwerk",
+  "breite": 53.8925,
+  "laenge": 11.465
  },
  {
   "wikidata": "Q820465",
@@ -781,5 +1187,264 @@
   "art": "stahlwerk",
   "breite": 51.49,
   "laenge": 6.735
+ },
+ {
+  "wikidata": "Q31553414",
+  "name": "Arnsberger Wald",
+  "art": "wald",
+  "breite": 51.44979,
+  "laenge": 8.12818
+ },
+ {
+  "wikidata": "Q4207",
+  "name": "Bayerischer Wald",
+  "art": "wald",
+  "breite": 49.0,
+  "laenge": 12.66667
+ },
+ {
+  "wikidata": "Q1107636",
+  "name": "Colbitz-Letzlinger Heide",
+  "art": "wald",
+  "breite": 52.4333,
+  "laenge": 11.5667
+ },
+ {
+  "wikidata": "Q457147",
+  "name": "Deister",
+  "art": "wald",
+  "breite": 52.25,
+  "laenge": 9.5
+ },
+ {
+  "wikidata": "Q896078",
+  "name": "Dübener Heide",
+  "art": "wald",
+  "breite": 51.68145,
+  "laenge": 12.64769
+ },
+ {
+  "wikidata": "Q731001",
+  "name": "Ebersberger Forst",
+  "art": "wald",
+  "breite": 48.1278,
+  "laenge": 11.9778
+ },
+ {
+  "wikidata": "Q152356",
+  "name": "Eifel",
+  "art": "wald",
+  "breite": 50.25,
+  "laenge": 6.66667
+ },
+ {
+  "wikidata": "Q896176",
+  "name": "Elm",
+  "art": "wald",
+  "breite": 52.19917,
+  "laenge": 10.73611
+ },
+ {
+  "wikidata": "Q4198",
+  "name": "Erzgebirge",
+  "art": "wald",
+  "breite": 50.5,
+  "laenge": 13.0
+ },
+ {
+  "wikidata": "Q157728",
+  "name": "Fichtelgebirge",
+  "art": "wald",
+  "breite": 50.05,
+  "laenge": 11.85
+ },
+ {
+  "wikidata": "Q821486",
+  "name": "Fläming",
+  "art": "wald",
+  "breite": 52.0,
+  "laenge": 12.75
+ },
+ {
+  "wikidata": "Q282737",
+  "name": "Frankenwald",
+  "art": "wald",
+  "breite": 50.27917,
+  "laenge": 11.64333
+ },
+ {
+  "wikidata": "Q875908",
+  "name": "Göhrde",
+  "art": "wald",
+  "breite": 53.1128,
+  "laenge": 10.8246
+ },
+ {
+  "wikidata": "Q4186",
+  "name": "Harz",
+  "art": "wald",
+  "breite": 51.75,
+  "laenge": 10.63333
+ },
+ {
+  "wikidata": "Q311234",
+  "name": "Hunsrück",
+  "art": "wald",
+  "breite": 50.0,
+  "laenge": 7.5
+ },
+ {
+  "wikidata": "Q328764",
+  "name": "Hümmling",
+  "art": "wald",
+  "breite": 52.88333,
+  "laenge": 7.55722
+ },
+ {
+  "wikidata": "Q311124",
+  "name": "Lüneburger Heide",
+  "art": "wald",
+  "breite": 53.16861,
+  "laenge": 9.93972
+ },
+ {
+  "wikidata": "Q1426692",
+  "name": "Muskauer Heide",
+  "art": "wald",
+  "breite": 51.45,
+  "laenge": 14.71667
+ },
+ {
+  "wikidata": "Q685984",
+  "name": "Oberpfälzer Wald",
+  "art": "wald",
+  "breite": 49.38333,
+  "laenge": 12.78333
+ },
+ {
+  "wikidata": "Q8359",
+  "name": "Odenwald",
+  "art": "wald",
+  "breite": 49.58399,
+  "laenge": 9.02175
+ },
+ {
+  "wikidata": "Q707004",
+  "name": "Pfälzerwald",
+  "art": "wald",
+  "breite": 49.29,
+  "laenge": 7.875
+ },
+ {
+  "wikidata": "Q179378",
+  "name": "Reinhardswald",
+  "art": "wald",
+  "breite": 51.51667,
+  "laenge": 9.51667
+ },
+ {
+  "wikidata": "Q148988",
+  "name": "Rhön",
+  "art": "wald",
+  "breite": 50.51667,
+  "laenge": 10.03333
+ },
+ {
+  "wikidata": "Q1582233",
+  "name": "Rostocker Heide",
+  "art": "wald",
+  "breite": 54.2146,
+  "laenge": 12.2407
+ },
+ {
+  "wikidata": "Q4219",
+  "name": "Rothaargebirge",
+  "art": "wald",
+  "breite": 51.08333,
+  "laenge": 8.25
+ },
+ {
+  "wikidata": "Q510383",
+  "name": "Sachsenwald",
+  "art": "wald",
+  "breite": 53.5422,
+  "laenge": 10.3731
+ },
+ {
+  "wikidata": "Q13218918",
+  "name": "Schorfheide",
+  "art": "wald",
+  "breite": 52.95,
+  "laenge": 13.61667
+ },
+ {
+  "wikidata": "Q4204",
+  "name": "Schwarzwald",
+  "art": "wald",
+  "breite": 48.3,
+  "laenge": 8.15
+ },
+ {
+  "wikidata": "Q481600",
+  "name": "Schönbuch",
+  "art": "wald",
+  "breite": 48.59,
+  "laenge": 9.06
+ },
+ {
+  "wikidata": "Q72949",
+  "name": "Solling",
+  "art": "wald",
+  "breite": 51.7333,
+  "laenge": 9.6
+ },
+ {
+  "wikidata": "Q182470",
+  "name": "Spessart",
+  "art": "wald",
+  "breite": 49.9025,
+  "laenge": 9.42861
+ },
+ {
+  "wikidata": "Q15079119",
+  "name": "Steigerwald",
+  "art": "wald",
+  "breite": 49.61417,
+  "laenge": 10.28722
+ },
+ {
+  "wikidata": "Q158884",
+  "name": "Taunus",
+  "art": "wald",
+  "breite": 50.23333,
+  "laenge": 8.45
+ },
+ {
+  "wikidata": "Q109773",
+  "name": "Teutoburger Wald",
+  "art": "wald",
+  "breite": 51.89556,
+  "laenge": 8.81361
+ },
+ {
+  "wikidata": "Q4210",
+  "name": "Thüringer Wald",
+  "art": "wald",
+  "breite": 50.66667,
+  "laenge": 10.83333
+ },
+ {
+  "wikidata": "Q317074",
+  "name": "Vogelsberg",
+  "art": "wald",
+  "breite": 50.53333,
+  "laenge": 9.23333
+ },
+ {
+  "wikidata": "Q640966",
+  "name": "Westerwald",
+  "art": "wald",
+  "breite": 50.6667,
+  "laenge": 7.83333
  }
 ]

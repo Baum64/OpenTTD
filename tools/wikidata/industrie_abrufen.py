@@ -42,9 +42,32 @@ AUSWAHL = {
     "oelfeld": ["Q514150", "Q1715586", "Q897543", "Q621869", "Q808075", "Q374704", "Q633148", "Q1339123"],
     # Eisenerz kommt heute ueber See: Hansaport Hamburg, Bremerhaven, Emden, Europoort Rotterdam.
     "erzhafen": ["Q1583648", "Q850424", "Q883613", "Q1336552"],
+    # Orte mit grossen Saege- und Holzwerkstoffwerken. Unter "Saegewerk" fuehrt Wikidata fast nur alte Muehlen.
+    "holzwerk": [
+        "Q7030", "Q5642", "Q15977", "Q703670", "Q503181", "Q3771",  # Wismar, Brilon, Meppen, Nettgau, Herzberg, Guetersloh
+        "Q311543", "Q572615", "Q8730", "Q506108",                   # Baruth, Beeskow, Lampertswalde, Kodersdorf
+        "Q529842", "Q1464629", "Q625281",                           # Creuzburg, Friesau, Bromskirchen
+        "Q519663", "Q494299", "Q547170", "Q278312", "Q507412",      # Koesching, Landsberg, Ploessberg, Vilshofen, Wilburgstetten
+        "Q83215", "Q506856", "Q539645"],                            # Oberrot, Hausach, Leutkirch
+    "wald": [
+        "Q4186", "Q72949", "Q875908", "Q311124", "Q457147", "Q896176", "Q328764",  # Harz, Solling, Goehrde, Lueneburger Heide, Deister, Elm, Huemmling
+        "Q179378", "Q109773", "Q31553414", "Q4219", "Q152356", "Q311234",  # Reinhardswald, Teutoburger, Arnsberger Wald, Rothaar, Eifel, Hunsrueck
+        "Q640966", "Q158884", "Q317074", "Q148988", "Q182470", "Q8359",    # Westerwald, Taunus, Vogelsberg, Rhoen, Spessart, Odenwald
+        "Q707004", "Q4204", "Q481600", "Q4207", "Q685984", "Q157728",      # Pfaelzerwald, Schwarzwald, Schoenbuch, Bayerischer, Oberpfaelzer Wald, Fichtelgebirge
+        "Q282737", "Q15079119", "Q4210", "Q4198", "Q731001",               # Frankenwald, Steigerwald, Thueringer Wald, Erzgebirge, Ebersberg
+        "Q821486", "Q1107636", "Q896078", "Q13218918", "Q1426692",         # Flaeming, Colbitz, Duebener Heide, Schorfheide, Muskauer Heide
+        "Q1582233", "Q510383"],                                            # Rostocker Heide, Sachsenwald
+    "bauernhof": [
+        "Q1618449", "Q883889", "Q375953", "Q149731", "Q523001",            # Hildesheimer Boerde, Calenberg, Altes Land, Wendland, Hadeln
+        "Q165269", "Q176279", "Q320641", "Q1700", "Q896058", "Q445609",    # Ostfriesland, Rheiderland, Oldenb. Muensterland, Muensterland, Hellweg, Niederrhein
+        "Q446478", "Q442655", "Q316858", "Q338635", "Q26577",              # Magdeburger Boerde, Altmark, Prignitz, Uckermark, Oderbruch
+        "Q32002824", "Q506043", "Q149861", "Q20741",                       # Fehmarn, Angeln, Dithmarschen, Eiderstedt
+        "Q701658", "Q3237", "Q1776776", "Q567318", "Q316444", "Q2122845",  # Seenplatte, Ruegen, Kluetz, Thueringer Becken, Goldene Aue, Querfurt
+        "Q702755", "Q22602", "Q835695", "Q1623749", "Q2013591",            # Wetterau, Vorderpfalz, Kraichgau, Hohenlohe, Ochsenfurt
+        "Q538553", "Q1558873", "Q707665", "Q169276", "Q445702", "Q692712"],  # Ries, Gaeuboden, Hallertau, Allgaeu, Oberschwaben, Hegau
 }
 # Der deutsche Steinkohlebergbau endete 2018. Hier zaehlt der Ort, nicht der heutige Betrieb.
-AUCH_STILLGELEGT = {"kohlebergwerk", "oelfeld", "erzhafen"}
+AUCH_STILLGELEGT = {"kohlebergwerk", "oelfeld", "erzhafen", "holzwerk", "wald", "bauernhof"}
 # Von Hand ergaenzt (Breite, Laenge), weil Wikidata keine Koordinate nennt.
 VON_HAND = {"Q2430478": (51.49, 6.735)}  # Thyssenkrupp Steel Europe, Duisburg-Bruckhausen
 
@@ -102,6 +125,8 @@ def main():
             ausgelassen[qid] = f"{name}: Leistung {w['mw']} unplausibel, vermutlich andere Einheit"
         else:
             alt = werke.get(qid, {})
+            if alt and art in ("holzwerk", "wald", "bauernhof"):  # mehrere Koordinaten: immer dieselbe nehmen
+                ort = min(ort, (alt["breite"], alt["laenge"]))
             werke[qid] = {"wikidata": qid, "name": name, "art": art,
                           "breite": round(ort[0], 5), "laenge": round(ort[1], 5)}
             if "mw" in w:
