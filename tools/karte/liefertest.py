@@ -59,6 +59,9 @@ HAUPT = '''require("daten.nut");
 class Liefertest extends AIController {
 	function Start();
 	function Feld(x, y) { return AIMap.GetTileIndex(x, y); }
+	function Fracht(name);
+	function LkwKette(k);
+	function ZugKette(k);  // in zugtest.py
 	function Beobachten(ketten);
 	function Melde(text) { AILog.Info("@" + text); }
 }
@@ -68,82 +71,108 @@ function Liefertest::Start()
 	this.Sleep(5);
 	AICompany.SetLoanAmount(AICompany.GetMaxLoanAmount());
 	AIRoad.SetCurrentRoadType(AIRoad.ROADTYPE_ROAD);
+	AIRail.SetCurrentRailType(0);
 	local ketten = [];
 	foreach (k in KETTEN) {
-		local fracht = null;
-		foreach (c, _ in AICargoList()) if (AICargo.GetCargoLabel(c) == k.fracht) fracht = c;
-		local konto = AICompany.GetBankBalance(AICompany.COMPANY_SELF);
-		local fehler = 0;
-		foreach (s in k.strecke) {
-			local a = this.Feld(s[1], s[2]), b = this.Feld(s[3], s[4]), ok = false;
-			for (local versuch = 0; versuch < 20 && !ok; versuch++) {
-				if (s[0] == 0) {
-					ok = AIRoad.BuildRoad(a, b) || AIError.GetLastError() == AIError.ERR_ALREADY_BUILT;
-				} else {
-					local arten = AIBridgeList_Length(AIMap.DistanceManhattan(a, b) + 1);
-					arten.Valuate(AIBridge.GetMaxSpeed);
-					arten.Sort(AIList.SORT_BY_VALUE, false);
-					ok = AIBridge.BuildBridge(AIVehicle.VT_ROAD, arten.Begin(), a, b);
-				}
-				if (!ok) {
-					if (AIError.GetLastError() != AIError.ERR_VEHICLE_IN_THE_WAY) break;
-					this.Sleep(20);
-				}
-			}
-			if (!ok) { fehler++; this.Melde(k.name + " Strecke " + s[1] + "/" + s[2] + "-" + s[3] + "/" + s[4] + ": " + AIError.GetLastErrorString()); }
-		}
-		local art = AIRoad.GetRoadVehicleTypeForCargo(fracht), halte = [];
-		foreach (h in [k.von, k.nach]) {
-			local ok = AIRoad.BuildDriveThroughRoadStation(this.Feld(h[0], h[1]), this.Feld(h[2], h[3]), art, AIStation.STATION_NEW);
-			if (!ok) { fehler++; this.Melde(k.name + " Haltestelle " + h[0] + "/" + h[1] + ": " + AIError.GetLastErrorString()); }
-			halte.append(this.Feld(h[0], h[1]));
-		}
-		local depot = null;
-		foreach (d in k.depots) {
-			local t = this.Feld(d[0], d[1]), f = this.Feld(d[2], d[3]);
-			if (AIRoad.BuildRoadDepot(t, f) && AIRoad.BuildRoad(t, f)) { depot = t; break; }
-		}
-		local radius = AIStation.GetCoverageRadius(art == AIRoad.ROADVEHTYPE_TRUCK ? AIStation.STATION_TRUCK_STOP : AIStation.STATION_BUS_STOP);
-		if (AITile.GetCargoProduction(halte[0], fracht, 1, 1, radius) == 0) { fehler++; this.Melde(k.name + " Quelle nicht im Einzugsgebiet"); }
-		if (AITile.GetCargoAcceptance(halte[1], fracht, 1, 1, radius) < 8) { fehler++; this.Melde(k.name + " Ziel nimmt die Fracht nicht an"); }
-		if (depot == null) { fehler++; this.Melde(k.name + " kein Depot: " + AIError.GetLastErrorString()); }
-
-		local typen = AIEngineList(AIVehicle.VT_ROAD);
-		typen.Valuate(AIEngine.CanRefitCargo, fracht);
-		typen.KeepValue(1);
-		typen.Valuate(AIEngine.IsBuildable);
-		typen.KeepValue(1);
-		typen.Valuate(AIEngine.GetRoadType);
-		typen.KeepValue(AIRoad.ROADTYPE_ROAD);
-		typen.Valuate(AIEngine.GetCapacity);
-		typen.Sort(AIList.SORT_BY_VALUE, false);
-		local kosten = konto - AICompany.GetBankBalance(AICompany.COMPANY_SELF);
-		if (fehler > 0 || typen.IsEmpty()) { this.Melde("bau " + k.name + " FEHLGESCHLAGEN"); continue; }
-		local typ = typen.Begin();
-		this.Melde("bau " + k.name + " ok, " + k.felder + " Felder Weg, Baukosten " + kosten + ", " + AIEngine.GetName(typ)
-			+ " (" + AIEngine.GetCapacity(typ) + " t, " + AIEngine.GetMaxSpeed(typ) + " km/h, Preis " + AIEngine.GetPrice(typ) + ")");
-		local erster = AIVehicle.BuildVehicle(depot, typ);
-		if (!AIVehicle.IsValidVehicle(erster)) { this.Melde("bau " + k.name + " kein Lkw: " + AIError.GetLastErrorString()); continue; }
-		AIVehicle.RefitVehicle(erster, fracht);
-		AIOrder.AppendOrder(erster, halte[0], AIOrder.OF_FULL_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
-		AIOrder.AppendOrder(erster, halte[1], AIOrder.OF_UNLOAD | AIOrder.OF_NO_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
-		AIVehicle.StartStopVehicle(erster);
-		ketten.append({ name = k.name, fracht = fracht, fahrzeuge = [erster], depot = depot, station = AIStation.GetStationID(halte[0]),
-			quelle = AIIndustry.GetIndustryID(this.Feld(k.quelle[0], k.quelle[1])), ziel = AIIndustry.GetIndustryID(this.Feld(k.ziel[0], k.ziel[1])),
-			art = "Lkw", anfangs = 3, hoechstens = 60, schub = 2, schwelle = 2 * AIEngine.GetCapacity(typ) });
+		local kette = k.art == "Lkw" ? this.LkwKette(k) : this.ZugKette(k);
+		if (kette != null) ketten.append(kette);
 	}
 	this.Beobachten(ketten);
 }
+
+function Liefertest::Fracht(name)
+{
+	foreach (c, _ in AICargoList()) if (AICargo.GetCargoLabel(c) == name) return c;
+}
+
+/* Baut eine Kette mit Lkw; liefert null, wenn etwas fehlschlaegt. */
+function Liefertest::LkwKette(k)
+{
+	local fracht = this.Fracht(k.fracht);
+	local konto = AICompany.GetBankBalance(AICompany.COMPANY_SELF);
+	local fehler = 0;
+	foreach (s in k.strecke) {
+		local a = this.Feld(s[1], s[2]), b = this.Feld(s[3], s[4]), ok = false;
+		for (local versuch = 0; versuch < 20 && !ok; versuch++) {
+			if (s[0] == 0) {
+				ok = AIRoad.BuildRoad(a, b) || AIError.GetLastError() == AIError.ERR_ALREADY_BUILT;
+			} else {
+				local arten = AIBridgeList_Length(AIMap.DistanceManhattan(a, b) + 1);
+				arten.Valuate(AIBridge.GetMaxSpeed);
+				arten.Sort(AIList.SORT_BY_VALUE, false);
+				ok = AIBridge.BuildBridge(AIVehicle.VT_ROAD, arten.Begin(), a, b);
+			}
+			if (!ok) {
+				if (AIError.GetLastError() != AIError.ERR_VEHICLE_IN_THE_WAY) break;
+				this.Sleep(20);
+			}
+		}
+		if (!ok) { fehler++; this.Melde(k.name + " Strecke " + s[1] + "/" + s[2] + "-" + s[3] + "/" + s[4] + ": " + AIError.GetLastErrorString()); }
+	}
+	local art = AIRoad.GetRoadVehicleTypeForCargo(fracht), halte = [];
+	foreach (h in [k.von, k.nach]) {
+		local ok = AIRoad.BuildDriveThroughRoadStation(this.Feld(h[0], h[1]), this.Feld(h[2], h[3]), art, AIStation.STATION_NEW);
+		if (!ok) { fehler++; this.Melde(k.name + " Haltestelle " + h[0] + "/" + h[1] + ": " + AIError.GetLastErrorString()); }
+		halte.append(this.Feld(h[0], h[1]));
+	}
+	local depot = null;
+	foreach (d in k.depots) {
+		local t = this.Feld(d[0], d[1]), f = this.Feld(d[2], d[3]);
+		if (AIRoad.BuildRoadDepot(t, f) && AIRoad.BuildRoad(t, f)) { depot = t; break; }
+	}
+	local radius = AIStation.GetCoverageRadius(art == AIRoad.ROADVEHTYPE_TRUCK ? AIStation.STATION_TRUCK_STOP : AIStation.STATION_BUS_STOP);
+	if (AITile.GetCargoProduction(halte[0], fracht, 1, 1, radius) == 0) { fehler++; this.Melde(k.name + " Quelle nicht im Einzugsgebiet"); }
+	if (AITile.GetCargoAcceptance(halte[1], fracht, 1, 1, radius) < 8) { fehler++; this.Melde(k.name + " Ziel nimmt die Fracht nicht an"); }
+	if (depot == null) { fehler++; this.Melde(k.name + " kein Depot: " + AIError.GetLastErrorString()); }
+
+	local typen = AIEngineList(AIVehicle.VT_ROAD);
+	typen.Valuate(AIEngine.CanRefitCargo, fracht);
+	typen.KeepValue(1);
+	typen.Valuate(AIEngine.IsBuildable);
+	typen.KeepValue(1);
+	typen.Valuate(AIEngine.GetRoadType);
+	typen.KeepValue(AIRoad.ROADTYPE_ROAD);
+	typen.Valuate(AIEngine.GetCapacity);
+	typen.Sort(AIList.SORT_BY_VALUE, false);
+	local kosten = konto - AICompany.GetBankBalance(AICompany.COMPANY_SELF);
+	if (fehler > 0 || typen.IsEmpty()) { this.Melde("bau " + k.name + " FEHLGESCHLAGEN"); return null; }
+	local typ = typen.Begin();
+	this.Melde("bau " + k.name + " ok, " + k.felder + " Felder Weg, Baukosten " + kosten + ", " + AIEngine.GetName(typ)
+		+ " (" + AIEngine.GetCapacity(typ) + " t, " + AIEngine.GetMaxSpeed(typ) + " km/h, Preis " + AIEngine.GetPrice(typ) + ")");
+	local erster = AIVehicle.BuildVehicle(depot, typ);
+	if (!AIVehicle.IsValidVehicle(erster)) { this.Melde("bau " + k.name + " kein Lkw: " + AIError.GetLastErrorString()); return null; }
+	AIVehicle.RefitVehicle(erster, fracht);
+	AIOrder.AppendOrder(erster, halte[0], (k.voll ? AIOrder.OF_FULL_LOAD : 0) | AIOrder.OF_NON_STOP_INTERMEDIATE);
+	AIOrder.AppendOrder(erster, halte[1], AIOrder.OF_UNLOAD | AIOrder.OF_NO_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
+	AIVehicle.StartStopVehicle(erster);
+	return { name = k.name, fracht = fracht, fahrzeuge = [erster], depot = depot, station = AIStation.GetStationID(halte[0]),
+		quelle = AIIndustry.GetIndustryID(this.Feld(k.quelle[0], k.quelle[1])), ziel = AIIndustry.GetIndustryID(this.Feld(k.ziel[0], k.ziel[1])),
+		art = "Lkw", anfangs = k.anfangs, hoechstens = 60, schub = k.schub, schwelle = 2 * AIEngine.GetCapacity(typ) };
+}
 '''
 
-# Kauft Fahrzeuge nach und meldet die Jahreswerte; auch fuer zugtest.py.
+# Kauft Fahrzeuge nach und meldet die Jahreswerte; auch fuer zugtest.py und netztest.py.
 BEOBACHTEN = '''
 function Liefertest::Beobachten(ketten)
 {
-	foreach (k in ketten) { k.erzeugt <- 0; k.bewegt <- 0; k.ergebnis <- 0; }
+	foreach (k in ketten) { k.erzeugt <- 0; k.bewegt <- 0; k.ergebnis <- 0; k.fahrten <- 0; k.unfaelle <- 0; k.auftrag <- {}; }
 	local monat = AIDate.GetMonth(AIDate.GetCurrentDate()), jahr = 0;
 	while (jahr < JAHRE && ketten.len() > 0) {
 		this.Sleep(74);
+		while (AIEventController.IsEventWaiting()) {
+			local e = AIEventController.GetNextEvent();
+			if (e.GetEventType() != AIEvent.ET_VEHICLE_CRASHED) continue;
+			local unfall = AIEventVehicleCrashed.Convert(e), v = unfall.GetVehicleID();
+			if (unfall.GetCrashReason() != AIEventVehicleCrashed.CRASH_RV_LEVEL_CROSSING) this.Melde("Unfall abseits eines Bahnuebergangs");
+			foreach (k in ketten) foreach (i, w in k.fahrzeuge) if (v == w) { k.unfaelle++; k.fahrzeuge.remove(i); break; }
+		}
+		foreach (k in ketten) {
+			foreach (v in k.fahrzeuge) {  // jeder zweite Auftragswechsel ist eine Lieferung
+				local o = AIOrder.ResolveOrderPosition(v, AIOrder.ORDER_CURRENT);
+				if (v in k.auftrag && k.auftrag[v] == 1 && o == 0) k.fahrten++;
+				k.auftrag[v] <- o;
+			}
+		}
 		local neu = AIDate.GetMonth(AIDate.GetCurrentDate());
 		if (neu == monat) continue;
 		monat = neu;
@@ -166,8 +195,8 @@ function Liefertest::Beobachten(ketten)
 			local gewinn = 0;
 			foreach (v in k.fahrzeuge) gewinn += AIVehicle.GetProfitLastYear(v);
 			this.Melde("jahr " + jahr + " " + k.name + ": " + k.fahrzeuge.len() + " " + k.art + ", abgeholt " + k.bewegt + " von " + k.erzeugt
-				+ " t, Gewinn der Fahrzeuge " + gewinn + ", Zielwerk erzeugt " + k.ergebnis);
-			k.erzeugt = 0; k.bewegt = 0; k.ergebnis = 0;
+				+ " t, Gewinn der Fahrzeuge " + gewinn + ", Zielwerk erzeugt " + k.ergebnis + ", Fahrten " + k.fahrten + ", Unfaelle " + k.unfaelle);
+			k.erzeugt = 0; k.bewegt = 0; k.ergebnis = 0; k.fahrten = 0; k.unfaelle = 0;
 		}
 	}
 	this.Melde("fertig");
@@ -185,7 +214,8 @@ class Karte:
     def __init__(self, ordner):
         kopf = json.loads((ordner / "karte.json").read_text())
         self.breite, self.industrien = kopf["breite"], kopf["industrien"]
-        self.roh, self.hoehen, self.m5 = ((ordner / f"{n}.bin").read_bytes() for n in ("type", "height", "m5"))
+        self.roh, self.hoehen, self.m5 = (bytearray((ordner / f"{n}.bin").read_bytes()) for n in ("type", "height", "m5"))
+        self.strecken = {}     # je Kette der geplante Weg, fuer netztest.py
         self.belegt = set()    # Haltestellen und Depots
         self.strassen = set()  # von frueheren Ketten geplant
 
@@ -297,8 +327,11 @@ def weg_suchen(k, quelle, ziel):
     raise SystemExit("Kein Strassenweg gefunden")
 
 
-def kette_planen(k, werke, name, fracht, von, nach):
-    """Sucht den Weg und schreibt ihn als Squirrel-Tabelle."""
+def kette_planen(k, werke, name, fracht, von, nach, *, voll=True, anfangs=3, schub=2):
+    """Sucht den Weg und schreibt ihn als Squirrel-Tabelle.
+
+    voll: Lkw warten auf volle Ladung. anfangs: so viele Lkw werden auf jeden Fall gekauft, je Monat schub Stueck.
+    """
     (p, r), (q, s), felder = weg_suchen(k, werke[von], werke[nach])
     alle = [(p[0] - r[0], p[1] - r[1]), p, *felder, q, (q[0] + s[0], q[1] + s[1])]
     strecke, i = [], 0
@@ -329,7 +362,8 @@ def kette_planen(k, werke, name, fracht, von, nach):
     def werk(w):
         return f"[{werke[w][1]}, {werke[w][2]}]"
 
-    return (f'{{ name = "{name}", fracht = "{fracht}", felder = {laenge}, strecke = {strecke}, '
+    k.strecken[name] = alle, depots[:30]
+    return (f'{{ art = "Lkw", voll = {str(voll).lower()}, anfangs = {anfangs}, schub = {schub}, name = "{name}", fracht = "{fracht}", felder = {laenge}, strecke = {strecke}, '
             f"von = {[*p, p[0] + r[0], p[1] + r[1]]}, nach = {[*q, q[0] - s[0], q[1] - s[1]]}, "
             f"depots = {depots[:30]}, quelle = {werk(von)}, ziel = {werk(nach)} }}")
 
@@ -349,12 +383,12 @@ def karte_lesen(arbeit):
     return Karte(arbeit)
 
 
-def werke_finden(k):
+def werke_finden(k, ketten=None):
     """Ordnet die echten Werke der Ketten den Industrien im Spiel zu."""
     from industrie_bauen import STANDORTE, TYPEN
     werke = {}
     for s in json.loads(STANDORTE.read_text(encoding="utf-8")):
-        if any(s["name"] in kette[2:] for kette in KETTEN):
+        if any(s["name"] in kette[2:] for kette in ketten or KETTEN):
             rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])
             x, y = (karte.OBEN - hoch) / karte.FELD_M, (rechts - karte.LINKS) / karte.FELD_M
             werke[s["name"]] = min((w for w in k.industrien if w[0] == TYPEN[s["art"]]),

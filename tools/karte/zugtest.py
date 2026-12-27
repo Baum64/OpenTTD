@@ -23,18 +23,20 @@ ZUEGE = {"Erz": 1, "Stahl": 2, "Kohle": 1}
 # Seite, auf der BuildSignal das "Feld davor" erwartet: das Bahnsteigfeld. Andersherum blockieren sich drei Zuege.
 SIGNAL = -1
 
-HAUPT = '''require("daten.nut");
-
-class Liefertest extends AIController {
-	function Start();
-	function Bauen(k, schritt);
-	function Zug(k, fracht, depot);
-	function Beobachten(ketten);
-	function Feld(x, y) { return AIMap.GetTileIndex(x, y); }
-	function Melde(text) { AILog.Info("@" + text); }
+ZUG_KI = '''
+/* Baut einen Schritt; auf einer Strasse kann kurz ein Lkw im Weg sein. */
+function Liefertest::Bauen(k, s)
+{
+	for (local versuch = 0; versuch < 20; versuch++) {
+		if (this.Schritt(s)) return true;
+		if (AIError.GetLastError() != AIError.ERR_VEHICLE_IN_THE_WAY) break;
+		this.Sleep(20);
+	}
+	this.Melde(k.name + " Bauschritt " + s[0] + " bei " + s[1] + "/" + s[2] + ": " + AIError.GetLastErrorString());
+	return false;
 }
 
-function Liefertest::Bauen(k, s)
+function Liefertest::Schritt(s)
 {
 	local ok;
 	if (s[0] == 0) {
@@ -52,7 +54,6 @@ function Liefertest::Bauen(k, s)
 	} else {
 		ok = AIRail.BuildRailDepot(this.Feld(s[1], s[2]), this.Feld(s[3], s[4]));
 	}
-	if (!ok) this.Melde(k.name + " Bauschritt " + s[0] + " bei " + s[1] + "/" + s[2] + ": " + AIError.GetLastErrorString());
 	return ok;
 }
 
@@ -89,36 +90,30 @@ function Liefertest::Zug(k, fracht, depot)
 	return zug;
 }
 
-function Liefertest::Start()
+/* Baut eine Kette mit Zuegen; liefert null, wenn etwas fehlschlaegt. */
+function Liefertest::ZugKette(k)
 {
-	this.Sleep(5);
-	AICompany.SetLoanAmount(AICompany.GetMaxLoanAmount());
-	AIRail.SetCurrentRailType(0);
-	local ketten = [];
-	foreach (k in KETTEN) {
-		local fracht = null;
-		foreach (c, _ in AICargoList()) if (AICargo.GetCargoLabel(c) == k.fracht) fracht = c;
-		local konto = AICompany.GetBankBalance(AICompany.COMPANY_SELF), fehler = 0;
-		foreach (s in k.schritte) if (!this.Bauen(k, s)) fehler++;
-		local baukosten = konto - AICompany.GetBankBalance(AICompany.COMPANY_SELF);
-		local radius = AIStation.GetCoverageRadius(AIStation.STATION_TRAIN);
-		local von = this.Feld(k.von[0], k.von[1]), nach = this.Feld(k.nach[0], k.nach[1]), depot = this.Feld(k.depot[0], k.depot[1]);
-		if (AITile.GetCargoProduction(von, fracht, k.von[2], k.von[3], radius) == 0) { fehler++; this.Melde(k.name + " Quelle nicht im Einzugsgebiet"); }
-		if (AITile.GetCargoAcceptance(nach, fracht, k.nach[2], k.nach[3], radius) < 8) { fehler++; this.Melde(k.name + " Ziel nimmt die Fracht nicht an"); }
-		if (fehler > 0) { this.Melde("bau " + k.name + " FEHLGESCHLAGEN"); continue; }
-		konto = AICompany.GetBankBalance(AICompany.COMPANY_SELF);
-		local zug = this.Zug(k, fracht, depot);
-		if (zug == null) { this.Melde("bau " + k.name + " kein Zug: " + AIError.GetLastErrorString()); continue; }
-		this.Melde("bau " + k.name + " ok, " + k.felder + " Felder Weg, Baukosten " + baukosten + ", Preis je Zug "
-			+ (konto - AICompany.GetBankBalance(AICompany.COMPANY_SELF)));
-		AIOrder.AppendOrder(zug, von, AIOrder.OF_FULL_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
-		AIOrder.AppendOrder(zug, nach, AIOrder.OF_UNLOAD | AIOrder.OF_NO_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
-		AIVehicle.StartStopVehicle(zug);
-		ketten.append({ name = k.name, fracht = fracht, fahrzeuge = [zug], depot = depot, station = AIStation.GetStationID(von),
-			quelle = AIIndustry.GetIndustryID(this.Feld(k.quelle[0], k.quelle[1])), ziel = AIIndustry.GetIndustryID(this.Feld(k.ziel[0], k.ziel[1])),
-			art = "Zuege", anfangs = k.zuege, hoechstens = k.zuege, schub = 1, schwelle = 0 });
-	}
-	this.Beobachten(ketten);
+	local fracht = this.Fracht(k.fracht);
+	local konto = AICompany.GetBankBalance(AICompany.COMPANY_SELF), fehler = 0;
+	foreach (s in k.schritte) if (!this.Bauen(k, s)) fehler++;
+	local baukosten = konto - AICompany.GetBankBalance(AICompany.COMPANY_SELF);
+	local radius = AIStation.GetCoverageRadius(AIStation.STATION_TRAIN);
+	local von = this.Feld(k.von[0], k.von[1]), nach = this.Feld(k.nach[0], k.nach[1]), depot = this.Feld(k.depot[0], k.depot[1]);
+	if (AITile.GetCargoProduction(von, fracht, k.von[2], k.von[3], radius) == 0) { fehler++; this.Melde(k.name + " Quelle nicht im Einzugsgebiet"); }
+	if (AITile.GetCargoAcceptance(nach, fracht, k.nach[2], k.nach[3], radius) < 8) { fehler++; this.Melde(k.name + " Ziel nimmt die Fracht nicht an"); }
+	foreach (u in k.uebergaenge) if (!AIRail.IsLevelCrossingTile(this.Feld(u[0], u[1]))) { fehler++; this.Melde(k.name + " kein Bahnuebergang bei " + u[0] + "/" + u[1]); }
+	if (fehler > 0) { this.Melde("bau " + k.name + " FEHLGESCHLAGEN"); return null; }
+	konto = AICompany.GetBankBalance(AICompany.COMPANY_SELF);
+	local zug = this.Zug(k, fracht, depot);
+	if (zug == null) { this.Melde("bau " + k.name + " kein Zug: " + AIError.GetLastErrorString()); return null; }
+	this.Melde("bau " + k.name + " ok, " + k.felder + " Felder Weg, Baukosten " + baukosten + ", Preis je Zug "
+		+ (konto - AICompany.GetBankBalance(AICompany.COMPANY_SELF)));
+	AIOrder.AppendOrder(zug, von, (k.voll ? AIOrder.OF_FULL_LOAD : 0) | AIOrder.OF_NON_STOP_INTERMEDIATE);
+	AIOrder.AppendOrder(zug, nach, AIOrder.OF_UNLOAD | AIOrder.OF_NO_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
+	AIVehicle.StartStopVehicle(zug);
+	return { name = k.name, fracht = fracht, fahrzeuge = [zug], depot = depot, station = AIStation.GetStationID(von),
+		quelle = AIIndustry.GetIndustryID(this.Feld(k.quelle[0], k.quelle[1])), ziel = AIIndustry.GetIndustryID(this.Feld(k.ziel[0], k.ziel[1])),
+		art = "Zuege", anfangs = k.zuege, hoechstens = k.zuege, schub = 1, schwelle = 0 };
 }
 '''
 
@@ -173,19 +168,23 @@ def uebergang(k, f, r):
     return k.eben(*f) and m5 == (0x5 if r[0] else 0xA)
 
 
-def strecke_suchen(k, quelle, ziel, laenge):
-    """Guenstigste Gleisstrecke. Ein Zustand ist Feld, Fahrtrichtung und Richtung davor (keine 90-Grad-Kurven)."""
+def strecke_suchen(k, quelle, ziel, laenge, abzweige, queren):
+    """Guenstigste Gleisstrecke. Ein Zustand ist Feld, Fahrtrichtung, Richtung davor (keine 90-Grad-Kurven)
+    und ob die Strecke schon eine Strasse gequert hat (nur mit queren noetig).
+
+    Mit abzweige {Feld: (Richtung zum Ziel, Restweg)} endet sie an einem vorhandenen Gleis statt an einem Bahnhof.
+    """
     starts, ziele = {}, {}
     for b in bahnhoefe(k, quelle, laenge):
-        starts.setdefault((b.anschluss, b.r, b.r), b)
-    for b in bahnhoefe(k, ziel, laenge):
+        starts.setdefault((b.anschluss, b.r, b.r, not queren), b)
+    for b in () if abzweige else bahnhoefe(k, ziel, laenge):
         ziele.setdefault(b.anschluss, []).append(b)
-    if not starts or not ziele:
+    if not starts or not (ziele or abzweige):
         raise SystemExit("Kein Platz fuer einen Bahnhof")
-    mx, my = (sum(z[i] for z in ziele) / len(ziele) for i in (0, 1))
+    mx, my = (sum(z[i] for z in ziele) / max(len(ziele), 1) for i in (0, 1))
 
     def rest(f):
-        return max(abs(f[0] - mx) + abs(f[1] - my) - 24, 0)
+        return 0 if abzweige else max(abs(f[0] - mx) + abs(f[1] - my) - 24, 0)
 
     def begehbar(f, n):
         if not k.befahrbar(*f):
@@ -197,7 +196,7 @@ def strecke_suchen(k, quelle, ziel, laenge):
     heapq.heapify(reihe)
     while reihe:
         _, c, z = heapq.heappop(reihe)
-        f, r, q = z
+        f, r, q, gequert = z
         if c > kosten[z]:
             continue
         rampe = z in vor and abs(f[0] - vor[z][0][0]) + abs(f[1] - vor[z][0][1]) > 1
@@ -206,38 +205,65 @@ def strecke_suchen(k, quelle, ziel, laenge):
         def erlaubt(n):
             return n not in ((-r[0], -r[1]), (-q[0], -q[1])) and (n == r or not gerade) and k.passt(*f, r, n)
 
-        for b in ziele.get(f, ()):
-            if not erlaubt((-b.r[0], -b.r[1])):
+        for b in [None] if f in abzweige else ziele.get(f, ()) if gequert else ():
+            if b and not erlaubt((-b.r[0], -b.r[1])):
                 continue
             weg = [z]
             while weg[-1] in vor:
                 weg.append(vor[weg[-1]])
             a, felder = starts[weg[-1]], [w[0] for w in reversed(weg)]
-            if len(set(felder)) == len(felder) and not a.felder & b.felder and not (a.felder | b.felder) & set(felder):
+            bahnhof = b.felder if b else set()
+            if len(set(felder)) == len(felder) and not a.felder & bahnhof and not (a.felder | bahnhof) & set(felder):
                 return a, b, felder
-        for n in RICHTUNGEN:
+        for n in () if f in abzweige else RICHTUNGEN:
             if not erlaubt(n):
                 continue
             g = (f[0] + n[0], f[1] + n[1])
             folge = []
+            if g in abzweige and gequert and abzweige[g][0] not in (n, (-n[0], -n[1]), (-r[0], -r[1])):
+                folge.append((g, 1 + 0.3 * abzweige[g][1]))
             if begehbar(g, n):
                 folge.append((g, 5 if k.art(*g) == STRASSE else 1.3 if k.art(*g) == BAEUME else 1))
             if n == r and not gerade and k.art(*f) in (FREI, BAEUME) and (weite := k.bruecke(*f, n)):
                 folge.append(((f[0] + weite * n[0], f[1] + weite * n[1]), 8 + 2 * weite))
             for g, preis in folge:
-                neu, ns = c + preis + (0.5 if n != r else 0) + (0 if k.eben(*g) else 1), (g, n, r)
+                neu, ns = c + preis + (0.5 if n != r else 0) + (0 if k.eben(*g) else 1), (g, n, r, gequert or k.art(*g) == STRASSE)
                 if neu < kosten.get(ns, math.inf):
                     kosten[ns], vor[ns] = neu, z
                     heapq.heappush(reihe, (neu + rest(g), neu, ns))
     raise SystemExit("Keine Gleisstrecke gefunden")
 
 
-def kette_planen(k, werke, name, fracht, von, nach):
-    """Sucht die Strecke und schreibt sie als Squirrel-Tabelle."""
-    n = BAHNSTEIG[name]
-    a, b, felder = strecke_suchen(k, werke[von], werke[nach], n)
-    alle = [a.feld(n + 2), *felder, b.feld(n + 2)]
-    schritte = a.schritte(True) + b.schritte(False)
+def abzweige_finden(k, name):
+    """Gerade, ebene Gleisfelder der Kette, an denen eine zweite Strecke in Fahrtrichtung einmuenden kann."""
+    alle = k.strecken[name][1]
+    ergebnis = {}
+    for i in range(1, len(alle) - 2):
+        schritte = {(alle[j + 1][0] - alle[j][0], alle[j + 1][1] - alle[j][1]) for j in (i - 1, i, i + 1)}
+        if len(schritte) == 1 and schritte <= set(RICHTUNGEN) and k.eben(*alle[i]) and k.art(*alle[i]) in (FREI, BAEUME):
+            ergebnis[alle[i]] = (schritte.pop(), len(alle) - i)
+    return ergebnis
+
+
+def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=None, anschluss=None, queren=False, voll=True):
+    """Sucht die Strecke und schreibt sie als Squirrel-Tabelle.
+
+    anschluss: Name einer Kette, in deren Gleis die Strecke einmuendet und deren Zielbahnhof sie mitbenutzt.
+    queren: Die Strecke muss mindestens eine Strasse kreuzen. voll: Zuege warten auf volle Ladung.
+    """
+    n = bahnsteig or BAHNSTEIG[name]
+    abzweige = abzweige_finden(k, anschluss) if anschluss else {}
+    a, b, felder = strecke_suchen(k, werke[von], werke[nach], n, abzweige, queren)
+    schritte, rest = a.schritte(True), 0
+    if b:
+        ende = b.feld(n + 2)
+        schritte += b.schritte(False)
+    else:
+        b, d, rest = k.strecken[anschluss][0], *abzweige[felder[-1]]
+        ende = (felder[-1][0] + d[0], felder[-1][1] + d[1])
+    alle = [a.feld(n + 2), *felder, ende]
+    k.strecken[name] = b, alle
+    uebergaenge = [list(f) for f in felder if k.art(*f) == STRASSE]
 
     def sprung(i):
         return abs(alle[i][0] - alle[i + 1][0]) + abs(alle[i][1] - alle[i + 1][1]) > 1
@@ -250,9 +276,12 @@ def kette_planen(k, werke, name, fracht, von, nach):
     k.belegt |= a.felder | b.felder | set(felder)
     laenge = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(alle, alle[1:]))
     print(f"  {name}: {von} -> {nach}, {laenge} Felder ({laenge * karte.FELD_M / 1000:.0f} km), "
-          f"{sum(s[0] == 1 for s in schritte)} Bruecken, {sum(k.art(*f) == STRASSE for f in felder)} Bahnuebergaenge")
+          f"{sum(s[0] == 1 for s in schritte)} Bruecken, {len(uebergaenge)} Bahnuebergaenge"
+          + (f", dann {rest} Felder auf dem Gleis von {anschluss}" if rest else ""))
     quelle, ziel = (f"[{werke[w][1]}, {werke[w][2]}]" for w in (von, nach))
-    return (f'{{ name = "{name}", fracht = "{fracht}", felder = {laenge}, bahnsteig = {n}, zuege = {ZUEGE[name]}, schritte = {schritte}, '
+    return (f'{{ art = "Zug", name = "{name}", fracht = "{fracht}", felder = {laenge}, bahnsteig = {n}, zuege = {zuege or ZUEGE[name]}, '
+            f"voll = {str(voll).lower()}, uebergaenge = {uebergaenge}, "
+            f'schritte = {schritte}, '
             f"von = {a.rechteck()}, nach = {b.rechteck()}, depot = {list(a.depot)}, quelle = {quelle}, ziel = {ziel} }}")
 
 
@@ -267,7 +296,7 @@ def main():
     tabellen = [kette_planen(k, werke, *kette) for kette in liefertest.KETTEN if kette[0] in BAHNSTEIG]
     (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(liefertest.INFO)
-    (ki / "main.nut").write_text(HAUPT + liefertest.BEOBACHTEN)
+    (ki / "main.nut").write_text(liefertest.HAUPT + ZUG_KI + liefertest.BEOBACHTEN)
     schiffstest.spiel_starten(arbeit, 74 * 366 * (liefertest.JAHRE + 1))
 
 

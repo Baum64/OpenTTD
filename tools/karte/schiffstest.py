@@ -333,12 +333,12 @@ def ordner_anlegen(name, szenario, ki_name):
     return arbeit, ki
 
 
-def spiel_starten(arbeit, ticks):
+def spiel_starten(arbeit, ticks, pannen=0):
     """Startet das Spiel ohne Fenster und zeigt die Meldungen der Test-KI, bis sie fertig ist."""
     # Der Debugger hebt nur den Kreditrahmen an; Szenarien legen ihn sonst fest.
     befehl = ["gdb", "-q", "-batch", "-ex", "set debuginfod enabled off", "-ex", "break StateGameLoop if (int)_game_mode == 1",
               "-ex", "run", "-ex", "set var _settings_game.difficulty.max_loan = 500000000",
-              "-ex", "set var _settings_game.difficulty.vehicle_breakdowns = 0", "-ex", "disable 1", "-ex", "continue",
+              "-ex", f"set var _settings_game.difficulty.vehicle_breakdowns = {pannen}", "-ex", "disable 1", "-ex", "continue",
               "--args", "./openttd", "-c", str(arbeit / "openttd.cfg"), "-v", f"null:ticks={ticks}", "-s", "null", "-m", "null",
               "-b", "null", "-d", "script=4", "-g", str(arbeit / "karte.scn")]
     if pathlib.Path("/.flatpak-info").exists():
