@@ -1,0 +1,568 @@
+[
+ {
+  "wikidata": "Q23317",
+  "name": "Audi",
+  "art": "autowerk",
+  "breite": 48.78333,
+  "laenge": 11.41803
+ },
+ {
+  "wikidata": "Q796355",
+  "name": "BMW Group Werk Dingolfing",
+  "art": "autowerk",
+  "breite": 48.64932,
+  "laenge": 12.47142
+ },
+ {
+  "wikidata": "Q796359",
+  "name": "BMW-Werk Leipzig",
+  "art": "autowerk",
+  "breite": 51.40917,
+  "laenge": 12.44444
+ },
+ {
+  "wikidata": "Q796356",
+  "name": "BMW-Werk München",
+  "art": "autowerk",
+  "breite": 48.1795,
+  "laenge": 11.56
+ },
+ {
+  "wikidata": "Q796361",
+  "name": "BMW-Werk Regensburg",
+  "art": "autowerk",
+  "breite": 48.9804,
+  "laenge": 12.1699
+ },
+ {
+  "wikidata": "Q5147848",
+  "name": "Ford-Werke Köln-Merkenich",
+  "art": "autowerk",
+  "breite": 51.00252,
+  "laenge": 6.95141
+ },
+ {
+  "wikidata": "Q41793815",
+  "name": "Mercedes-Benz-Werk Bremen",
+  "art": "autowerk",
+  "breite": 53.06569,
+  "laenge": 8.87683
+ },
+ {
+  "wikidata": "Q1921368",
+  "name": "Mercedes-Benz-Werk Mannheim",
+  "art": "autowerk",
+  "breite": 49.51513,
+  "laenge": 8.48342
+ },
+ {
+  "wikidata": "Q23902064",
+  "name": "Mercedes-Benz-Werk Sindelfingen",
+  "art": "autowerk",
+  "breite": 48.7,
+  "laenge": 8.99
+ },
+ {
+  "wikidata": "Q15142918",
+  "name": "Mercedes-Benz-Werk Wörth",
+  "art": "autowerk",
+  "breite": 49.04946,
+  "laenge": 8.28673
+ },
+ {
+  "wikidata": "Q1665931",
+  "name": "Opel Eisenach",
+  "art": "autowerk",
+  "breite": 50.98361,
+  "laenge": 10.27528
+ },
+ {
+  "wikidata": "Q28966212",
+  "name": "Opelwerk Rüsselsheim",
+  "art": "autowerk",
+  "breite": 49.98951,
+  "laenge": 8.38959
+ },
+ {
+  "wikidata": "Q774201",
+  "name": "Porsche Leipzig",
+  "art": "autowerk",
+  "breite": 51.40556,
+  "laenge": 12.29624
+ },
+ {
+  "wikidata": "Q75327597",
+  "name": "Tesla Gigafactory Berlin-Brandenburg",
+  "art": "autowerk",
+  "breite": 52.395,
+  "laenge": 13.79
+ },
+ {
+  "wikidata": "Q2532300",
+  "name": "Volkswagen Osnabrück",
+  "art": "autowerk",
+  "breite": 52.26583,
+  "laenge": 8.07778
+ },
+ {
+  "wikidata": "Q2532312",
+  "name": "Volkswagenwerk Emden",
+  "art": "autowerk",
+  "breite": 53.3475,
+  "laenge": 7.15833
+ },
+ {
+  "wikidata": "Q1796139",
+  "name": "Volkswagenwerk Hannover",
+  "art": "autowerk",
+  "breite": 52.41833,
+  "laenge": 9.66417
+ },
+ {
+  "wikidata": "Q878315",
+  "name": "Volkswagenwerk Wolfsburg",
+  "art": "autowerk",
+  "breite": 52.4338,
+  "laenge": 10.7796
+ },
+ {
+  "wikidata": "Q2532338",
+  "name": "Volkswagenwerk Zwickau",
+  "art": "autowerk",
+  "breite": 50.79347,
+  "laenge": 12.4872
+ },
+ {
+  "wikidata": "Q315254",
+  "name": "Kraftwerk Neurath",
+  "art": "kraftwerk",
+  "breite": 51.0395,
+  "laenge": 6.61504,
+  "leistung_mw": 4211.0
+ },
+ {
+  "wikidata": "Q515143",
+  "name": "Kraftwerk Niederaußem",
+  "art": "kraftwerk",
+  "breite": 50.99556,
+  "laenge": 6.66917,
+  "leistung_mw": 3646.0
+ },
+ {
+  "wikidata": "Q572553",
+  "name": "Kraftwerk Jänschwalde",
+  "art": "kraftwerk",
+  "breite": 51.83472,
+  "laenge": 14.46028,
+  "leistung_mw": 3000.0
+ },
+ {
+  "wikidata": "Q158955",
+  "name": "Kraftwerk Boxberg",
+  "art": "kraftwerk",
+  "breite": 51.41611,
+  "laenge": 14.56472,
+  "leistung_mw": 2470.0
+ },
+ {
+  "wikidata": "Q127617",
+  "name": "Kraftwerk Weisweiler",
+  "art": "kraftwerk",
+  "breite": 50.8392,
+  "laenge": 6.32111,
+  "leistung_mw": 2389.0
+ },
+ {
+  "wikidata": "Q1333390",
+  "name": "Grosskraftwerk Mannheim",
+  "art": "kraftwerk",
+  "breite": 49.44456,
+  "laenge": 8.49807,
+  "leistung_mw": 1958.0
+ },
+ {
+  "wikidata": "Q462730",
+  "name": "Kraftwerk Lippendorf",
+  "art": "kraftwerk",
+  "breite": 51.18528,
+  "laenge": 12.37778,
+  "leistung_mw": 1782.0
+ },
+ {
+  "wikidata": "Q464720",
+  "name": "Kraftwerk Schwarze Pumpe",
+  "art": "kraftwerk",
+  "breite": 51.5361,
+  "laenge": 14.3538,
+  "leistung_mw": 1510.0
+ },
+ {
+  "wikidata": "Q1515067",
+  "name": "Gersteinwerk",
+  "art": "kraftwerk",
+  "breite": 51.6733,
+  "laenge": 7.71694,
+  "leistung_mw": 1397.0
+ },
+ {
+  "wikidata": "Q1560112",
+  "name": "Rheinhafen-Dampfkraftwerk Karlsruhe",
+  "art": "kraftwerk",
+  "breite": 49.0125,
+  "laenge": 8.30278,
+  "leistung_mw": 1347.0
+ },
+ {
+  "wikidata": "Q323828",
+  "name": "Heizkraftwerk Altbach/Deizisau",
+  "art": "kraftwerk",
+  "breite": 48.7176,
+  "laenge": 9.37492,
+  "leistung_mw": 1200.0
+ },
+ {
+  "wikidata": "Q277070",
+  "name": "Kraftwerk Staudinger",
+  "art": "kraftwerk",
+  "breite": 50.0881,
+  "laenge": 8.95222,
+  "leistung_mw": 1132.0
+ },
+ {
+  "wikidata": "Q464136",
+  "name": "Kraftwerk Walsum",
+  "art": "kraftwerk",
+  "breite": 51.52861,
+  "laenge": 6.71181,
+  "leistung_mw": 1095.0
+ },
+ {
+  "wikidata": "Q1786083",
+  "name": "Kraftwerk Datteln",
+  "art": "kraftwerk",
+  "breite": 51.6325,
+  "laenge": 7.34083,
+  "leistung_mw": 1052.0
+ },
+ {
+  "wikidata": "Q318035",
+  "name": "Kraftwerk Heilbronn",
+  "art": "kraftwerk",
+  "breite": 49.1773,
+  "laenge": 9.20632,
+  "leistung_mw": 1028.0
+ },
+ {
+  "wikidata": "Q322648",
+  "name": "Kraftwerk Schkopau",
+  "art": "kraftwerk",
+  "breite": 51.4011,
+  "laenge": 11.9508,
+  "leistung_mw": 900.0
+ },
+ {
+  "wikidata": "Q318164",
+  "name": "Kraftwerk Wilhelmshaven",
+  "art": "kraftwerk",
+  "breite": 53.5645,
+  "laenge": 8.14638,
+  "leistung_mw": 757.0
+ },
+ {
+  "wikidata": "Q15290568",
+  "name": "Kraftwerk Lünen-Stummhafen",
+  "art": "kraftwerk",
+  "breite": 51.61528,
+  "laenge": 7.46194,
+  "leistung_mw": 746.0
+ },
+ {
+  "wikidata": "Q317970",
+  "name": "Kraftwerk Bexbach",
+  "art": "kraftwerk",
+  "breite": 49.3631,
+  "laenge": 7.23778,
+  "leistung_mw": 726.0
+ },
+ {
+  "wikidata": "Q1786230",
+  "name": "Kraftwerk Wilhelmshaven",
+  "art": "kraftwerk",
+  "breite": 53.5748,
+  "laenge": 8.137,
+  "leistung_mw": 726.0
+ },
+ {
+  "wikidata": "Q318019",
+  "name": "Kraftwerk Bergkamen",
+  "art": "kraftwerk",
+  "breite": 51.63694,
+  "laenge": 7.61889,
+  "leistung_mw": 717.0
+ },
+ {
+  "wikidata": "Q454978",
+  "name": "Kraftwerk Scholven",
+  "art": "kraftwerk",
+  "breite": 51.60278,
+  "laenge": 7.00944,
+  "leistung_mw": 690.0
+ },
+ {
+  "wikidata": "Q1786183",
+  "name": "Kraftwerk Weiher",
+  "art": "kraftwerk",
+  "breite": 49.3353,
+  "laenge": 7.03056,
+  "leistung_mw": 656.0
+ },
+ {
+  "wikidata": "Q1601493",
+  "name": "Heizkraftwerk Reuter West",
+  "art": "kraftwerk",
+  "breite": 52.5353,
+  "laenge": 13.2428,
+  "leistung_mw": 564.0
+ },
+ {
+  "wikidata": "Q455004",
+  "name": "Kraftwerk Rostock",
+  "art": "kraftwerk",
+  "breite": 54.14139,
+  "laenge": 12.13194,
+  "leistung_mw": 514.0
+ },
+ {
+  "wikidata": "Q464165",
+  "name": "Kraftwerk Herne",
+  "art": "kraftwerk",
+  "breite": 51.55139,
+  "laenge": 7.18889,
+  "leistung_mw": 511.0
+ },
+ {
+  "wikidata": "Q1341228",
+  "name": "Kraftwerk Zolling",
+  "art": "kraftwerk",
+  "breite": 48.455,
+  "laenge": 11.799,
+  "leistung_mw": 472.0
+ },
+ {
+  "wikidata": "Q1786219",
+  "name": "Kraftwerk Fenne",
+  "art": "kraftwerk",
+  "breite": 49.249,
+  "laenge": 6.87924,
+  "leistung_mw": 390.0
+ },
+ {
+  "wikidata": "Q1601489",
+  "name": "Heizkraftwerk Nord (München)",
+  "art": "kraftwerk",
+  "breite": 48.1803,
+  "laenge": 11.6397,
+  "leistung_mw": 373.0
+ },
+ {
+  "wikidata": "Q19392478",
+  "name": "Heizkraftwerk Tiefstack",
+  "art": "kraftwerk",
+  "breite": 53.52694,
+  "laenge": 10.06361,
+  "leistung_mw": 316.0
+ },
+ {
+  "wikidata": "Q1786073",
+  "name": "Kraftwerk Bremen-Hafen",
+  "art": "kraftwerk",
+  "breite": 53.1251,
+  "laenge": 8.72869,
+  "leistung_mw": 300.0
+ },
+ {
+  "wikidata": "Q27050575",
+  "name": "Heizkraftwerk West (Frankfurt)",
+  "art": "kraftwerk",
+  "breite": 50.09833,
+  "laenge": 8.65336,
+  "leistung_mw": 273.0
+ },
+ {
+  "wikidata": "Q1276391",
+  "name": "Gemeinschaftskraftwerk Hannover",
+  "art": "kraftwerk",
+  "breite": 52.42,
+  "laenge": 9.64861,
+  "leistung_mw": 272.0
+ },
+ {
+  "wikidata": "Q870494",
+  "name": "Heizkraftwerk Wedel",
+  "art": "kraftwerk",
+  "breite": 53.56666,
+  "laenge": 9.72528,
+  "leistung_mw": 250.0
+ },
+ {
+  "wikidata": "Q812511",
+  "name": "Bayernoil",
+  "art": "raffinerie",
+  "breite": 48.76278,
+  "laenge": 11.59389
+ },
+ {
+  "wikidata": "Q1349579",
+  "name": "Erdöl-Raffinerie Emsland",
+  "art": "raffinerie",
+  "breite": 52.5586,
+  "laenge": 7.30944
+ },
+ {
+  "wikidata": "Q117813125",
+  "name": "Gunvor Raffinerie Ingolstadt",
+  "art": "raffinerie",
+  "breite": 48.79161,
+  "laenge": 11.48165
+ },
+ {
+  "wikidata": "Q1761694",
+  "name": "MiRO",
+  "art": "raffinerie",
+  "breite": 49.05932,
+  "laenge": 8.32965
+ },
+ {
+  "wikidata": "Q14524622",
+  "name": "PCK-Raffinerie",
+  "art": "raffinerie",
+  "breite": 53.1,
+  "laenge": 14.24
+ },
+ {
+  "wikidata": "Q15125781",
+  "name": "Raffinerie Burghausen",
+  "art": "raffinerie",
+  "breite": 48.1938,
+  "laenge": 12.8392
+ },
+ {
+  "wikidata": "Q15841584",
+  "name": "Raffinerie Heide",
+  "art": "raffinerie",
+  "breite": 54.15778,
+  "laenge": 9.07417
+ },
+ {
+  "wikidata": "Q1782213",
+  "name": "Raffinerie Salzbergen",
+  "art": "raffinerie",
+  "breite": 52.317,
+  "laenge": 7.3478
+ },
+ {
+  "wikidata": "Q1260981",
+  "name": "Rheinland Raffinerie",
+  "art": "raffinerie",
+  "breite": 50.85972,
+  "laenge": 6.98444
+ },
+ {
+  "wikidata": "Q796891",
+  "name": "Ruhr Oel",
+  "art": "raffinerie",
+  "breite": 51.60096,
+  "laenge": 7.02765
+ },
+ {
+  "wikidata": "Q111976857",
+  "name": "Total Raffinerie Mitteldeutschland",
+  "art": "raffinerie",
+  "breite": 51.285,
+  "laenge": 12.0
+ },
+ {
+  "wikidata": "Q631839",
+  "name": "ArcelorMittal Bremen",
+  "art": "stahlwerk",
+  "breite": 53.14286,
+  "laenge": 8.69182
+ },
+ {
+  "wikidata": "Q631845",
+  "name": "ArcelorMittal Eisenhüttenstadt",
+  "art": "stahlwerk",
+  "breite": 52.165,
+  "laenge": 14.62778
+ },
+ {
+  "wikidata": "Q1202318",
+  "name": "Deutsche Edelstahlwerke GmbH",
+  "art": "stahlwerk",
+  "breite": 51.43357,
+  "laenge": 7.32672
+ },
+ {
+  "wikidata": "Q879223",
+  "name": "Dillinger Hütte",
+  "art": "stahlwerk",
+  "breite": 49.35056,
+  "laenge": 6.74111
+ },
+ {
+  "wikidata": "Q984953",
+  "name": "Georgsmarienhütte GmbH",
+  "art": "stahlwerk",
+  "breite": 52.20819,
+  "laenge": 8.05206
+ },
+ {
+  "wikidata": "Q1652646",
+  "name": "Hüttenwerke Krupp Mannesmann",
+  "art": "stahlwerk",
+  "breite": 51.37251,
+  "laenge": 6.71978
+ },
+ {
+  "wikidata": "Q114679470",
+  "name": "LD-Stahlwerk Völklingen",
+  "art": "stahlwerk",
+  "breite": 49.24399,
+  "laenge": 6.8543
+ },
+ {
+  "wikidata": "Q1811251",
+  "name": "Lech-Stahlwerke",
+  "art": "stahlwerk",
+  "breite": 48.51183,
+  "laenge": 10.85664
+ },
+ {
+  "wikidata": "Q1638205",
+  "name": "Peiner Träger",
+  "art": "stahlwerk",
+  "breite": 52.3158,
+  "laenge": 10.2408
+ },
+ {
+  "wikidata": "Q652442",
+  "name": "Salzgitter AG",
+  "art": "stahlwerk",
+  "breite": 52.16096,
+  "laenge": 10.43125
+ },
+ {
+  "wikidata": "Q2329064",
+  "name": "Stahlwerk Thüringen",
+  "art": "stahlwerk",
+  "breite": 50.65497,
+  "laenge": 11.4349
+ },
+ {
+  "wikidata": "Q2430478",
+  "name": "Thyssenkrupp Steel Europe",
+  "art": "stahlwerk",
+  "breite": 51.49,
+  "laenge": 6.735
+ }
+]
