@@ -1,5 +1,7 @@
 #!/bin/bash
-# Baut die Szenarien im echten Spiel. Aufruf: szenario_bauen.sh <Region> [Laeufe]
+# Baut die Szenarien im echten Spiel. Aufruf: szenario_bauen.sh <Region> [Laeufe] [Minuten]
+# Minuten je Kalenderjahr: 12 ist das uebliche Tempo. Hoehere Werte verlangsamen nur den Kalender
+# (Datum, neue Fahrzeuge); Fahrzeuge und Wirtschaft laufen gleich schnell weiter.
 #   1. Hoehenkarte laden, Fluesse und Seen setzen -> ausgabe/<Region>_ohne_staedte.scn
 #   2. Staedte mehrfach importieren, besten Lauf uebernehmen -> ausgabe/<Region>.scn
 # Braucht gdb und einen Build mit Debug-Infos (RelWithDebInfo) in build/.
@@ -10,6 +12,9 @@ if [ -e /.flatpak-info ]; then exec flatpak-spawn --host "$hier/szenario_bauen.s
 
 region=${1:?Region fehlt, zum Beispiel deutschland oder niedersachsen}
 laeufe=${2:-12}
+[ "$region" = niedersachsen ] && standard=60 || standard=12
+minuten=${3:-$standard}
+[ "$minuten" = 12 ] && zeit=0 || zeit=1  # Zeiteinheit: 0 = Kalender, 1 = Wanduhr
 arbeit=$hier/cache/szenario_$region
 karte=$hier/ausgabe/$region
 # Kartengroesse als Zweierpotenz, aus der Bildbreite im PNG-Kopf gelesen.
@@ -19,8 +24,8 @@ cd "$hier/../../build"
 
 # spiel <Ordner> <Schritt> <Datei> <Startwert>
 spiel() {
-	export ARBEITSORDNER=$arbeit/$1 SCHRITT=$2 DATEI=$3 STARTWERT=$4
-	printf '[game_creation]\nmap_x = %d\nmap_y = %d\nheightmap_rotation = 1\nheightmap_height = 30\namount_of_rivers = 0\n' "$bits" "$bits" > "$ARBEITSORDNER/openttd.cfg"
+	export ARBEITSORDNER=$arbeit/$1 SCHRITT=$2 DATEI=$3 STARTWERT=$4 MINUTEN=$minuten
+	printf '[game_creation]\nmap_x = %d\nmap_y = %d\nheightmap_rotation = 1\nheightmap_height = 30\namount_of_rivers = 0\n[economy]\ntimekeeping_units = %d\nminutes_per_calendar_year = %d\n' "$bits" "$bits" "$zeit" "$minuten" > "$ARBEITSORDNER/openttd.cfg"
 	timeout 110 gdb -q -batch -x "$hier/import_im_spiel.py" --args ./openttd -c "$ARBEITSORDNER/openttd.cfg" \
 		-v null:ticks=20 -s null -m null -b null -e -g "$ARBEITSORDNER/$DATEI" > "$ARBEITSORDNER/log.txt" 2>&1
 }

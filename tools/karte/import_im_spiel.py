@@ -124,6 +124,9 @@ try:
     for vorbereitung in ("set pagination off", "set confirm off", "set debuginfod enabled off",
                          "break StateGameLoop if (int)_game_mode == 2", "run", "disable 1"):
         gdb.execute(vorbereitung)
+    # Ungueltige Werte in der openttd.cfg ersetzt das Spiel stillschweigend durch die Voreinstellung.
+    if int(gdb.parse_and_eval("_settings_game.economy.minutes_per_calendar_year")) != int(os.environ["MINUTEN"]):
+        raise gdb.error("Kalendertempo wurde nicht uebernommen")
     seite = ganzzahl(gdb.parse_and_eval("Map::size_x"))
     ergebnis = gewaesser_setzen(seite) if SCHRITT == "gewaesser" else staedte_importieren(seite)
     # Speichert im Editor als Szenario unter dem weiterhin gesetzten Dateinamen.
