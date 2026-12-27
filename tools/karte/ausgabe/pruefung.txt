@@ -1,11 +1,12 @@
 Ausschnitt: EPSG:3035, Rechtswert 3901000 bis 4801000, Hochwert 2668000 bis 3568000
 2048 x 2048 Felder, 439.5 m je Feld, Landanteil 85.4%
+Gewaesser: 63576 Felder, davon 19391 in 48 Seen und 395 mit Gefaelle; 27 Gewaesser ohne Abfluss; 2 Rechendurchgaenge; groesste Gelaendeaenderung 12 Stufen
 
 HINWEIS Konstanz: Feld liegt laut Natural Earth nicht auf deutschem Land
 Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
   Berlin   X= 671 Y=1478  52.517 N 13.386 O  1.35 km  36 m = Stufe 2
   Hamburg  X= 422 Y= 955  53.549 N 9.998 O  0.39 km  9 m = Stufe 1
-  München  X=1789 Y=1222  48.137 N 11.574 O  0.05 km  522 m = Stufe 10
+  München  X=1789 Y=1222  48.137 N 11.574 O  0.05 km  522 m = Stufe 9
   Köln     X=1072 Y= 469  50.942 N 6.959 O  0.42 km  54 m = Stufe 3
   Dresden  X=1040 Y=1551  51.048 N 13.735 O  0.36 km  116 m = Stufe 4
 Entfernungen (Karte gegen Erdoberflaeche):

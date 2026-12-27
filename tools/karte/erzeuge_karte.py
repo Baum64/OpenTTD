@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Erzeugt Hoehenkarte und Staedtedatei von Deutschland fuer OpenTTD.
+"""Erzeugt Hoehenkarte, Gewaesser und Staedtedatei von Deutschland fuer OpenTTD.
 
-Beide Dateien verwenden denselben Ausschnitt und dieselbe Projektion
+Alle Dateien verwenden denselben Ausschnitt und dieselbe Projektion
 (EPSG:3035, flaechentreu, fuer ganz Europa geeignet).
 
 Quellen (Download nach cache/, falls nicht vorhanden):
   Hoehen: NOAA NCEI, ETOPO 2022 15 Arc-Second Global Relief Model,
           doi:10.25921/fd45-gt74, CC0-1.0
-  Kuesten und Grenzen: Natural Earth 1:10m, gemeinfrei
+  Kuesten, Grenzen, Fluesse und Seen: Natural Earth 1:10m, gemeinfrei
   Staedte: ../wikidata/staedte.json, Wikidata, CC0
 """
 
@@ -26,6 +26,8 @@ from rasterio.features import rasterize
 from rasterio.transform import Affine
 from rasterio.warp import Resampling, reproject, transform_geom
 
+import gewaesser
+
 ORDNER = pathlib.Path(__file__).resolve().parent
 CACHE = ORDNER / "cache"
 AUSGABE = ORDNER / "ausgabe"
@@ -36,8 +38,10 @@ NATURAL_EARTH = "https://naciscdn.org/naturalearth/10m/"
 HOEHENDATEIEN = ["ETOPO_2022_v1_15s_N60E000_surface.tif", "ETOPO_2022_v1_15s_N60E015_surface.tif"]
 LAND = "ne_10m_land.zip"
 LAENDER = "ne_10m_admin_0_countries.zip"
+FLUESSE = ["ne_10m_rivers_lake_centerlines.zip", "ne_10m_rivers_europe.zip"]
+SEEN = ["ne_10m_lakes.zip", "ne_10m_lakes_europe.zip"]
 QUELLEN = {**{d: ETOPO + d for d in HOEHENDATEIEN},
-           LAND: NATURAL_EARTH + "physical/" + LAND,
+           **{d: NATURAL_EARTH + "physical/" + d for d in [LAND, *FLUESSE, *SEEN]},
            LAENDER: NATURAL_EARTH + "cultural/" + LAENDER}
 
 # --- Kartenausschnitt ---
@@ -110,6 +114,20 @@ def maske(formen):
     return rasterize(formen, out_shape=(GROESSE, GROESSE), transform=TRANSFORM, dtype="uint8").astype(bool)
 
 
+def flussfelder():
+    """Liest die Flusslinien und rastert sie auf das Kartengitter."""
+    felder = set()
+    for datei in FLUESSE:
+        with shapefile.Reader(str(CACHE / datei), encoding="utf-8") as shp:
+            for form in shp.iterShapes(bbox=[-3, 44, 24, 58]):
+                geo = form.__geo_interface__
+                for linie in geo["coordinates"] if geo["type"] == "MultiLineString" else [geo["coordinates"]]:
+                    # Weit entfernte Punkte wegkuerzen, sie sind in EPSG:3035 ungenau.
+                    x, y = NACH_KARTE.transform(*np.clip(np.array([p[:2] for p in linie]), [-20, 32], [45, 68]).T)
+                    felder |= gewaesser.linie_zu_feldern((OBEN - y) / FELD_M, (x - LINKS) / FELD_M, GROESSE)
+    return felder
+
+
 def gelaende():
     """Liefert die Hoehe in Metern je Feld."""
     hoehe = np.full((GROESSE, GROESSE), np.nan, dtype="float32")
@@ -151,9 +169,15 @@ def main():
     deutschland = maske(deutschland_formen)
     hoehe = gelaende()
     stufen = in_stufen(hoehe, land)
+    seen = maske([form for datei in SEEN for form in polygone(datei)])
+    stufen, wasser, wasserbericht = gewaesser.einpassen(
+        stufen, flussfelder(), {(int(z), int(s)) for z, s in np.argwhere(seen)})
+    (AUSGABE / "deutschland_gewaesser.json").write_text(
+        json.dumps(gewaesser.rechtecke(wasser), separators=(",", ":")) + "\n", encoding="utf-8")
+
     bericht = [f"Ausschnitt: {KRS}, Rechtswert {LINKS:.0f} bis {LINKS + SEITE_M:.0f}, "
                f"Hochwert {OBEN - SEITE_M:.0f} bis {OBEN:.0f}",
-               f"{GROESSE} x {GROESSE} Felder, {FELD_M:.1f} m je Feld, Landanteil {land.mean():.1%}", ""]
+               f"{GROESSE} x {GROESSE} Felder, {FELD_M:.1f} m je Feld, Landanteil {land.mean():.1%}", wasserbericht, ""]
 
     # Staedte. Im Spiel ist x die Bildzeile und y die Bildspalte (Drehung im Uhrzeigersinn).
     # TranslateCoordinates() rechnet x * MaxX() und schneidet ab; MaxX() ist GROESSE - 1.
@@ -211,7 +235,7 @@ def main():
     (AUSGABE / "pruefung.txt").write_text("\n".join(bericht) + "\n", encoding="utf-8")
     print("\n".join(bericht))
 
-    vorschau(stufen, deutschland_formen, liste, punkte)
+    vorschau(np.where(wasser, 0, stufen), deutschland_formen, liste, punkte)
     if fehler:
         raise SystemExit(1)
 
