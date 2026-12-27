@@ -5,6 +5,7 @@ SCHRITT=gewaesser  laedt die Hoehenkarte im Editor und setzt Fluesse und Seen mi
                    Entfernt ausserdem Felsen im Meer nahe der Kueste.
 SCHRITT=staedte    importiert die Staedte mit derselben Funktion wie der Knopf
                    "Aus Datei laden" (LoadTownData).
+SCHRITT=einstellungen  aendert nur Kalendertempo und Wertverlust der Fracht.
 
 Im ARBEITSORDNER liegt die geladene Datei DATEI; am Ende ist sie das neue Szenario.
 """
@@ -120,15 +121,41 @@ def staedte_importieren(breite):
             "ueberbrueckt": len(vorher - wasserfelder(breite))}
 
 
+def einstellungen_setzen(breite):
+    """Aendert die Einstellungen eines fertigen Szenarios und prueft, dass die Staedte bleiben."""
+    def staedte():
+        return [(ganzzahl(t["xy"]), int(t["cache"]["population"])) for t in pool("_town_pool")]
+
+    vorher = staedte(), wasserfelder(breite)
+    minuten = int(os.environ["MINUTEN"])
+    gdb.execute(f"set var _settings_game.economy.timekeeping_units = (TimekeepingUnits){int(minuten != 12)}")
+    gdb.execute(f"set var _settings_game.economy.minutes_per_calendar_year = {minuten}")
+    gdb.execute(f"set var _settings_game.economy.cargo_aging_rate = {int(os.environ['WERTVERLUST'])}")
+    # Wie beim Umschalten im Editor: stellt auch das Wirtschaftsdatum um.
+    gdb.execute("call (void)ChangeTimekeepingUnits()")
+    if vorher != (staedte(), wasserfelder(breite)):
+        raise gdb.error("Staedte oder Fluesse haben sich geaendert")
+    return {"staedte": len(vorher[0])}
+
+
+def einstellungen_pruefen():
+    """Ungueltige Werte in der openttd.cfg ersetzt das Spiel stillschweigend durch die Voreinstellung."""
+    for einstellung, soll in (("minutes_per_calendar_year", "MINUTEN"), ("cargo_aging_rate", "WERTVERLUST")):
+        if int(gdb.parse_and_eval(f"_settings_game.economy.{einstellung}")) != int(os.environ[soll]):
+            raise gdb.error(f"{einstellung} wurde nicht uebernommen")
+
+
+SCHRITTE = {"gewaesser": gewaesser_setzen, "staedte": staedte_importieren, "einstellungen": einstellungen_setzen}
+
 try:
     for vorbereitung in ("set pagination off", "set confirm off", "set debuginfod enabled off",
                          "break StateGameLoop if (int)_game_mode == 2", "run", "disable 1"):
         gdb.execute(vorbereitung)
-    # Ungueltige Werte in der openttd.cfg ersetzt das Spiel stillschweigend durch die Voreinstellung.
-    if int(gdb.parse_and_eval("_settings_game.economy.minutes_per_calendar_year")) != int(os.environ["MINUTEN"]):
-        raise gdb.error("Kalendertempo wurde nicht uebernommen")
+    if SCHRITT != "einstellungen":
+        einstellungen_pruefen()
     seite = ganzzahl(gdb.parse_and_eval("Map::size_x"))
-    ergebnis = gewaesser_setzen(seite) if SCHRITT == "gewaesser" else staedte_importieren(seite)
+    ergebnis = SCHRITTE[SCHRITT](seite)
+    einstellungen_pruefen()
     # Speichert im Editor als Szenario unter dem weiterhin gesetzten Dateinamen.
     gdb.execute("set var _switch_mode = SwitchMode::SaveGame")
     gdb.execute("continue")
