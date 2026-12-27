@@ -39,8 +39,8 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
-../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, zweigleisig, uebergang, dauerbetrieb
-                                                                   # danach: Pannenstufe 0 bis 2, Züge je Linie, pendeln
+../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, ausweichen, zweigleisig, uebergang,
+                                                                   # dauerbetrieb; Optionen zeigt --help
 ```
 
 Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
@@ -252,37 +252,70 @@ Peiner Strecke ein und nutzt denselben Zielbahnhof. Gewinn beider Linien zusamme
 | --- | --- | --- | --- | --- |
 | Niedersachsen | gemeinsam, eingleisig | 96 Felder | 159.429 | 81.894 |
 | Niedersachsen | getrennt | – | 173.609 | 145.863 |
+| Niedersachsen | gemeinsam, 3 Ausweichgleise | wie oben | 162.680 | 161.338 |
 | Niedersachsen | gemeinsam, zweigleisig | wie oben | 184.754 | 137.573 |
 | Deutschland | gemeinsam, eingleisig | 80 Felder | 155.503 | 75.116 |
 | Deutschland | getrennt | – | 168.963 | 88.349 |
+| Deutschland | gemeinsam, 3 Ausweichgleise | wie oben | 158.724 | 79.834 |
 | Deutschland | gemeinsam, zweigleisig | wie oben | 176.790 | 83.525 |
 
 - Alle Züge finden ihr Ziel, keiner blockiert den anderen dauerhaft.
+- Unterschiede von rund 10 bis 20 % zwischen getrennt, Ausweichgleisen und zweigleisig liegen im Bereich der zufälligen
+  Fördermengen. Sicher ist nur: Alle drei sind klar besser als eingleisig ohne Ausweichgleise (Niedersachsen).
 - Das eingleisige Stück hat keine Zwischensignale: Es fährt immer nur ein Zug. Das spart rund 14.000
   beim Bau, kostet in Niedersachsen aber gut 40 % des Gewinns. Mit nur einem Zug je Linie sind es dort 71.545 im Jahr
   bei 94.204 Einsatz.
-- Mit reduzierten Pannen in Niedersachsen: eingleisig 58.873, getrennt 122.515, zweigleisig 119.400.
-- Eingleisig höchstens zwei Züge je Linie: Mit vier blockierten sich im Versuch alle Züge dauerhaft.
+- Mit reduzierten Pannen in Niedersachsen: eingleisig 58.873, getrennt 122.515, zweigleisig 119.400,
+  3 Ausweichgleise 143.070.
+- Eingleisig ohne Ausweichgleise höchstens zwei Züge je Linie, siehe „Ausweichgleise“.
+
+### Ausweichgleise
+`netztest.py <Region> ausweichen` verteilt Ausweichgleise gleichmäßig zwischen Einmündung und Ziel. Je Richtung ein Gleis,
+Einbahn-Pfadsignale am Ende. Zwei Regeln aus Fehlversuchen:
+- Züge halten ein Feld vor dem Signal. Ein Ausweichgleis braucht deshalb mehr als Zuglänge, sonst versperrt der wartende
+  Zug die Weiche (hier 7 Felder zwischen den Weichen für 5 Felder lange Züge).
+- Neben der Weiche darf keine Kurve liegen. Sonst entsteht ein 90-Grad-Knick, und Züge kehren dort endlos um.
+
+**Zugzahl:** Bei n Ausweichgleisen und zwei Linien (drei Bahnhöfe mit je zwei Bahnsteigen) insgesamt weniger als 2n + 4
+Züge einsetzen. Dann können nie alle Halteplätze von der Quelle bis zum Ziel gleichzeitig belegt sein. Die Versuche passen dazu:
+
+| Ausweichgleise | Grenze | Lief durch | Blockiert |
+| --- | --- | --- | --- |
+| 0 | 4 | 4 Züge | 8 Züge |
+| 1 | 6 | 4 Züge | 8 Züge |
+| 3 | 10 | 8 Züge | 10, 12, 16 Züge |
+| 5 | 14 | 8 Züge | – |
+
+Bei 0 Ausweichgleisen liefen 4 Züge trotz der Grenze durch, weil je Linie nur zwei Züge fahren und beide in denselben
+Bahnhof passen.
 
 ### Zweigleisige Strecke
 `doppelgleis.py` plant ein Gleis je Richtung mit Einbahn-Pfadsignalen im Abstand einer Zuglänge. Die Peiner Linie mündet
 zweigleisig ein, am Zielbahnhof verbindet ein Gleiskreuz beide Bahnsteige mit beiden Gleisen.
 
-Wie viel Verkehr die Strecke schafft, zeigt `pendeln`: Die Züge warten nicht auf volle Ladung. Gezählt sind die
+Wie viel Verkehr die Strecke schafft, zeigt `--pendeln`: Die Züge warten nicht auf volle Ladung. Gezählt sind die
 Lieferungen beider Linien je Jahr (Mittel der Jahre 2 bis 4).
 
 | Karte | Gleise | 2 Züge je Linie | 4 | 8 |
 | --- | --- | --- | --- | --- |
 | Niedersachsen | eingleisig | 5 | blockiert | – |
+| Niedersachsen | 1 Ausweichgleis | 8 | blockiert | – |
+| Niedersachsen | 3 Ausweichgleise | 12 | 14 | blockiert |
+| Niedersachsen | 5 Ausweichgleise | – | 16 | – |
 | Niedersachsen | zweigleisig | 17 | 34 | 44 |
+| Niedersachsen | zweigleisig, 4 Bahnsteige überall | – | 33 | 40 |
+| Deutschland | 3 Ausweichgleise | – | 15 | – |
 | Deutschland | zweigleisig | – | – | 56 |
 
-- Ab etwa vier Zügen je Linie wächst der Verkehr nicht mehr mit der Zugzahl. Vermutlich ist dann der Zielbahnhof mit
-  zwei Bahnsteigen die Grenze.
+- Ab etwa vier Zügen je Linie wächst der Verkehr nicht mehr mit der Zugzahl. Die Züge stauen sich dann vor dem
+  Zielbahnhof bis auf die Strecke zurück.
+- Vier statt zwei Bahnsteige (`--bahnsteige QUELLE ZIEL`) helfen nicht: Alle Züge müssen durch dasselbe Gleiskreuz, und
+  entladen ist schnell. Auch mit sechs Zügen je Linie, die auf volle Ladung warten, änderte sich nichts. Mehr Verkehr
+  brauchte eine zweite Einfahrt oder einen zweiten Zielbahnhof (nicht getestet).
 - Bei zwei Linien und der heutigen Stahlmenge lohnt sich zweigleisig gegenüber getrennten Gleisen noch nicht: gleicher
   Gewinn im Rahmen der Schwankung, etwas höherer Einsatz. Der Vorteil kommt mit mehr Zügen oder Linien.
 - Die Planung nutzt je Strecke nur zwei Fahrtrichtungen, Umwege um große Hindernisse findet sie nicht.
-- Belastungstests (`pendeln`, `dauerbetrieb`) haben fast unbegrenzt Kredit.
+- Belastungstests (`--pendeln`, `dauerbetrieb`) haben fast unbegrenzt Kredit.
 
 ### Bahnübergänge
 Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ heißt nicht gemessen.
@@ -297,7 +330,7 @@ Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ hei�
 - Unfälle gab es nur mit Pannen, vermutlich weil Lkw auf dem Übergang liegen bleiben. Die Szenarien stehen auf
   „reduziert“. Auf dicht befahrenen Straßen deshalb Brücken bauen.
 - Im Stahlversuch queren die Züge selten (rund fünf Fahrten im Jahr), im Härtetest etwa viermal so oft.
-- Nicht getestet: Ausweichgleise, größere Bahnhöfe, Bahnübergänge in Städten.
+- Nicht getestet: Bahnübergänge in Städten, Durchgangsbahnhöfe, zweiter Zielbahnhof.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
