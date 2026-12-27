@@ -41,6 +41,9 @@ Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine
 Für `deutschland` 12 bis 24 Importläufe nehmen; die Ergebnisse schwanken stark.
 Nach jedem Neubau die Schiffstests wiederholen.
 
+Drittes Argument von `szenario_bauen.sh`: Minuten je Kalenderjahr. Voreinstellung 60 für `niedersachsen`,
+sonst 12 (klassischer Kalender).
+
 Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/` kopieren: `*.scn` nach
 `scenario/`, `<Region>.png` und `<Region>_staedte.json` nach `scenario/heightmap/`.
 
@@ -69,12 +72,19 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   (sonst Ufer anheben) und belegt selbst ein Wasserfeld.
 - **Felsen im Meer** (`WaterTileType::ClearRocks`): Das Spiel verteilt sie beim Laden der Höhenkarte zufällig,
   Schiffe kommen nicht hindurch.
+- **Zeit** (`src/timer/`): Kalender (Datum, neue Fahrzeuge und Häuser) und Wirtschaft (Produktion, Kosten,
+  Bezahlung, Stadtwachstum) laufen getrennt. `economy.timekeeping_units = 1` (Wanduhr) erlaubt andere
+  `economy.minutes_per_calendar_year`. Nur Zahlen angeben: Bei Wörtern nimmt das Spiel stillschweigend die
+  Voreinstellung. Beide Werte stehen im Szenario. Die Zeiteinheit ist danach fest, die Minuten nicht.
+- **Bezahlung** (`src/economy.cpp`): sinkt mit der Fahrzeit. `economy.cargo_aging_rate` (0 bis 250 %) regelt,
+  wie schnell. Im laufenden Spiel änderbar.
 - Kartengröße: 64 bis 4096 Felder je Seite, nur Zweierpotenzen.
 
 ## Entscheidungen
 - Deutschland: 2048 × 2048 Felder, 900 × 900 km, 439,5 m je Feld. Bei 1024 lägen die Ruhrgebietsstädte zu eng.
 - Niedersachsen: 1024 × 1024 Felder, 360 × 360 km, 351,6 m je Feld. Städte ab 20.000 Einwohnern, im Umland
   ab 75.000. Gleicher Code wie Deutschland, dadurch schneller zu testen.
+- Kalender in Niedersachsen fünfmal langsamer (60 Minuten je Jahr), zum Ausprobieren. Deutschland unverändert.
 - Projektion EPSG:3035: flächentreu und für ganz Europa geeignet. Höhenkarte und Städte rechnen damit.
 - 30 Höhenstufen (Voreinstellung im Spiel), Mittelgebirge gegenüber den Alpen angehoben (Exponent 0,7).
 - Einwohner im Spiel = echte Einwohner / 100. Ab 200.000 echten Einwohnern gilt eine Stadt als Großstadt.
@@ -120,12 +130,26 @@ Schiff pendelt zwischen Nachbarorten, eines fährt die ganze Strecke in eine Ric
 | Niedersachsen | Hann. Münden–Bremerhaven | 4 | 897 Tage |
 | Niedersachsen | Wittenberge–Cuxhaven | 2 | 582 Tage |
 
+Tage sind Wirtschaftstage (je rund 2 Sekunden). In Niedersachsen vergeht dabei nur ein Fünftel an Kalendertagen:
+gemessen 69 Kalendertage auf 347 Wirtschaftstage.
+
+### Lohnt sich die Fahrt?
+Volles Kohleschiff (160 Einheiten, 24 km/h) in eine Richtung, berechnet mit der Bezahlfunktion des Spiels in
+Pfund. Die Fahrzeit ist aus der gemessenen Fahrt mit 32 km/h umgerechnet.
+
+| Strecke | Kosten | Einnahme bei Wertverlust 100 % | 50 % | 25 % | 0 % |
+| --- | --- | --- | --- | --- | --- |
+| Bremen–Bremerhaven | 1.590 | 16.000 | 20.480 | 22.720 | 24.320 |
+| Hann. Münden–Bremerhaven | 8.141 | 1.280 | 9.280 | 56.160 | 100.960 |
+
+Der langsamere Kalender ändert daran nichts. Für lange Strecken muss `cargo_aging_rate` sinken.
+
 Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
-2. Fahrzeiten festlegen: Lange Strecken dauern Spieljahre. Kürzere Strecken, schnellere Schiffe oder ein
-   langsamerer Kalender sind möglich.
+2. Entscheiden: `cargo_aging_rate` auf 25 % senken, damit sich lange Strecken lohnen? Danach Kalender und
+   Wertverlust für Deutschland übernehmen.
 3. Umgang mit den Zwillingsstädten (Ulm/Neu-Ulm, Mannheim/Ludwigshafen) festlegen.
 
 ## Ideen für später (noch nicht begonnen)
