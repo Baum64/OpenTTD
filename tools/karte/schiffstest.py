@@ -114,7 +114,8 @@ function Schiffstest::Start()
 		AIOrder.AppendOrder(v, haefen[a], AIOrder.OF_NONE);
 		AIOrder.AppendOrder(v, haefen[b], AIOrder.OF_NONE);
 		AIVehicle.StartStopVehicle(v);
-		schiffe.append({ v = v, name = name, phase = 0, seit = 0, ganz = b - a > 1 });
+		schiffe.append({ v = v, name = name, phase = 0, seit = 0, tage = 0,
+				weite = AIMap.DistanceManhattan(haefen[a], haefen[b]), ganz = b - a > 1 });
 	}
 
 	// Das Spiel selbst fragen, ob Schiffe ueberall auf dem Weg weiterkommen.
@@ -145,6 +146,7 @@ function Schiffstest::Start()
 			local tag = AIDate.GetCurrentDate();
 			// Die Gesamtstrecke nur in eine Richtung, zurueck fahren die Teilstrecken.
 			if (s.phase == 1 && s.ganz) { s.phase++; offen--; }
+			if (s.phase == 1 || s.ganz && s.phase == 2) s.tage = tag - s.seit;
 			if (s.phase == 1 || s.ganz && s.phase == 2) this.Melde("ankunft " + s.name + " " + (tag - s.seit));
 			if (s.phase == 2 && !s.ganz) { this.Melde("zurueck " + s.name + " " + (tag - s.seit)); offen--; }
 			s.phase++;
@@ -158,6 +160,27 @@ function Schiffstest::Start()
 			this.Sleep(20);
 		}
 		this.Sleep(10);
+	}
+	// Lohnt sich die Fahrt? Volles Schiff in eine Richtung, abzueglich Betriebskosten.
+	foreach (s in schiffe) {
+		foreach (fracht, _ in AICargoList()) {
+			local label = AICargo.GetCargoLabel(fracht);
+			if (label != "PASS" && label != "COAL" && label != "GOOD") continue;
+			local bestes = AIEngineList(AIVehicle.VT_WATER);
+			bestes.Valuate(AIEngine.CanRefitCargo, fracht);
+			bestes.KeepValue(1);
+			bestes.Valuate(AIEngine.IsBuildable);
+			bestes.KeepValue(1);
+			if (bestes.IsEmpty()) continue;
+			bestes.Valuate(AIEngine.GetMaxSpeed);
+			local typ = bestes.Begin();
+			local tage = s.tage * AIEngine.GetMaxSpeed(motor) / AIEngine.GetMaxSpeed(typ);
+			local menge = max(AIEngine.GetCapacity(typ), 1);
+			local einnahme = menge * AICargo.GetCargoIncome(fracht, s.weite, tage);
+			local kosten = AIEngine.GetRunningCost(typ) * tage / 365;
+			this.Melde("ertrag " + s.name + " " + label + " " + menge + " Einheiten, " + s.weite + " Felder, " + tage
+				+ " Tage: Einnahme " + einnahme + ", Kosten " + kosten);
+		}
 	}
 	this.Melde("fertig");
 	while (true) this.Sleep(1000);
