@@ -38,7 +38,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
-../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen, nur Erz und Stahl; auch: deutschland
+../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
 ```
 
 Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
@@ -132,7 +132,7 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Spiel die Fabriken, hier also die Autowerke.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
 - Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
-  Drei Lieferketten sind mit Lkw getestet, zwei davon auch mit Zügen, siehe „Lieferkettentest“ und „Zugtest“.
+  Drei Lieferketten sind mit Lkw und mit Zügen getestet, siehe „Lieferkettentest“ und „Zugtest“.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
@@ -218,18 +218,26 @@ Gewinn im Mittel der Wirtschaftsjahre 2 bis 4, weil er je Jahr um ganze Zugfahrt
 
 | Karte | Kette | Weg | Züge | Einsatz Zug | Gewinn Zug | Einsatz Lkw | Gewinn Lkw |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Niedersachsen | Erz | 20 Felder | 1 | 35.092 | 17.370 | 37.151 | 15.226 |
-| Niedersachsen | Stahl | 140 Felder | 2 | 86.951 | 73.688 | 177.059 | 73.269 |
-| Deutschland | Erz | 6 Felder | 1 | 33.487 | 2.688 | 18.802 | 5.160 |
-| Deutschland | Stahl | 118 Felder | 2 | 84.245 | 39.430 | 87.798 | 34.523 |
+| Niedersachsen | Erz | 20 Felder | 1 | 35.092 | 13.092 | 37.151 | 15.226 |
+| Niedersachsen | Stahl | 140 Felder | 2 | 86.951 | 73.482 | 177.059 | 73.269 |
+| Niedersachsen | Kohle | 17 Felder | 1 | 34.373 | 17.915 | 36.377 | 19.138 |
+| Deutschland | Erz | 6 Felder | 1 | 33.487 | 2.691 | 18.802 | 5.160 |
+| Deutschland | Stahl | 118 Felder | 2 | 84.245 | 39.433 | 87.798 | 34.523 |
+| Deutschland | Kohle | 7 Felder | 1 | 34.402 | 7.059 | 26.579 | 10.943 |
 
 - Die Test-KI kauft die stärkste Lok (A4, 128 km/h). Mit der billigsten (Kirby Paul Tank, 64 km/h) bringt das Erz
   auf der Deutschlandkarte 4.156 im Jahr bei 19.425 Einsatz, der Stahl in Niedersachsen aber nur rund 45.800.
+- Kohle mit der billigsten Lok: Niedersachsen 18.507 im Jahr bei 20.295 Einsatz, Deutschland 10.069 bei 20.324.
+  Auf kurzen Strecken ist die billige Lok also die bessere Wahl, auf langen die schnelle.
+- Die Fördermengen schwanken zufällig: Das Erz in Niedersachsen brachte in einem anderen Lauf 17.370 statt 13.092
+  (1.456 statt 1.144 t Förderung). Zug und Lkw liegen dort innerhalb dieser Schwankung.
+- Zwei Kohlezüge in Niedersachsen: 25.008 im Jahr bei 61.806 Einsatz, aber auch bis zu 1.976 statt 1.352 t Förderung.
+  Ob der zweite Zug sich allein lohnt, ist damit nicht belegt.
 - Die Bezahlung hängt an der Entfernung der Bahnhöfe. Auf der Deutschlandkarte liegen Haverlahwiese und Salzgitter
   so nah beieinander, dass Bahnhöfe direkt am Werk kaum Erlös bringen.
 - Mit ein bis drei Stahlzügen verglichen (Niedersachsen): zwei bringen am meisten, drei fahren ohne Stau.
 - Unterhalt für Gleise ist im Spiel ausgeschaltet (`infrastructure_maintenance`) und deshalb nicht enthalten.
-- Nicht getestet: Kohle mit Zügen, Bahnübergänge (kamen auf den Strecken nicht vor), Netze mit mehreren Linien.
+- Nicht getestet: Bahnübergänge (kamen auf den Strecken nicht vor), Netze mit mehreren Linien.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
