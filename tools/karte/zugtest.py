@@ -48,7 +48,7 @@ function Liefertest::Schritt(s)
 		arten.Sort(AIList.SORT_BY_VALUE, false);
 		ok = AIBridge.BuildBridge(AIVehicle.VT_RAIL, arten.Begin(), a, b);
 	} else if (s[0] == 2) {
-		ok = AIRail.BuildRailStation(this.Feld(s[1], s[2]), s[3] ? AIRail.RAILTRACK_NE_SW : AIRail.RAILTRACK_NW_SE, 2, s[4], AIStation.STATION_NEW);
+		ok = AIRail.BuildRailStation(this.Feld(s[1], s[2]), s[3] ? AIRail.RAILTRACK_NE_SW : AIRail.RAILTRACK_NW_SE, s[5], s[4], AIStation.STATION_NEW);
 	} else if (s[0] == 5) {
 		ok = AIRail.BuildSignal(this.Feld(s[1], s[2]), this.Feld(s[3], s[4]), AIRail.SIGNALTYPE_PBS_ONEWAY);
 	} else if (s[0] == 3) {
@@ -141,7 +141,7 @@ class Bahnhof:
         f, n = self.feld, self.laenge
         gleise = [(f(n - 1), f(n), f(n + 1)), (f(n), f(n + 1), f(n + 2)), (f(n + 1), f(n + 2), f(n + 3)),
                   (f(n - 1, 1), f(n, 1), f(n + 1, 1)), (f(n, 1), f(n + 1, 1), f(n + 1)), (f(n + 1, 1), f(n + 1), f(n + 2))]
-        return [[2, *self.ecke, int(self.r[0] != 0), n], *([0, *a, *b, *c] for a, b, c in gleise),
+        return [[2, *self.ecke, int(self.r[0] != 0), n, 2], *([0, *a, *b, *c] for a, b, c in gleise),
                 *([3, *f(n, j), *f(n + SIGNAL, j)] for j in (0, 1)), *([[4, *self.depot, *f(0)]] if mit_depot else [])]
 
     def rechteck(self):
@@ -247,10 +247,12 @@ def abzweige_finden(k, name):
     return ergebnis
 
 
-def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=None, anschluss=None, queren=False, voll=True):
+def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=None, anschluss=None, queren=False, voll=True,
+                 nachtrag=None):
     """Sucht die Strecke und schreibt sie als Squirrel-Tabelle.
 
     anschluss: Name einer Kette, in deren Gleis die Strecke einmuendet und deren Zielbahnhof sie mitbenutzt.
+    nachtrag: Funktion (Karte, Stammgleis, Einmuendung), die weitere Bauschritte am Stammgleis liefert.
     queren: Die Strecke muss mindestens eine Strasse kreuzen. voll: Zuege warten auf volle Ladung.
     """
     n = bahnsteig or BAHNSTEIG[name]
@@ -275,6 +277,8 @@ def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=Non
             schritte.append([1, *alle[i], *alle[i + 1]])
         elif not sprung(i - 1):
             schritte.append([0, *alle[i - 1], *alle[i], *alle[i + 1]])
+    if nachtrag:
+        schritte += nachtrag(k, k.strecken[anschluss][1], felder[-1])
     k.belegt |= a.felder | b.felder | set(felder)
     laenge = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(alle, alle[1:]))
     print(f"  {name}: {von} -> {nach}, {laenge} Felder ({laenge * karte.FELD_M / 1000:.0f} km), "
