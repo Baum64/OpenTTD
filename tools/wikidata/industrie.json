@@ -392,6 +392,48 @@
   "laenge": 8.95
  },
  {
+  "wikidata": "Q1312814",
+  "name": "Eisenerzbergwerk Konrad",
+  "art": "erzgrube",
+  "breite": 52.1837,
+  "laenge": 10.403
+ },
+ {
+  "wikidata": "Q1312826",
+  "name": "Eisenerzgrube Damme",
+  "art": "erzgrube",
+  "breite": 52.5461,
+  "laenge": 8.18583
+ },
+ {
+  "wikidata": "Q1549881",
+  "name": "Grube Bülten-Adenstedt",
+  "art": "erzgrube",
+  "breite": 52.2792,
+  "laenge": 10.2092
+ },
+ {
+  "wikidata": "Q1378960",
+  "name": "Grube Haverlahwiese",
+  "art": "erzgrube",
+  "breite": 52.1074,
+  "laenge": 10.3235
+ },
+ {
+  "wikidata": "Q1399006",
+  "name": "Grube Lengede-Broistedt",
+  "art": "erzgrube",
+  "breite": 52.199,
+  "laenge": 10.3214
+ },
+ {
+  "wikidata": "Q113994362",
+  "name": "Grube Wohlverwahrt-Nammen",
+  "art": "erzgrube",
+  "breite": 52.2455,
+  "laenge": 9.0095
+ },
+ {
   "wikidata": "Q850424",
   "name": "Bremer Häfen",
   "art": "erzhafen",

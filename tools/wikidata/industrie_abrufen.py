@@ -42,6 +42,8 @@ AUSWAHL = {
     "oelfeld": ["Q514150", "Q1715586", "Q897543", "Q621869", "Q808075", "Q374704", "Q633148", "Q1339123"],
     # Eisenerz kommt heute ueber See: Hansaport Hamburg, Bremerhaven, Emden, Europoort Rotterdam.
     "erzhafen": ["Q1583648", "Q850424", "Q883613", "Q1336552"],
+    # Heimisches Eisenerz: Konrad, Haverlahwiese, Lengede-Broistedt, Buelten-Adenstedt, Damme, Wohlverwahrt-Nammen.
+    "erzgrube": ["Q1312814", "Q1378960", "Q1399006", "Q1549881", "Q1312826", "Q113994362"],
     # Orte mit grossen Saege- und Holzwerkstoffwerken. Unter "Saegewerk" fuehrt Wikidata fast nur alte Muehlen.
     "holzwerk": [
         "Q7030", "Q5642", "Q15977", "Q703670", "Q503181", "Q3771",  # Wismar, Brilon, Meppen, Nettgau, Herzberg, Guetersloh
@@ -67,7 +69,7 @@ AUSWAHL = {
         "Q538553", "Q1558873", "Q707665", "Q169276", "Q445702", "Q692712"],  # Ries, Gaeuboden, Hallertau, Allgaeu, Oberschwaben, Hegau
 }
 # Der deutsche Steinkohlebergbau endete 2018. Hier zaehlt der Ort, nicht der heutige Betrieb.
-AUCH_STILLGELEGT = {"kohlebergwerk", "oelfeld", "erzhafen", "holzwerk", "wald", "bauernhof"}
+AUCH_STILLGELEGT = {"kohlebergwerk", "oelfeld", "erzhafen", "erzgrube", "holzwerk", "wald", "bauernhof"}
 # Von Hand ergaenzt (Breite, Laenge), weil Wikidata keine Koordinate nennt.
 VON_HAND = {"Q2430478": (51.49, 6.735)}  # Thyssenkrupp Steel Europe, Duisburg-Bruckhausen
 
