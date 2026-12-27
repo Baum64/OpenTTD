@@ -107,7 +107,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   bebaut oder zu steil, gilt das nächste freie Feld (Umkreis 20 Felder).
 - Kohlekraftwerke: ab 250 MW und laut Wikidata nicht stillgelegt. Raffinerien, Stahl- und Autowerke stehen als
   feste Liste in `industrie_abrufen.py`, weil die Typangaben in Wikidata zu lückenhaft sind. Autowerk = Fabrik.
-- Alle gesetzten Werke sind mit `NoClosure` geschützt. Im Test verschwanden ungeschützte nach drei Jahren.
+- Alle gesetzten Werke sind mit `NoClosure` geschützt. Test in Niedersachsen (letzte Produktion um zehn Jahre
+  zurückdatiert, Wirtschaftsart „Original“): nach drei Jahren alle 8 geschützten da, alle 7 ungeschützten weg.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
