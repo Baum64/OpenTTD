@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prueft im echten Spiel, ob die Erz- und Stahlkette mit Zuegen laeuft und sich lohnt.
+"""Prueft im echten Spiel, ob die Lieferketten mit Zuegen laufen und sich lohnen.
 
 Aufruf: zugtest.py [niedersachsen|deutschland]
 
@@ -17,9 +17,9 @@ import schiffstest
 from liefertest import BAEUME, FREI, RICHTUNGEN, STRASSE
 
 # Bahnsteiglaenge in Feldern; je Feld passen zwei Wagen.
-BAHNSTEIG = {"Erz": 3, "Stahl": 5}
-# Mehr Zuege brachten in Niedersachsen keinen hoeheren Gewinn.
-ZUEGE = {"Erz": 1, "Stahl": 2}
+BAHNSTEIG = {"Erz": 3, "Stahl": 5, "Kohle": 3}
+# Ein dritter Stahlzug brachte in Niedersachsen keinen hoeheren Gewinn.
+ZUEGE = {"Erz": 1, "Stahl": 2, "Kohle": 1}
 # Seite, auf der BuildSignal das "Feld davor" erwartet: das Bahnsteigfeld. Andersherum blockieren sich drei Zuege.
 SIGNAL = -1
 
