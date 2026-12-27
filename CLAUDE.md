@@ -34,7 +34,7 @@ Regionen: `niedersachsen` (1024 Felder, zum Entwickeln) und `deutschland` (2048 
 ../.venv/bin/python tools/wikidata/staedte_abrufen.py              # --neu fragt Wikidata erneut ab
 ../.venv/bin/python tools/karte/erzeuge_karte.py niedersachsen     # Höhenkarte, Gewässer, Städte, Vorschau, Prüfung
 tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasser im echten Spiel, dann 8 Städteimporte
-../.venv/bin/python tools/wikidata/industrie_abrufen.py            # Kraftwerke, Raffinerien, Stahl- und Autowerke; auch --neu
+../.venv/bin/python tools/wikidata/industrie_abrufen.py            # Werke und Rohstoffquellen; nach Änderung der Auswahl mit --neu
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ```
@@ -84,6 +84,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - **Industrie** (`src/industry_cmd.cpp`, `CmdBuildIndustry`): keine Importdatei. `industrie_im_spiel.py` ruft den
   Befehl per gdb im Editor auf. Fabrik und Stahlwerk brauchen mehr als 14 Felder Abstand voneinander.
   Raffinerie, Stahlwerk und Fabrik schließen, wenn sie fünf Jahre nichts produzieren; `NoClosure` verhindert das.
+  Derselbe Abstand gilt zwischen Bergwerk und Kraftwerk, Ölquelle und Raffinerie, Erzmine und Stahlwerk.
+  Ölquellen können im gemäßigten Klima nur schrumpfen; `NoProductionDecrease` hält ihre Förderung konstant.
 - Kartengröße: 64 bis 4096 Felder je Seite, nur Zweierpotenzen.
 
 ## Entscheidungen
@@ -108,11 +110,16 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   wachsen auch damit nicht.
 - Verworfen: Gelände um Städte einebnen. Der Vorteil lag im Bereich des Zufalls.
 - Industrie kommt nach den Städten und in ein eigenes Szenario (`<Region>_industrie.scn`). Ist der echte Standort
-  bebaut oder zu steil, gilt das nächste freie Feld (Umkreis 20 Felder).
+  bebaut oder zu steil, gilt das nächste freie Feld (Umkreis 20 Felder, Rohstoffquellen 30).
 - Kohlekraftwerke: ab 250 MW und laut Wikidata nicht stillgelegt. Raffinerien, Stahl- und Autowerke stehen als
   feste Liste in `industrie_abrufen.py`, weil die Typangaben in Wikidata zu lückenhaft sind. Autowerk = Fabrik.
 - Alle gesetzten Werke sind mit `NoClosure` geschützt. Test in Niedersachsen (letzte Produktion um zehn Jahre
   zurückdatiert, Wirtschaftsart „Original“): nach drei Jahren alle 8 geschützten da, alle 7 ungeschützten weg.
+
+- Rohstoffquellen kommen nach den Werken und weichen ihnen aus. Kohle: 19 Zechen und Tagebaue, auch stillgelegte,
+  denn der Steinkohlebergbau endete 2018. Öl: 8 Felder in Niedersachsen. Eisenerz: Erzminen als Importterminals in
+  Hamburg, Bremerhaven, Emden und Rotterdam-Europoort (nur Deutschlandkarte, versorgt Duisburg über den Rhein).
+  Test über drei Wirtschaftsjahre: alle Standorte da, alle fördern.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
@@ -132,8 +139,11 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Schleusen und Häfen baut der Spieler. Die Szenarien enthalten keine.
 - Schiffe sind nur auf Rhein, Elbe und Weser getestet, nicht auf Donau, Oder, Main und Nebenflüssen.
 - Quer gebaute Depots können einen zwei Felder breiten Strom sperren.
-- `<Region>.scn` enthält keine Industrie, `<Region>_industrie.scn` nur Abnehmer. Kohle, Öl, Eisenerz, Holz und
-  Landwirtschaft fehlen noch, die Werke haben also noch keine Lieferanten.
+- `<Region>.scn` enthält keine Industrie. In `<Region>_industrie.scn` fehlen noch Holz und Landwirtschaft.
+- Erz ist knapp: vier Terminals für zwölf Stahlwerke. Unbelieferte Quellen schrumpfen nach den normalen Spielregeln.
+- Ölfelder außerhalb Niedersachsens fehlen (Mittelplate, Landau, Römerberg, Lütow). Raffinerien im Süden und Osten
+  haben deshalb sehr weite Wege.
+- Das Spiel benennt Industrien nach der nächsten Stadt der Karte, nicht nach dem echten Werk.
 - Ohne Koordinate in Wikidata und deshalb nicht enthalten: Audi Neckarsulm, Mercedes Rastatt und Düsseldorf,
   Porsche Zuffenhausen, Badische Stahlwerke Kehl, ArcelorMittal Hamburg, Holborn Hamburg.
 - Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 Kohlekraftwerke können außer Betrieb sein.
@@ -173,5 +183,5 @@ Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
 
 ## Ideen für später (noch nicht begonnen)
 - Häfen, Bahnhöfe und Flughäfen aus Wikidata
-- Rohstoffquellen: Kohle, Öl, Eisenerz (etwa als Importterminal an Häfen), Holz, Landwirtschaft
+- Holz und Landwirtschaft, weitere Ölfelder
 - Übriges Europa: gleiche Projektion, größerer Ausschnitt
