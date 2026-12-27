@@ -39,6 +39,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
+../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, uebergang, dauerbetrieb; danach Pannenstufe 0 bis 2
 ```
 
 Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
@@ -237,7 +238,44 @@ Gewinn im Mittel der Wirtschaftsjahre 2 bis 4, weil er je Jahr um ganze Zugfahrt
   so nah beieinander, dass Bahnhöfe direkt am Werk kaum Erlös bringen.
 - Mit ein bis drei Stahlzügen verglichen (Niedersachsen): zwei bringen am meisten, drei fahren ohne Stau.
 - Unterhalt für Gleise ist im Spiel ausgeschaltet (`infrastructure_maintenance`) und deshalb nicht enthalten.
-- Nicht getestet: Bahnübergänge (kamen auf den Strecken nicht vor), Netze mit mehreren Linien.
+- Bahnübergänge und mehrere Linien: siehe „Netztest“.
+
+## Netztest (Stand 27.12.2026, bestanden)
+`netztest.py` lässt Lkw und Züge im selben Spiel fahren.
+
+### Mehrere Linien auf einem Gleis
+Stahlzüge aus Salzgitter und Peine fahren nach Wolfsburg, je Linie zwei Züge. Beim gemeinsamen Gleis mündet die
+Peiner Strecke ein und nutzt denselben Zielbahnhof. Gewinn beider Linien zusammen, Mittel der Jahre 2 bis 4, in Pfund.
+
+| Karte | Gleise | Davon gemeinsam | Einsatz | Gewinn im Jahr |
+| --- | --- | --- | --- | --- |
+| Niedersachsen | gemeinsam | 96 Felder | 159.429 | 81.894 |
+| Niedersachsen | getrennt | – | 173.609 | 145.863 |
+| Deutschland | gemeinsam | 80 Felder | 155.503 | 75.116 |
+| Deutschland | getrennt | – | 168.963 | 88.349 |
+
+- Alle Züge finden ihr Ziel, keiner blockiert den anderen dauerhaft.
+- Das gemeinsame Gleis ist eingleisig und ohne Zwischensignale: Es fährt immer nur ein Zug. Das spart rund 14.000
+  beim Bau, kostet in Niedersachsen aber gut 40 % des Gewinns. Mit nur einem Zug je Linie sind es dort 71.545 im Jahr
+  bei 94.204 Einsatz.
+- Mit reduzierten Pannen sinkt der Gewinn des gemeinsamen Gleises in Niedersachsen auf 58.873.
+- Je Linie höchstens zwei Züge, sonst können sich Züge an vollen Bahnhöfen gegenseitig blockieren (Überlegung,
+  nicht getestet).
+
+### Bahnübergänge
+Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ heißt nicht gemessen.
+
+| Versuch | Karte | Ohne Pannen | Reduziert | Normal |
+| --- | --- | --- | --- | --- |
+| Stahl: 2 Züge, bis 61 Lkw, 2 Übergänge | Niedersachsen | 0 | 0 | 0 |
+| Stahl: 2 Züge, bis 25 Lkw, 2 Übergänge | Deutschland | 0 | 0 | – |
+| Härtetest Kohle: 2 Züge, 30 bis 39 Lkw, 1 Übergang | Niedersachsen | 0 | 2 | 12 |
+| Härtetest Kohle: 2 Züge, 30 bis 39 Lkw, 1 Übergang | Deutschland | 0 | 2 | 5 |
+
+- Unfälle gab es nur mit Pannen, vermutlich weil Lkw auf dem Übergang liegen bleiben. Die Szenarien stehen auf
+  „reduziert“. Auf dicht befahrenen Straßen deshalb Brücken bauen.
+- Im Stahlversuch queren die Züge selten (rund fünf Fahrten im Jahr), im Härtetest etwa viermal so oft.
+- Nicht getestet: zweigleisige Strecken, Ausweichgleise, Bahnübergänge in Städten.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
