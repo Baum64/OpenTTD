@@ -34,6 +34,8 @@ Regionen: `niedersachsen` (1024 Felder, zum Entwickeln) und `deutschland` (2048 
 ../.venv/bin/python tools/wikidata/staedte_abrufen.py              # --neu fragt Wikidata erneut ab
 ../.venv/bin/python tools/karte/erzeuge_karte.py niedersachsen     # Höhenkarte, Gewässer, Städte, Vorschau, Prüfung
 tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasser im echten Spiel, dann 8 Städteimporte
+../.venv/bin/python tools/wikidata/industrie_abrufen.py            # Kraftwerke, Raffinerien, Stahl- und Autowerke; auch --neu
+../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ```
 
@@ -78,6 +80,9 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Voreinstellung. Beide Werte stehen im Szenario. Die Zeiteinheit ist danach fest, die Minuten nicht.
 - **Bezahlung** (`src/economy.cpp`): sinkt mit der Fahrzeit. `economy.cargo_aging_rate` (0 bis 250 %) regelt,
   wie schnell. Im laufenden Spiel änderbar.
+- **Industrie** (`src/industry_cmd.cpp`, `CmdBuildIndustry`): keine Importdatei. `industrie_im_spiel.py` ruft den
+  Befehl per gdb im Editor auf. Fabrik und Stahlwerk brauchen mehr als 14 Felder Abstand voneinander.
+  Raffinerie, Stahlwerk und Fabrik schließen, wenn sie fünf Jahre nichts produzieren; `NoClosure` verhindert das.
 - Kartengröße: 64 bis 4096 Felder je Seite, nur Zweierpotenzen.
 
 ## Entscheidungen
@@ -98,13 +103,18 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Verworfen: zu kleine Städte nach dem Import mit `CmdExpandTown` vergrößern. Sie sind eingeschlossen und
   wachsen auch damit nicht.
 - Verworfen: Gelände um Städte einebnen. Der Vorteil lag im Bereich des Zufalls.
+- Industrie kommt nach den Städten und in ein eigenes Szenario (`<Region>_industrie.scn`). Ist der echte Standort
+  bebaut oder zu steil, gilt das nächste freie Feld (Umkreis 20 Felder).
+- Kohlekraftwerke: ab 250 MW und laut Wikidata nicht stillgelegt. Raffinerien, Stahl- und Autowerke stehen als
+  feste Liste in `industrie_abrufen.py`, weil die Typangaben in Wikidata zu lückenhaft sind. Autowerk = Fabrik.
+- Alle gesetzten Werke sind mit `NoClosure` geschützt. Im Test verschwanden ungeschützte nach drei Jahren.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
 | --- | --- | --- |
 | Höhen | NOAA NCEI, ETOPO 2022 15 Arc-Second, doi:10.25921/fd45-gt74 | CC0-1.0 |
 | Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
-| Städte | Wikidata | CC0 |
+| Städte, Industrie | Wikidata (Koordinate von Thyssenkrupp Duisburg von Hand) | CC0 |
 
 ## Bekannte Einschränkungen
 - Beim Import bleiben pro Lauf zufällig einige Städte zu klein, weil das Spiel nach zehn erfolglosen
@@ -117,7 +127,11 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Schleusen und Häfen baut der Spieler. Die Szenarien enthalten keine.
 - Schiffe sind nur auf Rhein, Elbe und Weser getestet, nicht auf Donau, Oder, Main und Nebenflüssen.
 - Quer gebaute Depots können einen zwei Felder breiten Strom sperren.
-- Das Szenario enthält keine Industrie. Der Editor erzeugt sie nicht von selbst.
+- `<Region>.scn` enthält keine Industrie, `<Region>_industrie.scn` nur Abnehmer. Kohle, Öl, Eisenerz, Holz und
+  Landwirtschaft fehlen noch, die Werke haben also noch keine Lieferanten.
+- Ohne Koordinate in Wikidata und deshalb nicht enthalten: Audi Neckarsulm, Mercedes Rastatt und Düsseldorf,
+  Porsche Zuffenhausen, Badische Stahlwerke Kehl, ArcelorMittal Hamburg, Holborn Hamburg.
+- Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 Kohlekraftwerke können außer Betrieb sein.
 
 ## Schiffstest (Stand 27.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
@@ -154,5 +168,5 @@ Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
 
 ## Ideen für später (noch nicht begonnen)
 - Häfen, Bahnhöfe und Flughäfen aus Wikidata
-- Industrie nach echten Standorten
+- Rohstoffquellen: Kohle, Öl, Eisenerz (etwa als Importterminal an Häfen), Holz, Landwirtschaft
 - Übriges Europa: gleiche Projektion, größerer Ausschnitt
