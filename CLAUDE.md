@@ -84,7 +84,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - **Industrie** (`src/industry_cmd.cpp`, `CmdBuildIndustry`): keine Importdatei. `industrie_im_spiel.py` ruft den
   Befehl per gdb im Editor auf. Fabrik und Stahlwerk brauchen mehr als 14 Felder Abstand voneinander.
   Raffinerie, Stahlwerk und Fabrik schließen, wenn sie fünf Jahre nichts produzieren; `NoClosure` verhindert das.
-  Derselbe Abstand gilt zwischen Bergwerk und Kraftwerk, Ölquelle und Raffinerie, Erzmine und Stahlwerk.
+  Derselbe Abstand gilt zwischen Bergwerk und Kraftwerk, Ölquelle und Raffinerie, Erzmine und Stahlwerk,
+  Wald und Sägewerk, Bauernhof und Fabrik.
   Ölquellen können im gemäßigten Klima nur schrumpfen; `NoProductionDecrease` hält ihre Förderung konstant.
 - Kartengröße: 64 bis 4096 Felder je Seite, nur Zweierpotenzen.
 
@@ -110,7 +111,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   wachsen auch damit nicht.
 - Verworfen: Gelände um Städte einebnen. Der Vorteil lag im Bereich des Zufalls.
 - Industrie kommt nach den Städten und in ein eigenes Szenario (`<Region>_industrie.scn`). Ist der echte Standort
-  bebaut oder zu steil, gilt das nächste freie Feld (Umkreis 20 Felder, Rohstoffquellen 30).
+  bebaut oder zu steil, gilt das nächste freie Feld (Umkreis 20 Felder, Rohstoffquellen 30,
+  Wälder und Höfe 50).
 - Kohlekraftwerke: ab 250 MW und laut Wikidata nicht stillgelegt. Raffinerien, Stahl- und Autowerke stehen als
   feste Liste in `industrie_abrufen.py`, weil die Typangaben in Wikidata zu lückenhaft sind. Autowerk = Fabrik.
 - Alle gesetzten Werke sind mit `NoClosure` geschützt. Test in Niedersachsen (letzte Produktion um zehn Jahre
@@ -119,7 +121,12 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Rohstoffquellen kommen nach den Werken und weichen ihnen aus. Kohle: 19 Zechen und Tagebaue, auch stillgelegte,
   denn der Steinkohlebergbau endete 2018. Öl: 8 Felder in Niedersachsen. Eisenerz: Erzminen als Importterminals in
   Hamburg, Bremerhaven, Emden und Rotterdam-Europoort (nur Deutschlandkarte, versorgt Duisburg über den Rhein).
-  Test über drei Wirtschaftsjahre: alle Standorte da, alle fördern.
+- Holz: 37 Wälder und 21 Sägewerke. Wikidata führt unter „Sägewerk“ fast nur alte Mühlen, deshalb stehen die
+  Sägewerke an Orten mit großen Säge- und Holzwerkstoffwerken (Auswahl von Hand, Koordinate des Ortes).
+- Landwirtschaft: 37 Bauernhöfe, je einer in der Mitte einer Agrarregion. Abnehmer für Getreide und Vieh sind im
+  Spiel die Fabriken, hier also die Autowerke.
+- Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
+- Test über drei Wirtschaftsjahre: alle 202 Standorte (Niedersachsen 78) da, alle Quellen fördern.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
@@ -139,7 +146,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Schleusen und Häfen baut der Spieler. Die Szenarien enthalten keine.
 - Schiffe sind nur auf Rhein, Elbe und Weser getestet, nicht auf Donau, Oder, Main und Nebenflüssen.
 - Quer gebaute Depots können einen zwei Felder breiten Strom sperren.
-- `<Region>.scn` enthält keine Industrie. In `<Region>_industrie.scn` fehlen noch Holz und Landwirtschaft.
+- `<Region>.scn` enthält keine Industrie, nur `<Region>_industrie.scn`.
+- Der Wald „Schwarzwald“ steht 17 km neben der Mitte des Gebirges, weil dort alles zu steil ist.
 - Erz ist knapp: vier Terminals für zwölf Stahlwerke. Unbelieferte Quellen schrumpfen nach den normalen Spielregeln.
 - Ölfelder außerhalb Niedersachsens fehlen (Mittelplate, Landau, Römerberg, Lütow). Raffinerien im Süden und Osten
   haben deshalb sehr weite Wege.
@@ -183,5 +191,5 @@ Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
 
 ## Ideen für später (noch nicht begonnen)
 - Häfen, Bahnhöfe und Flughäfen aus Wikidata
-- Holz und Landwirtschaft, weitere Ölfelder
+- Weitere Ölfelder
 - Übriges Europa: gleiche Projektion, größerer Ausschnitt
