@@ -59,6 +59,7 @@ HAUPT = '''require("daten.nut");
 class Liefertest extends AIController {
 	function Start();
 	function Feld(x, y) { return AIMap.GetTileIndex(x, y); }
+	function Beobachten(ketten);
 	function Melde(text) { AILog.Info("@" + text); }
 }
 
@@ -127,11 +128,19 @@ function Liefertest::Start()
 		AIOrder.AppendOrder(erster, halte[0], AIOrder.OF_FULL_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
 		AIOrder.AppendOrder(erster, halte[1], AIOrder.OF_UNLOAD | AIOrder.OF_NO_LOAD | AIOrder.OF_NON_STOP_INTERMEDIATE);
 		AIVehicle.StartStopVehicle(erster);
-		ketten.append({ name = k.name, fracht = fracht, lkw = [erster], depot = depot, station = AIStation.GetStationID(halte[0]),
+		ketten.append({ name = k.name, fracht = fracht, fahrzeuge = [erster], depot = depot, station = AIStation.GetStationID(halte[0]),
 			quelle = AIIndustry.GetIndustryID(this.Feld(k.quelle[0], k.quelle[1])), ziel = AIIndustry.GetIndustryID(this.Feld(k.ziel[0], k.ziel[1])),
-			kapazitaet = AIEngine.GetCapacity(typ), erzeugt = 0, bewegt = 0, ergebnis = 0 });
+			art = "Lkw", anfangs = 3, hoechstens = 60, schub = 2, schwelle = 2 * AIEngine.GetCapacity(typ) });
 	}
+	this.Beobachten(ketten);
+}
+'''
 
+# Kauft Fahrzeuge nach und meldet die Jahreswerte; auch fuer zugtest.py.
+BEOBACHTEN = '''
+function Liefertest::Beobachten(ketten)
+{
+	foreach (k in ketten) { k.erzeugt <- 0; k.bewegt <- 0; k.ergebnis <- 0; }
 	local monat = AIDate.GetMonth(AIDate.GetCurrentDate()), jahr = 0;
 	while (jahr < JAHRE && ketten.len() > 0) {
 		this.Sleep(74);
@@ -142,12 +151,12 @@ function Liefertest::Start()
 			k.erzeugt += AIIndustry.GetLastMonthProduction(k.quelle, k.fracht);
 			k.bewegt += AIIndustry.GetLastMonthTransported(k.quelle, k.fracht);
 			foreach (c, _ in AICargoList_IndustryProducing(k.ziel)) k.ergebnis += AIIndustry.GetLastMonthProduction(k.ziel, c);
-			// Nachkaufen, solange Fracht liegen bleibt; am Anfang fehlen Lkw fuer den Umlauf.
+			// Nachkaufen, solange Fracht liegen bleibt; am Anfang fehlen Fahrzeuge fuer den Umlauf.
 			local wartet = AIStation.GetCargoWaiting(k.station, k.fracht);
-			if (k.lkw.len() < 60 && (k.lkw.len() < 3 || wartet > 2 * k.kapazitaet)) {
-				for (local i = 0; i < 2; i++) {
-					local v = AIVehicle.CloneVehicle(k.depot, k.lkw[0], true);
-					if (AIVehicle.IsValidVehicle(v)) { AIVehicle.StartStopVehicle(v); k.lkw.append(v); }
+			if (k.fahrzeuge.len() < k.hoechstens && (k.fahrzeuge.len() < k.anfangs || wartet > k.schwelle)) {
+				for (local i = 0; i < k.schub; i++) {
+					local v = AIVehicle.CloneVehicle(k.depot, k.fahrzeuge[0], true);
+					if (AIVehicle.IsValidVehicle(v)) { AIVehicle.StartStopVehicle(v); k.fahrzeuge.append(v); }
 				}
 			}
 		}
@@ -155,9 +164,9 @@ function Liefertest::Start()
 		jahr++;
 		foreach (k in ketten) {
 			local gewinn = 0;
-			foreach (v in k.lkw) gewinn += AIVehicle.GetProfitLastYear(v);
-			this.Melde("jahr " + jahr + " " + k.name + ": " + k.lkw.len() + " Lkw, abgeholt " + k.bewegt + " von " + k.erzeugt
-				+ " t, Gewinn der Lkw " + gewinn + ", Zielwerk erzeugt " + k.ergebnis);
+			foreach (v in k.fahrzeuge) gewinn += AIVehicle.GetProfitLastYear(v);
+			this.Melde("jahr " + jahr + " " + k.name + ": " + k.fahrzeuge.len() + " " + k.art + ", abgeholt " + k.bewegt + " von " + k.erzeugt
+				+ " t, Gewinn der Fahrzeuge " + gewinn + ", Zielwerk erzeugt " + k.ergebnis);
 			k.erzeugt = 0; k.bewegt = 0; k.ergebnis = 0;
 		}
 	}
@@ -340,13 +349,8 @@ def karte_lesen(arbeit):
     return Karte(arbeit)
 
 
-def main():
-    region = sys.argv[1] if len(sys.argv) > 1 else "niedersachsen"
-    karte.region_setzen(region)
-    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}", f"{region}_industrie", "Liefertest")
-    (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
-    k = karte_lesen(arbeit)
-
+def werke_finden(k):
+    """Ordnet die echten Werke der Ketten den Industrien im Spiel zu."""
     from industrie_bauen import STANDORTE, TYPEN
     werke = {}
     for s in json.loads(STANDORTE.read_text(encoding="utf-8")):
@@ -355,11 +359,22 @@ def main():
             x, y = (karte.OBEN - hoch) / karte.FELD_M, (rechts - karte.LINKS) / karte.FELD_M
             werke[s["name"]] = min((w for w in k.industrien if w[0] == TYPEN[s["art"]]),
                                    key=lambda w, x=x, y=y: math.dist((x, y), (w[1] + 2, w[2] + 2)))
+    return werke
+
+
+def main():
+    region = sys.argv[1] if len(sys.argv) > 1 else "niedersachsen"
+    karte.region_setzen(region)
+    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}", f"{region}_industrie", "Liefertest")
+    (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
+    k = karte_lesen(arbeit)
+
+    werke = werke_finden(k)
     print(region)
     tabellen = [kette_planen(k, werke, *kette) for kette in KETTEN]
     (ki / "daten.nut").write_text(f"JAHRE <- {JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(INFO)
-    (ki / "main.nut").write_text(HAUPT)
+    (ki / "main.nut").write_text(HAUPT + BEOBACHTEN)
     schiffstest.spiel_starten(arbeit, 74 * 366 * (JAHRE + 1))
 
 
