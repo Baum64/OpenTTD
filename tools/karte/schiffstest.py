@@ -320,23 +320,21 @@ def daten_schreiben(ziel, orte):
     print(f"  Strecke {sum(laengen)} Felder {laengen}, {len(schleusen)} Schleusen")
 
 
-def main():
-    region, fluss = sys.argv[1:3]
-    ticks = int(sys.argv[3]) if len(sys.argv) > 3 else 400_000
-    karte.region_setzen(region)
-    arbeit = karte.CACHE / f"schiffstest_{region}_{fluss}"
+def ordner_anlegen(name, szenario, ki_name):
+    """Legt einen Testordner mit einer Kopie des Szenarios und einer Test-KI an."""
+    arbeit = karte.CACHE / name
     shutil.rmtree(arbeit, ignore_errors=True)
-    ki = arbeit / "ai" / "schiffstest"
+    ki = arbeit / "ai" / "test"
     ki.mkdir(parents=True)
     (arbeit / "scripts").mkdir()
-    (arbeit / "scripts" / "game_start.scr").write_text("start_ai Schiffstest\n")
+    (arbeit / "scripts" / "game_start.scr").write_text(f"start_ai {ki_name}\n")
     (arbeit / "openttd.cfg").write_text("[network]\nparticipate_survey = no\n[gui]\nautosave_interval = 0\n")
-    (ki / "info.nut").write_text(INFO)
-    (ki / "main.nut").write_text(HAUPT)
-    shutil.copy(karte.AUSGABE / f"{region}.scn", arbeit / "karte.scn")
-    print(f"{region}, {fluss}")
-    daten_schreiben(ki, STRECKEN[region, fluss])
+    shutil.copy(karte.AUSGABE / f"{szenario}.scn", arbeit / "karte.scn")
+    return arbeit, ki
 
+
+def spiel_starten(arbeit, ticks):
+    """Startet das Spiel ohne Fenster und zeigt die Meldungen der Test-KI, bis sie fertig ist."""
     # Der Debugger hebt nur den Kreditrahmen an; Szenarien legen ihn sonst fest.
     befehl = ["gdb", "-q", "-batch", "-ex", "set debuginfod enabled off", "-ex", "break StateGameLoop if (int)_game_mode == 1",
               "-ex", "run", "-ex", "set var _settings_game.difficulty.max_loan = 500000000",
@@ -359,6 +357,19 @@ def main():
                 break
         prozess.wait()
 
+
+
+def main():
+    region, fluss = sys.argv[1:3]
+    ticks = int(sys.argv[3]) if len(sys.argv) > 3 else 400_000
+    karte.region_setzen(region)
+    arbeit, ki = ordner_anlegen(f"schiffstest_{region}_{fluss}", region, "Schiffstest")
+    (ki / "info.nut").write_text(INFO)
+    (ki / "main.nut").write_text(HAUPT)
+    print(f"{region}, {fluss}")
+    daten_schreiben(ki, STRECKEN[region, fluss])
+
+    spiel_starten(arbeit, ticks)
 
 if __name__ == "__main__":
     main()
