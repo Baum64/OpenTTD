@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Erzeugt Hoehenkarte und Staedtedatei von Deutschland fuer OpenTTD.
+
+Beide Dateien verwenden denselben Ausschnitt und dieselbe Projektion
+(EPSG:3035, flaechentreu, fuer ganz Europa geeignet).
+
+Quellen (Download nach cache/, falls nicht vorhanden):
+  Hoehen: NOAA NCEI, ETOPO 2022 15 Arc-Second Global Relief Model,
+          doi:10.25921/fd45-gt74, CC0-1.0
+  Kuesten und Grenzen: Natural Earth 1:10m, gemeinfrei
+  Staedte: ../wikidata/staedte.json, Wikidata, CC0
+"""
+
+import json
+import math
+import pathlib
+import shutil
+import urllib.request
+
+import numpy as np
+import rasterio
+import shapefile
+from PIL import Image, ImageDraw, ImageFont
+from pyproj import Geod, Transformer
+from rasterio.features import rasterize
+from rasterio.transform import Affine
+from rasterio.warp import Resampling, reproject, transform_geom
+
+ORDNER = pathlib.Path(__file__).resolve().parent
+CACHE = ORDNER / "cache"
+AUSGABE = ORDNER / "ausgabe"
+STAEDTE = ORDNER.parent / "wikidata" / "staedte.json"
+
+ETOPO = "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/"
+NATURAL_EARTH = "https://naciscdn.org/naturalearth/10m/"
+HOEHENDATEIEN = ["ETOPO_2022_v1_15s_N60E000_surface.tif", "ETOPO_2022_v1_15s_N60E015_surface.tif"]
+LAND = "ne_10m_land.zip"
+LAENDER = "ne_10m_admin_0_countries.zip"
+QUELLEN = {**{d: ETOPO + d for d in HOEHENDATEIEN},
+           LAND: NATURAL_EARTH + "physical/" + LAND,
+           LAENDER: NATURAL_EARTH + "cultural/" + LAENDER}
+
+# --- Kartenausschnitt ---
+KRS = "EPSG:3035"
+GROESSE = 2048            # Felder je Seite, zugleich Pixel der Hoehenkarte
+SEITE_M = 900_000         # Kantenlaenge des Ausschnitts in Metern
+MITTE = (4_351_000, 3_118_000)  # Mitte Deutschlands in EPSG:3035
+FELD_M = SEITE_M / GROESSE
+LINKS, OBEN = MITTE[0] - SEITE_M / 2, MITTE[1] + SEITE_M / 2
+TRANSFORM = Affine(FELD_M, 0, LINKS, 0, -FELD_M, OBEN)
+
+# --- Hoehenstufen ---
+# Entspricht der Voreinstellung "hoechster Gipfel" (heightmap_height) im Spiel.
+STUFEN = 30
+HOECHSTE_M = 3000
+EXPONENT = 0.7            # < 1 hebt die Mittelgebirge gegenueber den Alpen an
+
+# --- Staedte ---
+EINWOHNER_TEILER = 100    # Berlin wird im Spiel rund 37000 Einwohner gross
+GROSSSTADT_AB = 200_000   # ab hier "city": waechst im Spiel schneller
+
+NACH_KARTE = Transformer.from_crs("EPSG:4326", KRS, always_xy=True)
+NACH_GEO = Transformer.from_crs(KRS, "EPSG:4326", always_xy=True)
+GEOD = Geod(ellps="GRS80")
+
+# Unabhaengig von Wikidata angegebene Stadtmitten (Breite, Laenge).
+KONTROLLE = {"Hamburg": (53.550, 9.993), "Berlin": (52.520, 13.405), "Köln": (50.938, 6.957),
+             "München": (48.137, 11.575), "Dresden": (51.050, 13.739)}
+
+
+def quellen_laden():
+    """Laedt fehlende Quelldateien in den Zwischenspeicher."""
+    CACHE.mkdir(exist_ok=True)
+    for name, url in QUELLEN.items():
+        ziel = CACHE / name
+        if ziel.exists():
+            continue
+        print("Lade", url)
+        anfrage = urllib.request.Request(url, headers={"User-Agent": "map-data-import/1.0 (Python urllib)"})
+        teil = ziel.with_suffix(".teil")
+        with urllib.request.urlopen(anfrage, timeout=120) as antwort, open(teil, "wb") as datei:
+            shutil.copyfileobj(antwort, datei)
+        teil.rename(ziel)
+
+
+def polygone(datei, land=None):
+    """Liest Polygone, die den Ausschnitt beruehren, in Kartenprojektion."""
+    ergebnis = []
+    with shapefile.Reader(str(CACHE / datei)) as shp:
+        for eintrag in shp.iterShapeRecords(bbox=[-3, 44, 24, 58]):
+            if land and eintrag.record["ADM0_A3"] != land:
+                continue
+            geo = eintrag.shape.__geo_interface__
+            teile = geo["coordinates"] if geo["type"] == "MultiPolygon" else [geo["coordinates"]]
+            for teil in teile:
+                xs, ys = zip(*(p[:2] for p in teil[0]))
+                if max(xs) < -3 or min(xs) > 24 or max(ys) < 44 or min(ys) > 58:
+                    continue
+                ergebnis.append((teil, max(xs) - min(xs) > 60))
+    fertig = []
+    for teil, gross in ergebnis:
+        if gross:  # Eurasien vorher zuschneiden: weit entfernte Punkte sind in EPSG:3035 ungueltig
+            teil = [[(min(max(x, -20), 45), min(max(y, 32), 68)) for x, y, *_ in ring] for ring in teil]
+        fertig.append(transform_geom("EPSG:4326", KRS, {"type": "Polygon", "coordinates": teil}))
+    return fertig
+
+
+def maske(formen):
+    """Rastert Polygone auf das Kartengitter."""
+    return rasterize(formen, out_shape=(GROESSE, GROESSE), transform=TRANSFORM, dtype="uint8").astype(bool)
+
+
+def gelaende():
+    """Liefert die Hoehe in Metern je Feld."""
+    hoehe = np.full((GROESSE, GROESSE), np.nan, dtype="float32")
+    for name in HOEHENDATEIEN:
+        teil = np.full_like(hoehe, np.nan)
+        with rasterio.open(CACHE / name) as quelle:
+            reproject(rasterio.band(quelle, 1), teil, dst_transform=TRANSFORM, dst_crs=KRS,
+                      src_crs="EPSG:4326", dst_nodata=np.nan, resampling=Resampling.bilinear)
+        hoehe = np.where(np.isnan(hoehe), teil, hoehe)
+    fehlend = int(np.isnan(hoehe).sum())
+    if fehlend > GROESSE * 2:
+        raise SystemExit(f"{fehlend} Felder ohne Hoehenwert, Ausschnitt nicht abgedeckt")
+    if fehlend:  # schmale Naht zwischen den Kacheln: von links auffuellen
+        for spalte in range(1, GROESSE):
+            luecke = np.isnan(hoehe[:, spalte])
+            hoehe[luecke, spalte] = hoehe[luecke, spalte - 1]
+    return hoehe
+
+
+def in_stufen(hoehe, land):
+    """Rechnet Meter in Spielstufen um: 0 = Meer, Land immer mindestens 1."""
+    anteil = np.clip(hoehe / HOECHSTE_M, 0, 1) ** EXPONENT
+    return np.where(land, 1 + np.floor(anteil * (STUFEN - 1) + 0.5), 0).astype(int)
+
+
+def in_grauwerte(stufen):
+    """Kehrt die Formel aus GreyscaleToMapHeights() (src/heightmap.cpp) um."""
+    grau = np.where(stufen > 0, 1 + np.ceil((stufen - 1) * 255 / STUFEN), 0).astype(int)
+    zurueck = np.where(grau > 0, 1 + (grau - 1) * STUFEN // 255, 0)
+    assert (zurueck == stufen).all() and grau.max() <= 255
+    return grau.astype("uint8")
+
+
+def main():
+    quellen_laden()
+    AUSGABE.mkdir(exist_ok=True)
+    land = maske(polygone(LAND))
+    deutschland_formen = polygone(LAENDER, "DEU")
+    deutschland = maske(deutschland_formen)
+    hoehe = gelaende()
+    stufen = in_stufen(hoehe, land)
+    bericht = [f"Ausschnitt: {KRS}, Rechtswert {LINKS:.0f} bis {LINKS + SEITE_M:.0f}, "
+               f"Hochwert {OBEN - SEITE_M:.0f} bis {OBEN:.0f}",
+               f"{GROESSE} x {GROESSE} Felder, {FELD_M:.1f} m je Feld, Landanteil {land.mean():.1%}", ""]
+
+    # Staedte. Im Spiel ist x die Bildzeile und y die Bildspalte (Drehung im Uhrzeigersinn).
+    # TranslateCoordinates() rechnet x * MaxX() und schneidet ab; MaxX() ist GROESSE - 1.
+    liste, punkte = [], []
+    for s in json.loads(STAEDTE.read_text(encoding="utf-8")):
+        rechts, hoch = NACH_KARTE.transform(s["laenge"], s["breite"])
+        spalte, zeile = int((rechts - LINKS) / FELD_M), int((OBEN - hoch) / FELD_M)
+        if not (12 <= spalte < GROESSE - 12 and 12 <= zeile < GROESSE - 12):
+            raise SystemExit(f"{s['name']} liegt ausserhalb der Karte")
+        liste.append({"name": s["name"], "population": round(s["einwohner"] / EINWOHNER_TEILER),
+                      "city": s["einwohner"] >= GROSSSTADT_AB,
+                      "x": round((zeile + 0.5) / (GROESSE - 1), 7), "y": round((spalte + 0.5) / (GROESSE - 1), 7)})
+        punkte.append((s["name"], zeile, spalte))
+        if not deutschland[zeile, spalte]:
+            bericht.append(f"HINWEIS {s['name']}: Feld liegt laut Natural Earth nicht auf deutschem Land")
+    (AUSGABE / "deutschland_staedte.json").write_text(
+        json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    Image.fromarray(in_grauwerte(stufen)).save(AUSGABE / "deutschland.png", optimize=True)
+
+    # Kontrolle: Importdatei wie das Spiel lesen und zurueck in Breite/Laenge rechnen.
+    bericht.append("Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):")
+    felder, fehler = {}, []
+    for s in json.loads((AUSGABE / "deutschland_staedte.json").read_text(encoding="utf-8")):
+        if s["name"] not in KONTROLLE:
+            continue
+        x, y = (int(np.float32(s[k]) * np.float32(GROESSE - 1)) for k in "xy")
+        laenge, breite = NACH_GEO.transform(LINKS + (y + 0.5) * FELD_M, OBEN - (x + 0.5) * FELD_M)
+        soll = KONTROLLE[s["name"]]
+        abweichung = GEOD.inv(laenge, breite, soll[1], soll[0])[2] / 1000
+        felder[s["name"]] = (x, y)
+        if abweichung > 3 or not land[x, y]:
+            fehler.append(s["name"])
+        bericht.append(f"  {s['name']:8} X={x:4} Y={y:4}  {breite:.3f} N {laenge:.3f} O  "
+                       f"{abweichung:.2f} km  {hoehe[x, y]:.0f} m = Stufe {stufen[x, y]}")
+    bericht.append("Entfernungen (Karte gegen Erdoberflaeche):")
+    namen = list(KONTROLLE)
+    for i, a in enumerate(namen):
+        for b in namen[i + 1:]:
+            karte = math.dist(felder[a], felder[b]) * FELD_M / 1000
+            erde = GEOD.inv(*KONTROLLE[a][::-1], *KONTROLLE[b][::-1])[2] / 1000
+            if abs(karte - erde) > 5:
+                fehler.append(f"{a}-{b}")
+            bericht.append(f"  {a}-{b}: {karte:.1f} km / {erde:.1f} km")
+    spitze = np.where(deutschland, hoehe, -np.inf)
+    z, s = np.unravel_index(spitze.argmax(), spitze.shape)
+    laenge, breite = NACH_GEO.transform(LINKS + (s + 0.5) * FELD_M, OBEN - (z + 0.5) * FELD_M)
+    bericht.append(f"Hoechster Punkt in Deutschland: {hoehe[z, s]:.0f} m bei {breite:.3f} N {laenge:.3f} O "
+                   f"(Zugspitze: 2962 m, 47.421 N 10.985 O)")
+    nah = sorted((abs(a[1] - b[1]) + abs(a[2] - b[2]), a[0], b[0])
+                 for i, a in enumerate(punkte) for b in punkte[i + 1:])
+    bericht.append("Stadtpaare unter dem Mindestabstand von 20 Feldern: "
+                   + (", ".join(f"{a}-{b} ({d})" for d, a, b in nah if d < 20) or "keine"))
+    bericht.append("ERGEBNIS: " + ("FEHLER bei " + ", ".join(fehler) if fehler else "alle Kontrollen bestanden"))
+    (AUSGABE / "pruefung.txt").write_text("\n".join(bericht) + "\n", encoding="utf-8")
+    print("\n".join(bericht))
+
+    vorschau(stufen, deutschland_formen, liste, punkte)
+    if fehler:
+        raise SystemExit(1)
+
+
+def schriftart(groesse):
+    """Sucht eine Schrift mit Umlauten; Pillows eingebaute Schrift hat keine."""
+    for name in ("DejaVuSans.ttf", "LiberationSans-Regular.ttf", "NotoSans-Regular.ttf", "arial.ttf"):
+        try:
+            return ImageFont.truetype(name, groesse)
+        except OSError:
+            continue
+    return ImageFont.load_default(groesse)
+
+
+def vorschau(stufen, grenze, liste, punkte):
+    """Zeichnet Gelaende, Landesgrenze und Staedte; Norden ist oben."""
+    farben = np.array([(70, 120, 170)] + [tuple(int(a + (b - a) * i / (STUFEN - 1)) for a, b in
+                                                 zip((95, 150, 80), (250, 245, 235))) for i in range(STUFEN)], dtype="uint8")
+    bild = Image.fromarray(farben[stufen]).resize((1400, 1400), Image.LANCZOS)
+    f = 1400 / GROESSE
+    stift = ImageDraw.Draw(bild)
+    schrift, gross = schriftart(11), schriftart(20)
+    for form in grenze:
+        ring = [((x - LINKS) / FELD_M * f, (OBEN - y) / FELD_M * f) for x, y in form["coordinates"][0]]
+        stift.line(ring, fill=(60, 60, 60), width=2)
+    for s, (name, zeile, spalte) in zip(liste, punkte):
+        x, y, r = (spalte + 0.5) * f, (zeile + 0.5) * f, 2 + math.sqrt(s["population"]) / 25
+        kontrolle = name in KONTROLLE
+        stift.ellipse((x - r, y - r, x + r, y + r), fill=(200, 30, 30) if kontrolle else (30, 30, 30))
+        if kontrolle or s["city"]:
+            stift.text((x + r + 2, y - 8), name, font=gross if kontrolle else schrift,
+                       fill=(150, 0, 0) if kontrolle else (0, 0, 0), stroke_width=2, stroke_fill=(255, 255, 255))
+    bild.save(AUSGABE / "vorschau.png", optimize=True)
+
+
+if __name__ == "__main__":
+    main()

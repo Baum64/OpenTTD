@@ -1,0 +1,1052 @@
+[
+ {
+  "name": "Berlin",
+  "population": 37006,
+  "city": true,
+  "x": 0.328041,
+  "y": 0.7222765
+ },
+ {
+  "name": "Hamburg",
+  "population": 18695,
+  "city": true,
+  "x": 0.2063996,
+  "y": 0.4667807
+ },
+ {
+  "name": "München",
+  "population": 15050,
+  "city": true,
+  "x": 0.8742062,
+  "y": 0.5972154
+ },
+ {
+  "name": "Köln",
+  "population": 10255,
+  "city": true,
+  "x": 0.5239375,
+  "y": 0.22936
+ },
+ {
+  "name": "Frankfurt am Main",
+  "population": 7607,
+  "city": true,
+  "x": 0.6309233,
+  "y": 0.3622374
+ },
+ {
+  "name": "Düsseldorf",
+  "population": 6194,
+  "city": true,
+  "x": 0.4882755,
+  "y": 0.2166585
+ },
+ {
+  "name": "Leipzig",
+  "population": 6159,
+  "city": true,
+  "x": 0.4765511,
+  "y": 0.6509526
+ },
+ {
+  "name": "Stuttgart",
+  "population": 6094,
+  "city": true,
+  "x": 0.796043,
+  "y": 0.3998534
+ },
+ {
+  "name": "Dortmund",
+  "population": 6009,
+  "city": true,
+  "x": 0.4545677,
+  "y": 0.2713727
+ },
+ {
+  "name": "Bremen",
+  "population": 5884,
+  "city": true,
+  "x": 0.2640449,
+  "y": 0.3778701
+ },
+ {
+  "name": "Essen",
+  "population": 5736,
+  "city": true,
+  "x": 0.4614069,
+  "y": 0.2361993
+ },
+ {
+  "name": "Dresden",
+  "population": 5628,
+  "city": true,
+  "x": 0.5083048,
+  "y": 0.7579384
+ },
+ {
+  "name": "Nürnberg",
+  "population": 5312,
+  "city": true,
+  "x": 0.7120176,
+  "y": 0.5537372
+ },
+ {
+  "name": "Hannover",
+  "population": 5228,
+  "city": true,
+  "x": 0.35149,
+  "y": 0.4472399
+ },
+ {
+  "name": "Duisburg",
+  "population": 5008,
+  "city": true,
+  "x": 0.4628725,
+  "y": 0.2166585
+ },
+ {
+  "name": "Bochum",
+  "population": 3589,
+  "city": true,
+  "x": 0.4579873,
+  "y": 0.2518319
+ },
+ {
+  "name": "Wuppertal",
+  "population": 3572,
+  "city": true,
+  "x": 0.4843674,
+  "y": 0.2484123
+ },
+ {
+  "name": "Bielefeld",
+  "population": 3314,
+  "city": true,
+  "x": 0.3949682,
+  "y": 0.3549096
+ },
+ {
+  "name": "Bonn",
+  "population": 3236,
+  "city": true,
+  "x": 0.549829,
+  "y": 0.239619
+ },
+ {
+  "name": "Mannheim",
+  "population": 3195,
+  "city": true,
+  "x": 0.7071324,
+  "y": 0.3431851
+ },
+ {
+  "name": "Karlsruhe",
+  "population": 3092,
+  "city": true,
+  "x": 0.7652662,
+  "y": 0.3368344
+ },
+ {
+  "name": "Münster",
+  "population": 3064,
+  "city": true,
+  "x": 0.3998534,
+  "y": 0.2855398
+ },
+ {
+  "name": "Augsburg",
+  "population": 3018,
+  "city": true,
+  "x": 0.8463605,
+  "y": 0.5410357
+ },
+ {
+  "name": "Wiesbaden",
+  "population": 2886,
+  "city": true,
+  "x": 0.6333659,
+  "y": 0.327064
+ },
+ {
+  "name": "Mönchengladbach",
+  "population": 2672,
+  "city": true,
+  "x": 0.4902296,
+  "y": 0.1897899
+ },
+ {
+  "name": "Gelsenkirchen",
+  "population": 2662,
+  "city": true,
+  "x": 0.4540791,
+  "y": 0.2425501
+ },
+ {
+  "name": "Aachen",
+  "population": 2637,
+  "city": true,
+  "x": 0.5410357,
+  "y": 0.1599902
+ },
+ {
+  "name": "Braunschweig",
+  "population": 2528,
+  "city": true,
+  "x": 0.36468,
+  "y": 0.5063508
+ },
+ {
+  "name": "Kiel",
+  "population": 2518,
+  "city": true,
+  "x": 0.1106497,
+  "y": 0.4770396
+ },
+ {
+  "name": "Chemnitz",
+  "population": 2473,
+  "city": true,
+  "x": 0.537616,
+  "y": 0.6954079
+ },
+ {
+  "name": "Magdeburg",
+  "population": 2445,
+  "city": true,
+  "x": 0.3803127,
+  "y": 0.5918417
+ },
+ {
+  "name": "Freiburg im Breisgau",
+  "population": 2383,
+  "city": true,
+  "x": 0.8903273,
+  "y": 0.2884709
+ },
+ {
+  "name": "Krefeld",
+  "population": 2307,
+  "city": true,
+  "x": 0.4741085,
+  "y": 0.2010259
+ },
+ {
+  "name": "Halle (Saale)",
+  "population": 2262,
+  "city": true,
+  "x": 0.4599414,
+  "y": 0.6191988
+ },
+ {
+  "name": "Mainz",
+  "population": 2239,
+  "city": true,
+  "x": 0.6436248,
+  "y": 0.3295066
+ },
+ {
+  "name": "Erfurt",
+  "population": 2172,
+  "city": true,
+  "x": 0.5239375,
+  "y": 0.5473864
+ },
+ {
+  "name": "Lübeck",
+  "population": 2171,
+  "city": true,
+  "x": 0.166341,
+  "y": 0.5170982
+ },
+ {
+  "name": "Oberhausen",
+  "population": 2132,
+  "city": true,
+  "x": 0.4584758,
+  "y": 0.2239863
+ },
+ {
+  "name": "Rostock",
+  "population": 2049,
+  "city": true,
+  "x": 0.1380068,
+  "y": 0.6221299
+ },
+ {
+  "name": "Kassel",
+  "population": 1968,
+  "city": false,
+  "x": 0.4824133,
+  "y": 0.4281876
+ },
+ {
+  "name": "Hagen",
+  "population": 1900,
+  "city": false,
+  "x": 0.4736199,
+  "y": 0.2713727
+ },
+ {
+  "name": "Potsdam",
+  "population": 1851,
+  "city": false,
+  "x": 0.3436737,
+  "y": 0.698339
+ },
+ {
+  "name": "Saarbrücken",
+  "population": 1829,
+  "city": false,
+  "x": 0.734978,
+  "y": 0.2239863
+ },
+ {
+  "name": "Hamm",
+  "population": 1791,
+  "city": false,
+  "x": 0.4350269,
+  "y": 0.2992184
+ },
+ {
+  "name": "Ludwigshafen am Rhein",
+  "population": 1774,
+  "city": false,
+  "x": 0.7081094,
+  "y": 0.3407426
+ },
+ {
+  "name": "Oldenburg",
+  "population": 1771,
+  "city": false,
+  "x": 0.2547631,
+  "y": 0.3339033
+ },
+ {
+  "name": "Mülheim an der Ruhr",
+  "population": 1717,
+  "city": false,
+  "x": 0.4638495,
+  "y": 0.2259404
+ },
+ {
+  "name": "Leverkusen",
+  "population": 1683,
+  "city": false,
+  "x": 0.5127015,
+  "y": 0.2318026
+ },
+ {
+  "name": "Darmstadt",
+  "population": 1683,
+  "city": false,
+  "x": 0.660723,
+  "y": 0.3588178
+ },
+ {
+  "name": "Osnabrück",
+  "population": 1663,
+  "city": false,
+  "x": 0.3612604,
+  "y": 0.3182706
+ },
+ {
+  "name": "Solingen",
+  "population": 1646,
+  "city": false,
+  "x": 0.4960918,
+  "y": 0.2401075
+ },
+ {
+  "name": "Herne",
+  "population": 1563,
+  "city": false,
+  "x": 0.4506595,
+  "y": 0.2523205
+ },
+ {
+  "name": "Heidelberg",
+  "population": 1561,
+  "city": false,
+  "x": 0.7173913,
+  "y": 0.3617489
+ },
+ {
+  "name": "Paderborn",
+  "population": 1559,
+  "city": false,
+  "x": 0.4320957,
+  "y": 0.3720078
+ },
+ {
+  "name": "Neuss",
+  "population": 1538,
+  "city": false,
+  "x": 0.4912066,
+  "y": 0.2103078
+ },
+ {
+  "name": "Regensburg",
+  "population": 1515,
+  "city": false,
+  "x": 0.7642892,
+  "y": 0.636297
+ },
+ {
+  "name": "Ingolstadt",
+  "population": 1408,
+  "city": false,
+  "x": 0.79702,
+  "y": 0.5835369
+ },
+ {
+  "name": "Pforzheim",
+  "population": 1344,
+  "city": false,
+  "x": 0.7813874,
+  "y": 0.3612604
+ },
+ {
+  "name": "Würzburg",
+  "population": 1338,
+  "city": false,
+  "x": 0.6704934,
+  "y": 0.4614069
+ },
+ {
+  "name": "Offenbach am Main",
+  "population": 1332,
+  "city": false,
+  "x": 0.6319003,
+  "y": 0.3685882
+ },
+ {
+  "name": "Heilbronn",
+  "population": 1325,
+  "city": false,
+  "x": 0.7510992,
+  "y": 0.4032731
+ },
+ {
+  "name": "Fürth",
+  "population": 1313,
+  "city": false,
+  "x": 0.7090865,
+  "y": 0.5468979
+ },
+ {
+  "name": "Göttingen",
+  "population": 1305,
+  "city": false,
+  "x": 0.4555447,
+  "y": 0.4618955
+ },
+ {
+  "name": "Ulm",
+  "population": 1303,
+  "city": false,
+  "x": 0.8434294,
+  "y": 0.4662921
+ },
+ {
+  "name": "Wolfsburg",
+  "population": 1298,
+  "city": false,
+  "x": 0.3451392,
+  "y": 0.5263801
+ },
+ {
+  "name": "Reutlingen",
+  "population": 1190,
+  "city": false,
+  "x": 0.8321935,
+  "y": 0.402296
+ },
+ {
+  "name": "Bremerhaven",
+  "population": 1185,
+  "city": false,
+  "x": 0.2054226,
+  "y": 0.3627259
+ },
+ {
+  "name": "Bottrop",
+  "population": 1185,
+  "city": false,
+  "x": 0.4521251,
+  "y": 0.2298486
+ },
+ {
+  "name": "Erlangen",
+  "population": 1164,
+  "city": false,
+  "x": 0.6949194,
+  "y": 0.5478749
+ },
+ {
+  "name": "Recklinghausen",
+  "population": 1149,
+  "city": false,
+  "x": 0.4413776,
+  "y": 0.2513434
+ },
+ {
+  "name": "Remscheid",
+  "population": 1133,
+  "city": false,
+  "x": 0.4951148,
+  "y": 0.2489008
+ },
+ {
+  "name": "Koblenz",
+  "population": 1130,
+  "city": false,
+  "x": 0.597704,
+  "y": 0.2767465
+ },
+ {
+  "name": "Bergisch Gladbach",
+  "population": 1112,
+  "city": false,
+  "x": 0.5180752,
+  "y": 0.2435271
+ },
+ {
+  "name": "Jena",
+  "population": 1094,
+  "city": false,
+  "x": 0.5293112,
+  "y": 0.5908647
+ },
+ {
+  "name": "Trier",
+  "population": 1051,
+  "city": false,
+  "x": 0.6695164,
+  "y": 0.1976063
+ },
+ {
+  "name": "Salzgitter",
+  "population": 1044,
+  "city": false,
+  "x": 0.3793356,
+  "y": 0.4941378
+ },
+ {
+  "name": "Siegen",
+  "population": 1024,
+  "city": false,
+  "x": 0.5351734,
+  "y": 0.3119199
+ },
+ {
+  "name": "Moers",
+  "population": 1013,
+  "city": false,
+  "x": 0.4589643,
+  "y": 0.2059111
+ },
+ {
+  "name": "Kaiserslautern",
+  "population": 1002,
+  "city": false,
+  "x": 0.7110405,
+  "y": 0.2870054
+ },
+ {
+  "name": "Gütersloh",
+  "population": 999,
+  "city": false,
+  "x": 0.4091353,
+  "y": 0.3431851
+ },
+ {
+  "name": "Hanau",
+  "population": 986,
+  "city": false,
+  "x": 0.6284807,
+  "y": 0.3808012
+ },
+ {
+  "name": "Hildesheim",
+  "population": 982,
+  "city": false,
+  "x": 0.3793356,
+  "y": 0.4628725
+ },
+ {
+  "name": "Schwerin",
+  "population": 979,
+  "city": false,
+  "x": 0.1956522,
+  "y": 0.5708354
+ },
+ {
+  "name": "Flensburg",
+  "population": 956,
+  "city": false,
+  "x": 0.0534929,
+  "y": 0.426722
+ },
+ {
+  "name": "Esslingen am Neckar",
+  "population": 954,
+  "city": false,
+  "x": 0.8009282,
+  "y": 0.4106009
+ },
+ {
+  "name": "Gera",
+  "population": 952,
+  "city": false,
+  "x": 0.5341964,
+  "y": 0.6299463
+ },
+ {
+  "name": "Cottbus",
+  "population": 951,
+  "city": false,
+  "x": 0.4179287,
+  "y": 0.7989741
+ },
+ {
+  "name": "Düren",
+  "population": 945,
+  "city": false,
+  "x": 0.5395701,
+  "y": 0.1912555
+ },
+ {
+  "name": "Ludwigsburg",
+  "population": 930,
+  "city": false,
+  "x": 0.7813874,
+  "y": 0.4008305
+ },
+ {
+  "name": "Tübingen",
+  "population": 926,
+  "city": false,
+  "x": 0.8277968,
+  "y": 0.389106
+ },
+ {
+  "name": "Witten",
+  "population": 915,
+  "city": false,
+  "x": 0.4643381,
+  "y": 0.2606253
+ },
+ {
+  "name": "Iserlohn",
+  "population": 913,
+  "city": false,
+  "x": 0.4711773,
+  "y": 0.2865169
+ },
+ {
+  "name": "Villingen-Schwenningen",
+  "population": 898,
+  "city": false,
+  "x": 0.883488,
+  "y": 0.3422081
+ },
+ {
+  "name": "Ratingen",
+  "population": 889,
+  "city": false,
+  "x": 0.4794822,
+  "y": 0.2225208
+ },
+ {
+  "name": "Gießen",
+  "population": 885,
+  "city": false,
+  "x": 0.5723009,
+  "y": 0.3617489
+ },
+ {
+  "name": "Worms",
+  "population": 869,
+  "city": false,
+  "x": 0.6895457,
+  "y": 0.3353688
+ },
+ {
+  "name": "Marl",
+  "population": 869,
+  "city": false,
+  "x": 0.4350269,
+  "y": 0.2449927
+ },
+ {
+  "name": "Konstanz",
+  "population": 867,
+  "city": false,
+  "x": 0.9338056,
+  "y": 0.3978994
+ },
+ {
+  "name": "Zwickau",
+  "population": 864,
+  "city": false,
+  "x": 0.5532487,
+  "y": 0.6626771
+ },
+ {
+  "name": "Lünen",
+  "population": 858,
+  "city": false,
+  "x": 0.4423547,
+  "y": 0.2757694
+ },
+ {
+  "name": "Minden",
+  "population": 836,
+  "city": false,
+  "x": 0.3617489,
+  "y": 0.3847093
+ },
+ {
+  "name": "Norderstedt",
+  "population": 832,
+  "city": false,
+  "x": 0.1868588,
+  "y": 0.4677577
+ },
+ {
+  "name": "Velbert",
+  "population": 822,
+  "city": false,
+  "x": 0.4750855,
+  "y": 0.2376649
+ },
+ {
+  "name": "Delmenhorst",
+  "population": 813,
+  "city": false,
+  "x": 0.2669761,
+  "y": 0.36468
+ },
+ {
+  "name": "Neumünster",
+  "population": 801,
+  "city": false,
+  "x": 0.141915,
+  "y": 0.4662921
+ },
+ {
+  "name": "Viersen",
+  "population": 782,
+  "city": false,
+  "x": 0.4829018,
+  "y": 0.1868588
+ },
+ {
+  "name": "Rheine",
+  "population": 776,
+  "city": false,
+  "x": 0.3593063,
+  "y": 0.2723498
+ },
+ {
+  "name": "Bamberg",
+  "population": 772,
+  "city": false,
+  "x": 0.6582804,
+  "y": 0.5381045
+ },
+ {
+  "name": "Troisdorf",
+  "population": 757,
+  "city": false,
+  "x": 0.5400586,
+  "y": 0.2440156
+ },
+ {
+  "name": "Gladbeck",
+  "population": 756,
+  "city": false,
+  "x": 0.4462628,
+  "y": 0.2342452
+ },
+ {
+  "name": "Wilhelmshaven",
+  "population": 753,
+  "city": false,
+  "x": 0.2068881,
+  "y": 0.327064
+ },
+ {
+  "name": "Dessau-Roßlau",
+  "population": 750,
+  "city": false,
+  "x": 0.4159746,
+  "y": 0.6377626
+ },
+ {
+  "name": "Dorsten",
+  "population": 748,
+  "city": false,
+  "x": 0.4350269,
+  "y": 0.2332682
+ },
+ {
+  "name": "Lüneburg",
+  "population": 745,
+  "city": false,
+  "x": 0.2430386,
+  "y": 0.4975574
+ },
+ {
+  "name": "Arnsberg",
+  "population": 745,
+  "city": false,
+  "x": 0.4706888,
+  "y": 0.3172936
+ },
+ {
+  "name": "Detmold",
+  "population": 744,
+  "city": false,
+  "x": 0.4052272,
+  "y": 0.3812897
+ },
+ {
+  "name": "Brandenburg an der Havel",
+  "population": 739,
+  "city": false,
+  "x": 0.3431851,
+  "y": 0.6602345
+ },
+ {
+  "name": "Marburg",
+  "population": 736,
+  "city": false,
+  "x": 0.5434783,
+  "y": 0.3700537
+ },
+ {
+  "name": "Aschaffenburg",
+  "population": 733,
+  "city": false,
+  "x": 0.6480215,
+  "y": 0.3988764
+ },
+ {
+  "name": "Bocholt",
+  "population": 730,
+  "city": false,
+  "x": 0.412555,
+  "y": 0.2078652
+ },
+ {
+  "name": "Bayreuth",
+  "population": 729,
+  "city": false,
+  "x": 0.6504641,
+  "y": 0.5928188
+ },
+ {
+  "name": "Castrop-Rauxel",
+  "population": 724,
+  "city": false,
+  "x": 0.4496825,
+  "y": 0.2601368
+ },
+ {
+  "name": "Landshut",
+  "population": 719,
+  "city": false,
+  "x": 0.8234001,
+  "y": 0.6436248
+ },
+ {
+  "name": "Lüdenscheid",
+  "population": 708,
+  "city": false,
+  "x": 0.4916952,
+  "y": 0.2826087
+ },
+ {
+  "name": "Lippstadt",
+  "population": 684,
+  "city": false,
+  "x": 0.437958,
+  "y": 0.3397655
+ },
+ {
+  "name": "Kempten",
+  "population": 679,
+  "city": false,
+  "x": 0.9255007,
+  "y": 0.4931607
+ },
+ {
+  "name": "Aalen",
+  "population": 677,
+  "city": false,
+  "x": 0.7892037,
+  "y": 0.474597
+ },
+ {
+  "name": "Neuwied",
+  "population": 672,
+  "city": false,
+  "x": 0.5889106,
+  "y": 0.2664875
+ },
+ {
+  "name": "Herford",
+  "population": 671,
+  "city": false,
+  "x": 0.3827553,
+  "y": 0.3656571
+ },
+ {
+  "name": "Celle",
+  "population": 669,
+  "city": false,
+  "x": 0.3207132,
+  "y": 0.4731314
+ },
+ {
+  "name": "Dinslaken",
+  "population": 669,
+  "city": false,
+  "x": 0.4457743,
+  "y": 0.215193
+ },
+ {
+  "name": "Kerpen",
+  "population": 664,
+  "city": false,
+  "x": 0.5317538,
+  "y": 0.2083537
+ },
+ {
+  "name": "Rüsselsheim am Main",
+  "population": 660,
+  "city": false,
+  "x": 0.6446019,
+  "y": 0.340254
+ },
+ {
+  "name": "Rosenheim",
+  "population": 658,
+  "city": false,
+  "x": 0.907914,
+  "y": 0.6441133
+ },
+ {
+  "name": "Fulda",
+  "population": 658,
+  "city": false,
+  "x": 0.5766976,
+  "y": 0.4413776
+ },
+ {
+  "name": "Grevenbroich",
+  "population": 656,
+  "city": false,
+  "x": 0.5043967,
+  "y": 0.2010259
+ },
+ {
+  "name": "Weimar",
+  "population": 656,
+  "city": false,
+  "x": 0.5229604,
+  "y": 0.5708354
+ },
+ {
+  "name": "Plauen",
+  "population": 649,
+  "city": false,
+  "x": 0.5815828,
+  "y": 0.63532
+ },
+ {
+  "name": "Schwäbisch Gmünd",
+  "population": 639,
+  "city": false,
+  "x": 0.7936004,
+  "y": 0.4506595
+ },
+ {
+  "name": "Dormagen",
+  "population": 636,
+  "city": false,
+  "x": 0.5043967,
+  "y": 0.2210552
+ },
+ {
+  "name": "Offenburg",
+  "population": 634,
+  "city": false,
+  "x": 0.8317049,
+  "y": 0.2977528
+ },
+ {
+  "name": "Neu-Ulm",
+  "population": 628,
+  "city": false,
+  "x": 0.844895,
+  "y": 0.4667807
+ },
+ {
+  "name": "Friedrichshafen",
+  "population": 628,
+  "city": false,
+  "x": 0.9352711,
+  "y": 0.4233024
+ },
+ {
+  "name": "Bergheim",
+  "population": 620,
+  "city": false,
+  "x": 0.5214949,
+  "y": 0.2044455
+ },
+ {
+  "name": "Hürth",
+  "population": 617,
+  "city": false,
+  "x": 0.5317538,
+  "y": 0.2225208
+ },
+ {
+  "name": "Sindelfingen",
+  "population": 614,
+  "city": false,
+  "x": 0.8038593,
+  "y": 0.3851979
+ },
+ {
+  "name": "Wesel",
+  "population": 607,
+  "city": false,
+  "x": 0.4340498,
+  "y": 0.2068881
+ },
+ {
+  "name": "Herten",
+  "population": 607,
+  "city": false,
+  "x": 0.4433317,
+  "y": 0.2459697
+ },
+ {
+  "name": "Garbsen",
+  "population": 600,
+  "city": false,
+  "x": 0.3461163,
+  "y": 0.4364924
+ },
+ {
+  "name": "Euskirchen",
+  "population": 600,
+  "city": false,
+  "x": 0.5581339,
+  "y": 0.2142159
+ }
+]
