@@ -341,8 +341,32 @@ Normaler Betrieb mit 2 Zügen je Linie, Gewinn beider Linien, Mittel der Jahre 2
 
 - Bei so wenigen Zügen liegen die Unterschiede im Bereich der zufälligen Fördermengen. Der Nutzen zeigt sich nur
   unter Last (Tabelle oben).
-- Auf der Deutschlandkarte bringt der Durchgangsbahnhof auch unter Last nichts. Was dort bei rund 56 Lieferungen
-  begrenzt, ist nicht untersucht.
+- Auf der Deutschlandkarte bringt der Durchgangsbahnhof auch unter Last nichts: Dort erreicht schon der Kopfbahnhof
+  die Streckengrenze, siehe nächster Abschnitt.
+
+### Grenze der zweigleisigen Strecke: rund 56 Lieferungen im Jahr
+Keine Eigenheit der Deutschlandkarte: Niedersachsen erreicht mit Durchgangsbahnhof dieselbe Grenze, nur der Kopfbahnhof
+bremst dort schon früher (44). Es fährt dann etwa alle 6,5 Wirtschaftstage ein Zug.
+Je eine Größe geändert, sonst zweigleisig mit Durchgangsbahnhof und 12 Zügen je Linie, Lieferungen wie oben gezählt:
+
+| Änderung | Deutschland | Niedersachsen |
+| --- | --- | --- |
+| keine | 56 | 56 |
+| fast nur eine Linie (16 Züge Salzgitter, 1 Zug Peine) | 56 | 55 |
+| fast nur eine Linie (1 Zug Salzgitter, 16 Züge Peine) | 56 | 55 |
+| Signale alle 2 statt 6 Felder, auch direkt hinter Weichen | 56 | 56 |
+| Steigungen ohne Wirkung | 56 | 56 |
+| träge Beschleunigung (`train_acceleration_model = 0`) | 33 | 26 |
+| zwei Loks je Zug (8 statt 9 Wagen) | 60 | 60 |
+| Züge und Bahnsteige 3 statt 5 Felder lang | 66 | 66 |
+
+- Es zählen Beschleunigung und Zuglänge. Naheliegende Erklärung: Wo Züge aus dem Stand anfahren (Bahnhof, Einmündung),
+  kann der nächste erst folgen, wenn der vorige seine ganze Länge geräumt hat.
+- Der Stau vor der Peiner Einmündung ist nur die Stelle, an der sich das zeigt, nicht die Ursache.
+- Mehr Ladung bringt keine der Änderungen: Kurze Züge fassen 100 statt 180 t, zwei Loks lassen 160 t. Laderaum im Jahr:
+  6.600, 9.600 und unverändert rund 10.000 t. Zwei Loks senken zudem den Gewinn.
+- Für den heutigen Stahl (rund 600 bis 1.100 t im Jahr je Werk) reicht das weit. Wer mehr braucht, baut getrennte
+  Gleise mit eigenen Bahnhöfen; unter Last ist das nicht gemessen.
 
 ### Bahnübergänge
 Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ heißt nicht gemessen.
