@@ -13,7 +13,6 @@ import sys
 import gdb
 
 ORDNER = os.environ["ARBEITSORDNER"]
-UMKREIS = 20  # Felder; weiter weg wird nicht gesucht
 
 
 def ganzzahl(wert):
@@ -33,21 +32,22 @@ def industrien():
     return {i: z for i, z in zeiger.items() if int(z.cast(gdb.lookup_type("unsigned long")))}
 
 
-def suchreihenfolge(x, y):
+def suchreihenfolge(x, y, umkreis):
     """Felder rund um den Standort, das naechste zuerst."""
-    weite = range(-UMKREIS, UMKREIS + 1)
-    felder = sorted((a * a + b * b, a, b) for a in weite for b in weite if a * a + b * b <= UMKREIS ** 2)
+    weite = range(-umkreis, umkreis + 1)
+    felder = sorted((a * a + b * b, a, b) for a in weite for b in weite if a * a + b * b <= umkreis ** 2)
     return ((x + a, y + b) for _, a, b in felder)
 
 
 def setzen(standorte, breite):
-    """Baut jeden Standort und markiert ihn als dauerhaft."""
+    """Baut jeden Standort und schuetzt ihn vor Schliessung, Oelfelder auch vor dem Schrumpfen."""
     gdb.execute("set var $platz = (char *)malloc(64)")
     gdb.execute("call (void *)memset($platz, 0, 64)")
     platz = int(gdb.parse_and_eval("(unsigned long)$platz"))
     speicher = gdb.selected_inferior()
     speicher.write_memory(platz, (1 << int(gdb.parse_and_eval("(int)DoCommandFlag::Execute"))).to_bytes(8, "little"))
-    dauerhaft = 1 << int(gdb.parse_and_eval("(int)IndustryControlFlag::NoClosure"))
+    dauerhaft, stabil = (1 << int(gdb.parse_and_eval(f"(int)IndustryControlFlag::{name}"))
+                         for name in ("NoClosure", "NoProductionDecrease"))
     # Echte Werke liegen oft beieinander; nur fuer diesen Schritt mehrere je Stadt erlauben.
     einstellung = "_settings_game.economy.multiple_industry_per_town"
     vorher = int(gdb.parse_and_eval(einstellung))
@@ -57,7 +57,7 @@ def setzen(standorte, breite):
         bekannt = set(industrien())
         gefunden = None
         # Das Startfeld ist die obere Ecke; Industrien sind rund vier Felder gross.
-        for x, y in suchreihenfolge(s["x"] - 2, s["y"] - 2):
+        for x, y in suchreihenfolge(s["x"] - 2, s["y"] - 2, s["umkreis"]):
             if not (4 <= x < breite - 8 and 4 <= y < breite - 8):
                 continue
             speicher.write_memory(platz + 16, (y * breite + x).to_bytes(4, "little"))
@@ -69,7 +69,7 @@ def setzen(standorte, breite):
                 break
         if gefunden is not None:
             adresse = int(industrien()[gefunden].dereference()["ctlflags"].address)
-            speicher.write_memory(adresse, dauerhaft.to_bytes(1, "little"))
+            speicher.write_memory(adresse, (dauerhaft if s["schrumpft"] else dauerhaft | stabil).to_bytes(1, "little"))
             ergebnis.append({**s, "nummer": gefunden, "gebaut": [x + 2, y + 2]})
         else:
             ergebnis.append({**s, "nummer": None, "gebaut": None})

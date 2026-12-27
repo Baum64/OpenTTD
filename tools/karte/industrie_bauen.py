@@ -20,7 +20,11 @@ import erzeuge_karte as karte
 STANDORTE = karte.ORDNER.parent / "wikidata" / "industrie.json"
 BUILD = karte.ORDNER.parent.parent / "build"
 # Industrienummern des gemaessigten Klimas (src/table/build_industry.h)
-TYPEN = {"kraftwerk": 1, "raffinerie": 4, "autowerk": 6, "stahlwerk": 8}
+TYPEN = {"kraftwerk": 1, "raffinerie": 4, "autowerk": 6, "stahlwerk": 8,
+         "kohlebergwerk": 0, "oelfeld": 11, "erzhafen": 18}
+# Kommen nach den Werken und weichen ihnen aus: Das Spiel verlangt mehr als 14 Felder Abstand
+# zwischen Bergwerk und Kraftwerk, Oelfeld und Raffinerie, Erzmine und Stahlwerk.
+ROHSTOFFE = {"kohlebergwerk", "oelfeld", "erzhafen"}
 HINWEIS_AB = 8  # Felder Abstand zum echten Standort
 
 
@@ -36,12 +40,15 @@ def main():
     (arbeit / "openttd.cfg").write_text("", encoding="utf-8")
 
     liste = []
-    for s in json.loads(STANDORTE.read_text(encoding="utf-8")):
+    for s in sorted(json.loads(STANDORTE.read_text(encoding="utf-8")), key=lambda s: s["art"] in ROHSTOFFE):
         rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])
         # Wie bei den Staedten: x ist die Bildzeile, y die Bildspalte.
         x, y = int((karte.OBEN - hoch) / karte.FELD_M), int((rechts - karte.LINKS) / karte.FELD_M)
         if 12 <= x < karte.GROESSE - 12 and 12 <= y < karte.GROESSE - 12:
-            liste.append({"name": s["name"], "art": s["art"], "typ": TYPEN[s["art"]], "x": x, "y": y})
+            liste.append({"name": s["name"], "art": s["art"], "typ": TYPEN[s["art"]], "x": x, "y": y,
+                          "umkreis": 30 if s["art"] in ROHSTOFFE else 20,
+                          # Oelquellen koennen im gemaessigten Klima nur schrumpfen, nie wachsen.
+                          "schrumpft": s["art"] != "oelfeld"})
     (arbeit / "industrie.json").write_text(json.dumps(liste, ensure_ascii=False), encoding="utf-8")
 
     # VS Code als Flatpak: das Spiel ist gegen die Bibliotheken des Hostsystems gebaut.
