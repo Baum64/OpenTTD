@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Plant zweigleisige Strecken fuer netztest.py: ein Gleis je Richtung, mit Einbahnsignalen.
+
+Das zweite Gleis ist das erste, um einen festen Schritt schraeg verschoben. Damit sich beide nie schneiden,
+benutzt eine Strecke nur zwei Fahrtrichtungen, zum Beispiel Nordwest und Suedwest.
+"""
+
+import heapq
+import math
+
+import erzeuge_karte as karte
+import zugtest
+from liefertest import BAEUME, FREI, RICHTUNGEN, STRASSE, WASSER
+
+
+def plus(a, b, n=1):
+    return a[0] + n * b[0], a[1] + n * b[1]
+
+
+def mal(a, b):
+    return a[0] * b[0] + a[1] * b[1]
+
+
+def abstand(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+class Bahnhof(zugtest.Bahnhof):
+    """Wie im Zugtest, aber beide Bahnsteige sind ueber ein Gleiskreuz mit beiden Streckengleisen verbunden."""
+
+    def __init__(self, x, y, r, p, laenge):
+        super().__init__(x, y, r, p, laenge)
+        self.p = p
+        self.felder = {self.depot, *(self.feld(i, j) for i in range(laenge + 4) for j in (0, 1))} - {self.anschluss}
+
+    def schritte(self, mit_depot):
+        f, n = self.feld, self.laenge
+        gleise = [(f(i - 1, j), f(i, j), f(i + 1, j)) for i in (n, n + 1, n + 2) for j in (0, 1)]
+        gleise += [(f(n, j), f(n + 1, j), f(n + 1, 1 - j)) for j in (0, 1)]
+        gleise += [(f(n + 1, 1 - j), f(n + 1, j), f(n + 2, j)) for j in (0, 1)]
+        return [[2, *self.ecke, int(self.r[0] != 0), n], *([0, *a, *b, *c] for a, b, c in gleise),
+                *([3, *f(n, j), *f(n + zugtest.SIGNAL, j)] for j in (0, 1)), *([[4, *self.depot, *f(0)]] if mit_depot else [])]
+
+
+def passt(k, f, hinein, hinaus):
+    """Passt das Gleis auf das Gelaende? Auf schraegen Feldern baut das Spiel ein Fundament.
+
+    Die Kante eines Feldes liegt dann so hoch wie ihre hoehere Ecke. Gerade Gleise duerfen um eine Stufe
+    steigen, Kurven nicht.
+    """
+    nord, west, ost, sued = k.ecken(*f)
+    if max(nord, west, ost, sued) - min(nord, west, ost, sued) > 1:
+        return False
+    kante = {(1, 0): max(west, sued), (0, 1): max(ost, sued), (-1, 0): max(nord, ost), (0, -1): max(nord, west)}
+    return hinein == hinaus or kante[-hinein[0], -hinein[1]] == kante[hinaus]
+
+
+def bruecke(k, f, n, s):
+    """Kuerzeste Bruecke, die fuer beide Gleise passt, sonst 0."""
+    for weite in range(2, 15):
+        gut = True
+        for a in (f, plus(f, s)):
+            hoehe, b = k.ecken(*a)[0], plus(a, n, weite)
+            if not (4 <= b[0] < k.breite - 4 and 4 <= b[1] < k.breite - 4):
+                return 0
+            for i in range(1, weite):
+                m = plus(a, n, i)
+                if m in k.belegt or k.art(*m) not in (WASSER, FREI, BAEUME) or max(k.ecken(*m)) > hoehe \
+                        or k.roh[m[1] * k.breite + m[0]] & 0x0C:
+                    return 0
+            gut = gut and k.bauplatz(*b) and k.ecken(*b)[0] == hoehe
+        if gut:
+            return weite
+    return 0
+
+
+def suchen(k, quelle, laenge, richtungen, s, ziele, mitte, grenze):
+    """Guenstigster Weg des ersten Gleises; das zweite liegt um s daneben.
+
+    ziele {Feld: [(Richtung, Daten, Sperrfelder)]}: Das Feld muss nach zwei geraden Schritten erreicht werden.
+    Liefert Kosten, Bahnhof, Felder und Daten oder None.
+    """
+    starts = {}
+    for b in zugtest.bahnhoefe(k, quelle, laenge, Bahnhof):
+        if b.r in richtungen and mal(b.p, s) == 1:
+            starts.setdefault((b.anschluss, b.r, b.r), b)
+
+    def rest(f):
+        return max(abs(f[0] - mitte[0]) + abs(f[1] - mitte[1]) - 24, 0) if mitte else 0
+
+    def begehbar(f, n):
+        if not k.befahrbar(*f):
+            return False
+        return zugtest.uebergang(k, f, n) if k.art(*f) == STRASSE else passt(k, f, n, n)
+
+    kosten, vor = dict.fromkeys(starts, 0), {}
+    reihe = [(rest(z[0]), 0, z) for z in starts]
+    heapq.heapify(reihe)
+    while reihe:
+        summe, c, z = heapq.heappop(reihe)
+        f, r, q = z
+        if summe >= grenze:
+            return None
+        if c > kosten[z]:
+            continue
+        for d, daten, sperre in ziele.get(f, ()) if r == q and z in vor and abstand(f, vor[z][0]) == 1 else ():
+            if d != r or not passt(k, f, r, r):
+                continue
+            weg = [z]
+            while weg[-1] in vor:
+                weg.append(vor[weg[-1]])
+            a, felder = starts[weg[-1]], [w[0] for w in reversed(weg)]
+            beide = {*felder, *(plus(w, s) for w in felder[2:-2])}
+            if not beide & (a.felder | sperre) and not a.felder & sperre:
+                return c, a, felder, daten
+        rampe = z in vor and abstand(f, vor[z][0]) > 1
+        gerade = rampe or z not in vor or STRASSE in (k.art(*f), k.art(*plus(f, s)))
+        for n in richtungen:
+            if (n != r and gerade) or not passt(k, f, r, n) or not passt(k, plus(f, s), r, n):
+                continue
+            g = plus(f, n)
+            folge = []
+            if begehbar(g, n) and begehbar(plus(g, s), n):
+                folge.append((g, sum(5 if k.art(*t) == STRASSE else 1.3 if k.art(*t) == BAEUME else 1 for t in (g, plus(g, s))) / 2))
+            if n == r and not gerade and all(k.eben(*t) and k.art(*t) in (FREI, BAEUME) for t in (f, plus(f, s))) \
+                    and (weite := bruecke(k, f, n, s)):
+                folge.append((plus(f, n, weite), 8 + 2 * weite))
+            for g, preis in folge:
+                neu, ns = c + preis + (0.5 if n != r else 0) + (0 if k.eben(*g) else 1), (g, n, r)
+                if neu < kosten.get(ns, math.inf):
+                    kosten[ns], vor[ns] = neu, z
+                    heapq.heappush(reihe, (neu + rest(g), neu, ns))
+    return None
+
+
+def zweites_gleis(felder, s, anfang, ende):
+    """Verschiebt das erste Gleis um s und passt beide Enden an die festen Felder anfang und ende an."""
+    weg = [plus(f, s) for f in felder]
+    if weg[0] == anfang:
+        weg.pop(0)
+    elif abstand(weg[0], anfang) == 2:
+        weg.insert(0, ((weg[0][0] + anfang[0]) // 2, (weg[0][1] + anfang[1]) // 2))
+    if weg[-1] == ende:
+        weg.pop()
+    elif abstand(weg[-1], ende) == 2:
+        weg.append(((weg[-1][0] + ende[0]) // 2, (weg[-1][1] + ende[1]) // 2))
+    assert abstand(weg[0], anfang) == 1 and abstand(weg[-1], ende) == 1, "zweites Gleis schliesst nicht an"
+    return [anfang, *weg, ende]
+
+
+def gleise(weg):
+    """Baubefehle fuer alle Felder zwischen dem ersten und dem letzten."""
+    schritte = []
+    for i in range(1, len(weg) - 1):
+        if abstand(weg[i], weg[i + 1]) > 1:
+            schritte.append([1, *weg[i], *weg[i + 1]])
+        elif abstand(weg[i - 1], weg[i]) == 1:
+            schritte.append([0, *weg[i - 1], *weg[i], *weg[i + 1]])
+    return schritte
+
+
+def signale(k, weg, zuglaenge, knoten=frozenset(), halt=None):
+    """Einbahnsignale entlang der Fahrtrichtung.
+
+    Der Abstand reicht fuer einen ganzen Zug. Vor Weichen und vor dem Bahnhof (halt) steht immer eines, dahinter
+    erst wieder nach einer Zuglaenge, damit kein wartender Zug die Weiche versperrt.
+    """
+    ort = [0]
+    for a, b in zip(weg, weg[1:]):
+        ort.append(ort[-1] + abstand(a, b))
+
+    def geeignet(i):
+        a, f, b = weg[i - 1:i + 2]
+        return abstand(a, f) == abstand(f, b) == 1 and abstand(a, b) == 2 and (a[0] == b[0] or a[1] == b[1]) \
+            and f not in knoten and k.art(*f) != STRASSE
+
+    weichen = [i for i, f in enumerate(weg) if f in knoten]
+    pflicht = {weg.index(halt)} if halt else set()
+    if weichen:
+        davor = [i for i in range(1, weichen[0]) if geeignet(i)]
+        pflicht |= {davor[-1]} if davor else set()
+    ergebnis, letztes = [], 0
+    for i in range(1, len(weg) - 1):
+        gesperrt = any(0 <= ort[i] - ort[w] <= zuglaenge for w in weichen)
+        weit = ort[i] - letztes > zuglaenge and all(i > j or ort[j] - ort[i] > zuglaenge for j in pflicht)
+        if i in pflicht or (weit and not gesperrt and geeignet(i)):
+            ergebnis.append([5, *weg[i], *weg[i - 1]])
+            letztes = ort[i]
+    return ergebnis
+
+
+def stamm_planen(k, quelle, ziel, laenge):
+    """Zweigleisige Strecke von Werk zu Werk."""
+    ende = list(zugtest.bahnhoefe(k, ziel, laenge, Bahnhof))
+    if not ende:
+        raise SystemExit("Kein Platz fuer den Zielbahnhof")
+    mitte = [sum(b.anschluss[i] for b in ende) / len(ende) for i in (0, 1)]
+    d1 = (1 if mitte[0] > quelle[1] else -1, 0)
+    d2 = (0, 1 if mitte[1] > quelle[2] else -1)
+    bestes, bester_s = None, None
+    for s in ((d1[0] - d2[0], d1[1] - d2[1]), (d2[0] - d1[0], d2[1] - d1[1])):
+        ziele = {}
+        for b in ende:
+            if mal(b.p, s) == 1:
+                ziele.setdefault(b.anschluss, []).append(((-b.r[0], -b.r[1]), b, b.felder))
+        fund = suchen(k, quelle, laenge, (d1, d2), s, ziele, mitte, bestes[0] if bestes else math.inf)
+        if fund:
+            bestes, bester_s = fund, s
+    if not bestes:
+        raise SystemExit("Keine zweigleisige Strecke gefunden")
+    _, a, felder, b = bestes
+    n = laenge
+    hin = [a.feld(n + 2), *felder, b.feld(n + 2)]
+    return a, b, hin, zweites_gleis(felder, bester_s, a.feld(n + 2, 1), b.feld(n + 2, 1))
+
+
+def abzweig_planen(k, quelle, laenge, hin, rueck):
+    """Zweigleisige Strecke vom Werk zu einer Einmuendung in die Stammstrecke (hin, rueck).
+
+    Das Hingleis biegt in das Hingleis des Stamms ein, das Rueckgleis zweigt vom Rueckgleis ab. Das naehere
+    Stammgleis wird dabei von einem der beiden eben gekreuzt.
+    """
+    rueckfelder = set(rueck)
+
+    def frei(f):
+        return k.eben(*f) and k.art(*f) in (FREI, BAEUME)
+
+    stellen = []
+    for i in range(4, len(hin) - laenge - 6):
+        teil = hin[i - 3:i + 5]
+        d = (teil[1][0] - teil[0][0], teil[1][1] - teil[0][1])
+        if d not in RICHTUNGEN or any(plus(teil[0], d, j) != f for j, f in enumerate(teil)):
+            continue
+        for w in ((d[1], d[0]), (-d[1], -d[0])):
+            nachbarn = [plus(f, w) for f in teil]
+            if set(nachbarn) <= rueckfelder and all(frei(f) for f in (*teil, *nachbarn)):
+                stellen.append((hin[i], d, w))
+    bestes, bester_s = None, None
+    for d1 in ((1, 0), (-1, 0)):
+        for d2 in ((0, 1), (0, -1)):
+            for s in ((d1[0] - d2[0], d1[1] - d2[1]), (d2[0] - d1[0], d2[1] - d1[1])):
+                ziele = {}
+                for t, d, w in stellen:
+                    for n in (w, (-w[0], -w[1])):
+                        davor = plus(t, n, -1 if n == w else -2)
+                        neben = plus(davor, d, mal(s, d))
+                        if k.bauplatz(*davor) and k.bauplatz(*neben) and n in (d1, d2):
+                            ziele.setdefault(davor, []).append((n, (t, d, w, n), {neben}))
+                fund = suchen(k, quelle, laenge, (d1, d2), s, ziele, None, bestes[0] if bestes else math.inf)
+                if fund:
+                    bestes, bester_s = fund, s
+    if not bestes:
+        raise SystemExit("Keine zweigleisige Einmuendung gefunden")
+    _, a, felder, (t, d, w, n) = bestes
+    seite = mal(bester_s, d)
+    tb = plus(plus(t, d, seite), w)
+    neben = plus(felder[-1], d, seite)
+    hin2 = [a.feld(laenge + 2), *felder, *([] if n == w else [plus(t, w)]), t, plus(t, d)]
+    rueck2 = zweites_gleis(felder, bester_s, a.feld(laenge + 2, 1), plus(neben, n))
+    if n == w:
+        rueck2.append(tb)
+    assert rueck2[-1] == tb, "Rueckgleis erreicht die Weiche nicht"
+    rueck2.append(plus(tb, d))
+    # Alle Stammfelder, die der Abzweig beruehrt; dort duerfen keine Signale stehen.
+    knoten = {f for f in (*hin2[:-1], *rueck2[:-1]) if f in rueckfelder or f in set(hin)}
+    return a, hin2, rueck2, knoten
+
+
+def tabelle(k, werke, kette, a, b, weg, schritte, uebergaenge, zuege, voll):
+    name, fracht, von, nach = kette
+    felder = sum(abstand(p, q) for p, q in zip(weg, weg[1:]))
+    quelle, ziel = (f"[{werke[w][1]}, {werke[w][2]}]" for w in (von, nach))
+    print(f"  {name}: {von} -> {nach}, {felder} Felder zweigleisig ({felder * karte.FELD_M / 1000:.0f} km), "
+          f"{sum(s[0] == 1 for s in schritte)} Bruecken, {len(uebergaenge)} Bahnuebergaenge, {sum(s[0] == 5 for s in schritte)} Einbahnsignale")
+    return (f'{{ art = "Zug", name = "{name}", fracht = "{fracht}", felder = {felder}, bahnsteig = {a.laenge}, zuege = {zuege}, '
+            f"voll = {str(voll).lower()}, uebergaenge = {uebergaenge}, schritte = {schritte}, "
+            f"von = {a.rechteck()}, nach = {b.rechteck()}, depot = {list(a.depot)}, quelle = {quelle}, ziel = {ziel} }}")
+
+
+def netz_planen(k, werke, stamm, zweig, laenge, zuege, voll=True):
+    """Stammstrecke und einmuendende Strecke mit gemeinsamem Zielbahnhof."""
+    a, b, hin, rueck = stamm_planen(k, werke[stamm[2]], werke[stamm[3]], laenge)
+    k.belegt |= a.felder | b.felder | set(hin) | set(rueck)
+    a2, hin2, rueck2, knoten = abzweig_planen(k, werke[zweig[2]], laenge, hin, rueck)
+    k.belegt |= a2.felder | set(hin2) | set(rueck2)
+
+    def strassen(*wege):
+        return [list(f) for weg in wege for f in weg if k.art(*f) == STRASSE]
+
+    # Fuer die Signale jeweils in Fahrtrichtung und bis in das Gleiskreuz am Bahnhof.
+    def kreuz(bahnhof, j):
+        return bahnhof.feld(laenge + 1, j)
+
+    signal1 = signale(k, [kreuz(a, 0), *hin, kreuz(b, 0)], laenge, knoten, hin[-1]) \
+        + signale(k, [kreuz(b, 1), *reversed(rueck), kreuz(a, 1)], laenge, knoten, rueck[0])
+    signal2 = signale(k, [kreuz(a2, 0), *hin2], laenge, knoten) \
+        + signale(k, [*reversed(rueck2), kreuz(a2, 1)], laenge, knoten, rueck2[0])
+    return [tabelle(k, werke, stamm, a, b, hin, a.schritte(True) + b.schritte(False) + gleise(hin) + gleise(rueck) + signal1,
+                    strassen(hin, rueck), zuege, voll),
+            tabelle(k, werke, zweig, a2, b, hin2, a2.schritte(True) + gleise(hin2) + gleise(rueck2) + signal2,
+                    strassen(hin2, rueck2), zuege, voll)]

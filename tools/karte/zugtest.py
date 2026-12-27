@@ -49,6 +49,8 @@ function Liefertest::Schritt(s)
 		ok = AIBridge.BuildBridge(AIVehicle.VT_RAIL, arten.Begin(), a, b);
 	} else if (s[0] == 2) {
 		ok = AIRail.BuildRailStation(this.Feld(s[1], s[2]), s[3] ? AIRail.RAILTRACK_NE_SW : AIRail.RAILTRACK_NW_SE, 2, s[4], AIStation.STATION_NEW);
+	} else if (s[0] == 5) {
+		ok = AIRail.BuildSignal(this.Feld(s[1], s[2]), this.Feld(s[3], s[4]), AIRail.SIGNALTYPE_PBS_ONEWAY);
 	} else if (s[0] == 3) {
 		ok = AIRail.BuildSignal(this.Feld(s[1], s[2]), this.Feld(s[3], s[4]), AIRail.SIGNALTYPE_PBS);
 	} else {
@@ -147,7 +149,7 @@ class Bahnhof:
         return f"[{self.ecke[0]}, {self.ecke[1]}, {masse[0]}, {masse[1]}]"
 
 
-def bahnhoefe(k, werk, laenge):
+def bahnhoefe(k, werk, laenge, art=Bahnhof):
     """Alle ebenen Bauplaetze hoechstens zwei Felder neben dem Werk."""
     _, x0, y0, w, h = werk
     for x in range(x0 - laenge - 3, x0 + w + laenge + 3):
@@ -156,7 +158,7 @@ def bahnhoefe(k, werk, laenge):
                 continue
             for r in RICHTUNGEN:
                 for p in ((r[1], r[0]), (-r[1], -r[0])):
-                    b = Bahnhof(x, y, r, p, laenge)
+                    b = art(x, y, r, p, laenge)
                     if any(x0 - 2 <= a < x0 + w + 2 and y0 - 2 <= c < y0 + h + 2 for a, c in b.steige) \
                             and all(k.bauplatz(*f) for f in b.felder) and k.befahrbar(*b.anschluss):
                         yield b
