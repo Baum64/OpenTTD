@@ -37,6 +37,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/wikidata/industrie_abrufen.py            # Werke und Rohstoffquellen; nach Änderung der Auswahl mit --neu
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
+../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ```
 
 Die vier Schiffstests können gleichzeitig laufen, zusammen dauern sie rund eine Minute.
@@ -130,7 +131,7 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Spiel die Fabriken, hier also die Autowerke.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
 - Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
-  Transporte von der Quelle zum Werk sind noch nicht getestet.
+  Drei Lieferketten sind mit Lkw getestet, siehe „Lieferkettentest“.
 
 ## Datenquellen
 | Daten | Quelle | Lizenz |
@@ -189,6 +190,25 @@ Teilstrecke für Kohle, Güter und Passagiere. Verlust bleibt nur auf ganzer Lä
 Passagieren, Dresden–Cuxhaven mit Gütern.
 
 Nur für den Test hebt gdb den Kreditrahmen an und schaltet Pannen aus.
+
+## Lieferkettentest (Stand 27.12.2026, bestanden)
+`liefertest.py` liest die Karte aus dem Spiel, sucht Straßenwege, und eine Test-KI baut Straßen, Haltestellen und Lkw.
+Werte aus dem vierten Wirtschaftsjahr, Geld in Pfund. „Einsatz“ sind Straßenbau und Kaufpreis der Lkw.
+
+| Karte | Kette | Weg | Lkw | Abgeholt | Einsatz | Gewinn der Lkw im Jahr |
+| --- | --- | --- | --- | --- | --- | --- |
+| Niedersachsen | Erz Haverlahwiese–Salzgitter | 29 Felder | 7 | 1.084 von 1.361 t | 37.151 | 15.472 |
+| Niedersachsen | Stahl Salzgitter–Wolfsburg | 147 Felder | 33 | 876 von 1.100 t | 177.059 | 72.728 |
+| Niedersachsen | Kohle Bergwerk Ost–Bergkamen | 29 Felder | 7 | 1.189 von 1.492 t | 36.377 | 19.915 |
+| Deutschland | Erz Haverlahwiese–Salzgitter | 20 Felder | 3 | 580 von 728 t | 18.802 | 5.324 |
+| Deutschland | Stahl Salzgitter–Wolfsburg | 131 Felder | 15 | 465 von 584 t | 87.798 | 33.657 |
+| Deutschland | Kohle Bergwerk Ost–Bergkamen | 19 Felder | 5 | 1.077 von 1.352 t | 26.579 | 11.025 |
+
+- Das Stahlwerk macht aus dem Erz Stahl, das Autowerk aus dem Stahl Güter (870 und 445 Einheiten im vierten Jahr).
+- Der Gewinn enthält Betriebskosten der Lkw, aber nicht Zinsen und Unterhalt der Haltestellen.
+- Nicht getestet: Züge, Schiffe zum Werk, die Güter ab Wolfsburg und alle übrigen Werke.
+- Die Fördermengen ändern sich zufällig, die Zahlen schwanken deshalb von Lauf zu Lauf.
+- Kreditrahmen angehoben und Pannen aus, wie beim Schiffstest.
 
 ## Nächste Schritte
 1. Szenario anspielen: Tempo, Entfernungen und Stadtgrößen beurteilen.
