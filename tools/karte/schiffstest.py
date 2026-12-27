@@ -333,11 +333,13 @@ def ordner_anlegen(name, szenario, ki_name):
     return arbeit, ki
 
 
-def spiel_starten(arbeit, ticks, pannen=0):
+def spiel_starten(arbeit, ticks, pannen=0, viel_geld=False):
     """Startet das Spiel ohne Fenster und zeigt die Meldungen der Test-KI, bis sie fertig ist."""
-    # Der Debugger hebt nur den Kreditrahmen an; Szenarien legen ihn sonst fest.
+    # Beide Werte setzen: Die Einstellung allein wirkt erst bei der naechsten Preisberechnung.
+    kredit = ["-ex", "set var _settings_game.difficulty.max_loan = 500000000",
+              "-ex", "set var _economy.max_loan.m_value = 500000000"] if viel_geld else []
     befehl = ["gdb", "-q", "-batch", "-ex", "set debuginfod enabled off", "-ex", "break StateGameLoop if (int)_game_mode == 1",
-              "-ex", "run", "-ex", "set var _settings_game.difficulty.max_loan = 500000000",
+              "-ex", "run", *kredit,
               "-ex", f"set var _settings_game.difficulty.vehicle_breakdowns = {pannen}", "-ex", "disable 1", "-ex", "continue",
               "--args", "./openttd", "-c", str(arbeit / "openttd.cfg"), "-v", f"null:ticks={ticks}", "-s", "null", "-m", "null",
               "-b", "null", "-d", "script=4", "-g", str(arbeit / "karte.scn")]
