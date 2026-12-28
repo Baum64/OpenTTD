@@ -1,0 +1,20 @@
+# Fest eingebaute NewGRFs
+
+Unveränderte Pakete aus dem offiziellen Inhaltsdienst von OpenTTD (BaNaNaS), geladen am 28.12.2026. Alle stehen unter
+der GPL v2; der Lizenztext liegt in jedem Archiv.
+
+| Paket | Version | Autoren | Projektseite |
+| --- | --- | --- | --- |
+| OpenGFX+ Landscape | 1.1.2 | planetmaker | http://dev.openttdcoop.org/projects/ogfx-landscape |
+| OpenGFX+ Trees | 0.8.0 | froix | http://www.tt-forums.net/viewtopic.php?f=26&t=49911 |
+| OpenGFX+ Industries | 0.3.5 | planetmaker | http://dev.openttdcoop.org/ogfx-industries |
+| OpenGFX+ Stations | 1.0 | EratoNysiad | https://www.tt-forums.net/viewtopic.php?f=67&t=86995 |
+| OpenGFX+ Airports | 0.5.0 | planetmaker | https://dev.openttdcoop.org/projects/airportsplus |
+| OpenGFX+ Trains | 0.3.0 | planetmaker | http://dev.openttdcoop.org/projects/ogfx-trains |
+| OpenGFX+ Road Vehicles | 0.4.1 | planetmaker, Terkhen | http://dev.openttdcoop.org/projects/ogfx-rv |
+
+BaNaNaS führt Industries mit der Versionsangabe `$VERSION`; Readme und Changelog im Archiv nennen 0.3.5.
+Nur der Name dieses Archivs ist deshalb angepasst.
+
+`newgrf.cfg` legt Reihenfolge und Prüfsummen fest. Neue Fassung: Archiv austauschen, MD5 dort ändern, dann
+`ninja -C build newgrf_files` und `tools/karte/newgrf_einsetzen.py`.
