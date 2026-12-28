@@ -14,7 +14,9 @@ ORDNER = os.environ["ARBEITSORDNER"]
 PREISE = ("BuildRail", "BuildRoad", "BuildBridge", "BuildTunnel", "BuildSignals", "BuildStationRail", "BuildVehicleTrain",
           "BuildVehicleWagon", "BuildVehicleRoad", "BuildVehicleShip", "BuildVehicleAircraft", "RunningTrainSteam",
           "RunningTrainDiesel", "RunningTrainElectric", "RunningRoadveh", "RunningShip", "RunningAircraft")
-FRACHT = {"Passagiere": 0, "Kohle": 1, "Post": 2, "Oel": 3, "Gueter": 5, "Holz": 7, "Eisenerz": 8, "Stahl": 9}
+# Ueber das Kuerzel, denn OpenGFX+ Industries verschiebt die Frachtnummern.
+FRACHT = {"Passagiere": "PASS", "Kohle": "COAL", "Post": "MAIL", "Oel": "OIL_", "Gueter": "GOOD", "Holz": "WOOD",
+          "Eisenerz": "IORE", "Stahl": "STEL"}
 
 
 def zahl(wert):
@@ -26,7 +28,7 @@ def zahl(wert):
 
 
 def lesen():
-    """Liest direkt aus dem Speicher; Price und Frachtnummer sind die Stelle in der Tabelle."""
+    """Liest direkt aus dem Speicher; Price ist die Stelle in der Tabelle."""
     speicher = gdb.selected_inferior()
     anfang = int(gdb.parse_and_eval("(unsigned long)&_price"))
     ergebnis = {}
@@ -34,9 +36,19 @@ def lesen():
         stelle = int(gdb.parse_and_eval(f"(int)Price::{name}"))
         ergebnis[name] = int.from_bytes(bytes(speicher.read_memory(anfang + 8 * stelle, 8)), "little", signed=True)
     fracht = gdb.parse_and_eval("(CargoSpec *)&CargoSpec::array")
-    for name, nummer in FRACHT.items():
+    kuerzel = [bytes(speicher.read_memory(int(fracht[i]["label"].address), 4)) for i in range(64)]
+    for name, label in FRACHT.items():
+        nummer = next(i for i, k in enumerate(kuerzel) if label.encode() in (k, k[::-1]))
         ergebnis[name] = zahl(fracht[nummer]["current_payment"])
     return ergebnis
+
+
+def kennungen(name):
+    """Kennungen aller NewGRFs einer Liste."""
+    liste = gdb.parse_and_eval(name)["_M_impl"]
+    von, bis = (int(liste[n].cast(gdb.lookup_type("unsigned long"))) for n in ("_M_start", "_M_finish"))
+    return {bytes(gdb.selected_inferior().read_memory(
+        int(gdb.parse_and_eval(f"(unsigned long)&(*(GRFConfig **){a})->ident.grfid")), 4)).hex() for a in range(von, bis, 8)}
 
 
 try:
@@ -44,10 +56,9 @@ try:
                          "break StateGameLoop if (int)_game_mode == 2", "run", "disable 1"):
         gdb.execute(vorbereitung)
     vorher = lesen()
-    # CopyGRFConfigList ersetzt die Liste; andere NewGRFs im Szenario gingen dabei verloren.
-    liste = gdb.parse_and_eval("_grfconfig")["_M_impl"]
-    if int(liste["_M_start"]) != int(liste["_M_finish"]):
-        raise gdb.error("Das Szenario enthaelt schon NewGRFs, das Einsetzen wuerde sie entfernen")
+    # CopyGRFConfigList ersetzt die Liste; NewGRFs, die nur im Szenario stehen, gingen dabei verloren.
+    if kennungen("_grfconfig") - kennungen("_grfconfig_newgame"):
+        raise gdb.error("Das Szenario enthaelt weitere NewGRFs, das Einsetzen wuerde sie entfernen")
     gdb.execute("call CopyGRFConfigList(_grfconfig, _grfconfig_newgame, false)")
     gdb.execute("call ReloadNewGRFData()")
     nachher = lesen()

@@ -18,6 +18,7 @@ sys.path.insert(0, str(HIER.parent / "karte"))
 import erzeuge_karte as karte  # noqa: E402
 
 BUILD = HIER.parents[1] / "build"
+NEWGRFS = HIER.parents[1] / "media" / "newgrf" / "newgrf.cfg"  # die fest eingebauten bleiben im Szenario
 
 
 def main():
@@ -31,7 +32,8 @@ def main():
     subprocess.run([sys.executable, "-c", "from nml.main import run; run()", "--grf", str(grf), "--lang-dir", str(HIER / "lang"),
                     "--cache-dir", str(arbeit / "nml"), str(HIER / "preise.nml")], cwd=arbeit, check=True)
     shutil.copy(karte.AUSGABE / f"{region}_industrie.scn", arbeit / "karte.scn")
-    (arbeit / "openttd.cfg").write_text("[network]\nparticipate_survey = no\n[newgrf]\npreise.grf = \n", encoding="utf-8")
+    (arbeit / "openttd.cfg").write_text("[network]\nparticipate_survey = no\n" + NEWGRFS.read_text(encoding="utf-8")
+                                         + "preise.grf = \n", encoding="utf-8")
 
     host = ["flatpak-spawn", "--host"] if os.path.exists("/.flatpak-info") else []
     with open(arbeit / "log.txt", "w", encoding="utf-8") as log:
