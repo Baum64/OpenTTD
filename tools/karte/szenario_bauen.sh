@@ -4,7 +4,7 @@
 # (Datum, neue Fahrzeuge); Fahrzeuge und Wirtschaft laufen gleich schnell weiter.
 # Wertverlust der Fracht unterwegs in Prozent: Voreinstellung 25, im Spiel ueblich sind 100.
 # Mit 0 Laeufen bleiben Gelaende und Staedte, nur die beiden Einstellungen werden geaendert. Sonst:
-#   1. Hoehenkarte laden, Fluesse und Seen setzen -> ausgabe/<Region>_ohne_staedte.scn
+#   1. Hoehenkarte laden, Fluesse und Seen setzen, NewGRFs einsetzen -> ausgabe/<Region>_ohne_staedte.scn
 #   2. Staedte mehrfach importieren, besten Lauf uebernehmen -> ausgabe/<Region>.scn
 # Braucht gdb und einen Build mit Debug-Infos (RelWithDebInfo) in build/.
 set -eu
@@ -57,6 +57,7 @@ print(f"Gewaesser: {e['gesetzt']} von {e['soll']} Feldern gesetzt, {e['zusaetzli
 sys.exit(e["gesetzt"] != e["soll"] or e["zusaetzlich"] != 0 or e["felsen_uebrig"] != 0)
 EOF
 cp "$arbeit/gewaesser/karte.png" "${karte}_ohne_staedte.scn"
+python3 "$hier/newgrf_einsetzen.py" "${region}_ohne_staedte"
 
 for ((i = 1; i <= laeufe; i++)); do
 	mkdir -p "$arbeit/lauf$i"

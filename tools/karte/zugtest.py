@@ -77,13 +77,15 @@ function Liefertest::Zug(k, fracht, depot)
 	loks.Valuate(AIEngine.GetPower);
 	loks.Sort(AIList.SORT_BY_VALUE, false);
 	wagen.KeepValue(1);
-	wagen.Valuate(AIEngine.GetCargoType);
-	wagen.KeepValue(fracht);
+	wagen.Valuate(AIEngine.CanRefitCargo, fracht);  // OpenGFX+ Trains: wenige Wagen, umruestbar
+	wagen.KeepValue(1);
+	wagen.Valuate(AIEngine.GetCapacity);
+	wagen.Sort(AIList.SORT_BY_VALUE, false);
 	if (loks.IsEmpty() || wagen.IsEmpty()) return null;
 	local zug = AIVehicle.BuildVehicle(depot, loks.Begin());
 	if (!AIVehicle.IsValidVehicle(zug)) return null;
 	while (true) {
-		local w = AIVehicle.BuildVehicle(depot, wagen.Begin());
+		local w = AIVehicle.BuildVehicleWithRefit(depot, wagen.Begin(), fracht);
 		if (!AIVehicle.IsValidVehicle(w)) return null;
 		if (AIVehicle.GetLength(zug) + AIVehicle.GetLength(w) > 16 * k.bahnsteig) { AIVehicle.SellVehicle(w); break; }
 		if (!AIVehicle.MoveWagon(w, 0, zug, AIVehicle.GetNumWagons(zug) - 1)) return null;
