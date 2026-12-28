@@ -23,6 +23,7 @@ add_files(
     group_widget.h
     help_widget.h
     highscore_widget.h
+    hotkeys_widget.h
     industry_widget.h
     intro_widget.h
     league_widget.h

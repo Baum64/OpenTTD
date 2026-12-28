@@ -28,6 +28,7 @@
 #include "ini_type.h"
 #include "newgrf_debug.h"
 #include "hotkeys.h"
+#include "hotkeys_gui.h"
 #include "toolbar_gui.h"
 #include "statusbar_gui.h"
 #include "error.h"
@@ -2712,7 +2713,7 @@ void HandleToolbarHotkey(int hotkey)
  * @param keycode Virtual keycode of the key, including modifiers.
  * @return True iff the setting is enabled and the key is one of the four, optionally with shift.
  */
-static bool IsWasdScrollingKey(uint keycode)
+bool IsWasdScrollingKey(uint keycode)
 {
 	if (!_settings_client.gui.wasd_scrolling) return false;
 
@@ -2752,6 +2753,9 @@ void HandleKeypress(uint keycode, char32_t key)
 	 * If both key and keycode is zero, we don't bother to process the event.
 	 */
 	if (key == 0 && keycode == 0) return;
+
+	/* The hotkeys window may be waiting for a key to assign. */
+	if (HandleHotkeyCapture(keycode, key)) return;
 
 	/* Check if the focused window has a focused editbox */
 	if (EditBoxInGlobalFocus()) {

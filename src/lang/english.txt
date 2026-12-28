@@ -451,6 +451,7 @@ STR_SETTINGS_MENU_AI_SETTINGS                                   :AI settings
 STR_SETTINGS_MENU_GAMESCRIPT_SETTINGS                           :Game script settings
 STR_SETTINGS_MENU_NEWGRF_SETTINGS                               :NewGRF settings
 STR_SETTINGS_MENU_SANDBOX_OPTIONS                               :Sandbox options
+STR_SETTINGS_MENU_HOTKEYS                                       :Hotkeys
 STR_SETTINGS_MENU_TRANSPARENCY_OPTIONS                          :Transparency options
 STR_SETTINGS_MENU_TOWN_NAMES_DISPLAYED                          :Town names displayed
 STR_SETTINGS_MENU_STATION_NAMES_DISPLAYED                       :Station names displayed
@@ -3765,6 +3766,254 @@ STR_INVALID_VEHICLE                                             :<invalid vehicl
 STR_NEWGRF_SCAN_CAPTION                                         :{WHITE}Scanning NewGRFs
 STR_NEWGRF_SCAN_MESSAGE                                         :{BLACK}Scanning NewGRFs. Depending on the amount this can take a while...
 STR_NEWGRF_SCAN_STATUS                                          :{BLACK}{NUM} NewGRF{P "" s} scanned out of an estimated {NUM} NewGRF{P "" s}
+
+# Hotkeys window
+STR_HOTKEYS_CAPTION                                             :{WHITE}Hotkeys
+STR_HOTKEYS_LIST_TOOLTIP                                        :{BLACK}Select a command. Double-click to change its key. Red: the key is assigned twice or blocked
+STR_HOTKEYS_CONFLICTS                                           :{BLACK}Conflicts only
+STR_HOTKEYS_CONFLICTS_TOOLTIP                                   :{BLACK}Show only commands whose key is assigned twice or blocked
+STR_HOTKEYS_CHANGE                                              :{BLACK}Change
+STR_HOTKEYS_CHANGE_TOOLTIP                                      :{BLACK}Replace all keys of this command by a new one
+STR_HOTKEYS_ADD                                                 :{BLACK}Add key
+STR_HOTKEYS_ADD_TOOLTIP                                         :{BLACK}Give this command an additional key
+STR_HOTKEYS_CLEAR                                               :{BLACK}Clear
+STR_HOTKEYS_CLEAR_TOOLTIP                                       :{BLACK}Remove all keys of this command
+STR_HOTKEYS_RESET                                               :{BLACK}Default
+STR_HOTKEYS_RESET_TOOLTIP                                       :{BLACK}Restore the default keys of this command
+STR_HOTKEYS_RESET_ALL                                           :{BLACK}Reset all
+STR_HOTKEYS_RESET_ALL_TOOLTIP                                   :{BLACK}Restore the default keys of all commands
+STR_HOTKEYS_RESET_ALL_QUERY                                     :{WHITE}Reset all hotkeys to their defaults? Your own keys will be lost.
+STR_HOTKEYS_NONE                                                :{BLACK}No matching commands
+STR_HOTKEYS_UNASSIGNED                                          :-
+STR_HOTKEYS_HINT                                                :{BLACK}Select a command to change its key. Changes apply immediately
+STR_HOTKEYS_SELECTED                                            :{WHITE}{RAW_STRING}{BLACK} ({RAW_STRING})
+STR_HOTKEYS_PRESS_KEY                                           :{WHITE}Press the new key for "{RAW_STRING}". Esc cancels
+STR_HOTKEYS_UNSUPPORTED                                         :{RED}This key cannot be assigned
+STR_HOTKEYS_CONFLICT_WITH                                       :{RED}Also assigned to: {RAW_STRING}
+STR_HOTKEYS_BLOCKED_BY_WASD                                     :{RED}Blocked: W, A, S and D scroll the map
+STR_HOTKEYS_SHARED_WITH                                         :{BLACK}Same key: {RAW_STRING}. An open window takes precedence
+STR_HOTKEYS_GLOBAL                                              :{BLACK}Also works while the window is closed: {RAW_STRING}
+STR_HOTKEY_GROUP_MAINTOOLBAR                                    :Main toolbar
+STR_HOTKEY_GROUP_SCENEDIT_MAINTOOLBAR                           :Main toolbar (scenario editor)
+STR_HOTKEY_GROUP_GLOBAL                                         :General
+STR_HOTKEY_GROUP_RAILTOOLBAR                                    :Railway construction
+STR_HOTKEY_GROUP_ROADTOOLBAR                                    :Road construction
+STR_HOTKEY_GROUP_TRAMTOOLBAR                                    :Tramway construction
+STR_HOTKEY_GROUP_DOCKSTOOLBAR                                   :Waterways construction
+STR_HOTKEY_GROUP_AIRTOOLBAR                                     :Airport construction
+STR_HOTKEY_GROUP_TERRAFORM                                      :Landscaping
+STR_HOTKEY_GROUP_TERRAFORM_EDITOR                               :Landscaping (scenario editor)
+STR_HOTKEY_GROUP_ORDER                                          :Orders window
+STR_HOTKEY_GROUP_VEHICLEVIEW                                    :Vehicle window
+STR_HOTKEY_GROUP_BUILDVEHICLE                                   :Vehicle purchase
+STR_HOTKEY_GROUP_BUILDRAILSTATION                               :Railway station selection
+STR_HOTKEY_GROUP_BUILDRAILWAYPOINT                              :Waypoint selection (rail)
+STR_HOTKEY_GROUP_BUILDROADSTOP                                  :Road stop selection
+STR_HOTKEY_GROUP_BUILDTRAMSTOP                                  :Tram stop selection
+STR_HOTKEY_GROUP_BUILDROADWAYPOINT                              :Waypoint selection (road)
+STR_HOTKEY_GROUP_BUILDOBJECT                                    :Object selection
+STR_HOTKEY_GROUP_BUILDHOUSE                                     :House selection
+STR_HOTKEY_GROUP_TOWNDIRECTORY                                  :Town directory
+STR_HOTKEY_GROUP_INDUSTRYDIRECTORY                              :Industry directory
+STR_HOTKEY_GROUP_SIGNLIST                                       :Sign list
+STR_HOTKEY_GROUP_AIDEBUG                                        :AI/Game script debug window
+STR_HOTKEY_ACTION_RAILTOOLBAR_BUILD_X                           :Track in X direction
+STR_HOTKEY_ACTION_RAILTOOLBAR_BUILD_Y                           :Track in Y direction
+STR_HOTKEY_ACTION_TRAMTOOLBAR_BUILD_X                           :Tram track in X direction
+STR_HOTKEY_ACTION_TRAMTOOLBAR_BUILD_Y                           :Tram track in Y direction
+STR_HOTKEY_ACTION_TRAMTOOLBAR_AUTOROAD                          :Autotram
+STR_HOTKEY_ACTION_TRAMTOOLBAR_BUS_STATION                       :Passenger tram station
+STR_HOTKEY_ACTION_TRAMTOOLBAR_TRUCK_STATION                     :Cargo tram station
+STR_HOTKEY_ACTION_AIDEBUG_SETTINGS                              :Script settings
+STR_HOTKEY_ACTION_PAUSE                                         :Pause
+STR_HOTKEY_ACTION_FASTFORWARD                                   :Toggle fast forward
+STR_HOTKEY_ACTION_SETTINGS                                      :Game options
+STR_HOTKEY_ACTION_SAVELOAD                                      :Save game
+STR_HOTKEY_ACTION_LOAD_GAME                                     :Load game
+STR_HOTKEY_ACTION_SMALLMAP                                      :World map
+STR_HOTKEY_ACTION_TOWN_LIST                                     :Town directory
+STR_HOTKEY_ACTION_SUBSIDIES                                     :Subsidies
+STR_HOTKEY_ACTION_STATION_LIST                                  :Station list
+STR_HOTKEY_ACTION_FINANCES                                      :Finances
+STR_HOTKEY_ACTION_COMPANIES                                     :Company overview
+STR_HOTKEY_ACTION_STORY_BOOK                                    :Story book
+STR_HOTKEY_ACTION_GOAL_LIST                                     :Goal list
+STR_HOTKEY_ACTION_GRAPHS                                        :Graphs
+STR_HOTKEY_ACTION_LEAGUE                                        :Company league table
+STR_HOTKEY_ACTION_INDUSTRY_LIST                                 :Industry directory
+STR_HOTKEY_ACTION_TRAIN_LIST                                    :Train list
+STR_HOTKEY_ACTION_ROADVEH_LIST                                  :Road vehicle list
+STR_HOTKEY_ACTION_SHIP_LIST                                     :Ship list
+STR_HOTKEY_ACTION_AIRCRAFT_LIST                                 :Aircraft list
+STR_HOTKEY_ACTION_ZOOMIN                                        :Zoom in
+STR_HOTKEY_ACTION_ZOOMOUT                                       :Zoom out
+STR_HOTKEY_ACTION_BUILD_RAIL                                    :Open railway construction
+STR_HOTKEY_ACTION_BUILD_ROAD                                    :Open road construction
+STR_HOTKEY_ACTION_BUILD_TRAM                                    :Open tramway construction
+STR_HOTKEY_ACTION_BUILD_DOCKS                                   :Open waterways construction
+STR_HOTKEY_ACTION_BUILD_AIRPORT                                 :Open airport construction
+STR_HOTKEY_ACTION_BUILD_TREES                                   :Plant trees
+STR_HOTKEY_ACTION_MUSIC                                         :Music window
+STR_HOTKEY_ACTION_AI_DEBUG                                      :AI/Game script debug window
+STR_HOTKEY_ACTION_SMALL_SCREENSHOT                              :Screenshot
+STR_HOTKEY_ACTION_ZOOMEDIN_SCREENSHOT                           :Fully zoomed in screenshot
+STR_HOTKEY_ACTION_DEFAULTZOOM_SCREENSHOT                        :Default zoom screenshot
+STR_HOTKEY_ACTION_GIANT_SCREENSHOT                              :Whole map screenshot
+STR_HOTKEY_ACTION_CHEATS                                        :Sandbox options
+STR_HOTKEY_ACTION_TERRAFORM                                     :Open landscaping
+STR_HOTKEY_ACTION_EXTRA_VIEWPORT                                :Extra viewport
+STR_HOTKEY_ACTION_CLIENT_LIST                                   :Client list
+STR_HOTKEY_ACTION_SIGN_LIST                                     :Sign list
+STR_HOTKEY_ACTION_LAND_INFO                                     :Land area information
+STR_HOTKEY_ACTION_GEN_LAND                                      :Landscape generation
+STR_HOTKEY_ACTION_GEN_TOWN                                      :Town generation
+STR_HOTKEY_ACTION_GEN_INDUSTRY                                  :Industry generation
+STR_HOTKEY_ACTION_BUILD_SIGN                                    :Place sign
+STR_HOTKEY_ACTION_QUIT                                          :Quit game
+STR_HOTKEY_ACTION_ABANDON                                       :Abandon game
+STR_HOTKEY_ACTION_CONSOLE                                       :Console
+STR_HOTKEY_ACTION_BOUNDING_BOXES                                :Debug: show bounding boxes
+STR_HOTKEY_ACTION_DIRTY_BLOCKS                                  :Debug: show redrawn areas
+STR_HOTKEY_ACTION_WIDGET_OUTLINES                               :Debug: show widget outlines
+STR_HOTKEY_ACTION_CENTER                                        :Centre view on cursor
+STR_HOTKEY_ACTION_CENTER_ZOOM                                   :Centre view on cursor and zoom in
+STR_HOTKEY_ACTION_RESET_OBJECT_TO_PLACE                         :Deselect tool
+STR_HOTKEY_ACTION_DELETE_WINDOWS                                :Close windows
+STR_HOTKEY_ACTION_DELETE_ALL_WINDOWS                            :Close all windows, including sticky ones
+STR_HOTKEY_ACTION_DELETE_ALL_MESSAGES                           :Delete all messages
+STR_HOTKEY_ACTION_REFRESH_SCREEN                                :Redraw screen
+STR_HOTKEY_ACTION_CRASH_GAME                                    :Debug: crash the game
+STR_HOTKEY_ACTION_MONEY                                         :Debug: get money
+STR_HOTKEY_ACTION_UPDATE_COORDINATES                            :Debug: update sign positions
+STR_HOTKEY_ACTION_TRANSPARENCY_SIGNS                            :Transparent: signs
+STR_HOTKEY_ACTION_TRANSPARENCY_TREES                            :Transparent: trees
+STR_HOTKEY_ACTION_TRANSPARENCY_HOUSES                           :Transparent: houses
+STR_HOTKEY_ACTION_TRANSPARENCY_INDUSTRIES                       :Transparent: industries
+STR_HOTKEY_ACTION_TRANSPARENCY_BUILDINGS                        :Transparent: stations and depots
+STR_HOTKEY_ACTION_TRANSPARENCY_BRIDGES                          :Transparent: bridges
+STR_HOTKEY_ACTION_TRANSPARENCY_STRUCTURES                       :Transparent: structures
+STR_HOTKEY_ACTION_TRANSPARENCY_CATENARY                         :Transparent: catenary
+STR_HOTKEY_ACTION_TRANSPARENCY_LOADING                          :Transparent: loading indicators
+STR_HOTKEY_ACTION_INVISIBILITY_SIGNS                            :Invisible: signs
+STR_HOTKEY_ACTION_INVISIBILITY_TREES                            :Invisible: trees
+STR_HOTKEY_ACTION_INVISIBILITY_HOUSES                           :Invisible: houses
+STR_HOTKEY_ACTION_INVISIBILITY_INDUSTRIES                       :Invisible: industries
+STR_HOTKEY_ACTION_INVISIBILITY_BUILDINGS                        :Invisible: stations and depots
+STR_HOTKEY_ACTION_INVISIBILITY_BRIDGES                          :Invisible: bridges
+STR_HOTKEY_ACTION_INVISIBILITY_STRUCTURES                       :Invisible: structures
+STR_HOTKEY_ACTION_INVISIBILITY_CATENARY                         :Invisible: catenary
+STR_HOTKEY_ACTION_TRANSPARENCY_TOOLBAR                          :Transparency options
+STR_HOTKEY_ACTION_TOGGLE_TRANSPARENCY                           :Toggle transparency
+STR_HOTKEY_ACTION_CHAT                                          :Chat
+STR_HOTKEY_ACTION_CHAT_ALL                                      :Chat to everyone
+STR_HOTKEY_ACTION_CHAT_COMPANY                                  :Chat to company
+STR_HOTKEY_ACTION_CHAT_SERVER                                   :Chat to server
+STR_HOTKEY_ACTION_CLOSE_NEWS                                    :Close news message
+STR_HOTKEY_ACTION_CLOSE_ERROR                                   :Close error message
+STR_HOTKEY_ACTION_BUILD_NS                                      :Vertical track
+STR_HOTKEY_ACTION_BUILD_EW                                      :Horizontal track
+STR_HOTKEY_ACTION_AUTORAIL                                      :Autorail
+STR_HOTKEY_ACTION_DEMOLISH                                      :Dynamite
+STR_HOTKEY_ACTION_DEPOT                                         :Depot
+STR_HOTKEY_ACTION_WAYPOINT                                      :Waypoint
+STR_HOTKEY_ACTION_STATION                                       :Railway station
+STR_HOTKEY_ACTION_SIGNAL                                        :Signals
+STR_HOTKEY_ACTION_BRIDGE                                        :Bridge
+STR_HOTKEY_ACTION_TUNNEL                                        :Tunnel
+STR_HOTKEY_ACTION_REMOVE                                        :Toggle remove
+STR_HOTKEY_ACTION_CONVERT                                       :Convert to another type
+STR_HOTKEY_ACTION_PREV_RAILTYPE                                 :Previous rail type
+STR_HOTKEY_ACTION_NEXT_RAILTYPE                                 :Next rail type
+STR_HOTKEY_ACTION_FIRST_RAILTYPE                                :First rail type
+STR_HOTKEY_ACTION_LAST_RAILTYPE                                 :Last rail type
+STR_HOTKEY_ACTION_BUILD_X                                       :Road in X direction
+STR_HOTKEY_ACTION_BUILD_Y                                       :Road in Y direction
+STR_HOTKEY_ACTION_AUTOROAD                                      :Autoroad
+STR_HOTKEY_ACTION_BUS_STATION                                   :Bus station
+STR_HOTKEY_ACTION_TRUCK_STATION                                 :Lorry station
+STR_HOTKEY_ACTION_ONEWAY                                        :One-way road
+STR_HOTKEY_ACTION_PREV_ROADTYPE                                 :Previous road type
+STR_HOTKEY_ACTION_NEXT_ROADTYPE                                 :Next road type
+STR_HOTKEY_ACTION_FIRST_ROADTYPE                                :First road type
+STR_HOTKEY_ACTION_LAST_ROADTYPE                                 :Last road type
+STR_HOTKEY_ACTION_PREV_TRAMTYPE                                 :Previous tram type
+STR_HOTKEY_ACTION_NEXT_TRAMTYPE                                 :Next tram type
+STR_HOTKEY_ACTION_FIRST_TRAMTYPE                                :First tram type
+STR_HOTKEY_ACTION_LAST_TRAMTYPE                                 :Last tram type
+STR_HOTKEY_ACTION_CANAL                                         :Canal
+STR_HOTKEY_ACTION_LOCK                                          :Lock
+STR_HOTKEY_ACTION_DOCK                                          :Dock
+STR_HOTKEY_ACTION_BUOY                                          :Buoy
+STR_HOTKEY_ACTION_RIVER                                         :River
+STR_HOTKEY_ACTION_AQUEDUCT                                      :Aqueduct
+STR_HOTKEY_ACTION_AIRPORT                                       :Airport
+STR_HOTKEY_ACTION_LOWER                                         :Lower land
+STR_HOTKEY_ACTION_RAISE                                         :Raise land
+STR_HOTKEY_ACTION_LEVEL                                         :Level land
+STR_HOTKEY_ACTION_DYNAMITE                                      :Dynamite
+STR_HOTKEY_ACTION_BUYLAND                                       :Buy land
+STR_HOTKEY_ACTION_TREES                                         :Plant trees
+STR_HOTKEY_ACTION_PLACESIGN                                     :Place sign
+STR_HOTKEY_ACTION_PLACEOBJECT                                   :Place object
+STR_HOTKEY_ACTION_ROCKY                                         :Place rocks
+STR_HOTKEY_ACTION_DESERT                                        :Place desert
+STR_HOTKEY_ACTION_OBJECT                                        :Place object
+STR_HOTKEY_ACTION_SKIP                                          :Skip order
+STR_HOTKEY_ACTION_DELETE                                        :Delete order
+STR_HOTKEY_ACTION_GOTO                                          :Go to
+STR_HOTKEY_ACTION_NONSTOP                                       :Non-stop
+STR_HOTKEY_ACTION_FULLLOAD                                      :Full load
+STR_HOTKEY_ACTION_UNLOAD                                        :Unload
+STR_HOTKEY_ACTION_NEAREST_DEPOT                                 :Go to nearest depot
+STR_HOTKEY_ACTION_ALWAYS_SERVICE                                :Always service
+STR_HOTKEY_ACTION_TRANSFER                                      :Transfer
+STR_HOTKEY_ACTION_NO_UNLOAD                                     :No unloading
+STR_HOTKEY_ACTION_NO_LOAD                                       :No loading
+STR_HOTKEY_ACTION_HONK                                          :Honk
+STR_HOTKEY_ACTION_FOCUS_FILTER_BOX                              :Select filter box
+STR_HOTKEY_ACTION_GAME_SCRIPT                                   :Game script
+STR_HOTKEY_ACTION_RELOAD                                        :Reload script
+STR_HOTKEY_ACTION_BREAK_TOGGLE                                  :Toggle breakpoint
+STR_HOTKEY_ACTION_BREAK_STRING                                  :Enter breakpoint text
+STR_HOTKEY_ACTION_MATCH_CASE                                    :Match case
+STR_HOTKEY_ACTION_CONTINUE                                      :Continue
+STR_HOTKEY_ACTION_COMPANY_1                                     :Company 1
+STR_HOTKEY_ACTION_COMPANY_2                                     :Company 2
+STR_HOTKEY_ACTION_COMPANY_3                                     :Company 3
+STR_HOTKEY_ACTION_COMPANY_4                                     :Company 4
+STR_HOTKEY_ACTION_COMPANY_5                                     :Company 5
+STR_HOTKEY_ACTION_COMPANY_6                                     :Company 6
+STR_HOTKEY_ACTION_COMPANY_7                                     :Company 7
+STR_HOTKEY_ACTION_COMPANY_8                                     :Company 8
+STR_HOTKEY_ACTION_COMPANY_9                                     :Company 9
+STR_HOTKEY_ACTION_COMPANY_10                                    :Company 10
+STR_HOTKEY_ACTION_COMPANY_11                                    :Company 11
+STR_HOTKEY_ACTION_COMPANY_12                                    :Company 12
+STR_HOTKEY_ACTION_COMPANY_13                                    :Company 13
+STR_HOTKEY_ACTION_COMPANY_14                                    :Company 14
+STR_HOTKEY_ACTION_COMPANY_15                                    :Company 15
+STR_HOTKEY_KEY_SHIFT                                            :Shift
+STR_HOTKEY_KEY_CTRL                                             :Ctrl
+STR_HOTKEY_KEY_ALT                                              :Alt
+STR_HOTKEY_KEY_META                                             :Meta
+STR_HOTKEY_KEY_ESC                                              :Esc
+STR_HOTKEY_KEY_BACKSPACE                                        :Backspace
+STR_HOTKEY_KEY_INSERT                                           :Ins
+STR_HOTKEY_KEY_DELETE                                           :Del
+STR_HOTKEY_KEY_PAGEUP                                           :Page Up
+STR_HOTKEY_KEY_PAGEDOWN                                         :Page Down
+STR_HOTKEY_KEY_END                                              :End
+STR_HOTKEY_KEY_HOME                                             :Home
+STR_HOTKEY_KEY_RETURN                                           :Enter
+STR_HOTKEY_KEY_SPACE                                            :Space
+STR_HOTKEY_KEY_BACKQUOTE                                        :`
+STR_HOTKEY_KEY_PAUSE                                            :Pause
+STR_HOTKEY_KEY_NUM_DIV                                          :Num /
+STR_HOTKEY_KEY_NUM_MUL                                          :Num *
+STR_HOTKEY_KEY_NUM_MINUS                                        :Num -
+STR_HOTKEY_KEY_NUM_PLUS                                         :Num +
+STR_HOTKEY_KEY_NUM_ENTER                                        :Num Enter
+STR_HOTKEY_KEY_NUM_DECIMAL                                      :Num .
 
 # Sign list window
 STR_SIGN_LIST_CAPTION                                           :{WHITE}Sign List - {COMMA} Sign{P "" s}

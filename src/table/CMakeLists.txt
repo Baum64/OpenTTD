@@ -17,6 +17,7 @@ add_files(
     engines.h
     genland.h
     heightmap_colours.h
+    hotkey_names.h
     industry_land.h
     landscape_sprite.h
     newgrf_debug_data.h

@@ -30,10 +30,16 @@ struct Hotkey {
 	Hotkey(const std::vector<uint16_t> &default_keycodes, const std::string &name, EnumType num) : Hotkey(default_keycodes, name, to_underlying(num)) {}
 
 	void AddKeycode(uint16_t keycode);
+	void AssignKey(uint16_t keycode, bool replace);
+	bool IsGlobal() const;
+
+	/** Restore the default keycodes of this hotkey. */
+	void ResetToDefault() { this->keycodes = this->default_keycodes; }
 
 	const std::string name;
 	int num;
 	std::set<uint16_t> keycodes;
+	std::set<uint16_t> default_keycodes; ///< The keycodes this hotkey has when the user did not configure anything.
 };
 
 struct IniFile;
@@ -52,6 +58,21 @@ struct HotkeyList {
 
 	int CheckMatch(uint16_t keycode, bool global_only = false) const;
 
+	/**
+	 * Get the name of the group of this list in the configuration file.
+	 * @return The name.
+	 */
+	std::string_view GetIniGroup() const { return this->ini_group; }
+
+	/**
+	 * Get the hotkeys of this list.
+	 * @return The hotkeys.
+	 */
+	std::span<Hotkey> GetItems() { return this->items; }
+
+	/** @copydoc GetItems */
+	std::span<const Hotkey> GetItems() const { return this->items; }
+
 	GlobalHotkeyHandlerFunc global_hotkey_handler;
 private:
 	const std::string ini_group;
@@ -66,6 +87,9 @@ private:
 };
 
 bool IsQuitKey(uint16_t keycode);
+
+std::span<HotkeyList * const> GetHotkeyLists();
+bool IsConfigurableKeycode(uint16_t keycode);
 
 void LoadHotkeysFromConfig();
 void SaveHotkeysToConfig();

@@ -749,6 +749,12 @@ enum class WindowClass : uint16_t {
 	 */
 	Help,
 
+	/**
+	 * Hotkeys window; %Window numbers:
+	 *   - 0 = #HotkeysWidgets
+	 */
+	Hotkeys,
+
 	Invalid = 0xFFFF, ///< Invalid window.
 };
 

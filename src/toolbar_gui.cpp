@@ -48,6 +48,7 @@
 #include "linkgraph/linkgraphschedule.h"
 #include "newgrf_debug.h"
 #include "hotkeys.h"
+#include "hotkeys_gui.h"
 #include "highscore.h"
 #include "goal_base.h"
 #include "goal_gui.h"
@@ -248,6 +249,7 @@ enum class OptionMenuEntries : uint8_t {
 	GameScriptSettings, ///< Open GS settings window.
 	NewGRFSettings, ///< Open NewGRF settings window.
 	SandboxOptions, ///< Open sandbox options window.
+	Hotkeys, ///< Open hotkeys window.
 	Transparencies, ///< Open transparency options window.
 	ShowTownNames, ///< Toggle visibility of town names.
 	ShowStationNames, ///< Toggle visibility of station names.
@@ -287,6 +289,7 @@ static CallBackFunction ToolbarOptionsClick(Window *w)
 	if (_game_mode != GameMode::Editor && !_networking) {
 		list.push_back(MakeDropDownListStringItem(STR_SETTINGS_MENU_SANDBOX_OPTIONS, OptionMenuEntries::SandboxOptions));
 	}
+	list.push_back(MakeDropDownListStringItem(STR_SETTINGS_MENU_HOTKEYS, OptionMenuEntries::Hotkeys));
 	list.push_back(MakeDropDownListStringItem(STR_SETTINGS_MENU_TRANSPARENCY_OPTIONS, OptionMenuEntries::Transparencies));
 	list.push_back(MakeDropDownListDividerItem());
 	list.push_back(MakeDropDownListCheckedItem(_display_opt.Test(DisplayOption::ShowTownNames), STR_SETTINGS_MENU_TOWN_NAMES_DISPLAYED, OptionMenuEntries::ShowTownNames));
@@ -323,6 +326,7 @@ static CallBackFunction MenuClickSettings(int index)
 		case OptionMenuEntries::GameScriptSettings: ShowGSConfigWindow(); return CallBackFunction::None;
 		case OptionMenuEntries::NewGRFSettings: ShowNewGRFSettings(!_networking && _settings_client.gui.UserIsAllowedToChangeNewGRFs(), true, true, _grfconfig); return CallBackFunction::None;
 		case OptionMenuEntries::SandboxOptions: ShowCheatWindow(); break;
+		case OptionMenuEntries::Hotkeys: ShowHotkeysWindow(); return CallBackFunction::None;
 		case OptionMenuEntries::Transparencies: ShowTransparencyToolbar(); break;
 
 		case OptionMenuEntries::ShowTownNames: _display_opt.Flip(DisplayOption::ShowTownNames); break;

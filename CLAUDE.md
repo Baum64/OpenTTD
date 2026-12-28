@@ -5,7 +5,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
-- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahme: WASD-Steuerung.
+- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: WASD-Steuerung, Tastenmenü.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -45,7 +45,12 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - `gui.wasd_scrolling` (ab Werk aus, nur mit SDL-Treiber): W, A, S, D bewegen die Karte, mit Umschalttaste schneller.
   Tastenkürzel auf diesen Buchstaben sind dann gesperrt (`HandleKeypress` in `src/window.cpp`), Strg-Kombinationen nicht.
 - Die Ersatztasten stehen nur in der eigenen `~/.config/openttd/hotkeys.cfg`, nicht im Code: Land anheben E, einebnen G,
-  Dynamit K, Autogleis H, Signale J, Auftrag überspringen Punkt. Konfiguration nur bei geschlossenem Spiel ändern.
+  Dynamit K, Autogleis H, Signale J, Auftrag überspringen Punkt. Die Datei nur bei geschlossenem Spiel von Hand ändern.
+- Tastenmenü (`src/hotkeys_gui.cpp`, Einstellungsmenü → „Tastenbelegung“): ändert die Tasten im Spiel und speichert sofort.
+  Rot = Konflikt: gleiche Liste, zwei überall wirksame Tasten oder durch WASD gesperrt. Teilt sich ein Fenster die Taste
+  mit einem überall wirksamen Befehl, ist das nur ein Hinweis, denn das offene Fenster hat Vorrang.
+- Neuer Tastenbefehl: Namen in `src/table/hotkey_names.h` und beiden Sprachdateien ergänzen, sonst schlägt
+  `src/tests/test_hotkeys.cpp` fehl. In `german.txt` heißt der Platzhalter `{STRING}`, auch wo Englisch `{RAW_STRING}` hat.
 
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).

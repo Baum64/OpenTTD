@@ -224,6 +224,7 @@ Hotkey::Hotkey(uint16_t default_keycode, const std::string &name, int num) :
 	num(num)
 {
 	if (default_keycode != 0) this->AddKeycode(default_keycode);
+	this->default_keycodes = this->keycodes;
 }
 
 /**
@@ -239,6 +240,7 @@ Hotkey::Hotkey(const std::vector<uint16_t> &default_keycodes, const std::string 
 	for (uint16_t keycode : default_keycodes) {
 		this->AddKeycode(keycode);
 	}
+	this->default_keycodes = this->keycodes;
 }
 
 /**
@@ -249,6 +251,54 @@ Hotkey::Hotkey(const std::vector<uint16_t> &default_keycodes, const std::string 
 void Hotkey::AddKeycode(uint16_t keycode)
 {
 	this->keycodes.insert(keycode);
+}
+
+/**
+ * Check whether this hotkey has a key that works without its window being open.
+ * @return True iff at least one of the keycodes is global.
+ */
+bool Hotkey::IsGlobal() const
+{
+	return std::ranges::any_of(this->keycodes, [](uint16_t keycode) { return (keycode & WKC_GLOBAL_HOTKEY) != 0; });
+}
+
+/**
+ * Assign a key chosen by the user. If the hotkey is global, the new key will be as well.
+ * @param keycode The keycode to assign, without #WKC_GLOBAL_HOTKEY.
+ * @param replace Whether to replace the current keys, instead of adding to them.
+ */
+void Hotkey::AssignKey(uint16_t keycode, bool replace)
+{
+	bool global = this->IsGlobal() || (this->keycodes.empty() && std::ranges::any_of(this->default_keycodes, [](uint16_t k) { return (k & WKC_GLOBAL_HOTKEY) != 0; }));
+
+	if (replace) {
+		this->keycodes.clear();
+	} else if (this->keycodes.contains(keycode) || this->keycodes.contains(keycode | WKC_GLOBAL_HOTKEY)) {
+		return;
+	}
+	this->AddKeycode(global ? (keycode | WKC_GLOBAL_HOTKEY) : keycode);
+}
+
+/**
+ * Get all lists of hotkeys.
+ * @return The lists, in no particular order.
+ */
+std::span<HotkeyList * const> GetHotkeyLists()
+{
+	if (_hotkey_lists == nullptr) return {};
+	return *_hotkey_lists;
+}
+
+/**
+ * Check whether a keycode can be written to and read back from the configuration file.
+ * @param keycode The keycode, optionally with modifiers.
+ * @return True iff the keycode can be assigned to a hotkey.
+ */
+bool IsConfigurableKeycode(uint16_t keycode)
+{
+	keycode &= ~WKC_SPECIAL_KEYS;
+	if ((keycode >= 'A' && keycode <= 'Z') || (keycode >= '0' && keycode <= '9')) return true;
+	return keycode != 0 && std::ranges::any_of(_keycode_to_name, [keycode](const KeycodeNames &kn) { return kn.keycode == keycode; });
 }
 
 HotkeyList::HotkeyList(const std::string &ini_group, const std::vector<Hotkey> &items, GlobalHotkeyHandlerFunc global_hotkey_handler) :
