@@ -1,0 +1,40 @@
+/* Entwurf: Preisverhaeltnisse naeher an der Realitaet, Spielmechanik unveraendert.
+ * Bauen und in eine Szenariokopie einsetzen: preise_einsetzen.py
+ *
+ * Basispreise sind Zweierpotenzen: 1 = x2, 2 = x4, 3 = x8.
+ */
+grf {
+	grfid: "LDP\01";
+	name: string(STR_NAME);
+	desc: string(STR_BESCHREIBUNG);
+	version: 1;
+	min_compatible_version: 1;
+}
+
+/* Trassen: real der groesste Kostenblock, im Spiel fast umsonst. */
+basecost {
+	PR_BUILD_RAIL: 2;
+	PR_BUILD_ROAD: 2;
+	PR_BUILD_BRIDGE: 2;
+	PR_BUILD_TUNNEL: 2;
+}
+
+/* Betrieb: Personal, Energie und Maut. x4 war im Test zu viel: Kurze Zugstrecken machten Verlust. */
+basecost {
+	PR_RUNNING_TRAIN_STEAM: 1;
+	PR_RUNNING_TRAIN_DIESEL: 1;
+	PR_RUNNING_TRAIN_ELECTRIC: 1;
+	PR_RUNNING_ROADVEH: 1;
+}
+
+basecost {
+	PR_BUILD_VEHICLE_AIRCRAFT: 2;
+}
+
+/* Bezahlung fuer 10 Einheiten ueber 20 Felder in Pfund. Die Frachtnummern gelten nur im gemaessigten Klima. */
+if (climate == CLIMATE_TEMPERATE) {
+	item(FEAT_CARGOS, kohle, 1)    { property { price_factor: 129.48; } }  // 143,87 - 10 %
+	item(FEAT_CARGOS, post, 2)     { property { price_factor: 132.78; } }  // 110,65 + 20 %
+	item(FEAT_CARGOS, gueter, 5)   { property { price_factor: 179.30; } }  // 149,41 + 20 %
+	item(FEAT_CARGOS, eisenerz, 8) { property { price_factor: 112.06; } }  // 124,51 - 10 %
+}

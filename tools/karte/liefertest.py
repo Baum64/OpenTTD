@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob Lieferketten laufen und sich lohnen.
 
-Aufruf: liefertest.py [niedersachsen|deutschland]
+Aufruf: liefertest.py [niedersachsen|deutschland] [--preise]
+--preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
 Arbeitet auf einer Kopie von ausgabe/<Region>_industrie.scn. Das Skript liest die Karte aus dem
 Spiel, sucht fuer jede Kette einen Strassenweg, und eine Test-KI baut Strassen, Haltestellen und
@@ -191,6 +192,7 @@ function Liefertest::Beobachten(ketten)
 		}
 		if (monat != 1) continue;
 		jahr++;
+		this.Melde("jahr " + jahr + " Konto " + AICompany.GetBankBalance(AICompany.COMPANY_SELF) + ", Kredit " + AICompany.GetLoanAmount());
 		foreach (k in ketten) {
 			local gewinn = 0;
 			foreach (v in k.fahrzeuge) gewinn += AIVehicle.GetProfitLastYear(v);
@@ -397,9 +399,11 @@ def werke_finden(k, ketten=None):
 
 
 def main():
-    region = sys.argv[1] if len(sys.argv) > 1 else "niedersachsen"
+    werte = [a for a in sys.argv[1:] if a != "--preise"]
+    region = werte[0] if werte else "niedersachsen"
     karte.region_setzen(region)
-    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}", f"{region}_industrie", "Liefertest")
+    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}", f"{region}_industrie", "Liefertest",
+                                            region if "--preise" in sys.argv else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = karte_lesen(arbeit)
 

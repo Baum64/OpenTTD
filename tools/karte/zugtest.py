@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob die Lieferketten mit Zuegen laufen und sich lohnen.
 
-Aufruf: zugtest.py [niedersachsen|deutschland]
+Aufruf: zugtest.py [niedersachsen|deutschland] [--preise]
+--preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
 Gegenstueck zu liefertest.py (Lkw). Jede Kette bekommt eine eingleisige Strecke. An beiden Enden liegen
 zwei Bahnsteige mit Pfadsignalen an der Ausfahrt, dadurch koennen bis zu drei Zuege pendeln.
@@ -293,9 +294,11 @@ def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=Non
 
 
 def main():
-    region = sys.argv[1] if len(sys.argv) > 1 else "niedersachsen"
+    werte = [a for a in sys.argv[1:] if a != "--preise"]
+    region = werte[0] if werte else "niedersachsen"
     karte.region_setzen(region)
-    arbeit, ki = schiffstest.ordner_anlegen(f"zugtest_{region}", f"{region}_industrie", "Liefertest")
+    arbeit, ki = schiffstest.ordner_anlegen(f"zugtest_{region}", f"{region}_industrie", "Liefertest",
+                                            region if "--preise" in sys.argv else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = liefertest.karte_lesen(arbeit)
     werke = liefertest.werke_finden(k)

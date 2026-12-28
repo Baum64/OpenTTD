@@ -320,16 +320,26 @@ def daten_schreiben(ziel, orte):
     print(f"  Strecke {sum(laengen)} Felder {laengen}, {len(schleusen)} Schleusen")
 
 
-def ordner_anlegen(name, szenario, ki_name):
-    """Legt einen Testordner mit einer Kopie des Szenarios und einer Test-KI an."""
-    arbeit = karte.CACHE / name
+def ordner_anlegen(name, szenario, ki_name, preise=None):
+    """Legt einen Testordner mit einer Kopie des Szenarios und einer Test-KI an.
+
+    preise: Region, deren Szenario mit der Preis-Erweiterung genommen wird (siehe tools/preise/preise_einsetzen.py).
+    """
+    arbeit = karte.CACHE / (name + "_preise" if preise else name)
     shutil.rmtree(arbeit, ignore_errors=True)
     ki = arbeit / "ai" / "test"
     ki.mkdir(parents=True)
     (arbeit / "scripts").mkdir()
     (arbeit / "scripts" / "game_start.scr").write_text(f"start_ai {ki_name}\n")
     (arbeit / "openttd.cfg").write_text("[network]\nparticipate_survey = no\n[gui]\nautosave_interval = 0\n")
-    shutil.copy(karte.AUSGABE / f"{szenario}.scn", arbeit / "karte.scn")
+    if preise:
+        quelle = karte.CACHE / f"preise_{preise}"
+        if not (quelle / "preise.json").exists():
+            raise SystemExit(f"Zuerst preise_einsetzen.py {preise} aufrufen")
+        shutil.copytree(quelle / "newgrf", arbeit / "newgrf")
+        shutil.copy(quelle / "karte.scn", arbeit / "karte.scn")
+    else:
+        shutil.copy(karte.AUSGABE / f"{szenario}.scn", arbeit / "karte.scn")
     return arbeit, ki
 
 
