@@ -381,7 +381,8 @@ def main():
     print(f"{region}, {fluss}")
     daten_schreiben(ki, STRECKEN[region, fluss])
 
-    spiel_starten(arbeit, ticks)
+    # Die Schiffe verdienen kaum etwas; ohne Zusatzgeld ist die Testfirma vor der Ankunft pleite.
+    spiel_starten(arbeit, ticks, viel_geld=True)
 
 if __name__ == "__main__":
     main()
