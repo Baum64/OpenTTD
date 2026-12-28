@@ -1,3 +1,65 @@
+# Logistikspiel Deutschland (inoffizieller Fork von OpenTTD)
+
+Dieses Projekt bringt echte deutsche Geografie nach [OpenTTD](https://github.com/OpenTTD/OpenTTD): Höhenprofil, Flüsse, Städte und Industrie liegen dort, wo sie in Wirklichkeit sind.
+Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutschland, später für Europa.
+
+![Vorschau der Niedersachsen-Karte](tools/karte/ausgabe/niedersachsen_vorschau.png)
+
+## Was ist anders als im Original?
+
+| | OpenTTD | Dieses Projekt |
+| --- | --- | --- |
+| Karten | Zufallskarten, eigene Höhenkarten und Szenarien | zusätzlich fertige Szenarien für Deutschland und Niedersachsen |
+| Städte | meist erfundene Namen, zufällige Lage | echte Städte an ihrer echten Position (eng benachbarte leicht verschoben), Einwohnerzahl durch 100 geteilt |
+| Gewässer | zufällige Flüsse | echte Flüsse und Seen; Rhein, Elbe und Weser sind schiffbar, sobald der Spieler Schleusen baut |
+| Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
+| Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr, die Wirtschaft läuft gleich schnell weiter |
+| Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
+| Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
+
+Kalender und Wertverlust sind Einstellungen in den Szenarien. **Der C++-Code des Spiels ist unverändert.**
+Neu sind die Szenarien und Werkzeuge in [tools/](tools/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md), geändert ist nur [german.txt](src/lang/german.txt).
+Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
+
+## Karten
+
+| Karte | Größe | Maßstab | Städte |
+| --- | --- | --- | --- |
+| Deutschland | 2048 × 2048 Felder | rund 440 m je Feld | 150 |
+| Niedersachsen und Umland | 1024 × 1024 Felder | rund 350 m je Feld | 128 |
+
+Beide gibt es mit und ohne Industrie. Zum Spielen eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
+
+- `deutschland_industrie.scn` oder `niedersachsen_industrie.scn`: mit Industrie
+- `deutschland.scn` oder `niedersachsen.scn`: nur Städte und Gewässer
+
+Die Szenarien sind mit einer Entwicklungsversion von OpenTTD 17.0 gespeichert. Am sichersten laufen sie mit dem Spiel aus diesem Branch, siehe [COMPILING.md](COMPILING.md).
+
+## Werkzeuge
+
+- [tools/wikidata/](tools/wikidata/) ruft Städte und Industriestandorte aus Wikidata ab.
+- [tools/karte/](tools/karte/) erzeugt daraus Höhenkarten, Gewässer und Szenarien. Testskripte prüfen im echten Spiel, ob Schiffsrouten, Lieferketten und Bahnnetze funktionieren.
+
+Bedienung, Entscheidungen, Testergebnisse und bekannte Einschränkungen stehen in [CLAUDE.md](CLAUDE.md).
+
+## Datenquellen
+
+| Daten | Quelle | Lizenz |
+| --- | --- | --- |
+| Höhen | NOAA NCEI, ETOPO 2022 15 Arc-Second, [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74) | CC0 1.0 |
+| Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
+| Städte, Industrie | Wikidata, einzelne Standorte von Hand ergänzt | CC0 1.0 |
+
+## Verhältnis zu OpenTTD
+
+Dies ist ein privates Projekt und keine offizielle Version. Es entsteht mit Unterstützung von KI (Claude).
+Das OpenTTD-Projekt nimmt keine KI-generierten Beiträge an, deshalb bitte nichts von hier dort einreichen und Fehler dieses Projekts nicht dort melden.
+Wie das Original steht es unter der [GNU General Public License 2.0](COPYING.md).
+
+Ab hier folgt das unveränderte README von OpenTTD.
+
+---
+
 # OpenTTD
 
 ## Table of contents
