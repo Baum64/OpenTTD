@@ -15,10 +15,11 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
 | Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr, die Wirtschaft läuft gleich schnell weiter |
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | sieben [OpenGFX+-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 
 Kalender und Wertverlust sind Einstellungen in den Szenarien. **Der C++-Code des Spiels ist unverändert.**
-Neu sind die Szenarien und Werkzeuge in [tools/](tools/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md), geändert ist nur [german.txt](src/lang/german.txt).
+Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind [german.txt](src/lang/german.txt) und zwei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 
 ## Karten
@@ -32,6 +33,8 @@ Beide gibt es mit und ohne Industrie. Zum Spielen eine der Dateien aus [tools/ka
 
 - `deutschland_industrie.scn` oder `niedersachsen_industrie.scn`: mit Industrie
 - `deutschland.scn` oder `niedersachsen.scn`: nur Städte und Gewässer
+
+Die Szenarien brauchen die Pakete aus [media/newgrf/](media/newgrf/). Der Build dieses Branches bringt sie mit; für ein anderes OpenTTD die `.tar`-Dateien nach `~/.local/share/openttd/newgrf/` kopieren.
 
 Die Szenarien sind mit einer Entwicklungsversion von OpenTTD 17.0 gespeichert. Am sichersten laufen sie mit dem Spiel aus diesem Branch, siehe [COMPILING.md](COMPILING.md).
 
@@ -49,6 +52,7 @@ Bedienung, Entscheidungen, Testergebnisse und bekannte Einschränkungen stehen i
 | Höhen | NOAA NCEI, ETOPO 2022 15 Arc-Second, [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74) | CC0 1.0 |
 | Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
 | Städte, Industrie | Wikidata, einzelne Standorte von Hand ergänzt | CC0 1.0 |
+| OpenGFX+-Pakete | BaNaNaS, Autoren in [media/newgrf/README.md](media/newgrf/README.md) | GPL v2 |
 
 ## Verhältnis zu OpenTTD
 

@@ -25,6 +25,20 @@ cd build && ./openttd
 
 Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 
+## Fest eingebaute NewGRFs
+Sieben OpenGFX+-Pakete (Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
+Road Vehicles 0.4.1) liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach
+`build/newgrf/`, alle Szenarien enthalten sie.
+- `media/newgrf/newgrf.cfg`: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
+  `[newgrf]` in der eigenen `openttd.cfg` stehen, denn der C++-Code kennt keine Vorauswahl.
+- Parameter immer angeben: Aus der `openttd.cfg` übernimmt das Spiel keine Voreinstellungen. Mit leeren Werten fehlen
+  alle Züge und Straßenfahrzeuge.
+- `newgrf_einsetzen.py` nur für Szenarien ohne Industrie. In fertigen Industrie-Szenarien passen die Frachtfächer der
+  Werke nicht mehr, das Stahlwerk erzeugt dann nichts. Deshalb mit `industrie_bauen.py` neu bauen.
+- Industries verschiebt Frachtnummern (Stahl ist nicht mehr 9). In Skripten das Kürzel (`STEL`) verwenden. Die
+  Industrienummern bleiben gleich.
+- Wagen und Lkw sind umrüstbar und fassen ab Werk eine Standardfracht. Beim Kauf auf die Fracht umrüsten.
+
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
 
@@ -34,6 +48,7 @@ Regionen: `niedersachsen` (1024 Felder, zum Entwickeln) und `deutschland` (2048 
 ../.venv/bin/python tools/wikidata/staedte_abrufen.py              # --neu fragt Wikidata erneut ab
 ../.venv/bin/python tools/karte/erzeuge_karte.py niedersachsen     # Höhenkarte, Gewässer, Städte, Vorschau, Prüfung
 tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasser im echten Spiel, dann 8 Städteimporte
+../.venv/bin/python tools/karte/newgrf_einsetzen.py                # nur für ältere Szenarien oder nach Änderung der NewGRFs
 ../.venv/bin/python tools/wikidata/industrie_abrufen.py            # Werke und Rohstoffquellen; nach Änderung der Auswahl mit --neu
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
@@ -164,6 +179,24 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Ohne Koordinate in Wikidata und deshalb nicht enthalten: Audi Neckarsulm, Mercedes Rastatt und Düsseldorf,
   Porsche Zuffenhausen, Badische Stahlwerke Kehl, ArcelorMittal Hamburg, Holborn Hamburg.
 - Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 Kohlekraftwerke können außer Betrieb sein.
+
+## Tests mit den NewGRFs (Stand 28.12.2026, bestanden)
+Schiffstests (alle vier Strecken: gleiche Fahrzeiten wie unten), Lieferkettentest und Zugtest (beide Regionen), Netztest
+zweigleisig (Niedersachsen). Alle 84 und 208 Standorte stehen; nur Raffinerien rückten (2 und 3 Stück, 3 bis 9 Felder).
+Die Tabellen in den folgenden Abschnitten sind **vor** dem Einbau gemessen. Mit den NewGRFs, Gewinn im vierten Jahr:
+
+| Karte | Kette | Lkw | Gewinn Lkw | Züge | Gewinn Zug |
+| --- | --- | --- | --- | --- | --- |
+| Niedersachsen | Erz | 5 | 7.443 | 1 | 10.113 |
+| Niedersachsen | Stahl | 21 | 40.567 | 2 | 47.709 |
+| Niedersachsen | Kohle | 3 | 10.360 | 1 | 7.823 |
+| Deutschland | Erz | 7 | 10.068 | 1 | 7.326 |
+| Deutschland | Stahl | 33 | 69.207 | 2 | 68.652 |
+| Deutschland | Kohle | 5 | 7.849 | 1 | 6.654 |
+
+Mit dem Neubau haben sich auch die zufälligen Fördermengen geändert, die Werte sind deshalb nicht direkt mit den alten
+vergleichbar. Nicht wiederholt: übrige Netztests, Bahnübergänge und der Schließungstest. `NoClosure` gilt laut
+`industry_cmd.cpp` auch, wenn eine NewGRF die Schließung verlangt.
 
 ## Schiffstest (Stand 27.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
