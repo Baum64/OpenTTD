@@ -19,6 +19,7 @@
 #include "../fileio_func.h"
 #include "../framerate_type.h"
 #include "../window_func.h"
+#include "../settings_type.h"
 #include "sdl3_v.h"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_events.h>
@@ -720,11 +721,15 @@ void VideoDriver_SDL_Base::InputLoop()
 	 * to switch to another application. */
 	this->fast_forward_key_pressed = key_states[SDL_SCANCODE_TAB] && (mod & SDL_KMOD_ALT) == 0;
 
+	/* W, A, S and D act as directional keys if enabled, except as part of a hotkey like CTRL+S. */
+	bool use_wasd = _settings_client.gui.wasd_scrolling && (mod & (SDL_KMOD_CTRL | SDL_KMOD_ALT | SDL_KMOD_GUI)) == 0;
+	auto is_wasd_down = [&](SDL_Keycode key) { return use_wasd && key_states[SDL_GetScancodeFromKey(key, nullptr)]; };
+
 	/* Determine which directional keys are down. */
-	_dirkeys.Set(DirectionKey::Left, key_states[SDL_SCANCODE_LEFT]);
-	_dirkeys.Set(DirectionKey::Up, key_states[SDL_SCANCODE_UP]);
-	_dirkeys.Set(DirectionKey::Right, key_states[SDL_SCANCODE_RIGHT]);
-	_dirkeys.Set(DirectionKey::Down, key_states[SDL_SCANCODE_DOWN]);
+	_dirkeys.Set(DirectionKey::Left, key_states[SDL_SCANCODE_LEFT] || is_wasd_down(SDLK_A));
+	_dirkeys.Set(DirectionKey::Up, key_states[SDL_SCANCODE_UP] || is_wasd_down(SDLK_W));
+	_dirkeys.Set(DirectionKey::Right, key_states[SDL_SCANCODE_RIGHT] || is_wasd_down(SDLK_D));
+	_dirkeys.Set(DirectionKey::Down, key_states[SDL_SCANCODE_DOWN] || is_wasd_down(SDLK_S));
 
 	if (old_ctrl_pressed != IsCtrlPressed()) HandleCtrlChanged();
 }

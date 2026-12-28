@@ -5,7 +5,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
-- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen.
+- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahme: WASD-Steuerung.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -40,6 +40,12 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Industries verschiebt Frachtnummern (Stahl ist nicht mehr 9). In Skripten das Kürzel (`STEL`) verwenden. Die
   Industrienummern bleiben gleich.
 - Wagen und Lkw sind umrüstbar und fassen ab Werk eine Standardfracht. Beim Kauf auf die Fracht umrüsten.
+
+## Steuerung
+- `gui.wasd_scrolling` (ab Werk aus, nur mit SDL-Treiber): W, A, S, D bewegen die Karte, mit Umschalttaste schneller.
+  Tastenkürzel auf diesen Buchstaben sind dann gesperrt (`HandleKeypress` in `src/window.cpp`), Strg-Kombinationen nicht.
+- Die Ersatztasten stehen nur in der eigenen `~/.config/openttd/hotkeys.cfg`, nicht im Code: Land anheben E, einebnen G,
+  Dynamit K, Autogleis H, Signale J, Auftrag überspringen Punkt. Konfiguration nur bei geschlossenem Spiel ändern.
 
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).

@@ -2708,6 +2708,27 @@ void HandleToolbarHotkey(int hotkey)
 }
 
 /**
+ * Check whether a key is used for scrolling the main viewport with W, A, S and D.
+ * @param keycode Virtual keycode of the key, including modifiers.
+ * @return True iff the setting is enabled and the key is one of the four, optionally with shift.
+ */
+static bool IsWasdScrollingKey(uint keycode)
+{
+	if (!_settings_client.gui.wasd_scrolling) return false;
+
+	switch (keycode & ~WKC_SHIFT) {
+		case 'W':
+		case 'A':
+		case 'S':
+		case 'D':
+			return true;
+
+		default:
+			return false;
+	}
+}
+
+/**
  * Handle keyboard input.
  * @param keycode Virtual keycode of the key.
  * @param key Unicode character of the key.
@@ -2741,6 +2762,9 @@ void HandleKeypress(uint keycode, char32_t key)
 			if (_focused_window->HandleEditBoxKey(_focused_window->nested_focus->GetIndex(), key, keycode) == EventState::Handled) return;
 		}
 	}
+
+	/* Keys that scroll the main viewport must not trigger hotkeys as well. */
+	if (IsWasdScrollingKey(keycode) && !EditBoxInGlobalFocus()) return;
 
 	/* Call the event, start with the uppermost window, but ignore the toolbar. */
 	for (Window *w : Window::IterateFromFront()) {

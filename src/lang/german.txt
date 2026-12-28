@@ -1677,6 +1677,9 @@ STR_CONFIG_SETTING_SCROLLMODE_LMB                               :Bewege die Kart
 STR_CONFIG_SETTING_SMOOTH_SCROLLING                             :Weicher Bildlauf beim Springen zu einer Position: {STRING}
 STR_CONFIG_SETTING_SMOOTH_SCROLLING_HELPTEXT                    :Lege fest, auf welche Weise die Hauptansicht an eine bestimmte Position wechselt (z.B. wenn ein Punkt auf der Weltkarte angeklickt wird oder der Standort eines Bahnhofs angezeigt werden soll). Ist diese Option eingeschaltet, schwenkt die Ansicht über die Karte, bis sie am gewünschten Punkt angekommen ist. Ist sie ausgeschaltet, springt die Ansicht sofort an die gewünschte Position
 
+STR_CONFIG_SETTING_WASD_SCROLLING                               :Karte mit W, A, S und D bewegen: {STRING}
+STR_CONFIG_SETTING_WASD_SCROLLING_HELPTEXT                      :Falls aktiv, bewegen W, A, S und D die Hauptansicht wie die Pfeiltasten, mit Umschalttaste schneller. Tastenkürzel, die auf diesen Buchstaben liegen (allein oder mit Umschalttaste), sind dann ohne Funktion. Kombinationen mit Strg bleiben erhalten
+
 STR_CONFIG_SETTING_TOOLBAR_DROPDOWN_AUTOSELECT                  :Traditionelles Auswahlverhalten des Werkzeugleistenmenüs: {STRING}
 STR_CONFIG_SETTING_TOOLBAR_DROPDOWN_AUTOSELECT_HELPTEXT         :Auswahlverhalten von Werkzeugleistenmenüs auswählen. Falls aus, werden Werkzeugleistenmenüs offen bleiben, bis eine Auswahl getroffen wurde. Falls an, werden Werkzeugleistenmenüs aktiv, wenn die Maustaste losgelassen wurde.
 

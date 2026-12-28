@@ -626,6 +626,10 @@ SettingsContainer &GetSettingsTree()
 				viewports->Add(new SettingEntry("gui.auto_scrolling"));
 				viewports->Add(new SettingEntry("gui.scroll_mode"));
 				viewports->Add(new SettingEntry("gui.smooth_scroll"));
+#ifdef WITH_SDL3
+				/* Only the SDL video driver reads these keys. */
+				viewports->Add(new SettingEntry("gui.wasd_scrolling"));
+#endif
 				/* While the horizontal scrollwheel scrolling is written as general code, only
 				 *  the cocoa (OSX) driver generates input for it.
 				 *  Since it's also able to completely disable the scrollwheel will we display it on all platforms anyway */

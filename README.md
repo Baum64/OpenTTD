@@ -17,9 +17,10 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
 | Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots) sind eingebaut und in den Szenarien aktiv |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
+| Kamera | Pfeiltasten | auf Wunsch zusätzlich W, A, S und D (Einstellung „Karte mit W, A, S und D bewegen“, ab Werk aus) |
 
-Kalender und Wertverlust sind Einstellungen in den Szenarien. **Der C++-Code des Spiels ist unverändert.**
-Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind [german.txt](src/lang/german.txt) und zwei CMake-Dateien, die die Pakete in den Build übernehmen.
+Kalender und Wertverlust sind Einstellungen in den Szenarien. **Am C++-Code ist nur die WASD-Steuerung neu.**
+Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und zwei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 
 ## Karten
