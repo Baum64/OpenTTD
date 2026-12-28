@@ -12,9 +12,17 @@ der GPL v2; der Lizenztext liegt in jedem Archiv.
 | OpenGFX+ Airports | 0.5.0 | planetmaker | https://dev.openttdcoop.org/projects/airportsplus |
 | OpenGFX+ Trains | 0.3.0 | planetmaker | http://dev.openttdcoop.org/projects/ogfx-trains |
 | OpenGFX+ Road Vehicles | 0.4.1 | planetmaker, Terkhen | http://dev.openttdcoop.org/projects/ogfx-rv |
+| OpenGFX+ Towns | 1 | Graion Dilach | https://github.com/GraionDilach/opengfx-towns |
+| SHARK Ship Set | 1.0 | EmperorJake | https://www.tt-forums.net/viewtopic.php?f=26&t=89338 |
+| Industrial Stations Renewal | 1.0.2 | mart3p, planetmaker | http://www.tt-forums.net/viewtopic.php?f=26&t=27112 |
+| Industrial Trackset | 1.5 | EratoNysiad | https://www.tt-forums.net/viewtopic.php?f=67&t=76868 |
+| ISR Rail & Road Depots | 0.2 | PaulC | https://www.tt-forums.net/viewtopic.php?f=67&t=59299 |
 
 BaNaNaS führt Industries mit der Versionsangabe `$VERSION`; Readme und Changelog im Archiv nennen 0.3.5.
 Nur der Name dieses Archivs ist deshalb angepasst.
+
+Industrial Trackset: Die Versionen 1.0 und 1.3 stehen unter der GPL v3 und passen nicht zu diesem Projekt.
+Vor einem Wechsel der Version die Lizenz prüfen.
 
 `newgrf.cfg` legt Reihenfolge und Prüfsummen fest. Neue Fassung: Archiv austauschen, MD5 dort ändern, dann
 `ninja -C build newgrf_files` und `tools/karte/newgrf_einsetzen.py`.
