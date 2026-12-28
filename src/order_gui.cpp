@@ -1431,6 +1431,22 @@ public:
 		}
 	}
 
+	std::vector<HotkeyRef> GetWidgetHotkeys(WidgetID widget) const override
+	{
+		if (this->vehicle->owner != _local_company) return {};
+
+		switch (widget) {
+			case WID_O_SKIP: return FindHotkeys(&hotkeys, {OHK_SKIP});
+			case WID_O_DELETE: return FindHotkeys(&hotkeys, {OHK_DELETE});
+			case WID_O_GOTO: return FindHotkeys(&hotkeys, {OHK_GOTO, OHK_NEAREST_DEPOT});
+			case WID_O_NON_STOP: return FindHotkeys(&hotkeys, {OHK_NONSTOP});
+			case WID_O_FULL_LOAD: return FindHotkeys(&hotkeys, {OHK_FULLLOAD, OHK_NO_LOAD});
+			case WID_O_UNLOAD: return FindHotkeys(&hotkeys, {OHK_UNLOAD, OHK_TRANSFER, OHK_NO_UNLOAD});
+			case WID_O_DEPOT_ACTION: return FindHotkeys(&hotkeys, {OHK_ALWAYS_SERVICE});
+			default: return {};
+		}
+	}
+
 	EventState OnHotkey(int hotkey) override
 	{
 		if (this->vehicle->owner != _local_company) return EventState::NotHandled;

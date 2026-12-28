@@ -11,6 +11,7 @@
 
 #include "../3rdparty/catch2/catch.hpp"
 
+#include "../core/format.hpp"
 #include "../gfx_type.h"
 #include "../hotkeys_gui.h"
 
@@ -83,4 +84,16 @@ TEST_CASE("Hotkeys - configurable keys")
 	CHECK_FALSE(IsConfigurableKeycode(WKC_LEFT));
 	CHECK_FALSE(IsConfigurableKeycode(WKC_SHIFT));
 	CHECK_FALSE(IsConfigurableKeycode(0));
+}
+
+TEST_CASE("Hotkeys - finding hotkeys")
+{
+	/* The names are used for the tooltips of the transparency toolbar. */
+	for (std::string_view name : {"signs", "trees", "houses", "industries", "buildings", "bridges", "structures", "catenary"}) {
+		CAPTURE(name);
+		CHECK(FindHotkeys("global", {fmt::format("transparency_{}", name), fmt::format("invisibility_{}", name)}).size() == 2);
+	}
+	CHECK(FindHotkeys("global", {"transparency_loading"}).size() == 1);
+	CHECK(FindHotkeys("global", {"does_not_exist"}).empty());
+	CHECK(FindHotkeys(nullptr, {0}).empty());
 }

@@ -24,6 +24,8 @@ StringID GetHotkeyGroupName(const HotkeyList &list);
 StringID GetHotkeyName(const HotkeyList &list, const Hotkey &hotkey);
 HotkeyOverlap GetHotkeyOverlap(const HotkeyList &list_a, const Hotkey &a, const HotkeyList &list_b, const Hotkey &b);
 
+std::string GetHotkeysTooltip(std::span<const HotkeyRef> hotkeys);
+
 void ShowHotkeysWindow();
 bool HandleHotkeyCapture(uint keycode, char32_t key);
 

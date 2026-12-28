@@ -5,7 +5,8 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
-- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: WASD-Steuerung, Tastenmenü.
+- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: WASD-Steuerung,
+  Tastenmenü, Tasten in Hilfetexten.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -49,6 +50,9 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Tastenmenü (`src/hotkeys_gui.cpp`, Einstellungsmenü → „Tastenbelegung“): ändert die Tasten im Spiel und speichert sofort.
   Rot = Konflikt: gleiche Liste, zwei überall wirksame Tasten oder durch WASD gesperrt. Teilt sich ein Fenster die Taste
   mit einem überall wirksamen Befehl, ist das nur ein Hinweis, denn das offene Fenster hat Vorrang.
+- Hilfetexte nennen die belegten Tasten, gesperrte nicht. `Window::GetWidgetHotkeys` ordnet sie zu: ab Werk gilt
+  Tastennummer = Nummer der Schaltfläche. Fenster mit eigenen Nummern (Hauptleisten, Aufträge, Auswahlfenster,
+  Transparenz) überschreiben die Funktion, sonst erscheint die falsche Taste.
 - Neuer Tastenbefehl: Namen in `src/table/hotkey_names.h` und beiden Sprachdateien ergänzen, sonst schlägt
   `src/tests/test_hotkeys.cpp` fehl. In `german.txt` heißt der Platzhalter `{STRING}`, auch wo Englisch `{RAW_STRING}` hat.
 

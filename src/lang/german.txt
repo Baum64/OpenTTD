@@ -3692,6 +3692,9 @@ STR_HOTKEYS_CONFLICT_WITH                                       :{RED}Doppelt be
 STR_HOTKEYS_BLOCKED_BY_WASD                                     :{RED}Gesperrt: W, A, S und D bewegen die Karte
 STR_HOTKEYS_SHARED_WITH                                         :{BLACK}Gleiche Taste: {STRING}. Ein geöffnetes Fenster hat Vorrang
 STR_HOTKEYS_GLOBAL                                              :{BLACK}Wirkt auch bei geschlossenem Fenster: {STRING}
+STR_HOTKEYS_TOOLTIP                                             :{STRING}{}{STRING}
+STR_HOTKEYS_TOOLTIP_KEY                                         :Taste: {STRING}
+STR_HOTKEYS_TOOLTIP_NAMED_KEY                                   :[{STRING}] {STRING}
 STR_HOTKEY_GROUP_MAINTOOLBAR                                    :Hauptleiste
 STR_HOTKEY_GROUP_SCENEDIT_MAINTOOLBAR                           :Hauptleiste (Szenario-Editor)
 STR_HOTKEY_GROUP_GLOBAL                                         :Allgemein

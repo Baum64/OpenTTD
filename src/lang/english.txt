@@ -3793,6 +3793,9 @@ STR_HOTKEYS_CONFLICT_WITH                                       :{RED}Also assig
 STR_HOTKEYS_BLOCKED_BY_WASD                                     :{RED}Blocked: W, A, S and D scroll the map
 STR_HOTKEYS_SHARED_WITH                                         :{BLACK}Same key: {RAW_STRING}. An open window takes precedence
 STR_HOTKEYS_GLOBAL                                              :{BLACK}Also works while the window is closed: {RAW_STRING}
+STR_HOTKEYS_TOOLTIP                                             :{STRING}{}{RAW_STRING}
+STR_HOTKEYS_TOOLTIP_KEY                                         :Key: {RAW_STRING}
+STR_HOTKEYS_TOOLTIP_NAMED_KEY                                   :[{RAW_STRING}] {RAW_STRING}
 STR_HOTKEY_GROUP_MAINTOOLBAR                                    :Main toolbar
 STR_HOTKEY_GROUP_SCENEDIT_MAINTOOLBAR                           :Main toolbar (scenario editor)
 STR_HOTKEY_GROUP_GLOBAL                                         :General

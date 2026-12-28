@@ -86,6 +86,15 @@ private:
 	HotkeyList(const HotkeyList &other);
 };
 
+/** Reference to a hotkey and the list it is in. */
+struct HotkeyRef {
+	const HotkeyList *list; ///< The list.
+	const Hotkey *hotkey; ///< The hotkey.
+};
+
+std::vector<HotkeyRef> FindHotkeys(const HotkeyList *list, std::initializer_list<int> nums);
+std::vector<HotkeyRef> FindHotkeys(std::string_view ini_group, std::initializer_list<std::string_view> names);
+
 bool IsQuitKey(uint16_t keycode);
 
 std::span<HotkeyList * const> GetHotkeyLists();

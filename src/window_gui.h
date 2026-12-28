@@ -164,6 +164,7 @@ Point GetToolbarAlignedWindowPosition(int window_width);
 Point AlignInitialConstructionToolbar(int window_width);
 
 struct HotkeyList;
+struct HotkeyRef;
 
 /**
  * High level window description
@@ -705,6 +706,14 @@ public:
 	 * @param widget The widget where the mouse is hovering.
 	 */
 	virtual void OnHover([[maybe_unused]] Point pt, [[maybe_unused]] WidgetID widget) {}
+
+	/**
+	 * Get the hotkeys that do the same as clicking a widget, or as an item of its menu. They are shown in the tooltip.
+	 * By default this is the hotkey with the same number as the widget.
+	 * @param widget The widget.
+	 * @return The hotkeys.
+	 */
+	virtual std::vector<HotkeyRef> GetWidgetHotkeys(WidgetID widget) const;
 
 	/**
 	 * Event to display a custom tooltip.

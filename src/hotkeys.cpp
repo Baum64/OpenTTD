@@ -290,6 +290,44 @@ std::span<HotkeyList * const> GetHotkeyLists()
 }
 
 /**
+ * Find hotkeys by their number.
+ * @param list The list to search, may be \c nullptr.
+ * @param nums The numbers of the hotkeys.
+ * @return The hotkeys that exist, in the order of the numbers.
+ */
+std::vector<HotkeyRef> FindHotkeys(const HotkeyList *list, std::initializer_list<int> nums)
+{
+	std::vector<HotkeyRef> result;
+	if (list == nullptr) return result;
+	for (int num : nums) {
+		auto items = list->GetItems();
+		auto it = std::ranges::find(items, num, &Hotkey::num);
+		if (it != items.end()) result.emplace_back(list, &*it);
+	}
+	return result;
+}
+
+/**
+ * Find hotkeys by their name in the configuration file.
+ * @param ini_group The name of the group.
+ * @param names The names of the hotkeys.
+ * @return The hotkeys that exist, in the order of the names.
+ */
+std::vector<HotkeyRef> FindHotkeys(std::string_view ini_group, std::initializer_list<std::string_view> names)
+{
+	std::vector<HotkeyRef> result;
+	for (const HotkeyList *list : GetHotkeyLists()) {
+		if (list->GetIniGroup() != ini_group) continue;
+		for (std::string_view name : names) {
+			auto items = list->GetItems();
+			auto it = std::ranges::find(items, name, &Hotkey::name);
+			if (it != items.end()) result.emplace_back(list, &*it);
+		}
+	}
+	return result;
+}
+
+/**
  * Check whether a keycode can be written to and read back from the configuration file.
  * @param keycode The keycode, optionally with modifiers.
  * @return True iff the keycode can be assigned to a hotkey.

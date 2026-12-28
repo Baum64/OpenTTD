@@ -11,6 +11,7 @@
 #include "window_gui.h"
 #include "transparency.h"
 #include "sound_func.h"
+#include "hotkeys.h"
 
 #include "widgets/transparency_widget.h"
 
@@ -48,6 +49,22 @@ public:
 	{
 		if (!IsInsideMM(widget, WID_TT_BEGIN, WID_TT_END)) return TransparencyOption::Invalid;
 		return static_cast<TransparencyOption>(widget - WID_TT_BEGIN);
+	}
+
+	std::vector<HotkeyRef> GetWidgetHotkeys(WidgetID widget) const override
+	{
+		switch (widget) {
+			case WID_TT_SIGNS: return FindHotkeys("global", {"transparency_signs", "invisibility_signs"});
+			case WID_TT_TREES: return FindHotkeys("global", {"transparency_trees", "invisibility_trees"});
+			case WID_TT_HOUSES: return FindHotkeys("global", {"transparency_houses", "invisibility_houses"});
+			case WID_TT_INDUSTRIES: return FindHotkeys("global", {"transparency_industries", "invisibility_industries"});
+			case WID_TT_BUILDINGS: return FindHotkeys("global", {"transparency_buildings", "invisibility_buildings"});
+			case WID_TT_BRIDGES: return FindHotkeys("global", {"transparency_bridges", "invisibility_bridges"});
+			case WID_TT_STRUCTURES: return FindHotkeys("global", {"transparency_structures", "invisibility_structures"});
+			case WID_TT_CATENARY: return FindHotkeys("global", {"transparency_catenary", "invisibility_catenary"});
+			case WID_TT_TEXT: return FindHotkeys("global", {"transparency_loading"});
+			default: return {};
+		}
 	}
 
 	void DrawWidget(const Rect &r, WidgetID widget) const override

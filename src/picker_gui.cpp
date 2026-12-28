@@ -710,6 +710,12 @@ void PickerWindow::OnInvalidateData(int data, bool gui_scope)
 	SetWidgetDisabledState(WID_PW_EXPAND, this->preview_height == MAX_PREVIEW_HEIGHT);
 }
 
+std::vector<HotkeyRef> PickerWindow::GetWidgetHotkeys(WidgetID widget) const
+{
+	if (widget != WID_PW_CLASS_FILTER && widget != WID_PW_TYPE_FILTER) return {};
+	return FindHotkeys(this->window_desc.hotkeys, {PCWHK_FOCUS_FILTER_BOX});
+}
+
 EventState PickerWindow::OnHotkey(int hotkey)
 {
 	switch (hotkey) {

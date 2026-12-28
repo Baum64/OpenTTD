@@ -19,8 +19,9 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | auf Wunsch zusätzlich W, A, S und D (Einstellung „Karte mit W, A, S und D bewegen“, ab Werk aus) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
+| Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 
-Kalender und Wertverlust sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung und das Fenster für die Tastenbelegung neu.**
+Kalender und Wertverlust sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung, das Fenster für die Tastenbelegung und die Tasten in den Hilfetexten neu.**
 Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und zwei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 

@@ -366,6 +366,7 @@ public:
 	void OnQueryTextFinished(std::optional<std::string> str) override;
 	void OnInvalidateData(int data = 0, bool gui_scope = true) override;
 	EventState OnHotkey(int hotkey) override;
+	std::vector<HotkeyRef> GetWidgetHotkeys(WidgetID widget) const override;
 	void OnEditboxChanged(WidgetID wid) override;
 
 	/** Enum referring to the Hotkeys in the picker window */

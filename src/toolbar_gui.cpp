@@ -2051,6 +2051,42 @@ struct MainToolbarWindow : Window {
 		if (cbf != CallBackFunction::None) _last_started_action = cbf;
 	}
 
+	std::vector<HotkeyRef> GetWidgetHotkeys(WidgetID widget) const override
+	{
+		switch (widget) {
+			case WID_TN_PAUSE: return FindHotkeys(&hotkeys, {MTHK_PAUSE});
+			case WID_TN_FAST_FORWARD: return FindHotkeys(&hotkeys, {MTHK_FASTFORWARD});
+			case WID_TN_SETTINGS: return FindHotkeys(&hotkeys, {MTHK_SETTINGS, MTHK_CHEATS});
+			case WID_TN_SAVE: return FindHotkeys(&hotkeys, {MTHK_SAVEGAME, MTHK_LOADGAME});
+			case WID_TN_SMALL_MAP: return FindHotkeys(&hotkeys, {MTHK_SMALLMAP, MTHK_EXTRA_VIEWPORT, MTHK_SIGN_LIST});
+			case WID_TN_TOWNS: return FindHotkeys(&hotkeys, {MTHK_TOWNDIRECTORY});
+			case WID_TN_SUBSIDIES: return FindHotkeys(&hotkeys, {MTHK_SUBSIDIES});
+			case WID_TN_STATIONS: return FindHotkeys(&hotkeys, {MTHK_STATIONS});
+			case WID_TN_FINANCES: return FindHotkeys(&hotkeys, {MTHK_FINANCES});
+			case WID_TN_COMPANIES: return FindHotkeys(&hotkeys, {MTHK_COMPANIES, MTHK_CLIENT_LIST});
+			case WID_TN_STORY: return FindHotkeys(&hotkeys, {MTHK_STORY});
+			case WID_TN_GOAL: return FindHotkeys(&hotkeys, {MTHK_GOAL});
+			case WID_TN_GRAPHS: return FindHotkeys(&hotkeys, {MTHK_GRAPHS});
+			case WID_TN_LEAGUE: return FindHotkeys(&hotkeys, {MTHK_LEAGUE});
+			case WID_TN_INDUSTRIES: return FindHotkeys(&hotkeys, {MTHK_INDUSTRIES});
+			case WID_TN_TRAINS: return FindHotkeys(&hotkeys, {MTHK_TRAIN_LIST});
+			case WID_TN_ROADVEHS: return FindHotkeys(&hotkeys, {MTHK_ROADVEH_LIST});
+			case WID_TN_SHIPS: return FindHotkeys(&hotkeys, {MTHK_SHIP_LIST});
+			case WID_TN_AIRCRAFT: return FindHotkeys(&hotkeys, {MTHK_AIRCRAFT_LIST});
+			case WID_TN_ZOOM_IN: return FindHotkeys(&hotkeys, {MTHK_ZOOM_IN});
+			case WID_TN_ZOOM_OUT: return FindHotkeys(&hotkeys, {MTHK_ZOOM_OUT});
+			case WID_TN_RAILS: return FindHotkeys(&hotkeys, {MTHK_BUILD_RAIL});
+			case WID_TN_ROADS: return FindHotkeys(&hotkeys, {MTHK_BUILD_ROAD});
+			case WID_TN_TRAMS: return FindHotkeys(&hotkeys, {MTHK_BUILD_TRAM});
+			case WID_TN_WATER: return FindHotkeys(&hotkeys, {MTHK_BUILD_DOCKS});
+			case WID_TN_AIR: return FindHotkeys(&hotkeys, {MTHK_BUILD_AIRPORT});
+			case WID_TN_LANDSCAPE: return FindHotkeys(&hotkeys, {MTHK_TERRAFORM, MTHK_BUILD_TREES});
+			case WID_TN_MUSIC_SOUND: return FindHotkeys(&hotkeys, {MTHK_MUSIC});
+			case WID_TN_HELP: return FindHotkeys(&hotkeys, {MTHK_LANDINFO, MTHK_SCRIPT_DEBUG, MTHK_SMALL_SCREENSHOT, MTHK_ZOOMEDIN_SCREENSHOT, MTHK_DEFAULTZOOM_SCREENSHOT, MTHK_GIANT_SCREENSHOT});
+			default: return {};
+		}
+	}
+
 	EventState OnHotkey(int hotkey) override
 	{
 		CallBackFunction cbf = CallBackFunction::None;
@@ -2441,6 +2477,22 @@ struct ScenarioEditorToolbarWindow : Window {
 		CallBackFunction cbf = _scen_toolbar_dropdown_procs[widget](index);
 		if (cbf != CallBackFunction::None) _last_started_action = cbf;
 		SndClickBeep();
+	}
+
+	std::vector<HotkeyRef> GetWidgetHotkeys(WidgetID widget) const override
+	{
+		switch (widget) {
+			case WID_TE_SETTINGS: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::Settings)});
+			case WID_TE_SAVE: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::SaveGame)});
+			case WID_TE_SMALL_MAP: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::SmallMap), to_underlying(MainToolbarEditorHotkeys::ExtraViewport)});
+			case WID_TE_LAND_GENERATE: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::GenerateLand), to_underlying(MainToolbarEditorHotkeys::Terraform)});
+			case WID_TE_TOWN_GENERATE: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::GenerateTown)});
+			case WID_TE_ROADS: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::BuildRoad)});
+			case WID_TE_TRAMS: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::BuildTram)});
+			case WID_TE_MUSIC_SOUND: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::Music)});
+			case WID_TE_HELP: return FindHotkeys(&hotkeys, {to_underlying(MainToolbarEditorHotkeys::LandInfo), to_underlying(MainToolbarEditorHotkeys::SmallScreenshot), to_underlying(MainToolbarEditorHotkeys::ZoomedInScreenshot), to_underlying(MainToolbarEditorHotkeys::DefaultZoomScreenshot), to_underlying(MainToolbarEditorHotkeys::GiantScreenshot)});
+			default: return this->Window::GetWidgetHotkeys(widget);
+		}
 	}
 
 	EventState OnHotkey(int hotkey) override

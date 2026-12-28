@@ -162,6 +162,30 @@ static void AppendListItem(std::string &text, std::string_view item)
 	text += item;
 }
 
+/**
+ * Get the text to add to the tooltip of a widget, to tell which keys do the same.
+ * @param hotkeys The hotkeys that belong to the widget.
+ * @return The text, or an empty string if there are no working keys.
+ */
+std::string GetHotkeysTooltip(std::span<const HotkeyRef> hotkeys)
+{
+	std::string text;
+	for (const HotkeyRef &ref : hotkeys) {
+		std::string keys;
+		for (uint16_t keycode : ref.hotkey->keycodes) {
+			if (!IsWasdScrollingKey(keycode & ~WKC_GLOBAL_HOTKEY)) AppendListItem(keys, GetKeycodeText(keycode));
+		}
+		if (keys.empty()) continue;
+		if (hotkeys.size() == 1) return GetString(STR_HOTKEYS_TOOLTIP_KEY, keys);
+
+		/* The widget has several functions, so tell which key is for which. */
+		StringID name = GetHotkeyName(*ref.list, *ref.hotkey);
+		if (!text.empty()) text += "\n";
+		text += GetString(STR_HOTKEYS_TOOLTIP_NAMED_KEY, keys, name == INVALID_STRING_ID ? ref.hotkey->name : GetString(name));
+	}
+	return text;
+}
+
 /** Window to view and change the hotkeys. */
 struct HotkeysWindow : Window {
 	/** What to do with the next key that is pressed. */
