@@ -15,7 +15,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
 | Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr, die Wirtschaft läuft gleich schnell weiter |
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
-| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | sieben [OpenGFX+-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots) sind eingebaut und in den Szenarien aktiv |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 
 Kalender und Wertverlust sind Einstellungen in den Szenarien. **Der C++-Code des Spiels ist unverändert.**
@@ -52,7 +52,7 @@ Bedienung, Entscheidungen, Testergebnisse und bekannte Einschränkungen stehen i
 | Höhen | NOAA NCEI, ETOPO 2022 15 Arc-Second, [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74) | CC0 1.0 |
 | Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
 | Städte, Industrie | Wikidata, einzelne Standorte von Hand ergänzt | CC0 1.0 |
-| OpenGFX+-Pakete | BaNaNaS, Autoren in [media/newgrf/README.md](media/newgrf/README.md) | GPL v2 |
+| NewGRF-Pakete | BaNaNaS, Autoren in [media/newgrf/README.md](media/newgrf/README.md) | GPL v2 |
 
 ## Verhältnis zu OpenTTD
 

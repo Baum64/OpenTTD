@@ -26,9 +26,11 @@ cd build && ./openttd
 Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 
 ## Fest eingebaute NewGRFs
-Sieben OpenGFX+-Pakete (Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
-Road Vehicles 0.4.1) liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach
+Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach
 `build/newgrf/`, alle Szenarien enthalten sie.
+- OpenGFX+: Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
+  Road Vehicles 0.4.1, Towns 1.
+- Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
 - `media/newgrf/newgrf.cfg`: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
   `[newgrf]` in der eigenen `openttd.cfg` stehen, denn der C++-Code kennt keine Vorauswahl.
 - Parameter immer angeben: Aus der `openttd.cfg` übernimmt das Spiel keine Voreinstellungen. Mit leeren Werten fehlen
@@ -181,40 +183,44 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 Kohlekraftwerke können außer Betrieb sein.
 
 ## Tests mit den NewGRFs (Stand 28.12.2026, bestanden)
-Schiffstests (alle vier Strecken: gleiche Fahrzeiten wie unten), Lieferkettentest und Zugtest (beide Regionen), Netztest
-zweigleisig (Niedersachsen). Alle 84 und 208 Standorte stehen; nur Raffinerien rückten (2 und 3 Stück, 3 bis 9 Felder).
-Die Tabellen in den folgenden Abschnitten sind **vor** dem Einbau gemessen. Mit den NewGRFs, Gewinn im vierten Jahr:
+Mit allen zwölf Paketen: Schiffstests (alle vier Strecken), Lieferkettentest und Zugtest (beide Regionen), Netztest
+zweigleisig (Niedersachsen), Preis-Erweiterung (beide Regionen, dazu Liefer- und Zugtest in Niedersachsen). Ein neues
+Spiel lädt alle zwölf ohne Fehler. Niedersachsen ist mit OpenGFX+ Towns neu gebaut (128 von 128 Städten, 84 Standorte;
+Tiefstack 19 und Hansaport 14 Felder vom echten Ort entfernt). In Deutschland blieben Gelände und die 150 Städte
+unverändert, nur die 208 Industriestandorte sind neu gesetzt.
+Die Tabellen in den folgenden Abschnitten außer den Schiffsfahrzeiten sind **vor** dem Einbau gemessen. Mit den
+NewGRFs, Gewinn im vierten Jahr:
 
 | Karte | Kette | Lkw | Gewinn Lkw | Züge | Gewinn Zug |
 | --- | --- | --- | --- | --- | --- |
-| Niedersachsen | Erz | 5 | 7.443 | 1 | 10.113 |
-| Niedersachsen | Stahl | 21 | 40.567 | 2 | 47.709 |
-| Niedersachsen | Kohle | 3 | 10.360 | 1 | 7.823 |
-| Deutschland | Erz | 7 | 10.068 | 1 | 7.326 |
-| Deutschland | Stahl | 33 | 69.207 | 2 | 68.652 |
-| Deutschland | Kohle | 5 | 7.849 | 1 | 6.654 |
+| Niedersachsen | Erz | 7 | 14.213 | 1 | 22.082 |
+| Niedersachsen | Stahl | 31 | 64.452 | 2 | 62.610 |
+| Niedersachsen | Kohle | 13 | 31.375 | 1 | 28.938 |
+| Deutschland | Erz | 5 | 9.918 | 1 | 6.063 |
+| Deutschland | Stahl | 25 | 65.830 | 2 | 53.526 |
+| Deutschland | Kohle | 5 | 13.221 | 1 | 23.748 |
 
 Mit dem Neubau haben sich auch die zufälligen Fördermengen geändert, die Werte sind deshalb nicht direkt mit den alten
 vergleichbar. Nicht wiederholt: übrige Netztests, Bahnübergänge und der Schließungstest. `NoClosure` gilt laut
 `industry_cmd.cpp` auch, wenn eine NewGRF die Schließung verlangt.
 
-## Schiffstest (Stand 27.12.2026, bestanden)
+## Schiffstest (Stand 28.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
 Schiff pendelt zwischen Nachbarorten, eines fährt die ganze Strecke in eine Richtung.
 
-| Karte | Strecke | Schleusen | Fahrzeit bei 32 km/h |
-| --- | --- | --- | --- |
-| Deutschland | Basel–Den Helder | 6 | 1757 Tage |
-| Deutschland | Dresden–Cuxhaven | 4 | 1218 Tage |
-| Niedersachsen | Hann. Münden–Bremerhaven | 4 | 897 Tage |
-| Niedersachsen | Wittenberge–Cuxhaven | 2 | 582 Tage |
+| Karte | Strecke | Schleusen | Fahrzeit mit SHARK (48 km/h) | vorher (32 km/h) |
+| --- | --- | --- | --- | --- |
+| Deutschland | Basel–Den Helder | 6 | 1624 Tage | 1757 Tage |
+| Deutschland | Dresden–Cuxhaven | 4 | 1096 Tage | 1218 Tage |
+| Niedersachsen | Hann. Münden–Bremerhaven | 4 | 836 Tage | 897 Tage |
+| Niedersachsen | Wittenberge–Cuxhaven | 2 | 503 Tage | 582 Tage |
 
 Tage sind Wirtschaftstage (je rund 2 Sekunden). Dabei vergeht nur ein Fünftel an Kalendertagen:
 gemessen 20 Kalendertage auf 100 Wirtschaftstage, in beiden Regionen.
 
 ### Lohnt sich die Fahrt?
-Volles Kohleschiff (160 Einheiten, 24 km/h) in eine Richtung, berechnet mit der Bezahlfunktion des Spiels in
-Pfund. Die Fahrzeit ist aus der gemessenen Fahrt mit 32 km/h umgerechnet.
+Gemessen vor dem Einbau von SHARK: volles Kohleschiff (160 Einheiten, 24 km/h) in eine Richtung, berechnet mit der
+Bezahlfunktion des Spiels in Pfund. Die Fahrzeit ist aus der gemessenen Fahrt mit 32 km/h umgerechnet.
 
 | Strecke | Kosten | Einnahme bei Wertverlust 100 % | 50 % | 25 % | 0 % |
 | --- | --- | --- | --- | --- | --- |
@@ -222,10 +228,11 @@ Pfund. Die Fahrzeit ist aus der gemessenen Fahrt mit 32 km/h umgerechnet.
 | Hann. Münden–Bremerhaven | 8.141 | 1.280 | 9.280 | 56.160 | 100.960 |
 
 Der langsamere Kalender ändert daran nichts. Eingestellt sind 25 %. Damit lohnt sich in den vier Schiffstests jede
-Teilstrecke für Kohle, Güter und Passagiere. Verlust bleibt nur auf ganzer Länge: Basel–Den Helder mit Gütern oder
-Passagieren, Dresden–Cuxhaven mit Gütern.
+Teilstrecke für Kohle, Güter und Passagiere. Mit SHARK bleibt auf der Deutschlandkarte Verlust nur auf ganzer Länge
+von Basel nach Den Helder mit Gütern oder Passagieren.
 
-Nur für den Test schaltet gdb die Pannen aus. Der Kreditrahmen ist der normale (300.000).
+Nur für den Test schaltet gdb die Pannen aus und erhöht den Kreditrahmen auf 500 Mio. Mit dem normalen Rahmen geht die
+Testfirma auf der Deutschlandkarte unterwegs pleite; das Spiel läuft weiter, der Test meldet dann aber nichts mehr.
 
 ## Lieferkettentest (Stand 27.12.2026, bestanden)
 `liefertest.py` liest die Karte aus dem Spiel, sucht Straßenwege, und eine Test-KI baut Straßen, Haltestellen und Lkw.
