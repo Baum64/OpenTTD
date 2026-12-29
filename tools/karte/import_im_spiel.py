@@ -5,7 +5,7 @@ SCHRITT=gewaesser  laedt die Hoehenkarte im Editor und setzt Fluesse und Seen mi
                    Entfernt ausserdem Felsen im Meer nahe der Kueste.
 SCHRITT=staedte    importiert die Staedte mit derselben Funktion wie der Knopf
                    "Aus Datei laden" (LoadTownData).
-SCHRITT=einstellungen  aendert nur Kalendertempo und Wertverlust der Fracht.
+SCHRITT=einstellungen  aendert nur Kalendertempo, Wertverlust der Fracht und Verteilung der Fahrgaeste.
 
 Im ARBEITSORDNER liegt die geladene Datei DATEI; am Ende ist sie das neue Szenario.
 """
@@ -131,6 +131,8 @@ def einstellungen_setzen(breite):
     gdb.execute(f"set var _settings_game.economy.timekeeping_units = (TimekeepingUnits){int(minuten != 12)}")
     gdb.execute(f"set var _settings_game.economy.minutes_per_calendar_year = {minuten}")
     gdb.execute(f"set var _settings_game.economy.cargo_aging_rate = {int(os.environ['WERTVERLUST'])}")
+    for was in ("pax", "mail"):
+        gdb.execute(f"set var _settings_game.linkgraph.distribution_{was} = (DistributionType){int(os.environ['VERTEILUNG'])}")
     # Wie beim Umschalten im Editor: stellt auch das Wirtschaftsdatum um.
     gdb.execute("call (void)ChangeTimekeepingUnits()")
     if vorher != (staedte(), wasserfelder(breite)):
@@ -143,6 +145,9 @@ def einstellungen_pruefen():
     for einstellung, soll in (("minutes_per_calendar_year", "MINUTEN"), ("cargo_aging_rate", "WERTVERLUST")):
         if int(gdb.parse_and_eval(f"_settings_game.economy.{einstellung}")) != int(os.environ[soll]):
             raise gdb.error(f"{einstellung} wurde nicht uebernommen")
+    for was in ("pax", "mail"):
+        if int(gdb.parse_and_eval(f"(int)_settings_game.linkgraph.distribution_{was}")) != int(os.environ["VERTEILUNG"]):
+            raise gdb.error(f"distribution_{was} wurde nicht uebernommen")
 
 
 SCHRITTE = {"gewaesser": gewaesser_setzen, "staedte": staedte_importieren, "einstellungen": einstellungen_setzen}

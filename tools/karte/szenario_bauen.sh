@@ -1,9 +1,10 @@
 #!/bin/bash
-# Baut die Szenarien im echten Spiel. Aufruf: szenario_bauen.sh <Region> [Laeufe] [Minuten] [Wertverlust]
+# Baut die Szenarien im echten Spiel. Aufruf: szenario_bauen.sh <Region> [Laeufe] [Minuten] [Wertverlust] [Verteilung]
 # Minuten je Kalenderjahr: Voreinstellung 60, im Spiel ueblich sind 12. Hoehere Werte verlangsamen nur den Kalender
 # (Datum, neue Fahrzeuge); Fahrzeuge und Wirtschaft laufen gleich schnell weiter.
 # Wertverlust der Fracht unterwegs in Prozent: Voreinstellung 25, im Spiel ueblich sind 100.
-# Mit 0 Laeufen bleiben Gelaende und Staedte, nur die beiden Einstellungen werden geaendert. Sonst:
+# Verteilung von Fahrgaesten und Post: 0 = ohne festes Ziel (Voreinstellung), 2 = symmetrisch zwischen allen Stationen.
+# Mit 0 Laeufen bleiben Gelaende, Staedte und Werke, nur diese Einstellungen werden geaendert. Sonst:
 #   1. Hoehenkarte laden, Fluesse und Seen setzen, NewGRFs einsetzen -> ausgabe/<Region>_ohne_staedte.scn
 #   2. Staedte mehrfach importieren, besten Lauf uebernehmen -> ausgabe/<Region>.scn
 # Braucht gdb und einen Build mit Debug-Infos (RelWithDebInfo) in build/.
@@ -16,6 +17,7 @@ region=${1:?Region fehlt, zum Beispiel deutschland, niedersachsen oder braunschw
 laeufe=${2:-12}
 minuten=${3:-60}
 wertverlust=${4:-25}
+verteilung=${5:-0}
 [ "$minuten" = 12 ] && zeit=0 || zeit=1  # Zeiteinheit: 0 = Kalender, 1 = Wanduhr
 arbeit=$hier/cache/szenario_$region
 karte=$hier/ausgabe/$region
@@ -26,22 +28,24 @@ cd "$hier/../../build"
 
 # spiel <Ordner> <Schritt> <Datei> <Startwert>
 spiel() {
-	export ARBEITSORDNER=$arbeit/$1 SCHRITT=$2 DATEI=$3 STARTWERT=$4 MINUTEN=$minuten WERTVERLUST=$wertverlust
-	printf '[game_creation]\nmap_x = %d\nmap_y = %d\nheightmap_rotation = 1\nheightmap_height = 30\namount_of_rivers = 0\n[economy]\ntimekeeping_units = %d\nminutes_per_calendar_year = %d\ncargo_aging_rate = %d\n' \
-		"$bits_x" "$bits_y" "$zeit" "$minuten" "$wertverlust" > "$ARBEITSORDNER/openttd.cfg"
+	export ARBEITSORDNER=$arbeit/$1 SCHRITT=$2 DATEI=$3 STARTWERT=$4 MINUTEN=$minuten WERTVERLUST=$wertverlust VERTEILUNG=$verteilung
+	printf '[game_creation]\nmap_x = %d\nmap_y = %d\nheightmap_rotation = 1\nheightmap_height = 30\namount_of_rivers = 0\n[economy]\ntimekeeping_units = %d\nminutes_per_calendar_year = %d\ncargo_aging_rate = %d\n[linkgraph]\ndistribution_pax = %d\ndistribution_mail = %d\n' \
+		"$bits_x" "$bits_y" "$zeit" "$minuten" "$wertverlust" "$verteilung" "$verteilung" > "$ARBEITSORDNER/openttd.cfg"
 	timeout 110 gdb -q -batch -x "$hier/import_im_spiel.py" --args ./openttd -c "$ARBEITSORDNER/openttd.cfg" \
 		-v null:ticks=20 -s null -m null -b null -e -g "$ARBEITSORDNER/$DATEI" > "$ARBEITSORDNER/log.txt" 2>&1
 }
 
 if [ "$laeufe" = 0 ]; then
-	for name in "${region}_ohne_staedte" "$region"; do
+	namen=("${region}_ohne_staedte" "$region")
+	[ -e "${karte}_industrie.scn" ] && namen+=("${region}_industrie")
+	for name in "${namen[@]}"; do
 		mkdir -p "$arbeit/$name"
 		cp "$hier/ausgabe/$name.scn" "$arbeit/$name/karte.scn"
 		spiel "$name" einstellungen karte.scn 0 && [ -e "$arbeit/$name/einstellungen_ergebnis.json" ] \
 			|| { tail -5 "$arbeit/$name/log.txt"; exit 1; }
 	done
-	for name in "${region}_ohne_staedte" "$region"; do cp "$arbeit/$name/karte.scn" "$hier/ausgabe/$name.scn"; done
-	echo "Einstellungen geaendert: $minuten Minuten je Kalenderjahr, $wertverlust % Wertverlust"
+	for name in "${namen[@]}"; do cp "$arbeit/$name/karte.scn" "$hier/ausgabe/$name.scn"; done
+	echo "Einstellungen geaendert: $minuten Minuten je Kalenderjahr, $wertverlust % Wertverlust, Verteilung $verteilung"
 	exit
 fi
 

@@ -7,6 +7,7 @@ Skript prueft das im Spiel und liest das gespeicherte Szenario zur Kontrolle neu
 
 Szenarien mit Industrie danach mit industrie_bauen.py neu bauen: Schon gesetzte Werke behalten die alten Frachtfaecher,
 OpenGFX+ Industries belegt sie anders, und das Stahlwerk erzeugt dann keinen Stahl.
+Ausnahme: Reine Preispakete am Ende der Liste gehen auch dort, zum Beispiel: newgrf_einsetzen.py braunschweig_industrie
 szenario_bauen.sh ruft dieses Skript selbst auf.
 Braucht gdb, einen Build mit Debug-Infos (RelWithDebInfo) in build/ und vorher: ninja -C build newgrf_files
 """
@@ -53,7 +54,7 @@ def einsetzen(name, ziel):
     danach = spiel(arbeit, "pruefen", KOPF)
     if danach["newgrfs"] != soll:
         raise RuntimeError(f"{name}: NewGRFs nicht vollstaendig aktiv: {danach['newgrfs']}")
-    for was in ("staedte", "gelaende"):
+    for was in ("staedte", "gelaende", "industrien"):
         if davor[was] != danach[was]:
             raise RuntimeError(f"{name}: {was} hat sich geaendert")
     ziel.mkdir(parents=True, exist_ok=True)

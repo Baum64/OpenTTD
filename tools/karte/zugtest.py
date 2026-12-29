@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob die Lieferketten mit Zuegen laufen und sich lohnen.
 
-Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig] [--preise]
+Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig] [--preise] [--nur Kette]
 --preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
 Gegenstueck zu liefertest.py (Lkw). Jede Kette bekommt eine eingleisige Strecke. An beiden Enden liegen
@@ -297,13 +297,16 @@ def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=Non
 
 def main():
     werte = [a for a in sys.argv[1:] if a != "--preise"]
+    # Reicht der Kredit nicht fuer alle Strecken, eine Kette einzeln testen: --nur Kohle
+    nur = werte.pop(werte.index("--nur") + 1) if "--nur" in werte else None
+    werte = [a for a in werte if a != "--nur"]
     region = werte[0] if werte else "niedersachsen"
     karte.region_setzen(region)
     arbeit, ki = schiffstest.ordner_anlegen(f"zugtest_{region}", f"{region}_industrie", "Liefertest",
                                             region if "--preise" in sys.argv else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = liefertest.karte_lesen(arbeit)
-    ketten = liefertest.KETTEN_REGION.get(region, liefertest.KETTEN)
+    ketten = [k for k in liefertest.KETTEN_REGION.get(region, liefertest.KETTEN) if nur in (None, k[0])]
     werke = liefertest.werke_finden(k, ketten)
     print(region)
     tabellen = [kette_planen(k, werke, *kette) for kette in ketten if kette[0] in BAHNSTEIG]

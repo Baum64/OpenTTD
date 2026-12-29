@@ -73,13 +73,15 @@ try:
                          "break StateGameLoop if (int)_game_mode == 2", "run", "disable 1"):
         gdb.execute(vorbereitung)
     ergebnis = bestand()
-    if SCHRITT == "einsetzen" and ergebnis["industrien"]:
-        raise gdb.error("Das Szenario enthaelt schon Industrie")
     if SCHRITT == "einsetzen":
-        vorhanden = set(newgrfs(pruefen=False))
+        vorhanden = newgrfs(pruefen=False)
         gdb.execute("call CopyGRFConfigList(_grfconfig, _grfconfig_newgame, false)")
-        if vorhanden - set(newgrfs(pruefen=False)):
+        neu = newgrfs(pruefen=False)
+        if set(vorhanden) - set(neu):
             raise gdb.error("Das Szenario enthaelt weitere NewGRFs, sie gingen verloren")
+        # Neue hinten anhaengen schadet fertigen Werken nicht, solange sie weder Werke noch Frachtnummern aendern.
+        if ergebnis["industrien"] and neu[:len(vorhanden)] != vorhanden:
+            raise gdb.error("Das Szenario enthaelt schon Industrie, NewGRFs lassen sich nur hinten anhaengen")
         gdb.execute("call ReloadNewGRFData()")
     ergebnis["newgrfs"] = newgrfs()
     if SCHRITT == "einsetzen":
