@@ -49,6 +49,8 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 `build/newgrf/`, alle Szenarien enthalten sie.
 - OpenGFX+: Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
   Road Vehicles 0.4.1, Towns 1.
+- Eigenes 13. Paket „Flughafenpreise“ (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8. Bisher nur in den
+  Szenarien `braunschweig*` enthalten, die übrigen sind älter.
 - Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
 - `media/newgrf/newgrf.cfg`: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
   `[newgrf]` in der eigenen `openttd.cfg` stehen, denn der C++-Code kennt keine Vorauswahl.
@@ -79,7 +81,9 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
 
-Regionen: `niedersachsen` (1024 Felder, zum Entwickeln) und `deutschland` (2048 Felder).
+Regionen: `niedersachsen` (1024 × 1024 Felder, zum Entwickeln), `deutschland` (2048 × 2048) und `braunschweig`
+(1024 × 512, kleinere Karte für zwei Spieler). Karten dürfen rechteckig sein: `groesse` = (Nord–Süd, West–Ost).
+Alle Befehle unten gehen auch mit `braunschweig`; Schiffstest dort nur `elbe`.
 
 ```bash
 ../.venv/bin/python tools/wikidata/staedte_abrufen.py              # --neu fragt Wikidata erneut ab
@@ -155,6 +159,10 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Deutschland: 2048 × 2048 Felder, 900 × 900 km, 439,5 m je Feld. Bei 1024 lägen die Ruhrgebietsstädte zu eng.
 - Niedersachsen: 1024 × 1024 Felder, 360 × 360 km, 351,6 m je Feld. Städte ab 20.000 Einwohnern, im Umland
   ab 75.000. Gleicher Code wie Deutschland, dadurch schneller zu testen.
+- Braunschweig: 1024 × 512 Felder, 360 × 180 km, Maßstab wie Niedersachsen, Braunschweig in der Mitte, Hamburg und
+  Hannover drauf. Städte ab 20.000 Einwohnern (87, ohne Seelze, zu nah an Garbsen), 38 Werke. Raffinerie Holborn mit
+  Koordinate von Hand (`OHNE_WIKIDATA`), sonst hätten die zwei Ölfelder keinen Abnehmer.
+- Flughafen kostet dort 43.200 (4 × 3 Felder) statt 5.400 und damit mehr als ein Flugzeug (rund 30.000).
 - Kalender in allen Szenarien fünfmal langsamer (60 Minuten je Jahr). Die Wirtschaft läuft gleich schnell weiter.
 - Wertverlust der Fracht 25 %, sonst machen lange Strecken Verlust.
 - `deutschland.scn` stammt aus einem besonders guten Lauf (alle Städte ab 92 % der Zielgröße). Ein Neubau mit
@@ -212,7 +220,7 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 | Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
 | Wald | NASA, MODIS MCD12Q1 v061 über GIBS, doi:10.5067/MODIS/MCD12Q1.061 | ohne Einschränkung nutzbar |
 | Schutzgebiete | Wikidata | CC0 |
-| Städte, Industrie | Wikidata (Koordinate von Thyssenkrupp Duisburg von Hand) | CC0 |
+| Städte, Industrie | Wikidata (Koordinaten von Thyssenkrupp Duisburg und Holborn Hamburg von Hand) | CC0 |
 
 ## Bekannte Einschränkungen
 - Beim Import bleiben pro Lauf zufällig einige Städte zu klein, weil das Spiel nach zehn erfolglosen
@@ -236,7 +244,7 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   haben deshalb sehr weite Wege.
 - Das Spiel benennt Industrien nach der nächsten Stadt der Karte, nicht nach dem echten Werk.
 - Ohne Koordinate in Wikidata und deshalb nicht enthalten: Audi Neckarsulm, Mercedes Rastatt und Düsseldorf,
-  Porsche Zuffenhausen, Badische Stahlwerke Kehl, ArcelorMittal Hamburg, Holborn Hamburg.
+  Porsche Zuffenhausen, Badische Stahlwerke Kehl, ArcelorMittal Hamburg.
 - Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 Kohlekraftwerke können außer Betrieb sein.
 
 ## Tests mit den NewGRFs (Stand 28.12.2026, bestanden)
@@ -263,6 +271,17 @@ vergleichbar. Nicht wiederholt: übrige Netztests, Bahnübergänge und der Schli
 
 Mit Wald und Bauverbot (29.12.2026) bestanden: alle vier Schiffstests, Liefer-, Zug- und Schutztest in beiden Regionen.
 In sechs Wirtschaftsjahren (Niedersachsen) hat keine Stadt und kein Werk ins Schutzgebiet gebaut. Netztest nicht wiederholt.
+
+Karte `braunschweig` (29.12.2026) bestanden: Schiffstest Hitzacker–Glückstadt (318 Tage), Liefer-, Zug- und Schutztest,
+Flughafenpreis. Bestehende Regionen erzeugt `erzeuge_karte.py` nach dem Umbau auf rechteckige Karten bit-identisch.
+
+## Auswertung des ersten Spiels zu zweit (29.12.2026)
+Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. Endstand: Firma A 482.939 ohne Kredit,
+20 Straßenfahrzeuge und 7 Flugzeuge; Firma B 175.930 bei 70.000 Kredit, 12 Busse.
+- Bis Jahr 9 lag Firma B vorn. Dann baute A zwei Flughäfen (zusammen rund 11.000) für die Linie Braunschweig–Hannover.
+- Ein Flugzeug brachte rund 23.300 im Jahr bei 30.761 Kaufpreis, ein Bus rund 2.300 bei 4.921.
+- Ab Jahr 13 investierte niemand mehr. Keine Züge, 3 von 84 Werken bedient, genutzt wurden rund 110 × 190 Felder.
+- Der höhere Flughafenpreis bremst nur den Einstieg, der hohe Ertrag je Flugzeug bleibt.
 
 ## Schiffstest (Stand 28.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
