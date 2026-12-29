@@ -273,7 +273,8 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/src)
 add_subdirectory(${CMAKE_SOURCE_DIR}/media)
 
 add_dependencies(openttd
-    find_version)
+    find_version
+    newgrf_files)
 
 target_link_libraries(openttd_lib
     openttd::languages
