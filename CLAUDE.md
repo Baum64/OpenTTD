@@ -26,6 +26,23 @@ cd build && ./openttd
 
 Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 
+## Release für Mitspieler
+Ein gepushter Tag `deutschland-v*` startet `.github/workflows/release-deutschland.yml`: Pakete für Linux und Windows
+(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien und OpenGFX 8.0 hineinlegen, Release anlegen.
+Den Push macht der Nutzer selbst:
+
+```bash
+git push fork deutschland-karte
+git tag deutschland-v0.1 && git push fork deutschland-v0.1
+```
+
+- Actions müssen im Fork einmalig auf GitHub eingeschaltet sein (Reiter „Actions“).
+- Der Tag wird zur Versionskennung, höchstens 32 Zeichen, nur ein Tag je Commit. Host und Mitspieler brauchen
+  dasselbe Release, ein eigener Build desselben Commits passt nur, wenn der Tag dort lokal vorhanden ist.
+- Releases nicht von Hand auf GitHub veröffentlichen: Das startet den ursprünglichen `release.yml`, der zu den Servern
+  von OpenTTD hochladen will.
+- Neue Szenarien für Spieler in der Liste `SZENARIEN` im Skript ergänzen.
+
 ## Fest eingebaute NewGRFs
 Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach
 `build/newgrf/`, alle Szenarien enthalten sie.

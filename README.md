@@ -41,6 +41,45 @@ Die Szenarien brauchen die Pakete aus [media/newgrf/](media/newgrf/). Der Build 
 
 Die Szenarien sind mit einer Entwicklungsversion von OpenTTD 17.0 gespeichert. Am sichersten laufen sie mit dem Spiel aus diesem Branch, siehe [COMPILING.md](COMPILING.md).
 
+## Mehrspieler
+
+### Spiel installieren
+
+Am einfachsten geht es mit den fertigen Paketen unter [Releases](https://github.com/Baum64/OpenTTD/releases). Sie enthalten Spiel, Szenarien, NewGRFs und das Grafikpaket OpenGFX.
+
+- **Windows (64 Bit):** ZIP-Datei entpacken und `openttd.exe` starten. Das Programm ist nicht signiert, Windows kann deshalb warnen.
+- **Linux (64 Bit):** `.tar.xz`-Datei entpacken und im Ordner `./openttd` starten.
+
+**Alle Mitspieler und der Host brauchen dasselbe Release.** Das Spiel vergleicht die Version und lehnt andere ab, auch das normale OpenTTD und selbst gebaute Fassungen anderer Commits.
+
+### Spiel eröffnen (Host)
+
+1. „Mehrspieler“ → „Server starten“, Namen vergeben und als Sichtbarkeit „Nur Einladung“ wählen.
+2. „Szenario spielen“ und zum Beispiel `deutschland_industrie` laden.
+3. Im Spiel das Fenster „Online-Spieler“ öffnen und den Einladungscode (beginnt mit `+`) weitergeben.
+
+### Beitreten
+
+1. „Mehrspieler“ öffnen und oben einen Spielernamen eintragen, sonst ist kein Beitritt möglich.
+2. „Server hinzufügen“ und den Einladungscode eingeben.
+3. Server auswählen und „Spiel betreten“. Die Karte überträgt der Host.
+
+Im selben Heimnetz geht es auch über „LAN durchsuchen“. Mit Einladungscode ist meist keine Portfreigabe nötig; wer direkt per IP-Adresse verbinden will, gibt beim Host Port 3979 (TCP) frei.
+
+### Selbst bauen
+
+```bash
+git clone -b deutschland-karte https://github.com/Baum64/OpenTTD.git
+cd OpenTTD
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+ninja -C build
+cd build && ./openttd
+```
+
+- Ohne `-b deutschland-karte` landet man beim unveränderten OpenTTD.
+- Nötige Bibliotheken und den Weg für Windows nennt [COMPILING.md](COMPILING.md).
+- Dann müssen alle denselben Commit bauen, ohne eigene Änderungen an versionierten Dateien. Der ZIP-Download von GitHub reicht nicht, ihm fehlt die Versionskennung.
+
 ## Werkzeuge
 
 - [tools/wikidata/](tools/wikidata/) ruft Städte und Industriestandorte aus Wikidata ab.
