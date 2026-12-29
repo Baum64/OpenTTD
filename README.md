@@ -9,7 +9,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 
 | | OpenTTD | Dieses Projekt |
 | --- | --- | --- |
-| Karten | Zufallskarten, eigene Höhenkarten und Szenarien | zusätzlich fertige Szenarien für Deutschland und Niedersachsen |
+| Karten | Zufallskarten, eigene Höhenkarten und Szenarien | zusätzlich fertige Szenarien für Deutschland, Niedersachsen und den Raum Braunschweig |
 | Städte | meist erfundene Namen, zufällige Lage | echte Städte an ihrer echten Position (eng benachbarte leicht verschoben), Einwohnerzahl durch 100 geteilt |
 | Gewässer | zufällige Flüsse | echte Flüsse und Seen; Rhein, Elbe und Weser sind schiffbar, sobald der Spieler Schleusen baut |
 | Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
@@ -17,7 +17,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Naturschutz | keiner | 16 Nationalparks und 640 Naturschutzgebiete, in denen [Bauen verboten](#naturschutzgebiete) ist |
 | Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr, die Wirtschaft läuft gleich schnell weiter |
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
-| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots) sind eingebaut und in den Szenarien aktiv |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | dreizehn [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots, Flughafenpreise) sind eingebaut und in den Szenarien aktiv (Flughafenpreise nur auf der Karte Braunschweig) |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
@@ -33,11 +33,12 @@ Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/O
 | --- | --- | --- | --- |
 | Deutschland | 2048 × 2048 Felder | rund 440 m je Feld | 150 |
 | Niedersachsen und Umland | 1024 × 1024 Felder | rund 350 m je Feld | 128 |
+| Raum Braunschweig mit Hamburg und Hannover | 1024 × 512 Felder | rund 350 m je Feld | 87 |
 
-Beide gibt es mit und ohne Industrie. Zum Spielen eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
+Alle gibt es mit und ohne Industrie. Zum Spielen eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
 
-- `deutschland_industrie.scn` oder `niedersachsen_industrie.scn`: mit Industrie
-- `deutschland.scn` oder `niedersachsen.scn`: ohne Industrie, nur Städte, Gewässer, Wald und Schutzgebiete
+- `deutschland_industrie.scn`, `niedersachsen_industrie.scn` oder `braunschweig_industrie.scn`: mit Industrie
+- `deutschland.scn`, `niedersachsen.scn` oder `braunschweig.scn`: ohne Industrie, nur Städte, Gewässer, Wald und Schutzgebiete
 
 Die Szenarien brauchen die Pakete aus [media/newgrf/](media/newgrf/). Der Build dieses Branches bringt sie mit; für ein anderes OpenTTD die `.tar`-Dateien nach `~/.local/share/openttd/newgrf/` kopieren.
 
