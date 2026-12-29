@@ -1,0 +1,5250 @@
+[
+ {
+  "wikidata": "Q706721",
+  "name": "Nationalpark Schleswig-Holsteinisches Wattenmeer",
+  "art": "nationalpark",
+  "breite": 54.4563,
+  "laenge": 8.64641,
+  "flaeche_km2": 4415.0
+ },
+ {
+  "wikidata": "Q661217",
+  "name": "Nationalpark Niedersächsisches Wattenmeer",
+  "art": "nationalpark",
+  "breite": 53.7,
+  "laenge": 7.33333,
+  "flaeche_km2": 3450.0
+ },
+ {
+  "wikidata": "Q708477",
+  "name": "Nationalpark Vorpommersche Boddenlandschaft",
+  "art": "nationalpark",
+  "breite": 54.43333,
+  "laenge": 12.9,
+  "flaeche_km2": 786.0
+ },
+ {
+  "wikidata": "Q702495",
+  "name": "Nationalpark Müritz",
+  "art": "nationalpark",
+  "breite": 53.4364,
+  "laenge": 12.8367,
+  "flaeche_km2": 322.0
+ },
+ {
+  "wikidata": "Q702540",
+  "name": "Nationalpark Harz",
+  "art": "nationalpark",
+  "breite": 51.7833,
+  "laenge": 10.5667,
+  "flaeche_km2": 247.32
+ },
+ {
+  "wikidata": "Q704124",
+  "name": "Nationalpark Bayerischer Wald",
+  "art": "nationalpark",
+  "breite": 48.96667,
+  "laenge": 13.38333,
+  "flaeche_km2": 242.5
+ },
+ {
+  "wikidata": "Q702489",
+  "name": "Nationalpark Berchtesgaden",
+  "art": "nationalpark",
+  "breite": 47.57,
+  "laenge": 12.96,
+  "flaeche_km2": 208.04
+ },
+ {
+  "wikidata": "Q686539",
+  "name": "Nationalpark Hamburgisches Wattenmeer",
+  "art": "nationalpark",
+  "breite": 53.92111,
+  "laenge": 8.50056,
+  "flaeche_km2": 137.5
+ },
+ {
+  "wikidata": "Q705097",
+  "name": "Nationalpark Eifel",
+  "art": "nationalpark",
+  "breite": 50.6167,
+  "laenge": 6.43333,
+  "flaeche_km2": 107.7
+ },
+ {
+  "wikidata": "Q701525",
+  "name": "Nationalpark Unteres Odertal",
+  "art": "nationalpark",
+  "breite": 53.0472,
+  "laenge": 14.2961,
+  "flaeche_km2": 103.23
+ },
+ {
+  "wikidata": "Q17393446",
+  "name": "Nationalpark Hunsrück-Hochwald",
+  "art": "nationalpark",
+  "breite": 49.70574,
+  "laenge": 7.1037,
+  "flaeche_km2": 102.3
+ },
+ {
+  "wikidata": "Q1968948",
+  "name": "Nationalpark Schwarzwald",
+  "art": "nationalpark",
+  "breite": 48.56111,
+  "laenge": 8.22139,
+  "flaeche_km2": 100.62
+ },
+ {
+  "wikidata": "Q702566",
+  "name": "Nationalpark Sächsische Schweiz",
+  "art": "nationalpark",
+  "breite": 50.9142,
+  "laenge": 14.2784,
+  "flaeche_km2": 93.5
+ },
+ {
+  "wikidata": "Q695880",
+  "name": "Nationalpark Kellerwald-Edersee",
+  "art": "nationalpark",
+  "breite": 51.1667,
+  "laenge": 9.0,
+  "flaeche_km2": 76.88
+ },
+ {
+  "wikidata": "Q702528",
+  "name": "Nationalpark Hainich",
+  "art": "nationalpark",
+  "breite": 51.0967,
+  "laenge": 10.3908,
+  "flaeche_km2": 75.13
+ },
+ {
+  "wikidata": "Q679173",
+  "name": "Nationalpark Jasmund",
+  "art": "nationalpark",
+  "breite": 54.55,
+  "laenge": 13.65,
+  "flaeche_km2": 30.7
+ },
+ {
+  "wikidata": "Q41375449",
+  "name": "Borkum-Riffgrund",
+  "art": "naturschutzgebiet",
+  "breite": 53.87056,
+  "laenge": 6.41389,
+  "flaeche_km2": 625.0
+ },
+ {
+  "wikidata": "Q59415928",
+  "name": "Ammergebirge",
+  "art": "naturschutzgebiet",
+  "breite": 47.55264,
+  "laenge": 10.93304,
+  "flaeche_km2": 288.77
+ },
+ {
+  "wikidata": "Q62565505",
+  "name": "Fehmarnbelt",
+  "art": "naturschutzgebiet",
+  "breite": 54.5895,
+  "laenge": 11.056,
+  "flaeche_km2": 280.0
+ },
+ {
+  "wikidata": "Q1971162",
+  "name": "Lüneburger Heide",
+  "art": "naturschutzgebiet",
+  "breite": 53.1686,
+  "laenge": 9.93971,
+  "flaeche_km2": 233.15
+ },
+ {
+  "wikidata": "Q2649051",
+  "name": "Allgäuer Hochalpen",
+  "art": "naturschutzgebiet",
+  "breite": 47.3725,
+  "laenge": 10.3372,
+  "flaeche_km2": 207.97
+ },
+ {
+  "wikidata": "Q9334258",
+  "name": "Wattenmeer nördlich des Hindenburgdammes",
+  "art": "naturschutzgebiet",
+  "breite": 54.94139,
+  "laenge": 8.46361,
+  "flaeche_km2": 202.87
+ },
+ {
+  "wikidata": "Q59419547",
+  "name": "Karwendel und Karwendelvorgebirge",
+  "art": "naturschutzgebiet",
+  "breite": 47.53492,
+  "laenge": 11.43527,
+  "flaeche_km2": 193.48
+ },
+ {
+  "wikidata": "Q61470051",
+  "name": "Oberlausitzer Heide- und Teichlandschaft",
+  "art": "naturschutzgebiet",
+  "breite": 51.3309,
+  "laenge": 14.4447,
+  "flaeche_km2": 131.45
+ },
+ {
+  "wikidata": "Q61711093",
+  "name": "Außenems",
+  "art": "naturschutzgebiet",
+  "breite": 53.36667,
+  "laenge": 6.94667,
+  "flaeche_km2": 120.25
+ },
+ {
+  "wikidata": "Q1593943",
+  "name": "Heideflächen mittleres Lüßplateau",
+  "art": "naturschutzgebiet",
+  "breite": 52.81389,
+  "laenge": 10.16278,
+  "flaeche_km2": 110.0
+ },
+ {
+  "wikidata": "Q61437792",
+  "name": "Nationalpark Unteres Odertal",
+  "art": "naturschutzgebiet",
+  "breite": 53.0162,
+  "laenge": 14.2517,
+  "flaeche_km2": 104.45
+ },
+ {
+  "wikidata": "Q1669446",
+  "name": "Ohre-Drömling",
+  "art": "naturschutzgebiet",
+  "breite": 52.4833,
+  "laenge": 11.1167,
+  "flaeche_km2": 103.61
+ },
+ {
+  "wikidata": "Q893867",
+  "name": "Borkum Riff",
+  "art": "naturschutzgebiet",
+  "breite": 53.61667,
+  "laenge": 6.5,
+  "flaeche_km2": 101.25
+ },
+ {
+  "wikidata": "Q41375452",
+  "name": "Kadetrinne",
+  "art": "naturschutzgebiet",
+  "breite": 54.5,
+  "laenge": 12.25,
+  "flaeche_km2": 100.07
+ },
+ {
+  "wikidata": "Q59420493",
+  "name": "Östliche Chiemgauer Alpen",
+  "art": "naturschutzgebiet",
+  "breite": 47.69295,
+  "laenge": 12.65547,
+  "flaeche_km2": 98.73
+ },
+ {
+  "wikidata": "Q55758947",
+  "name": "Heidehof-Golmberg",
+  "art": "naturschutzgebiet",
+  "breite": 52.0184,
+  "laenge": 13.2991,
+  "flaeche_km2": 98.34
+ },
+ {
+  "wikidata": "Q50836307",
+  "name": "Stechlin",
+  "art": "naturschutzgebiet",
+  "breite": 53.1165,
+  "laenge": 12.9598,
+  "flaeche_km2": 86.58
+ },
+ {
+  "wikidata": "Q61728336",
+  "name": "Mittelelbe zwischen Mulde und Saale",
+  "art": "naturschutzgebiet",
+  "breite": 51.905,
+  "laenge": 11.99083,
+  "flaeche_km2": 85.07
+ },
+ {
+  "wikidata": "Q59273283",
+  "name": "Niedersächsischer Mündungstrichter der Elbe",
+  "art": "naturschutzgebiet",
+  "breite": 53.85972,
+  "laenge": 9.03583,
+  "flaeche_km2": 84.55
+ },
+ {
+  "wikidata": "Q60668698",
+  "name": "Elbe und Inseln",
+  "art": "naturschutzgebiet",
+  "breite": 53.72889,
+  "laenge": 9.42722,
+  "flaeche_km2": 77.05
+ },
+ {
+  "wikidata": "Q1372104",
+  "name": "Peenemünder Haken, Struck und Ruden - Gebietsteil A",
+  "art": "naturschutzgebiet",
+  "breite": 54.16556,
+  "laenge": 13.74333,
+  "flaeche_km2": 75.48
+ },
+ {
+  "wikidata": "Q50854089",
+  "name": "Kleine Schorfheide",
+  "art": "naturschutzgebiet",
+  "breite": 53.0998,
+  "laenge": 13.3419,
+  "flaeche_km2": 73.75
+ },
+ {
+  "wikidata": "Q61437559",
+  "name": "Forst Zinna-Jüterbog-Keilberg",
+  "art": "naturschutzgebiet",
+  "breite": 52.0596,
+  "laenge": 13.0448,
+  "flaeche_km2": 71.93
+ },
+ {
+  "wikidata": "Q1796323",
+  "name": "Wildnisgebiet Königsbrücker Heide",
+  "art": "naturschutzgebiet",
+  "breite": 51.3375,
+  "laenge": 13.87222,
+  "flaeche_km2": 70.36
+ },
+ {
+  "wikidata": "Q1565462",
+  "name": "Peenetal von Salem bis Jarmen",
+  "art": "naturschutzgebiet",
+  "breite": 53.9221,
+  "laenge": 13.0645,
+  "flaeche_km2": 67.16
+ },
+ {
+  "wikidata": "Q51736025",
+  "name": "Lieberoser Endmoräne",
+  "art": "naturschutzgebiet",
+  "breite": 51.9336,
+  "laenge": 14.2867,
+  "flaeche_km2": 67.14
+ },
+ {
+  "wikidata": "Q1971013",
+  "name": "Grumsiner Forst/Redernswalde",
+  "art": "naturschutzgebiet",
+  "breite": 53.0,
+  "laenge": 13.8333,
+  "flaeche_km2": 61.58
+ },
+ {
+  "wikidata": "Q24036523",
+  "name": "Arnsberger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.45262,
+  "laenge": 8.15566,
+  "flaeche_km2": 60.55
+ },
+ {
+  "wikidata": "Q16830308",
+  "name": "Aland-Elbe-Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.00556,
+  "laenge": 11.62056,
+  "flaeche_km2": 60.09
+ },
+ {
+  "wikidata": "Q27947429",
+  "name": "Innerer Oberspreewald",
+  "art": "naturschutzgebiet",
+  "breite": 51.8765,
+  "laenge": 14.022,
+  "flaeche_km2": 57.45
+ },
+ {
+  "wikidata": "Q61437810",
+  "name": "Nuthe-Nieplitz-Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.2458,
+  "laenge": 13.1156,
+  "flaeche_km2": 55.66
+ },
+ {
+  "wikidata": "Q61437634",
+  "name": "Havelländisches Luch",
+  "art": "naturschutzgebiet",
+  "breite": 52.5803,
+  "laenge": 12.5862,
+  "flaeche_km2": 55.3
+ },
+ {
+  "wikidata": "Q1602442",
+  "name": "Helgoländer Felssockel",
+  "art": "naturschutzgebiet",
+  "breite": 54.18389,
+  "laenge": 7.87,
+  "flaeche_km2": 54.63
+ },
+ {
+  "wikidata": "Q62064488",
+  "name": "Warndt",
+  "art": "naturschutzgebiet",
+  "breite": 49.1942,
+  "laenge": 6.7708,
+  "flaeche_km2": 50.61
+ },
+ {
+  "wikidata": "Q51844507",
+  "name": "Kienhorst/Köllnseen/Eichheide",
+  "art": "naturschutzgebiet",
+  "breite": 52.9518,
+  "laenge": 13.6806,
+  "flaeche_km2": 50.05
+ },
+ {
+  "wikidata": "Q1369958",
+  "name": "Esterweger Dose",
+  "art": "naturschutzgebiet",
+  "breite": 53.0461,
+  "laenge": 7.63472,
+  "flaeche_km2": 47.22
+ },
+ {
+  "wikidata": "Q51736018",
+  "name": "Untere Havel Nord",
+  "art": "naturschutzgebiet",
+  "breite": 52.6926,
+  "laenge": 12.2655,
+  "flaeche_km2": 47.07
+ },
+ {
+  "wikidata": "Q61437444",
+  "name": "Belziger Landschaftswiesen",
+  "art": "naturschutzgebiet",
+  "breite": 52.20916,
+  "laenge": 12.67963,
+  "flaeche_km2": 44.28
+ },
+ {
+  "wikidata": "Q57449498",
+  "name": "Siebengebirge",
+  "art": "naturschutzgebiet",
+  "breite": 50.66716,
+  "laenge": 7.24854,
+  "flaeche_km2": 42.7
+ },
+ {
+  "wikidata": "Q17353875",
+  "name": "Feldberg",
+  "art": "naturschutzgebiet",
+  "breite": 47.87361,
+  "laenge": 8.00389,
+  "flaeche_km2": 42.27
+ },
+ {
+  "wikidata": "Q55739739",
+  "name": "Emsaue westlich Warendorf",
+  "art": "naturschutzgebiet",
+  "breite": 51.97024,
+  "laenge": 7.888,
+  "flaeche_km2": 41.24
+ },
+ {
+  "wikidata": "Q21043553",
+  "name": "Presseler Heidewald- und Moorgebiet",
+  "art": "naturschutzgebiet",
+  "breite": 51.5741,
+  "laenge": 12.7605,
+  "flaeche_km2": 41.1
+ },
+ {
+  "wikidata": "Q61728913",
+  "name": "Tideweser",
+  "art": "naturschutzgebiet",
+  "breite": 53.37194,
+  "laenge": 8.50167,
+  "flaeche_km2": 40.2
+ },
+ {
+  "wikidata": "Q1528539",
+  "name": "Tinner Dose-Sprakeler Heide",
+  "art": "naturschutzgebiet",
+  "breite": 52.8056,
+  "laenge": 7.38611,
+  "flaeche_km2": 39.77
+ },
+ {
+  "wikidata": "Q32174515",
+  "name": "Schachen und Reintal",
+  "art": "naturschutzgebiet",
+  "breite": 47.43333,
+  "laenge": 11.16667,
+  "flaeche_km2": 39.65
+ },
+ {
+  "wikidata": "Q17353879",
+  "name": "Untere Havel Süd",
+  "art": "naturschutzgebiet",
+  "breite": 52.5012,
+  "laenge": 12.42471,
+  "flaeche_km2": 39.33
+ },
+ {
+  "wikidata": "Q50956066",
+  "name": "Poratzer Moränenlandschaft",
+  "art": "naturschutzgebiet",
+  "breite": 53.0497,
+  "laenge": 13.8196,
+  "flaeche_km2": 39.09
+ },
+ {
+  "wikidata": "Q17123369",
+  "name": "Gipskarstlandschaft Questenberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.50222,
+  "laenge": 11.12361,
+  "flaeche_km2": 39.0
+ },
+ {
+  "wikidata": "Q59362740",
+  "name": "Düffel, Kellener Altrhein und Flussmarschen",
+  "art": "naturschutzgebiet",
+  "breite": 51.81739,
+  "laenge": 5.99428,
+  "flaeche_km2": 38.18
+ },
+ {
+  "wikidata": "Q1970956",
+  "name": "Forsthaus Prösa",
+  "art": "naturschutzgebiet",
+  "breite": 51.5145,
+  "laenge": 13.5185,
+  "flaeche_km2": 37.89
+ },
+ {
+  "wikidata": "Q59827945",
+  "name": "Rothaarkamm am Grenzweg",
+  "art": "naturschutzgebiet",
+  "breite": 51.10321,
+  "laenge": 8.38518,
+  "flaeche_km2": 35.35
+ },
+ {
+  "wikidata": "Q59416046",
+  "name": "Kernzonen im bayerischen Teil des Biosphärenreservats Rhön",
+  "art": "naturschutzgebiet",
+  "breite": 50.17611,
+  "laenge": 9.86244,
+  "flaeche_km2": 34.84
+ },
+ {
+  "wikidata": "Q62032867",
+  "name": "Hohe Schrecke",
+  "art": "naturschutzgebiet",
+  "breite": 51.2536,
+  "laenge": 11.3385,
+  "flaeche_km2": 34.37
+ },
+ {
+  "wikidata": "Q61437508",
+  "name": "Döberitzer Heide",
+  "art": "naturschutzgebiet",
+  "breite": 52.4947,
+  "laenge": 13.0703,
+  "flaeche_km2": 34.15
+ },
+ {
+  "wikidata": "Q1797923",
+  "name": "Peenetal von Jarmen bis Anklam",
+  "art": "naturschutzgebiet",
+  "breite": 53.9192,
+  "laenge": 13.4086,
+  "flaeche_km2": 34.14
+ },
+ {
+  "wikidata": "Q816211",
+  "name": "Beltringharder Koog",
+  "art": "naturschutzgebiet",
+  "breite": 54.55,
+  "laenge": 8.91667,
+  "flaeche_km2": 33.75
+ },
+ {
+  "wikidata": "Q59390353",
+  "name": "Lange Rhön",
+  "art": "naturschutzgebiet",
+  "breite": 50.43873,
+  "laenge": 10.03646,
+  "flaeche_km2": 32.92
+ },
+ {
+  "wikidata": "Q1549190",
+  "name": "Uchter Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.51546,
+  "laenge": 8.85335,
+  "flaeche_km2": 32.58
+ },
+ {
+  "wikidata": "Q28846190",
+  "name": "Totes Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.5,
+  "laenge": 9.38,
+  "flaeche_km2": 31.84
+ },
+ {
+  "wikidata": "Q59394093",
+  "name": "Schwarze Berge",
+  "art": "naturschutzgebiet",
+  "breite": 50.2771,
+  "laenge": 9.92025,
+  "flaeche_km2": 31.71
+ },
+ {
+  "wikidata": "Q59419585",
+  "name": "Geigelstein",
+  "art": "naturschutzgebiet",
+  "breite": 47.71491,
+  "laenge": 12.33324,
+  "flaeche_km2": 31.41
+ },
+ {
+  "wikidata": "Q2252884",
+  "name": "Schwalenberger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.9067,
+  "laenge": 9.15672,
+  "flaeche_km2": 30.11
+ },
+ {
+  "wikidata": "Q50885839",
+  "name": "Küstrinchen",
+  "art": "naturschutzgebiet",
+  "breite": 53.2321,
+  "laenge": 13.4182,
+  "flaeche_km2": 29.8
+ },
+ {
+  "wikidata": "Q61890262",
+  "name": "Großes Moor bei Gifhorn",
+  "art": "naturschutzgebiet",
+  "breite": 52.5718,
+  "laenge": 10.6466,
+  "flaeche_km2": 29.62
+ },
+ {
+  "wikidata": "Q98609705",
+  "name": "Wümmeniederung mit Rodau, Wiedau und Trochelbach",
+  "art": "naturschutzgebiet",
+  "breite": 53.13889,
+  "laenge": 9.44639,
+  "flaeche_km2": 28.96
+ },
+ {
+  "wikidata": "Q1531243",
+  "name": "Gletscherkessel Präg",
+  "art": "naturschutzgebiet",
+  "breite": 47.77861,
+  "laenge": 7.96889,
+  "flaeche_km2": 28.67
+ },
+ {
+  "wikidata": "Q30377544",
+  "name": "Hammeniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.22833,
+  "laenge": 8.84917,
+  "flaeche_km2": 28.49
+ },
+ {
+  "wikidata": "Q28657299",
+  "name": "Gohrischheide und Elbniederterrasse Zeithain",
+  "art": "naturschutzgebiet",
+  "breite": 51.395,
+  "laenge": 13.33167,
+  "flaeche_km2": 28.47
+ },
+ {
+  "wikidata": "Q15834816",
+  "name": "Melzower Forst",
+  "art": "naturschutzgebiet",
+  "breite": 53.13917,
+  "laenge": 13.905,
+  "flaeche_km2": 28.28
+ },
+ {
+  "wikidata": "Q60336297",
+  "name": "Reicherskreuzer Heide und Schwansee",
+  "art": "naturschutzgebiet",
+  "breite": 52.00064,
+  "laenge": 14.45887,
+  "flaeche_km2": 28.07
+ },
+ {
+  "wikidata": "Q70367477",
+  "name": "Nördliches und Mittleres Wietingsmoor, Freistätter Moor und Sprekelsmeer",
+  "art": "naturschutzgebiet",
+  "breite": 52.68722,
+  "laenge": 8.65694,
+  "flaeche_km2": 27.95
+ },
+ {
+  "wikidata": "Q1532780",
+  "name": "Glücksburger Heide",
+  "art": "naturschutzgebiet",
+  "breite": 51.8806,
+  "laenge": 12.9834,
+  "flaeche_km2": 27.84
+ },
+ {
+  "wikidata": "Q61437818",
+  "name": "Oberes Rhinluch",
+  "art": "naturschutzgebiet",
+  "breite": 52.7783,
+  "laenge": 12.8936,
+  "flaeche_km2": 27.65
+ },
+ {
+  "wikidata": "Q24035844",
+  "name": "Arnsberger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.42648,
+  "laenge": 8.07458,
+  "flaeche_km2": 27.14
+ },
+ {
+  "wikidata": "Q1675265",
+  "name": "Ith",
+  "art": "naturschutzgebiet",
+  "breite": 52.0411,
+  "laenge": 9.57472,
+  "flaeche_km2": 27.11
+ },
+ {
+  "wikidata": "Q18613002",
+  "name": "Oranienbaumer Heide",
+  "art": "naturschutzgebiet",
+  "breite": 51.77389,
+  "laenge": 12.36194,
+  "flaeche_km2": 26.83
+ },
+ {
+  "wikidata": "Q98609703",
+  "name": "Ostetal mit Nebenbächen",
+  "art": "naturschutzgebiet",
+  "breite": 53.33528,
+  "laenge": 9.20833,
+  "flaeche_km2": 26.67
+ },
+ {
+  "wikidata": "Q28657282",
+  "name": "Zweifaller und Rotter Wald",
+  "art": "naturschutzgebiet",
+  "breite": 50.6898,
+  "laenge": 6.2436,
+  "flaeche_km2": 26.59
+ },
+ {
+  "wikidata": "Q56489301",
+  "name": "Kottenforst",
+  "art": "naturschutzgebiet",
+  "breite": 50.6633,
+  "laenge": 7.08672,
+  "flaeche_km2": 24.74
+ },
+ {
+  "wikidata": "Q61437918",
+  "name": "Schnelle Havel",
+  "art": "naturschutzgebiet",
+  "breite": 52.9484,
+  "laenge": 13.4299,
+  "flaeche_km2": 24.63
+ },
+ {
+  "wikidata": "Q59414032",
+  "name": "Hoher Ifen",
+  "art": "naturschutzgebiet",
+  "breite": 47.38297,
+  "laenge": 10.14795,
+  "flaeche_km2": 24.51
+ },
+ {
+  "wikidata": "Q69084863",
+  "name": "Saarkohlenwald",
+  "art": "naturschutzgebiet",
+  "breite": 49.3074,
+  "laenge": 6.9911,
+  "flaeche_km2": 24.39
+ },
+ {
+  "wikidata": "Q61890266",
+  "name": "Lutter",
+  "art": "naturschutzgebiet",
+  "breite": 52.7068,
+  "laenge": 10.3934,
+  "flaeche_km2": 24.37
+ },
+ {
+  "wikidata": "Q92209828",
+  "name": "Saupark",
+  "art": "naturschutzgebiet",
+  "breite": 52.175,
+  "laenge": 9.575,
+  "flaeche_km2": 24.32
+ },
+ {
+  "wikidata": "Q59414498",
+  "name": "Murnauer Moos",
+  "art": "naturschutzgebiet",
+  "breite": 47.64033,
+  "laenge": 11.16732,
+  "flaeche_km2": 23.77
+ },
+ {
+  "wikidata": "Q1796909",
+  "name": "Kühkopf-Knoblochsaue",
+  "art": "naturschutzgebiet",
+  "breite": 49.8239,
+  "laenge": 8.4491,
+  "flaeche_km2": 23.66
+ },
+ {
+  "wikidata": "Q86067402",
+  "name": "Mönchgut",
+  "art": "naturschutzgebiet",
+  "breite": 54.29694,
+  "laenge": 13.65842,
+  "flaeche_km2": 23.4
+ },
+ {
+  "wikidata": "Q60777562",
+  "name": "Östlicher Teutoburger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.89179,
+  "laenge": 8.83563,
+  "flaeche_km2": 23.2
+ },
+ {
+  "wikidata": "Q400456",
+  "name": "Ahlen-Falkenberger Moor, Halemer/Dahlemer See",
+  "art": "naturschutzgebiet",
+  "breite": 53.6833,
+  "laenge": 8.79167,
+  "flaeche_km2": 22.36
+ },
+ {
+  "wikidata": "Q51772357",
+  "name": "Innerer Unterspreewald",
+  "art": "naturschutzgebiet",
+  "breite": 52.0425,
+  "laenge": 13.8726,
+  "flaeche_km2": 22.32
+ },
+ {
+  "wikidata": "Q60056366",
+  "name": "Lippeaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.692,
+  "laenge": 7.05685,
+  "flaeche_km2": 21.68
+ },
+ {
+  "wikidata": "Q1588257",
+  "name": "Haseldorfer Binnenelbe mit Elbvorland",
+  "art": "naturschutzgebiet",
+  "breite": 53.62111,
+  "laenge": 9.57694,
+  "flaeche_km2": 21.6
+ },
+ {
+  "wikidata": "Q760565",
+  "name": "Stadtwald Augsburg",
+  "art": "naturschutzgebiet",
+  "breite": 48.29472,
+  "laenge": 10.92833,
+  "flaeche_km2": 21.59
+ },
+ {
+  "wikidata": "Q22966507",
+  "name": "Waldreservat Glindfeld",
+  "art": "naturschutzgebiet",
+  "breite": 51.21306,
+  "laenge": 8.60111,
+  "flaeche_km2": 21.52
+ },
+ {
+  "wikidata": "Q61438056",
+  "name": "Wittenberge-Rühstädter Elbniederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.9223,
+  "laenge": 11.8391,
+  "flaeche_km2": 21.24
+ },
+ {
+  "wikidata": "Q17325432",
+  "name": "Waldreservat Schanze (nördliche Teilfläche)",
+  "art": "naturschutzgebiet",
+  "breite": 51.10889,
+  "laenge": 8.33222,
+  "flaeche_km2": 21.01
+ },
+ {
+  "wikidata": "Q1534041",
+  "name": "Naturschutzgebiet Laacher See",
+  "art": "naturschutzgebiet",
+  "breite": 50.4125,
+  "laenge": 7.26972,
+  "flaeche_km2": 20.99
+ },
+ {
+  "wikidata": "Q61677004",
+  "name": "Kernberge und Wöllmisse bei Jena",
+  "art": "naturschutzgebiet",
+  "breite": 50.9083,
+  "laenge": 11.6483,
+  "flaeche_km2": 20.75
+ },
+ {
+  "wikidata": "Q30377547",
+  "name": "Unterems",
+  "art": "naturschutzgebiet",
+  "breite": 53.29667,
+  "laenge": 7.375,
+  "flaeche_km2": 20.4
+ },
+ {
+  "wikidata": "Q15836802",
+  "name": "Niederspreer Teichgebiet und Kleine Heide Hähnichen",
+  "art": "naturschutzgebiet",
+  "breite": 51.39423,
+  "laenge": 14.89542,
+  "flaeche_km2": 20.14
+ },
+ {
+  "wikidata": "Q56557825",
+  "name": "Wahner Heide im Rhein-Sieg-Kreis",
+  "art": "naturschutzgebiet",
+  "breite": 50.8382,
+  "laenge": 7.16406,
+  "flaeche_km2": 20.1
+ },
+ {
+  "wikidata": "Q58996437",
+  "name": "Wustrow",
+  "art": "naturschutzgebiet",
+  "breite": 54.06648,
+  "laenge": 11.53313,
+  "flaeche_km2": 20.03
+ },
+ {
+  "wikidata": "Q133897793",
+  "name": "Netphener Rothaarkamm und Wiesentäler",
+  "art": "naturschutzgebiet",
+  "breite": 50.91527,
+  "laenge": 8.22198,
+  "flaeche_km2": 19.95
+ },
+ {
+  "wikidata": "Q15056031",
+  "name": "Eulenberge",
+  "art": "naturschutzgebiet",
+  "breite": 53.18903,
+  "laenge": 13.81343,
+  "flaeche_km2": 19.88
+ },
+ {
+  "wikidata": "Q50894614",
+  "name": "Brüsenwalde",
+  "art": "naturschutzgebiet",
+  "breite": 53.2459,
+  "laenge": 13.4879,
+  "flaeche_km2": 19.8
+ },
+ {
+  "wikidata": "Q114595943",
+  "name": "Naturschutzgebiet Eggekamm",
+  "art": "naturschutzgebiet",
+  "breite": 51.7571,
+  "laenge": 8.9852,
+  "flaeche_km2": 19.68
+ },
+ {
+  "wikidata": "Q60199231",
+  "name": "Marschallshagen und Nonnenholz mit oberem Altenautal",
+  "art": "naturschutzgebiet",
+  "breite": 51.56212,
+  "laenge": 8.88528,
+  "flaeche_km2": 19.43
+ },
+ {
+  "wikidata": "Q30377546",
+  "name": "Teufelsmoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.28278,
+  "laenge": 8.86944,
+  "flaeche_km2": 19.27
+ },
+ {
+  "wikidata": "Q61437597",
+  "name": "Groß Schauener Seenkette",
+  "art": "naturschutzgebiet",
+  "breite": 52.2147,
+  "laenge": 13.9258,
+  "flaeche_km2": 19.04
+ },
+ {
+  "wikidata": "Q54152739",
+  "name": "Höll-Martinsberg",
+  "art": "naturschutzgebiet",
+  "breite": 49.7906,
+  "laenge": 7.9578,
+  "flaeche_km2": 19.0
+ },
+ {
+  "wikidata": "Q61927924",
+  "name": "Gleichberge",
+  "art": "naturschutzgebiet",
+  "breite": 50.3885,
+  "laenge": 10.5904,
+  "flaeche_km2": 18.61
+ },
+ {
+  "wikidata": "Q59137072",
+  "name": "Isselniederung",
+  "art": "naturschutzgebiet",
+  "breite": 51.73905,
+  "laenge": 6.6241,
+  "flaeche_km2": 18.56
+ },
+ {
+  "wikidata": "Q62032896",
+  "name": "Leinawald",
+  "art": "naturschutzgebiet",
+  "breite": 50.972,
+  "laenge": 12.5561,
+  "flaeche_km2": 18.44
+ },
+ {
+  "wikidata": "Q70364143",
+  "name": "Dümmer, Hohe Sieben und Ochsenmoor",
+  "art": "naturschutzgebiet",
+  "breite": 52.48778,
+  "laenge": 8.32278,
+  "flaeche_km2": 18.21
+ },
+ {
+  "wikidata": "Q810569",
+  "name": "Bastauwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 52.3125,
+  "laenge": 8.76054,
+  "flaeche_km2": 18.06
+ },
+ {
+  "wikidata": "Q61437551",
+  "name": "Finowtal - Pregnitzfließ",
+  "art": "naturschutzgebiet",
+  "breite": 52.8354,
+  "laenge": 13.6309,
+  "flaeche_km2": 18.05
+ },
+ {
+  "wikidata": "Q61650466",
+  "name": "Schaalsee mit Niendorfer Binnensee, Priestersee und Großzecher Küchensee, Phulsee, Seedorfer Küchensee und Umgebung",
+  "art": "naturschutzgebiet",
+  "breite": 53.6175,
+  "laenge": 10.9068,
+  "flaeche_km2": 18.02
+ },
+ {
+  "wikidata": "Q1247085",
+  "name": "Hadelner und Belumer Außendeich",
+  "art": "naturschutzgebiet",
+  "breite": 53.83167,
+  "laenge": 8.96583,
+  "flaeche_km2": 18.0
+ },
+ {
+  "wikidata": "Q2595336",
+  "name": "Wurzacher Ried",
+  "art": "naturschutzgebiet",
+  "breite": 47.92056,
+  "laenge": 9.88556,
+  "flaeche_km2": 17.99
+ },
+ {
+  "wikidata": "Q9333978",
+  "name": "Nord-Sylt",
+  "art": "naturschutzgebiet",
+  "breite": 55.0111,
+  "laenge": 8.37917,
+  "flaeche_km2": 17.96
+ },
+ {
+  "wikidata": "Q60199230",
+  "name": "Leiberger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.49562,
+  "laenge": 8.63518,
+  "flaeche_km2": 17.86
+ },
+ {
+  "wikidata": "Q1970832",
+  "name": "Bergbaufolgelandschaft Grünhaus",
+  "art": "naturschutzgebiet",
+  "breite": 51.5472,
+  "laenge": 13.7319,
+  "flaeche_km2": 17.81
+ },
+ {
+  "wikidata": "Q1970951",
+  "name": "Fischteiche in der Lewitz",
+  "art": "naturschutzgebiet",
+  "breite": 53.4412,
+  "laenge": 11.6159,
+  "flaeche_km2": 17.67
+ },
+ {
+  "wikidata": "Q2138917",
+  "name": "Rehdener Geestmoor",
+  "art": "naturschutzgebiet",
+  "breite": 52.5722,
+  "laenge": 8.50278,
+  "flaeche_km2": 17.62
+ },
+ {
+  "wikidata": "Q17048462",
+  "name": "Oberes Selketal",
+  "art": "naturschutzgebiet",
+  "breite": 51.675,
+  "laenge": 11.17556,
+  "flaeche_km2": 17.39
+ },
+ {
+  "wikidata": "Q51032736",
+  "name": "Jungfernheide",
+  "art": "naturschutzgebiet",
+  "breite": 53.24,
+  "laenge": 13.5416,
+  "flaeche_km2": 17.32
+ },
+ {
+  "wikidata": "Q1214629",
+  "name": "Die Lucie",
+  "art": "naturschutzgebiet",
+  "breite": 53.0306,
+  "laenge": 11.2056,
+  "flaeche_km2": 17.12
+ },
+ {
+  "wikidata": "Q1263230",
+  "name": "Dubringer Moor",
+  "art": "naturschutzgebiet",
+  "breite": 51.39666,
+  "laenge": 14.1976,
+  "flaeche_km2": 17.09
+ },
+ {
+  "wikidata": "Q897253",
+  "name": "Taubergießen",
+  "art": "naturschutzgebiet",
+  "breite": 48.2553,
+  "laenge": 7.69083,
+  "flaeche_km2": 16.97
+ },
+ {
+  "wikidata": "Q62603310",
+  "name": "Kuhzer See-Klaushagen",
+  "art": "naturschutzgebiet",
+  "breite": 53.2134,
+  "laenge": 13.6027,
+  "flaeche_km2": 16.87
+ },
+ {
+  "wikidata": "Q41918578",
+  "name": "Vehnemoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.0635,
+  "laenge": 7.99667,
+  "flaeche_km2": 16.76
+ },
+ {
+  "wikidata": "Q53513446",
+  "name": "Hinnenburger Forst mit Emder Bachtal",
+  "art": "naturschutzgebiet",
+  "breite": 51.74444,
+  "laenge": 9.1161,
+  "flaeche_km2": 16.62
+ },
+ {
+  "wikidata": "Q56556774",
+  "name": "Isarauen zwischen Schäftlarn und Bad Tölz (ex-\"Pupplinger und Ascholdinger Au\")",
+  "art": "naturschutzgebiet",
+  "breite": 47.8669,
+  "laenge": 11.4934,
+  "flaeche_km2": 16.57
+ },
+ {
+  "wikidata": "Q69085715",
+  "name": "Limbacher und Spieser Wald",
+  "art": "naturschutzgebiet",
+  "breite": 49.3108,
+  "laenge": 7.1982,
+  "flaeche_km2": 16.55
+ },
+ {
+  "wikidata": "Q61437960",
+  "name": "Stepenitz",
+  "art": "naturschutzgebiet",
+  "breite": 53.2805,
+  "laenge": 12.1486,
+  "flaeche_km2": 16.51
+ },
+ {
+  "wikidata": "Q61929907",
+  "name": "Vessertal",
+  "art": "naturschutzgebiet",
+  "breite": 50.571,
+  "laenge": 10.8023,
+  "flaeche_km2": 16.44
+ },
+ {
+  "wikidata": "Q56557239",
+  "name": "Luerwald",
+  "art": "naturschutzgebiet",
+  "breite": 51.4418,
+  "laenge": 7.91205,
+  "flaeche_km2": 16.28
+ },
+ {
+  "wikidata": "Q62026915",
+  "name": "Belchen",
+  "art": "naturschutzgebiet",
+  "breite": 47.8209,
+  "laenge": 7.84892,
+  "flaeche_km2": 16.15
+ },
+ {
+  "wikidata": "Q1158097",
+  "name": "Dalum-Wietmarscher Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.5878,
+  "laenge": 7.15111,
+  "flaeche_km2": 16.11
+ },
+ {
+  "wikidata": "Q61314918",
+  "name": "BR ELB Pflegezone \"Elbtallandschaft und Sudeniederung bei Boizenburg\"",
+  "art": "naturschutzgebiet",
+  "breite": 53.3539,
+  "laenge": 10.7489,
+  "flaeche_km2": 16.08
+ },
+ {
+  "wikidata": "Q62091882",
+  "name": "Biosphärenreservat Flusslandschaft Elbe Mecklenburg-Vorpommern PZ 3",
+  "art": "naturschutzgebiet",
+  "breite": 53.3482,
+  "laenge": 10.7583,
+  "flaeche_km2": 16.07
+ },
+ {
+  "wikidata": "Q53637321",
+  "name": "Egge-Nord",
+  "art": "naturschutzgebiet",
+  "breite": 51.7836,
+  "laenge": 8.91781,
+  "flaeche_km2": 16.07
+ },
+ {
+  "wikidata": "Q29110069",
+  "name": "Peitzer Teiche mit dem Teichgebiet Bärenbrück und Laßzinswiesen",
+  "art": "naturschutzgebiet",
+  "breite": 51.87278,
+  "laenge": 14.42278,
+  "flaeche_km2": 16.05
+ },
+ {
+  "wikidata": "Q57556370",
+  "name": "Jägersberg–Schirknitzberg",
+  "art": "naturschutzgebiet",
+  "breite": 52.18477,
+  "laenge": 13.50581,
+  "flaeche_km2": 15.97
+ },
+ {
+  "wikidata": "Q1509259",
+  "name": "Obere Treenelandschaft",
+  "art": "naturschutzgebiet",
+  "breite": 54.70722,
+  "laenge": 9.47278,
+  "flaeche_km2": 15.95
+ },
+ {
+  "wikidata": "Q105459837",
+  "name": "Arnsberger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.4075,
+  "laenge": 8.20944,
+  "flaeche_km2": 15.77
+ },
+ {
+  "wikidata": "Q1471497",
+  "name": "Insel Koos, Kooser See und Wampener Riff",
+  "art": "naturschutzgebiet",
+  "breite": 54.15915,
+  "laenge": 13.40727,
+  "flaeche_km2": 15.73
+ },
+ {
+  "wikidata": "Q28919206",
+  "name": "Königsforst",
+  "art": "naturschutzgebiet",
+  "breite": 50.93417,
+  "laenge": 7.16111,
+  "flaeche_km2": 15.73
+ },
+ {
+  "wikidata": "Q805101",
+  "name": "Balksee und Randmoore/ Basmoor und Nordahner Holz",
+  "art": "naturschutzgebiet",
+  "breite": 53.6869,
+  "laenge": 9.02111,
+  "flaeche_km2": 15.57
+ },
+ {
+  "wikidata": "Q105966581",
+  "name": "Gipskarstgebiet bei Bad Sachsa",
+  "art": "naturschutzgebiet",
+  "breite": 51.58861,
+  "laenge": 10.59194,
+  "flaeche_km2": 15.46
+ },
+ {
+  "wikidata": "Q52067102",
+  "name": "Bruchbach-Otterbachniederung",
+  "art": "naturschutzgebiet",
+  "breite": 49.0597,
+  "laenge": 8.1379,
+  "flaeche_km2": 15.43
+ },
+ {
+  "wikidata": "Q1561656",
+  "name": "Pinnower Läuche und Tauersche Eichen",
+  "art": "naturschutzgebiet",
+  "breite": 51.9523,
+  "laenge": 14.5056,
+  "flaeche_km2": 15.31
+ },
+ {
+  "wikidata": "Q22693486",
+  "name": "Pfrunger-Burgweiler Ried",
+  "art": "naturschutzgebiet",
+  "breite": 47.90833,
+  "laenge": 9.38722,
+  "flaeche_km2": 15.08
+ },
+ {
+  "wikidata": "Q56089122",
+  "name": "Werbeliner See",
+  "art": "naturschutzgebiet",
+  "breite": 51.478,
+  "laenge": 12.304,
+  "flaeche_km2": 15.06
+ },
+ {
+  "wikidata": "Q61437917",
+  "name": "Schlaubetal",
+  "art": "naturschutzgebiet",
+  "breite": 52.1136,
+  "laenge": 14.4659,
+  "flaeche_km2": 15.02
+ },
+ {
+  "wikidata": "Q1561405",
+  "name": "Neustädter Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.56556,
+  "laenge": 8.65639,
+  "flaeche_km2": 14.79
+ },
+ {
+  "wikidata": "Q102337318",
+  "name": "Wälder im östlichen Solling",
+  "art": "naturschutzgebiet",
+  "breite": 51.72139,
+  "laenge": 9.67556,
+  "flaeche_km2": 14.79
+ },
+ {
+  "wikidata": "Q1776214",
+  "name": "Drewitzer See mit Lübowsee und Dreiersee",
+  "art": "naturschutzgebiet",
+  "breite": 53.5403,
+  "laenge": 12.3624,
+  "flaeche_km2": 14.69
+ },
+ {
+  "wikidata": "Q62064406",
+  "name": "Südlicher Bliesgau/Auf der Lohe",
+  "art": "naturschutzgebiet",
+  "breite": 49.1533,
+  "laenge": 7.17725,
+  "flaeche_km2": 14.68
+ },
+ {
+  "wikidata": "Q61314928",
+  "name": "BR ELB Pflegezone \"Lübtheener Heide und Trebser Moor\"",
+  "art": "naturschutzgebiet",
+  "breite": 53.2964,
+  "laenge": 11.1719,
+  "flaeche_km2": 14.64
+ },
+ {
+  "wikidata": "Q61469585",
+  "name": "Vereinigte Mulde Eilenburg - Bad Düben",
+  "art": "naturschutzgebiet",
+  "breite": 51.5175,
+  "laenge": 12.6169,
+  "flaeche_km2": 14.63
+ },
+ {
+  "wikidata": "Q1970822",
+  "name": "Anklamer Stadtbruch",
+  "art": "naturschutzgebiet",
+  "breite": 53.813,
+  "laenge": 13.8627,
+  "flaeche_km2": 14.61
+ },
+ {
+  "wikidata": "Q15057028",
+  "name": "Klapperberge",
+  "art": "naturschutzgebiet",
+  "breite": 53.25063,
+  "laenge": 13.27938,
+  "flaeche_km2": 14.56
+ },
+ {
+  "wikidata": "Q61650524",
+  "name": "Hahnheide",
+  "art": "naturschutzgebiet",
+  "breite": 53.6208,
+  "laenge": 10.4512,
+  "flaeche_km2": 14.5
+ },
+ {
+  "wikidata": "Q111460865",
+  "name": "Arnsberger Stadtwald",
+  "art": "naturschutzgebiet",
+  "breite": 51.36884,
+  "laenge": 8.06971,
+  "flaeche_km2": 14.44
+ },
+ {
+  "wikidata": "Q11783620",
+  "name": "Mittlere Oder",
+  "art": "naturschutzgebiet",
+  "breite": 52.24861,
+  "laenge": 14.69694,
+  "flaeche_km2": 14.44
+ },
+ {
+  "wikidata": "Q19963913",
+  "name": "Luneplate",
+  "art": "naturschutzgebiet",
+  "breite": 53.49518,
+  "laenge": 8.53741,
+  "flaeche_km2": 14.38
+ },
+ {
+  "wikidata": "Q1478868",
+  "name": "Westliche Dümmerniederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.5533,
+  "laenge": 8.33306,
+  "flaeche_km2": 14.32
+ },
+ {
+  "wikidata": "Q22693594",
+  "name": "Regentalaue zwischen Cham und Pösing",
+  "art": "naturschutzgebiet",
+  "breite": 49.2251,
+  "laenge": 12.5886,
+  "flaeche_km2": 14.28
+ },
+ {
+  "wikidata": "Q1971392",
+  "name": "Unteres Recknitztal",
+  "art": "naturschutzgebiet",
+  "breite": 54.2001,
+  "laenge": 12.5588,
+  "flaeche_km2": 14.21
+ },
+ {
+  "wikidata": "Q2009385",
+  "name": "Obere Wümmeniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.2197,
+  "laenge": 9.73639,
+  "flaeche_km2": 14.18
+ },
+ {
+  "wikidata": "Q1970812",
+  "name": "Altwarper Binnendünen, Neuwarper See und Riether Werder",
+  "art": "naturschutzgebiet",
+  "breite": 53.71723,
+  "laenge": 14.23862,
+  "flaeche_km2": 14.17
+ },
+ {
+  "wikidata": "Q1269640",
+  "name": "Dämmerwald",
+  "art": "naturschutzgebiet",
+  "breite": 51.7186,
+  "laenge": 6.80278,
+  "flaeche_km2": 14.11
+ },
+ {
+  "wikidata": "Q61761887",
+  "name": "Oberer Hollebach",
+  "art": "naturschutzgebiet",
+  "breite": 51.69284,
+  "laenge": 6.74058,
+  "flaeche_km2": 14.1
+ },
+ {
+  "wikidata": "Q60692932",
+  "name": "Rheinniederung Wyhl-Weisweil",
+  "art": "naturschutzgebiet",
+  "breite": 48.2027,
+  "laenge": 7.6575,
+  "flaeche_km2": 14.08
+ },
+ {
+  "wikidata": "Q51064150",
+  "name": "Arnimswalde",
+  "art": "naturschutzgebiet",
+  "breite": 53.1082,
+  "laenge": 13.7278,
+  "flaeche_km2": 14.07
+ },
+ {
+  "wikidata": "Q14205911",
+  "name": "Calauer Schweiz",
+  "art": "naturschutzgebiet",
+  "breite": 51.70506,
+  "laenge": 13.95741,
+  "flaeche_km2": 14.07
+ },
+ {
+  "wikidata": "Q1970976",
+  "name": "Gottesheide mit Schloßsee und Lenzener See",
+  "art": "naturschutzgebiet",
+  "breite": 53.5741,
+  "laenge": 14.2992,
+  "flaeche_km2": 14.03
+ },
+ {
+  "wikidata": "Q32174413",
+  "name": "Federsee",
+  "art": "naturschutzgebiet",
+  "breite": 48.1,
+  "laenge": 9.61667,
+  "flaeche_km2": 14.02
+ },
+ {
+  "wikidata": "Q55774481",
+  "name": "Emsaue",
+  "art": "naturschutzgebiet",
+  "breite": 52.08,
+  "laenge": 7.64831,
+  "flaeche_km2": 13.9
+ },
+ {
+  "wikidata": "Q15856098",
+  "name": "Östliche Pfälzer Moorniederung",
+  "art": "naturschutzgebiet",
+  "breite": 49.42417,
+  "laenge": 7.60028,
+  "flaeche_km2": 13.87
+ },
+ {
+  "wikidata": "Q61439800",
+  "name": "Wälder auf dem Leuscheid",
+  "art": "naturschutzgebiet",
+  "breite": 50.74101,
+  "laenge": 7.50655,
+  "flaeche_km2": 13.82
+ },
+ {
+  "wikidata": "Q61314911",
+  "name": "BR ELB Pflegezone \"Elbtallandschaft und Löcknitzniederung bei Dömitz\"",
+  "art": "naturschutzgebiet",
+  "breite": 53.12468,
+  "laenge": 11.27413,
+  "flaeche_km2": 13.74
+ },
+ {
+  "wikidata": "Q1639383",
+  "name": "Huvenhoopsmoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.3731,
+  "laenge": 9.10222,
+  "flaeche_km2": 13.7
+ },
+ {
+  "wikidata": "Q61728332",
+  "name": "Hakel",
+  "art": "naturschutzgebiet",
+  "breite": 51.8832,
+  "laenge": 11.329,
+  "flaeche_km2": 13.66
+ },
+ {
+  "wikidata": "Q61437581",
+  "name": "Glashütte",
+  "art": "naturschutzgebiet",
+  "breite": 52.0133,
+  "laenge": 13.5839,
+  "flaeche_km2": 13.65
+ },
+ {
+  "wikidata": "Q105582119",
+  "name": "Barnbruch Wald",
+  "art": "naturschutzgebiet",
+  "breite": 52.4496,
+  "laenge": 10.6805,
+  "flaeche_km2": 13.52
+ },
+ {
+  "wikidata": "Q58099824",
+  "name": "Mittlere Dumme und Püggener Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.91667,
+  "laenge": 11.03861,
+  "flaeche_km2": 13.52
+ },
+ {
+  "wikidata": "Q61578107",
+  "name": "Jägersruh-Gemäßgrund-Mulschwitzen",
+  "art": "naturschutzgebiet",
+  "breite": 50.3978,
+  "laenge": 11.5541,
+  "flaeche_km2": 13.48
+ },
+ {
+  "wikidata": "Q123555008",
+  "name": "Spreetal zwischen Neubrück und Fürstenwalde",
+  "art": "naturschutzgebiet",
+  "breite": 52.3161,
+  "laenge": 14.1933,
+  "flaeche_km2": 13.43
+ },
+ {
+  "wikidata": "Q60692914",
+  "name": "Eybtal mit Teilen des Längen- und Rohrachtales",
+  "art": "naturschutzgebiet",
+  "breite": 48.6399,
+  "laenge": 9.8675,
+  "flaeche_km2": 13.31
+ },
+ {
+  "wikidata": "Q15789603",
+  "name": "Brachter Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.26472,
+  "laenge": 6.14667,
+  "flaeche_km2": 13.28
+ },
+ {
+  "wikidata": "Q61693459",
+  "name": "Neersener Bruch",
+  "art": "naturschutzgebiet",
+  "breite": 51.23954,
+  "laenge": 6.49579,
+  "flaeche_km2": 13.28
+ },
+ {
+  "wikidata": "Q1919564",
+  "name": "Melmmoor/ Kuhdammoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.0081,
+  "laenge": 7.61167,
+  "flaeche_km2": 13.19
+ },
+ {
+  "wikidata": "Q1946839",
+  "name": "Moore bei Buxtehude",
+  "art": "naturschutzgebiet",
+  "breite": 53.4822,
+  "laenge": 9.74472,
+  "flaeche_km2": 13.12
+ },
+ {
+  "wikidata": "Q1588013",
+  "name": "Harzer Bachtäler",
+  "art": "naturschutzgebiet",
+  "breite": 51.71139,
+  "laenge": 10.74111,
+  "flaeche_km2": 13.01
+ },
+ {
+  "wikidata": "Q21473204",
+  "name": "Ewiges Meer, Großes Moor bei Aurich",
+  "art": "naturschutzgebiet",
+  "breite": 53.535,
+  "laenge": 7.43056,
+  "flaeche_km2": 13.0
+ },
+ {
+  "wikidata": "Q60346808",
+  "name": "Ahlbecker Seegrund",
+  "art": "naturschutzgebiet",
+  "breite": 53.6499,
+  "laenge": 14.2177,
+  "flaeche_km2": 12.78
+ },
+ {
+  "wikidata": "Q58538246",
+  "name": "Kermeter",
+  "art": "naturschutzgebiet",
+  "breite": 50.59611,
+  "laenge": 6.48252,
+  "flaeche_km2": 12.67
+ },
+ {
+  "wikidata": "Q56435714",
+  "name": "Mündung der Tiroler Achen",
+  "art": "naturschutzgebiet",
+  "breite": 47.8609,
+  "laenge": 12.4987,
+  "flaeche_km2": 12.66
+ },
+ {
+  "wikidata": "Q61437799",
+  "name": "Netzowsee-Metzelthiner Feldmark",
+  "art": "naturschutzgebiet",
+  "breite": 53.1441,
+  "laenge": 13.5169,
+  "flaeche_km2": 12.62
+ },
+ {
+  "wikidata": "Q61437492",
+  "name": "Buschschleuse",
+  "art": "naturschutzgebiet",
+  "breite": 52.2895,
+  "laenge": 14.3349,
+  "flaeche_km2": 12.48
+ },
+ {
+  "wikidata": "Q59310558",
+  "name": "Altwarmbüchener Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.4276,
+  "laenge": 9.89213,
+  "flaeche_km2": 12.27
+ },
+ {
+  "wikidata": "Q133897782",
+  "name": "Langder Wald und Silbachtal",
+  "art": "naturschutzgebiet",
+  "breite": 50.487,
+  "laenge": 8.96993,
+  "flaeche_km2": 12.18
+ },
+ {
+  "wikidata": "Q62603859",
+  "name": "Boitzenburger Tiergarten und Strom",
+  "art": "naturschutzgebiet",
+  "breite": 53.285,
+  "laenge": 13.701,
+  "flaeche_km2": 12.15
+ },
+ {
+  "wikidata": "Q61437764",
+  "name": "Marienfließ",
+  "art": "naturschutzgebiet",
+  "breite": 53.341,
+  "laenge": 12.0848,
+  "flaeche_km2": 12.15
+ },
+ {
+  "wikidata": "Q62034259",
+  "name": "Buchenwälder und Wiesentäler Bad Laasphe",
+  "art": "naturschutzgebiet",
+  "breite": 50.95826,
+  "laenge": 8.38584,
+  "flaeche_km2": 12.1
+ },
+ {
+  "wikidata": "Q16218174",
+  "name": "Mahlpfuhler Fenn",
+  "art": "naturschutzgebiet",
+  "breite": 52.44333,
+  "laenge": 11.74194,
+  "flaeche_km2": 12.1
+ },
+ {
+  "wikidata": "Q110589920",
+  "name": "Fehntjer Tief und Umgebung Nord",
+  "art": "naturschutzgebiet",
+  "breite": 53.37222,
+  "laenge": 7.45861,
+  "flaeche_km2": 12.09
+ },
+ {
+  "wikidata": "Q98128650",
+  "name": "Aller-Leinetal",
+  "art": "naturschutzgebiet",
+  "breite": 52.74722,
+  "laenge": 9.5925,
+  "flaeche_km2": 12.07
+ },
+ {
+  "wikidata": "Q61437620",
+  "name": "Gülper See",
+  "art": "naturschutzgebiet",
+  "breite": 52.7439,
+  "laenge": 12.2712,
+  "flaeche_km2": 12.05
+ },
+ {
+  "wikidata": "Q1971389",
+  "name": "Unteres Peenetal (Peenetalmoor)",
+  "art": "naturschutzgebiet",
+  "breite": 53.8687,
+  "laenge": 13.7434,
+  "flaeche_km2": 11.98
+ },
+ {
+  "wikidata": "Q2328392",
+  "name": "Stadtwald Göttingen und Kerstlingeröder Feld",
+  "art": "naturschutzgebiet",
+  "breite": 51.5433,
+  "laenge": 10.0319,
+  "flaeche_km2": 11.92
+ },
+ {
+  "wikidata": "Q18612999",
+  "name": "Untere Mulde",
+  "art": "naturschutzgebiet",
+  "breite": 51.78917,
+  "laenge": 12.28639,
+  "flaeche_km2": 11.92
+ },
+ {
+  "wikidata": "Q1400442",
+  "name": "Kremmener Luch",
+  "art": "naturschutzgebiet",
+  "breite": 52.79128,
+  "laenge": 12.99009,
+  "flaeche_km2": 11.86
+ },
+ {
+  "wikidata": "Q1971139",
+  "name": "Lippeaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.6722,
+  "laenge": 8.29722,
+  "flaeche_km2": 11.82
+ },
+ {
+  "wikidata": "Q1971106",
+  "name": "Krakower Obersee",
+  "art": "naturschutzgebiet",
+  "breite": 53.6055,
+  "laenge": 12.2827,
+  "flaeche_km2": 11.79
+ },
+ {
+  "wikidata": "Q26908205",
+  "name": "Rothaarkamm und Wiesentäler",
+  "art": "naturschutzgebiet",
+  "breite": 50.9713,
+  "laenge": 8.14507,
+  "flaeche_km2": 11.76
+ },
+ {
+  "wikidata": "Q15782464",
+  "name": "Allertal zwischen Gifhorn (B 4) und Flettmar (Kreisgrenze)",
+  "art": "naturschutzgebiet",
+  "breite": 52.50056,
+  "laenge": 10.42417,
+  "flaeche_km2": 11.64
+ },
+ {
+  "wikidata": "Q1971394",
+  "name": "Unteres Warnowland",
+  "art": "naturschutzgebiet",
+  "breite": 54.0308,
+  "laenge": 12.1394,
+  "flaeche_km2": 11.64
+ },
+ {
+  "wikidata": "Q1776760",
+  "name": "Klüdener Pax-Wanneweh",
+  "art": "naturschutzgebiet",
+  "breite": 52.397,
+  "laenge": 11.3403,
+  "flaeche_km2": 11.62
+ },
+ {
+  "wikidata": "Q1744193",
+  "name": "Granitz",
+  "art": "naturschutzgebiet",
+  "breite": 54.3874,
+  "laenge": 13.6481,
+  "flaeche_km2": 11.61
+ },
+ {
+  "wikidata": "Q55816172",
+  "name": "NSG Borkenberge",
+  "art": "naturschutzgebiet",
+  "breite": 51.76111,
+  "laenge": 7.2805,
+  "flaeche_km2": 11.6
+ },
+ {
+  "wikidata": "Q20999737",
+  "name": "Bergbaufolgelandschaft Geiseltal",
+  "art": "naturschutzgebiet",
+  "breite": 51.30944,
+  "laenge": 11.86861,
+  "flaeche_km2": 11.56
+ },
+ {
+  "wikidata": "Q51736021",
+  "name": "Ferbitzer Bruch",
+  "art": "naturschutzgebiet",
+  "breite": 52.49917,
+  "laenge": 13.01611,
+  "flaeche_km2": 11.56
+ },
+ {
+  "wikidata": "Q27051258",
+  "name": "Stapeler Moor und Umgebung",
+  "art": "naturschutzgebiet",
+  "breite": 53.36194,
+  "laenge": 7.87417,
+  "flaeche_km2": 11.54
+ },
+ {
+  "wikidata": "Q61507579",
+  "name": "Uhlstädter Heide",
+  "art": "naturschutzgebiet",
+  "breite": 50.6899,
+  "laenge": 11.4597,
+  "flaeche_km2": 11.54
+ },
+ {
+  "wikidata": "Q2356545",
+  "name": "Strohauser Vorländer und Plate",
+  "art": "naturschutzgebiet",
+  "breite": 53.3931,
+  "laenge": 8.4725,
+  "flaeche_km2": 11.51
+ },
+ {
+  "wikidata": "Q55787008",
+  "name": "Düsterdieker Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.36231,
+  "laenge": 7.8685,
+  "flaeche_km2": 11.3
+ },
+ {
+  "wikidata": "Q21953030",
+  "name": "Rietzer See",
+  "art": "naturschutzgebiet",
+  "breite": 52.37,
+  "laenge": 12.682,
+  "flaeche_km2": 11.28
+ },
+ {
+  "wikidata": "Q107154517",
+  "name": "Bockmerholz, Gaim",
+  "art": "naturschutzgebiet",
+  "breite": 52.323,
+  "laenge": 9.87,
+  "flaeche_km2": 11.23
+ },
+ {
+  "wikidata": "Q55739758",
+  "name": "Emsaue und Mussenbachaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.95231,
+  "laenge": 7.90689,
+  "flaeche_km2": 11.23
+ },
+ {
+  "wikidata": "Q1971374",
+  "name": "Tetzitzer See mit Halbinsel Liddow und Banzelvitzer Berge",
+  "art": "naturschutzgebiet",
+  "breite": 54.541,
+  "laenge": 13.36796,
+  "flaeche_km2": 11.14
+ },
+ {
+  "wikidata": "Q89348824",
+  "name": "Nördlicher Drömling",
+  "art": "naturschutzgebiet",
+  "breite": 52.50583,
+  "laenge": 10.91361,
+  "flaeche_km2": 11.13
+ },
+ {
+  "wikidata": "Q1372453",
+  "name": "Obere Lachte, Kainbach, Jafelbach",
+  "art": "naturschutzgebiet",
+  "breite": 52.6178,
+  "laenge": 10.1097,
+  "flaeche_km2": 11.02
+ },
+ {
+  "wikidata": "Q58411908",
+  "name": "Lampertstal und Alendorfer Kalktriften mit Fuhrbach und Mackental",
+  "art": "naturschutzgebiet",
+  "breite": 50.3746,
+  "laenge": 6.682,
+  "flaeche_km2": 11.01
+ },
+ {
+  "wikidata": "Q96107502",
+  "name": "Hinnenburger Forst mit Emder Bachtal",
+  "art": "naturschutzgebiet",
+  "breite": 51.74444,
+  "laenge": 9.1161,
+  "flaeche_km2": 10.98
+ },
+ {
+  "wikidata": "Q62032823",
+  "name": "Dreba-Plothener Teichgebiet",
+  "art": "naturschutzgebiet",
+  "breite": 50.645,
+  "laenge": 11.7492,
+  "flaeche_km2": 10.95
+ },
+ {
+  "wikidata": "Q56150516",
+  "name": "Osterseen",
+  "art": "naturschutzgebiet",
+  "breite": 47.79028,
+  "laenge": 11.30417,
+  "flaeche_km2": 10.93
+ },
+ {
+  "wikidata": "Q1574999",
+  "name": "Lange Dammwiesen und Unteres Annatal",
+  "art": "naturschutzgebiet",
+  "breite": 52.51474,
+  "laenge": 13.84563,
+  "flaeche_km2": 10.9
+ },
+ {
+  "wikidata": "Q16830707",
+  "name": "Bucher Brack-Bölsdorfer Haken",
+  "art": "naturschutzgebiet",
+  "breite": 52.49417,
+  "laenge": 12.00194,
+  "flaeche_km2": 10.88
+ },
+ {
+  "wikidata": "Q61437951",
+  "name": "Sorno-Rosendorfer-Buchten",
+  "art": "naturschutzgebiet",
+  "breite": 51.524,
+  "laenge": 14.0676,
+  "flaeche_km2": 10.86
+ },
+ {
+  "wikidata": "Q69079770",
+  "name": "Steilhänge der Saar",
+  "art": "naturschutzgebiet",
+  "breite": 49.5084,
+  "laenge": 6.5758,
+  "flaeche_km2": 10.86
+ },
+ {
+  "wikidata": "Q1623811",
+  "name": "Hohenstein",
+  "art": "naturschutzgebiet",
+  "breite": 52.1983,
+  "laenge": 9.30861,
+  "flaeche_km2": 10.85
+ },
+ {
+  "wikidata": "Q61432886",
+  "name": "Herrensee, Lange-Damm-Wiesen und Barnim-Hänge",
+  "art": "naturschutzgebiet",
+  "breite": 52.5256,
+  "laenge": 13.8525,
+  "flaeche_km2": 10.82
+ },
+ {
+  "wikidata": "Q1971265",
+  "name": "Rhumeaue/ Ellerniederung/ Gillersheimer Bachtal",
+  "art": "naturschutzgebiet",
+  "breite": 51.65132,
+  "laenge": 10.11584,
+  "flaeche_km2": 10.8
+ },
+ {
+  "wikidata": "Q28150008",
+  "name": "Untere Allerniederung im Landkreis Verden",
+  "art": "naturschutzgebiet",
+  "breite": 52.90222,
+  "laenge": 9.26639,
+  "flaeche_km2": 10.66
+ },
+ {
+  "wikidata": "Q61890332",
+  "name": "Nemitzer Heide",
+  "art": "naturschutzgebiet",
+  "breite": 52.9937,
+  "laenge": 11.3426,
+  "flaeche_km2": 10.6
+ },
+ {
+  "wikidata": "Q27098290",
+  "name": "Üfter-, Rüster- und Emmelkämper Mark",
+  "art": "naturschutzgebiet",
+  "breite": 51.72571,
+  "laenge": 6.90152,
+  "flaeche_km2": 10.6
+ },
+ {
+  "wikidata": "Q60199203",
+  "name": "Wälder bei Büren",
+  "art": "naturschutzgebiet",
+  "breite": 51.57244,
+  "laenge": 8.64364,
+  "flaeche_km2": 10.59
+ },
+ {
+  "wikidata": "Q15122600",
+  "name": "Nonnenhof",
+  "art": "naturschutzgebiet",
+  "breite": 53.45111,
+  "laenge": 13.15722,
+  "flaeche_km2": 10.57
+ },
+ {
+  "wikidata": "Q303733",
+  "name": "Salmorth",
+  "art": "naturschutzgebiet",
+  "breite": 51.83917,
+  "laenge": 6.13139,
+  "flaeche_km2": 10.55
+ },
+ {
+  "wikidata": "Q2097933",
+  "name": "Plagefenn",
+  "art": "naturschutzgebiet",
+  "breite": 52.8896,
+  "laenge": 13.954,
+  "flaeche_km2": 10.54
+ },
+ {
+  "wikidata": "Q62026999",
+  "name": "Schauinsland",
+  "art": "naturschutzgebiet",
+  "breite": 47.9046,
+  "laenge": 7.89445,
+  "flaeche_km2": 10.54
+ },
+ {
+  "wikidata": "Q866395",
+  "name": "Bislicher Insel",
+  "art": "naturschutzgebiet",
+  "breite": 51.65139,
+  "laenge": 6.5075,
+  "flaeche_km2": 10.53
+ },
+ {
+  "wikidata": "Q722404",
+  "name": "Aschendorfer Obermoor / Wildes Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.0283,
+  "laenge": 7.43444,
+  "flaeche_km2": 10.51
+ },
+ {
+  "wikidata": "Q55786769",
+  "name": "Emsaue",
+  "art": "naturschutzgebiet",
+  "breite": 52.19739,
+  "laenge": 7.54039,
+  "flaeche_km2": 10.5
+ },
+ {
+  "wikidata": "Q61437831",
+  "name": "Oderwiesen Neurüdnitz",
+  "art": "naturschutzgebiet",
+  "breite": 52.8103,
+  "laenge": 14.2219,
+  "flaeche_km2": 10.46
+ },
+ {
+  "wikidata": "Q62064396",
+  "name": "Täler der Ill und ihrer Nebenbäche",
+  "art": "naturschutzgebiet",
+  "breite": 49.4036,
+  "laenge": 7.09648,
+  "flaeche_km2": 10.45
+ },
+ {
+  "wikidata": "Q62027824",
+  "name": "Weisses Venn und Geisheide",
+  "art": "naturschutzgebiet",
+  "breite": 51.81213,
+  "laenge": 7.1652,
+  "flaeche_km2": 10.42
+ },
+ {
+  "wikidata": "Q79401530",
+  "name": "Hämeler Wald und Sohrwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 52.355,
+  "laenge": 10.09,
+  "flaeche_km2": 10.35
+ },
+ {
+  "wikidata": "Q61314791",
+  "name": "Galenbecker See",
+  "art": "naturschutzgebiet",
+  "breite": 53.6288,
+  "laenge": 13.7284,
+  "flaeche_km2": 10.34
+ },
+ {
+  "wikidata": "Q61314842",
+  "name": "Having und Reddevitzer Höft",
+  "art": "naturschutzgebiet",
+  "breite": 54.3383,
+  "laenge": 13.6496,
+  "flaeche_km2": 10.32
+ },
+ {
+  "wikidata": "Q59390399",
+  "name": "Hohe Wann",
+  "art": "naturschutzgebiet",
+  "breite": 50.03184,
+  "laenge": 10.58192,
+  "flaeche_km2": 10.3
+ },
+ {
+  "wikidata": "Q58241944",
+  "name": "Eggstätt-Hemhofer Seenplatte",
+  "art": "naturschutzgebiet",
+  "breite": 47.91575,
+  "laenge": 12.35427,
+  "flaeche_km2": 10.25
+ },
+ {
+  "wikidata": "Q15784186",
+  "name": "Aschener Moor/Heeder Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.66222,
+  "laenge": 8.315,
+  "flaeche_km2": 10.22
+ },
+ {
+  "wikidata": "Q104733756",
+  "name": "Laubwälder zwischen Braunschweig und Wolfsburg",
+  "art": "naturschutzgebiet",
+  "breite": 52.35833,
+  "laenge": 10.64722,
+  "flaeche_km2": 10.22
+ },
+ {
+  "wikidata": "Q1341733",
+  "name": "Engdener Wüste/Heseper Moor (Nordhorn Range)",
+  "art": "naturschutzgebiet",
+  "breite": 52.4356,
+  "laenge": 7.20056,
+  "flaeche_km2": 10.16
+ },
+ {
+  "wikidata": "Q102336115",
+  "name": "Wälder im südlichen Solling",
+  "art": "naturschutzgebiet",
+  "breite": 51.68056,
+  "laenge": 9.49528,
+  "flaeche_km2": 10.16
+ },
+ {
+  "wikidata": "Q58383263",
+  "name": "Bad Münstereifeler Wald",
+  "art": "naturschutzgebiet",
+  "breite": 50.553,
+  "laenge": 6.7987,
+  "flaeche_km2": 10.07
+ },
+ {
+  "wikidata": "Q59115182",
+  "name": "Lippeaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.66654,
+  "laenge": 6.81106,
+  "flaeche_km2": 10.04
+ },
+ {
+  "wikidata": "Q61437720",
+  "name": "Kummersdorfer Heide/Breiter Steinbusch",
+  "art": "naturschutzgebiet",
+  "breite": 52.1201,
+  "laenge": 13.336,
+  "flaeche_km2": 10.02
+ },
+ {
+  "wikidata": "Q15818529",
+  "name": "Grüne Insel mit Eiderwatt",
+  "art": "naturschutzgebiet",
+  "breite": 54.29361,
+  "laenge": 8.9,
+  "flaeche_km2": 10.0
+ },
+ {
+  "wikidata": "Q61437744",
+  "name": "Lenzen-Wustrower Elbniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.0659,
+  "laenge": 11.4929,
+  "flaeche_km2": 9.99
+ },
+ {
+  "wikidata": "Q1971035",
+  "name": "Hinrichshagen",
+  "art": "naturschutzgebiet",
+  "breite": 53.4239,
+  "laenge": 13.5132,
+  "flaeche_km2": 9.96
+ },
+ {
+  "wikidata": "Q62034248",
+  "name": "Bergland Wittgenstein",
+  "art": "naturschutzgebiet",
+  "breite": 51.11841,
+  "laenge": 8.51162,
+  "flaeche_km2": 9.91
+ },
+ {
+  "wikidata": "Q28919146",
+  "name": "Königsforst",
+  "art": "naturschutzgebiet",
+  "breite": 50.92444,
+  "laenge": 7.12111,
+  "flaeche_km2": 9.89
+ },
+ {
+  "wikidata": "Q61437977",
+  "name": "Talsperre Spremberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.6312,
+  "laenge": 14.3911,
+  "flaeche_km2": 9.86
+ },
+ {
+  "wikidata": "Q61437896",
+  "name": "Rheinsberger Rhin und Hellberge",
+  "art": "naturschutzgebiet",
+  "breite": 53.0072,
+  "laenge": 12.9075,
+  "flaeche_km2": 9.78
+ },
+ {
+  "wikidata": "Q61468927",
+  "name": "Grenzwiesen Fürstenau und Fürstenwalde",
+  "art": "naturschutzgebiet",
+  "breite": 50.7371,
+  "laenge": 13.8127,
+  "flaeche_km2": 9.76
+ },
+ {
+  "wikidata": "Q56487885",
+  "name": "Westlicher Staffelsee mit angrenzenden Mooren",
+  "art": "naturschutzgebiet",
+  "breite": 47.69797,
+  "laenge": 11.14268,
+  "flaeche_km2": 9.73
+ },
+ {
+  "wikidata": "Q61437546",
+  "name": "Felchowseegebiet",
+  "art": "naturschutzgebiet",
+  "breite": 53.0537,
+  "laenge": 14.1408,
+  "flaeche_km2": 9.71
+ },
+ {
+  "wikidata": "Q16861466",
+  "name": "Wutachschlucht",
+  "art": "naturschutzgebiet",
+  "breite": 47.85274,
+  "laenge": 8.43342,
+  "flaeche_km2": 9.69
+ },
+ {
+  "wikidata": "Q106925847",
+  "name": "Leineaue zwischen Hannover und Ruthe",
+  "art": "naturschutzgebiet",
+  "breite": 52.28389,
+  "laenge": 9.80028,
+  "flaeche_km2": 9.68
+ },
+ {
+  "wikidata": "Q60199226",
+  "name": "Sauertal",
+  "art": "naturschutzgebiet",
+  "breite": 51.58802,
+  "laenge": 8.94785,
+  "flaeche_km2": 9.67
+ },
+ {
+  "wikidata": "Q1970837",
+  "name": "Biesenthaler Becken",
+  "art": "naturschutzgebiet",
+  "breite": 52.7497,
+  "laenge": 13.6042,
+  "flaeche_km2": 9.64
+ },
+ {
+  "wikidata": "Q56810874",
+  "name": "Wiehltalsperre",
+  "art": "naturschutzgebiet",
+  "breite": 50.94539,
+  "laenge": 7.68694,
+  "flaeche_km2": 9.64
+ },
+ {
+  "wikidata": "Q2037592",
+  "name": "Otternhagener Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.5106,
+  "laenge": 9.58111,
+  "flaeche_km2": 9.63
+ },
+ {
+  "wikidata": "Q2403583",
+  "name": "Tennenloher Forst",
+  "art": "naturschutzgebiet",
+  "breite": 49.5592,
+  "laenge": 11.0508,
+  "flaeche_km2": 9.56
+ },
+ {
+  "wikidata": "Q1957968",
+  "name": "Mönchbruch von Mörfelden und Rüsselsheim",
+  "art": "naturschutzgebiet",
+  "breite": 49.98333,
+  "laenge": 8.5125,
+  "flaeche_km2": 9.55
+ },
+ {
+  "wikidata": "Q481383",
+  "name": "Amtsvenn - Hündfelder Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.18222,
+  "laenge": 6.95194,
+  "flaeche_km2": 9.47
+ },
+ {
+  "wikidata": "Q17310665",
+  "name": "Bürgerholz bei Burg",
+  "art": "naturschutzgebiet",
+  "breite": 52.30444,
+  "laenge": 11.92889,
+  "flaeche_km2": 9.42
+ },
+ {
+  "wikidata": "Q2565438",
+  "name": "Westliche Hainleite",
+  "art": "naturschutzgebiet",
+  "breite": 51.4032,
+  "laenge": 10.6639,
+  "flaeche_km2": 9.41
+ },
+ {
+  "wikidata": "Q110589951",
+  "name": "Fehntjer Tief und Umgebung Süd",
+  "art": "naturschutzgebiet",
+  "breite": 53.35833,
+  "laenge": 7.43675,
+  "flaeche_km2": 9.35
+ },
+ {
+  "wikidata": "Q133895255",
+  "name": "Weltenburger Enge, Hirschberg und Altmühlleiten",
+  "art": "naturschutzgebiet",
+  "breite": 48.90983,
+  "laenge": 11.83418,
+  "flaeche_km2": 9.34
+ },
+ {
+  "wikidata": "Q43239827",
+  "name": "Meißner",
+  "art": "naturschutzgebiet",
+  "breite": 51.21642,
+  "laenge": 9.87375,
+  "flaeche_km2": 9.33
+ },
+ {
+  "wikidata": "Q1971180",
+  "name": "Zicker",
+  "art": "naturschutzgebiet",
+  "breite": 54.2912,
+  "laenge": 13.6796,
+  "flaeche_km2": 9.32
+ },
+ {
+  "wikidata": "Q1146680",
+  "name": "Cuxhavener Küstenheiden",
+  "art": "naturschutzgebiet",
+  "breite": 53.8194,
+  "laenge": 8.63056,
+  "flaeche_km2": 9.29
+ },
+ {
+  "wikidata": "Q1805196",
+  "name": "Langes Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.5839,
+  "laenge": 8.99917,
+  "flaeche_km2": 9.29
+ },
+ {
+  "wikidata": "Q27098266",
+  "name": "Diersfordter Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.70722,
+  "laenge": 6.54345,
+  "flaeche_km2": 9.27
+ },
+ {
+  "wikidata": "Q61452639",
+  "name": "Stiefelsbach und Zuflüsse",
+  "art": "naturschutzgebiet",
+  "breite": 50.58942,
+  "laenge": 6.93663,
+  "flaeche_km2": 9.27
+ },
+ {
+  "wikidata": "Q61452637",
+  "name": "Waldville",
+  "art": "naturschutzgebiet",
+  "breite": 50.70702,
+  "laenge": 6.95238,
+  "flaeche_km2": 9.27
+ },
+ {
+  "wikidata": "Q133897785",
+  "name": "Wälder um Wanfried",
+  "art": "naturschutzgebiet",
+  "breite": 51.18457,
+  "laenge": 10.19522,
+  "flaeche_km2": 9.21
+ },
+ {
+  "wikidata": "Q61437458",
+  "name": "Bollwinwiesen/Großer Gollinsee",
+  "art": "naturschutzgebiet",
+  "breite": 53.0458,
+  "laenge": 13.5867,
+  "flaeche_km2": 9.08
+ },
+ {
+  "wikidata": "Q15058206",
+  "name": "Oberalsterniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.76778,
+  "laenge": 10.0775,
+  "flaeche_km2": 9.07
+ },
+ {
+  "wikidata": "Q21042039",
+  "name": "Saale-Elster-Aue bei Halle",
+  "art": "naturschutzgebiet",
+  "breite": 51.41056,
+  "laenge": 11.9975,
+  "flaeche_km2": 9.07
+ },
+ {
+  "wikidata": "Q53556042",
+  "name": "Gradberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.6894,
+  "laenge": 9.0313,
+  "flaeche_km2": 9.05
+ },
+ {
+  "wikidata": "Q32217583",
+  "name": "Schönecker Schweiz",
+  "art": "naturschutzgebiet",
+  "breite": 50.1752,
+  "laenge": 6.4735,
+  "flaeche_km2": 9.04
+ },
+ {
+  "wikidata": "Q1479604",
+  "name": "Göldenitzer Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.9979,
+  "laenge": 12.3274,
+  "flaeche_km2": 9.01
+ },
+ {
+  "wikidata": "Q23701730",
+  "name": "Lundener Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 54.29639,
+  "laenge": 9.06472,
+  "flaeche_km2": 9.01
+ },
+ {
+  "wikidata": "Q39080220",
+  "name": "Natura 2000–Naturschutzgebiet in der unteren Haseniederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.68389,
+  "laenge": 7.40194,
+  "flaeche_km2": 8.99
+ },
+ {
+  "wikidata": "Q19721127",
+  "name": "Allertal zwischen Gifhorn und Wolfsburg",
+  "art": "naturschutzgebiet",
+  "breite": 52.46639,
+  "laenge": 10.67833,
+  "flaeche_km2": 8.95
+ },
+ {
+  "wikidata": "Q61437942",
+  "name": "Seeser Bergbaufolgelandschaft",
+  "art": "naturschutzgebiet",
+  "breite": 51.7915,
+  "laenge": 13.9415,
+  "flaeche_km2": 8.92
+ },
+ {
+  "wikidata": "Q61437654",
+  "name": "Insel im Senftenberger See",
+  "art": "naturschutzgebiet",
+  "breite": 51.4946,
+  "laenge": 14.0137,
+  "flaeche_km2": 8.9
+ },
+ {
+  "wikidata": "Q123555015",
+  "name": "Leitsakgraben",
+  "art": "naturschutzgebiet",
+  "breite": 52.6463,
+  "laenge": 12.9487,
+  "flaeche_km2": 8.83
+ },
+ {
+  "wikidata": "Q19963877",
+  "name": "Stobbertal",
+  "art": "naturschutzgebiet",
+  "breite": 52.57917,
+  "laenge": 14.14167,
+  "flaeche_km2": 8.83
+ },
+ {
+  "wikidata": "Q1339644",
+  "name": "Emsauen zwischen Herbrum und Vellage",
+  "art": "naturschutzgebiet",
+  "breite": 53.0861,
+  "laenge": 7.29056,
+  "flaeche_km2": 8.76
+ },
+ {
+  "wikidata": "Q22001482",
+  "name": "Hallenberger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.12556,
+  "laenge": 8.5675,
+  "flaeche_km2": 8.76
+ },
+ {
+  "wikidata": "Q15855257",
+  "name": "Yacher Zinken",
+  "art": "naturschutzgebiet",
+  "breite": 48.135,
+  "laenge": 8.09722,
+  "flaeche_km2": 8.73
+ },
+ {
+  "wikidata": "Q104093862",
+  "name": "Rhumeaue, Ellerniederung, Schmalau und Thiershäuser Teiche",
+  "art": "naturschutzgebiet",
+  "breite": 51.58833,
+  "laenge": 10.26278,
+  "flaeche_km2": 8.72
+ },
+ {
+  "wikidata": "Q52865447",
+  "name": "Struth",
+  "art": "naturschutzgebiet",
+  "breite": 50.05331,
+  "laenge": 7.65738,
+  "flaeche_km2": 8.71
+ },
+ {
+  "wikidata": "Q61314790",
+  "name": "Erweiterung Galenbecker See",
+  "art": "naturschutzgebiet",
+  "breite": 53.614,
+  "laenge": 13.7244,
+  "flaeche_km2": 8.69
+ },
+ {
+  "wikidata": "Q61469110",
+  "name": "Teichgebiet Biehla-Weißig",
+  "art": "naturschutzgebiet",
+  "breite": 51.3347,
+  "laenge": 14.1115,
+  "flaeche_km2": 8.69
+ },
+ {
+  "wikidata": "Q61437807",
+  "name": "Niederoderbruch",
+  "art": "naturschutzgebiet",
+  "breite": 52.8552,
+  "laenge": 13.9947,
+  "flaeche_km2": 8.63
+ },
+ {
+  "wikidata": "Q28914151",
+  "name": "Charlottenhofer Weihergebiet",
+  "art": "naturschutzgebiet",
+  "breite": 49.33641,
+  "laenge": 12.17713,
+  "flaeche_km2": 8.62
+ },
+ {
+  "wikidata": "Q102336495",
+  "name": "Moore und Wälder im Hochsolling",
+  "art": "naturschutzgebiet",
+  "breite": 51.79694,
+  "laenge": 9.61389,
+  "flaeche_km2": 8.62
+ },
+ {
+  "wikidata": "Q1971086",
+  "name": "Kirchwerder Wiesen",
+  "art": "naturschutzgebiet",
+  "breite": 53.43222,
+  "laenge": 10.16972,
+  "flaeche_km2": 8.6
+ },
+ {
+  "wikidata": "Q17123368",
+  "name": "Gipskarstlandschaft Pölsfeld",
+  "art": "naturschutzgebiet",
+  "breite": 51.53278,
+  "laenge": 11.35556,
+  "flaeche_km2": 8.59
+ },
+ {
+  "wikidata": "Q61437495",
+  "name": "Byhleguhrer See",
+  "art": "naturschutzgebiet",
+  "breite": 51.8927,
+  "laenge": 14.1555,
+  "flaeche_km2": 8.55
+ },
+ {
+  "wikidata": "Q47498423",
+  "name": "Naafbachtal",
+  "art": "naturschutzgebiet",
+  "breite": 50.86319,
+  "laenge": 7.26103,
+  "flaeche_km2": 8.55
+ },
+ {
+  "wikidata": "Q23933736",
+  "name": "Hördter Rheinaue",
+  "art": "naturschutzgebiet",
+  "breite": 49.15917,
+  "laenge": 8.35639,
+  "flaeche_km2": 8.51
+ },
+ {
+  "wikidata": "Q61438005",
+  "name": "Tornower Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 51.8233,
+  "laenge": 13.8644,
+  "flaeche_km2": 8.51
+ },
+ {
+  "wikidata": "Q14551955",
+  "name": "Moorrinne von Klein Salitz bis zum Neuenkirchener See",
+  "art": "naturschutzgebiet",
+  "breite": 53.6194,
+  "laenge": 10.998,
+  "flaeche_km2": 8.49
+ },
+ {
+  "wikidata": "Q57901646",
+  "name": "Rastatter Rheinaue",
+  "art": "naturschutzgebiet",
+  "breite": 48.8814,
+  "laenge": 8.1421,
+  "flaeche_km2": 8.46
+ },
+ {
+  "wikidata": "Q1651316",
+  "name": "Nebel",
+  "art": "naturschutzgebiet",
+  "breite": 53.6831,
+  "laenge": 12.3531,
+  "flaeche_km2": 8.43
+ },
+ {
+  "wikidata": "Q240125",
+  "name": "Trebeltal",
+  "art": "naturschutzgebiet",
+  "breite": 54.0141,
+  "laenge": 12.7744,
+  "flaeche_km2": 8.43
+ },
+ {
+  "wikidata": "Q61430157",
+  "name": "Fredersdorfer Mühlenfließ, Langes Luch und Breites Luch",
+  "art": "naturschutzgebiet",
+  "breite": 52.5673,
+  "laenge": 13.7905,
+  "flaeche_km2": 8.4
+ },
+ {
+  "wikidata": "Q100600920",
+  "name": "Großes Meer, Loppersumer Meer",
+  "art": "naturschutzgebiet",
+  "breite": 53.43194,
+  "laenge": 7.29278,
+  "flaeche_km2": 8.36
+ },
+ {
+  "wikidata": "Q14541204",
+  "name": "Flechten-Kiefernwälder südlich Leinburg",
+  "art": "naturschutzgebiet",
+  "breite": 49.432,
+  "laenge": 11.313,
+  "flaeche_km2": 8.34
+ },
+ {
+  "wikidata": "Q55992731",
+  "name": "Ise mit Nebenbächen",
+  "art": "naturschutzgebiet",
+  "breite": 52.60472,
+  "laenge": 10.61056,
+  "flaeche_km2": 8.34
+ },
+ {
+  "wikidata": "Q62032962",
+  "name": "Süd-West-Kyffhäuser",
+  "art": "naturschutzgebiet",
+  "breite": 51.3795,
+  "laenge": 11.0633,
+  "flaeche_km2": 8.32
+ },
+ {
+  "wikidata": "Q61437923",
+  "name": "Schöbendorfer Busch",
+  "art": "naturschutzgebiet",
+  "breite": 52.072,
+  "laenge": 13.4158,
+  "flaeche_km2": 8.31
+ },
+ {
+  "wikidata": "Q15843108",
+  "name": "Rotwildpark bei Stuttgart",
+  "art": "naturschutzgebiet",
+  "breite": 48.75982,
+  "laenge": 9.10104,
+  "flaeche_km2": 8.3
+ },
+ {
+  "wikidata": "Q2282560",
+  "name": "Siedener Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.6436,
+  "laenge": 8.90639,
+  "flaeche_km2": 8.27
+ },
+ {
+  "wikidata": "Q2445557",
+  "name": "Tote Täler",
+  "art": "naturschutzgebiet",
+  "breite": 51.1932,
+  "laenge": 11.7426,
+  "flaeche_km2": 8.27
+ },
+ {
+  "wikidata": "Q21041965",
+  "name": "Harenzacken",
+  "art": "naturschutzgebiet",
+  "breite": 52.91431,
+  "laenge": 13.08626,
+  "flaeche_km2": 8.22
+ },
+ {
+  "wikidata": "Q1446666",
+  "name": "Meißendorfer Teiche/ Bannetzer Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.71111,
+  "laenge": 9.81667,
+  "flaeche_km2": 8.22
+ },
+ {
+  "wikidata": "Q61437521",
+  "name": "Elbdeichhinterland",
+  "art": "naturschutzgebiet",
+  "breite": 53.0178,
+  "laenge": 11.649,
+  "flaeche_km2": 8.16
+ },
+ {
+  "wikidata": "Q23701434",
+  "name": "Dassower See, Inseln Buchhorst und Graswerder (Plönswerder)",
+  "art": "naturschutzgebiet",
+  "breite": 53.90944,
+  "laenge": 10.92611,
+  "flaeche_km2": 8.15
+ },
+ {
+  "wikidata": "Q61901890",
+  "name": "Eichen- und Buchenwälder in der Göhrde",
+  "art": "naturschutzgebiet",
+  "breite": 53.12167,
+  "laenge": 10.825,
+  "flaeche_km2": 8.15
+ },
+ {
+  "wikidata": "Q1318860",
+  "name": "Rehburger Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.5196,
+  "laenge": 9.21976,
+  "flaeche_km2": 8.14
+ },
+ {
+  "wikidata": "Q62071850",
+  "name": "Holzberg, Denkiehäuser Wald, Heukenberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.84528,
+  "laenge": 9.6475,
+  "flaeche_km2": 8.1
+ },
+ {
+  "wikidata": "Q61437990",
+  "name": "Thymen",
+  "art": "naturschutzgebiet",
+  "breite": 53.2247,
+  "laenge": 13.1508,
+  "flaeche_km2": 8.1
+ },
+ {
+  "wikidata": "Q1673726",
+  "name": "Isarmündung",
+  "art": "naturschutzgebiet",
+  "breite": 48.7753,
+  "laenge": 12.9575,
+  "flaeche_km2": 8.09
+ },
+ {
+  "wikidata": "Q60889355",
+  "name": "Gothensee und Thurbruch",
+  "art": "naturschutzgebiet",
+  "breite": 53.93181,
+  "laenge": 14.12463,
+  "flaeche_km2": 8.08
+ },
+ {
+  "wikidata": "Q61728309",
+  "name": "Großes Bruch bei Wulferstedt",
+  "art": "naturschutzgebiet",
+  "breite": 52.0306,
+  "laenge": 11.1346,
+  "flaeche_km2": 8.04
+ },
+ {
+  "wikidata": "Q60477718",
+  "name": "Sacrower See und Königswald",
+  "art": "naturschutzgebiet",
+  "breite": 52.43865,
+  "laenge": 13.08926,
+  "flaeche_km2": 8.04
+ },
+ {
+  "wikidata": "Q61437776",
+  "name": "Mittlere Havel",
+  "art": "naturschutzgebiet",
+  "breite": 52.4209,
+  "laenge": 12.6091,
+  "flaeche_km2": 8.03
+ },
+ {
+  "wikidata": "Q48615535",
+  "name": "Hasenfeld und Rheinvorland zwischen Eversael und Ossenberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.5693,
+  "laenge": 6.66163,
+  "flaeche_km2": 8.02
+ },
+ {
+  "wikidata": "Q1331735",
+  "name": "Ellbach- und Kirchseemoor",
+  "art": "naturschutzgebiet",
+  "breite": 47.7939,
+  "laenge": 11.6017,
+  "flaeche_km2": 7.98
+ },
+ {
+  "wikidata": "Q99854",
+  "name": "Großes Moor bei Becklingen",
+  "art": "naturschutzgebiet",
+  "breite": 52.86833,
+  "laenge": 9.95556,
+  "flaeche_km2": 7.98
+ },
+ {
+  "wikidata": "Q45129828",
+  "name": "Auf'm Ebbe / Ebbemoore",
+  "art": "naturschutzgebiet",
+  "breite": 51.11515,
+  "laenge": 7.67556,
+  "flaeche_km2": 7.97
+ },
+ {
+  "wikidata": "Q1971175",
+  "name": "Moorgürtel",
+  "art": "naturschutzgebiet",
+  "breite": 53.485,
+  "laenge": 9.84,
+  "flaeche_km2": 7.96
+ },
+ {
+  "wikidata": "Q51869347",
+  "name": "Mainzer Sand Teil II",
+  "art": "naturschutzgebiet",
+  "breite": 50.0199,
+  "laenge": 8.2046,
+  "flaeche_km2": 7.93
+ },
+ {
+  "wikidata": "Q51875149",
+  "name": "Morgenbachtal",
+  "art": "naturschutzgebiet",
+  "breite": 49.9941,
+  "laenge": 7.8413,
+  "flaeche_km2": 7.93
+ },
+ {
+  "wikidata": "Q61814716",
+  "name": "Lennebergwald",
+  "art": "naturschutzgebiet",
+  "breite": 50.0085,
+  "laenge": 8.16708,
+  "flaeche_km2": 7.92
+ },
+ {
+  "wikidata": "Q29856913",
+  "name": "Wälder mit Schluchten zwischen Wartburg und Hohe Sonne",
+  "art": "naturschutzgebiet",
+  "breite": 50.95097,
+  "laenge": 10.31479,
+  "flaeche_km2": 7.88
+ },
+ {
+  "wikidata": "Q56025366",
+  "name": "Davert",
+  "art": "naturschutzgebiet",
+  "breite": 51.8519,
+  "laenge": 7.58687,
+  "flaeche_km2": 7.85
+ },
+ {
+  "wikidata": "Q1648316",
+  "name": "Duvenstedter Brook",
+  "art": "naturschutzgebiet",
+  "breite": 53.7217,
+  "laenge": 10.1667,
+  "flaeche_km2": 7.85
+ },
+ {
+  "wikidata": "Q57550779",
+  "name": "Müggelspreeniederung Köpenick",
+  "art": "naturschutzgebiet",
+  "breite": 52.4043,
+  "laenge": 13.7164,
+  "flaeche_km2": 7.83
+ },
+ {
+  "wikidata": "Q1351280",
+  "name": "Seen- und Bruchlandschaft südlich Alt Gaarz",
+  "art": "naturschutzgebiet",
+  "breite": 53.5671,
+  "laenge": 12.5016,
+  "flaeche_km2": 7.74
+ },
+ {
+  "wikidata": "Q1420080",
+  "name": "Fischerhuder Wümmeniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.1036,
+  "laenge": 8.99889,
+  "flaeche_km2": 7.7
+ },
+ {
+  "wikidata": "Q56557799",
+  "name": "Wahner Heide",
+  "art": "naturschutzgebiet",
+  "breite": 50.8952,
+  "laenge": 7.12031,
+  "flaeche_km2": 7.69
+ },
+ {
+  "wikidata": "Q1158413",
+  "name": "Damerower Werder",
+  "art": "naturschutzgebiet",
+  "breite": 53.5153,
+  "laenge": 12.5425,
+  "flaeche_km2": 7.65
+ },
+ {
+  "wikidata": "Q1230284",
+  "name": "Dithmarscher Eidervorland mit Watt",
+  "art": "naturschutzgebiet",
+  "breite": 54.275,
+  "laenge": 8.92222,
+  "flaeche_km2": 7.63
+ },
+ {
+  "wikidata": "Q1419835",
+  "name": "Fischbeker Heide",
+  "art": "naturschutzgebiet",
+  "breite": 53.45,
+  "laenge": 9.85,
+  "flaeche_km2": 7.63
+ },
+ {
+  "wikidata": "Q61439796",
+  "name": "Bröl, Waldbrölbach und südlich angrenzende Waldbestände des mittleren Bröltales",
+  "art": "naturschutzgebiet",
+  "breite": 50.82454,
+  "laenge": 7.3907,
+  "flaeche_km2": 7.62
+ },
+ {
+  "wikidata": "Q61439798",
+  "name": "Waldville",
+  "art": "naturschutzgebiet",
+  "breite": 50.69783,
+  "laenge": 6.98532,
+  "flaeche_km2": 7.62
+ },
+ {
+  "wikidata": "Q436235",
+  "name": "Alte Sorge-Schleife",
+  "art": "naturschutzgebiet",
+  "breite": 54.352,
+  "laenge": 9.33769,
+  "flaeche_km2": 7.61
+ },
+ {
+  "wikidata": "Q15837035",
+  "name": "Nordteil des Selenter Sees und Umgebung",
+  "art": "naturschutzgebiet",
+  "breite": 54.31,
+  "laenge": 10.48417,
+  "flaeche_km2": 7.6
+ },
+ {
+  "wikidata": "Q1290285",
+  "name": "Geltinger Birk",
+  "art": "naturschutzgebiet",
+  "breite": 54.7897,
+  "laenge": 9.915,
+  "flaeche_km2": 7.59
+ },
+ {
+  "wikidata": "Q2592649",
+  "name": "Wollmatinger Ried - Untersee - Gnadensee",
+  "art": "naturschutzgebiet",
+  "breite": 47.67639,
+  "laenge": 9.12778,
+  "flaeche_km2": 7.58
+ },
+ {
+  "wikidata": "Q27151434",
+  "name": "Reeser Schanz, Rheinaue zwischen Obermörmter und Vynen, bei Gut Grindt und Haus Lüttingen",
+  "art": "naturschutzgebiet",
+  "breite": 51.69806,
+  "laenge": 6.45062,
+  "flaeche_km2": 7.56
+ },
+ {
+  "wikidata": "Q2563835",
+  "name": "Weseraue",
+  "art": "naturschutzgebiet",
+  "breite": 52.4326,
+  "laenge": 9.01968,
+  "flaeche_km2": 7.56
+ },
+ {
+  "wikidata": "Q78351015",
+  "name": "Köllnischfeld",
+  "art": "naturschutzgebiet",
+  "breite": 52.245,
+  "laenge": 9.50583,
+  "flaeche_km2": 7.55
+ },
+ {
+  "wikidata": "Q2268507",
+  "name": "Sellstedter See und Ochsentriftmoor/ Wildes Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.5367,
+  "laenge": 8.71444,
+  "flaeche_km2": 7.53
+ },
+ {
+  "wikidata": "Q66828078",
+  "name": "Heiden und Magerrasen in der Südheide",
+  "art": "naturschutzgebiet",
+  "breite": 52.85,
+  "laenge": 10.23333,
+  "flaeche_km2": 7.52
+ },
+ {
+  "wikidata": "Q16857630",
+  "name": "Untere Alz",
+  "art": "naturschutzgebiet",
+  "breite": 48.23133,
+  "laenge": 12.80422,
+  "flaeche_km2": 7.51
+ },
+ {
+  "wikidata": "Q23701757",
+  "name": "Nördliche Seeniederung Fehmarn",
+  "art": "naturschutzgebiet",
+  "breite": 54.53167,
+  "laenge": 11.0725,
+  "flaeche_km2": 7.5
+ },
+ {
+  "wikidata": "Q61437938",
+  "name": "Schwenower Forst",
+  "art": "naturschutzgebiet",
+  "breite": 52.1305,
+  "laenge": 14.0211,
+  "flaeche_km2": 7.46
+ },
+ {
+  "wikidata": "Q60001975",
+  "name": "Waldnaturschutzgebiet Knechtsteden",
+  "art": "naturschutzgebiet",
+  "breite": 51.09276,
+  "laenge": 6.74365,
+  "flaeche_km2": 7.46
+ },
+ {
+  "wikidata": "Q59420367",
+  "name": "Kendlmühlfilzen",
+  "art": "naturschutzgebiet",
+  "breite": 47.79986,
+  "laenge": 12.44624,
+  "flaeche_km2": 7.45
+ },
+ {
+  "wikidata": "Q61761908",
+  "name": "Erlenbruchwald und Landwehr in der Leucht",
+  "art": "naturschutzgebiet",
+  "breite": 51.55589,
+  "laenge": 6.52084,
+  "flaeche_km2": 7.43
+ },
+ {
+  "wikidata": "Q59115450",
+  "name": "Lippeaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.64598,
+  "laenge": 6.71405,
+  "flaeche_km2": 7.42
+ },
+ {
+  "wikidata": "Q55425877",
+  "name": "Hangbruecher bei Morbach",
+  "art": "naturschutzgebiet",
+  "breite": 49.8214,
+  "laenge": 7.18215,
+  "flaeche_km2": 7.4
+ },
+ {
+  "wikidata": "Q56587242",
+  "name": "Davert",
+  "art": "naturschutzgebiet",
+  "breite": 51.84597,
+  "laenge": 7.63519,
+  "flaeche_km2": 7.35
+ },
+ {
+  "wikidata": "Q97621661",
+  "name": "Göttinger Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.58556,
+  "laenge": 10.00556,
+  "flaeche_km2": 7.33
+ },
+ {
+  "wikidata": "Q59419870",
+  "name": "Aschau",
+  "art": "naturschutzgebiet",
+  "breite": 47.64744,
+  "laenge": 12.78053,
+  "flaeche_km2": 7.3
+ },
+ {
+  "wikidata": "Q58350052",
+  "name": "Marzahner Fenn und Dünenheide",
+  "art": "naturschutzgebiet",
+  "breite": 52.5046,
+  "laenge": 12.5558,
+  "flaeche_km2": 7.25
+ },
+ {
+  "wikidata": "Q62603377",
+  "name": "Mellensee-Marienfließ",
+  "art": "naturschutzgebiet",
+  "breite": 53.2877,
+  "laenge": 13.5497,
+  "flaeche_km2": 7.23
+ },
+ {
+  "wikidata": "Q15836555",
+  "name": "Nettetal",
+  "art": "naturschutzgebiet",
+  "breite": 50.33675,
+  "laenge": 7.35475,
+  "flaeche_km2": 7.23
+ },
+ {
+  "wikidata": "Q1970990",
+  "name": "Großer und Kleiner Serrahn",
+  "art": "naturschutzgebiet",
+  "breite": 53.5764,
+  "laenge": 12.1691,
+  "flaeche_km2": 7.22
+ },
+ {
+  "wikidata": "Q98609709",
+  "name": "Wendschotter und Vorsfelder Drömling mit Kötherwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 52.45028,
+  "laenge": 10.87028,
+  "flaeche_km2": 7.22
+ },
+ {
+  "wikidata": "Q55816174",
+  "name": "Krickenbecker Seen und Kleiner De Wittsee",
+  "art": "naturschutzgebiet",
+  "breite": 51.33785,
+  "laenge": 6.2437,
+  "flaeche_km2": 7.19
+ },
+ {
+  "wikidata": "Q105571952",
+  "name": "Barnbruchswiesen und Ilkerbruch",
+  "art": "naturschutzgebiet",
+  "breite": 52.43222,
+  "laenge": 10.67722,
+  "flaeche_km2": 7.15
+ },
+ {
+  "wikidata": "Q477864",
+  "name": "Amrumer Dünen",
+  "art": "naturschutzgebiet",
+  "breite": 54.6594,
+  "laenge": 8.32194,
+  "flaeche_km2": 7.14
+ },
+ {
+  "wikidata": "Q61741631",
+  "name": "Jonastal",
+  "art": "naturschutzgebiet",
+  "breite": 50.8166,
+  "laenge": 10.8605,
+  "flaeche_km2": 7.14
+ },
+ {
+  "wikidata": "Q107154971",
+  "name": "Neuenburger Holz",
+  "art": "naturschutzgebiet",
+  "breite": 53.3925,
+  "laenge": 7.98139,
+  "flaeche_km2": 7.13
+ },
+ {
+  "wikidata": "Q1355135",
+  "name": "Neustädter Moor-Regenerationsgebiet",
+  "art": "naturschutzgebiet",
+  "breite": 52.59833,
+  "laenge": 8.65778,
+  "flaeche_km2": 7.1
+ },
+ {
+  "wikidata": "Q55806826",
+  "name": "Haler Feld-Vogelpohl",
+  "art": "naturschutzgebiet",
+  "breite": 52.3609,
+  "laenge": 7.919,
+  "flaeche_km2": 7.05
+ },
+ {
+  "wikidata": "Q2203920",
+  "name": "Rühler Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.6514,
+  "laenge": 7.17806,
+  "flaeche_km2": 7.05
+ },
+ {
+  "wikidata": "Q55898514",
+  "name": "Davert",
+  "art": "naturschutzgebiet",
+  "breite": 51.8435,
+  "laenge": 7.56,
+  "flaeche_km2": 7.03
+ },
+ {
+  "wikidata": "Q69081592",
+  "name": "Naturschutzgebiet \"Woogbachtal\" (N 6708-305)",
+  "art": "naturschutzgebiet",
+  "breite": 49.2374,
+  "laenge": 7.1005,
+  "flaeche_km2": 7.03
+ },
+ {
+  "wikidata": "Q1710052",
+  "name": "Schwingetal und Peenewiesen bei Trantow",
+  "art": "naturschutzgebiet",
+  "breite": 53.9803,
+  "laenge": 13.1572,
+  "flaeche_km2": 7.03
+ },
+ {
+  "wikidata": "Q1971144",
+  "name": "Der Loben",
+  "art": "naturschutzgebiet",
+  "breite": 51.50877,
+  "laenge": 13.60319,
+  "flaeche_km2": 7.02
+ },
+ {
+  "wikidata": "Q759115",
+  "name": "Aueniederung und Nebentäler",
+  "art": "naturschutzgebiet",
+  "breite": 53.4858,
+  "laenge": 9.54611,
+  "flaeche_km2": 7.0
+ },
+ {
+  "wikidata": "Q2497454",
+  "name": "Unterer Inn",
+  "art": "naturschutzgebiet",
+  "breite": 48.2966,
+  "laenge": 13.156,
+  "flaeche_km2": 7.0
+ },
+ {
+  "wikidata": "Q1421774",
+  "name": "Gipskarstlandschaft bei Ührde",
+  "art": "naturschutzgebiet",
+  "breite": 51.70611,
+  "laenge": 10.19444,
+  "flaeche_km2": 6.98
+ },
+ {
+  "wikidata": "Q61437926",
+  "name": "Schwarzberge und Spreeniederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.2541,
+  "laenge": 14.2634,
+  "flaeche_km2": 6.94
+ },
+ {
+  "wikidata": "Q58914633",
+  "name": "Helpensteiner Bachtal, oberes Schaagbachtal und Petersholz",
+  "art": "naturschutzgebiet",
+  "breite": 51.12906,
+  "laenge": 6.18487,
+  "flaeche_km2": 6.93
+ },
+ {
+  "wikidata": "Q61438030",
+  "name": "Wanninchen",
+  "art": "naturschutzgebiet",
+  "breite": 51.7845,
+  "laenge": 13.7854,
+  "flaeche_km2": 6.92
+ },
+ {
+  "wikidata": "Q16219020",
+  "name": "Schleimündung",
+  "art": "naturschutzgebiet",
+  "breite": 54.68,
+  "laenge": 10.03361,
+  "flaeche_km2": 6.91
+ },
+ {
+  "wikidata": "Q9336102",
+  "name": "Salemer Moor mit angrenzenden Wäldern und Seen",
+  "art": "naturschutzgebiet",
+  "breite": 53.6764,
+  "laenge": 10.8372,
+  "flaeche_km2": 6.9
+ },
+ {
+  "wikidata": "Q893539",
+  "name": "Borgfelder Wümmewiesen",
+  "art": "naturschutzgebiet",
+  "breite": 53.1278,
+  "laenge": 8.93194,
+  "flaeche_km2": 6.88
+ },
+ {
+  "wikidata": "Q61437523",
+  "name": "Elbdeichvorland",
+  "art": "naturschutzgebiet",
+  "breite": 53.0081,
+  "laenge": 11.6512,
+  "flaeche_km2": 6.87
+ },
+ {
+  "wikidata": "Q2282457",
+  "name": "NSG Siebertal",
+  "art": "naturschutzgebiet",
+  "breite": 51.665,
+  "laenge": 10.3164,
+  "flaeche_km2": 6.87
+ },
+ {
+  "wikidata": "Q84505748",
+  "name": "Estetal",
+  "art": "naturschutzgebiet",
+  "breite": 53.34,
+  "laenge": 9.725,
+  "flaeche_km2": 6.85
+ },
+ {
+  "wikidata": "Q61437946",
+  "name": "Sergen-Kathlower Teich- und Wiesenlandschaft",
+  "art": "naturschutzgebiet",
+  "breite": 51.7212,
+  "laenge": 14.4697,
+  "flaeche_km2": 6.84
+ },
+ {
+  "wikidata": "Q28600051",
+  "name": "Aschbachtal",
+  "art": "naturschutzgebiet",
+  "breite": 51.0034,
+  "laenge": 13.2355,
+  "flaeche_km2": 6.82
+ },
+ {
+  "wikidata": "Q60172950",
+  "name": "Bachsystem des Wienbaches",
+  "art": "naturschutzgebiet",
+  "breite": 51.68925,
+  "laenge": 7.01647,
+  "flaeche_km2": 6.82
+ },
+ {
+  "wikidata": "Q808253",
+  "name": "Barker Heide",
+  "art": "naturschutzgebiet",
+  "breite": 53.901,
+  "laenge": 10.13,
+  "flaeche_km2": 6.82
+ },
+ {
+  "wikidata": "Q1319588",
+  "name": "Ossenberg - Fehrenbusch",
+  "art": "naturschutzgebiet",
+  "breite": 51.5153,
+  "laenge": 9.78722,
+  "flaeche_km2": 6.81
+ },
+ {
+  "wikidata": "Q30134154",
+  "name": "Große Dhünntalsperre",
+  "art": "naturschutzgebiet",
+  "breite": 51.07351,
+  "laenge": 7.19966,
+  "flaeche_km2": 6.8
+ },
+ {
+  "wikidata": "Q62603904",
+  "name": "Odertal Frankfurt-Lebus mit Pontischen Hängen",
+  "art": "naturschutzgebiet",
+  "breite": 52.3886,
+  "laenge": 14.5292,
+  "flaeche_km2": 6.78
+ },
+ {
+  "wikidata": "Q17127544",
+  "name": "Steinköpfe",
+  "art": "naturschutzgebiet",
+  "breite": 51.74667,
+  "laenge": 10.98611,
+  "flaeche_km2": 6.77
+ },
+ {
+  "wikidata": "Q1338692",
+  "name": "Emmertal",
+  "art": "naturschutzgebiet",
+  "breite": 52.0158,
+  "laenge": 9.34694,
+  "flaeche_km2": 6.74
+ },
+ {
+  "wikidata": "Q1739489",
+  "name": "Ohreaue",
+  "art": "naturschutzgebiet",
+  "breite": 52.6275,
+  "laenge": 10.9053,
+  "flaeche_km2": 6.73
+ },
+ {
+  "wikidata": "Q61428959",
+  "name": "Damerower Wald, Schlepkower Wald und Jagenbruch",
+  "art": "naturschutzgebiet",
+  "breite": 53.40693,
+  "laenge": 13.63757,
+  "flaeche_km2": 6.71
+ },
+ {
+  "wikidata": "Q1259824",
+  "name": "Giebelmoor",
+  "art": "naturschutzgebiet",
+  "breite": 52.5183,
+  "laenge": 10.9432,
+  "flaeche_km2": 6.7
+ },
+ {
+  "wikidata": "Q42632172",
+  "name": "Rangsdorfer See",
+  "art": "naturschutzgebiet",
+  "breite": 52.28368,
+  "laenge": 13.39495,
+  "flaeche_km2": 6.68
+ },
+ {
+  "wikidata": "Q61697233",
+  "name": "Roßberg-Kohlbach-Hochrain",
+  "art": "naturschutzgebiet",
+  "breite": 50.6794,
+  "laenge": 10.0502,
+  "flaeche_km2": 6.68
+ },
+ {
+  "wikidata": "Q61438017",
+  "name": "Untere Pulsnitzniederung",
+  "art": "naturschutzgebiet",
+  "breite": 51.4184,
+  "laenge": 13.5477,
+  "flaeche_km2": 6.68
+ },
+ {
+  "wikidata": "Q58412375",
+  "name": "Obere Ahr mit Mülheimer Bach, Reetzer Bach und Mühlenbachsystem",
+  "art": "naturschutzgebiet",
+  "breite": 50.3933,
+  "laenge": 6.7141,
+  "flaeche_km2": 6.67
+ },
+ {
+  "wikidata": "Q61452675",
+  "name": "Rheinbacher Wald",
+  "art": "naturschutzgebiet",
+  "breite": 50.59652,
+  "laenge": 6.96008,
+  "flaeche_km2": 6.66
+ },
+ {
+  "wikidata": "Q61437850",
+  "name": "Platkowsee",
+  "art": "naturschutzgebiet",
+  "breite": 53.1811,
+  "laenge": 13.3685,
+  "flaeche_km2": 6.6
+ },
+ {
+  "wikidata": "Q17127361",
+  "name": "Selketal",
+  "art": "naturschutzgebiet",
+  "breite": 51.68111,
+  "laenge": 11.23444,
+  "flaeche_km2": 6.6
+ },
+ {
+  "wikidata": "Q59333305",
+  "name": "Hetter-Millinger Bruch",
+  "art": "naturschutzgebiet",
+  "breite": 51.84584,
+  "laenge": 6.33938,
+  "flaeche_km2": 6.59
+ },
+ {
+  "wikidata": "Q56557783",
+  "name": "Wahner Heide",
+  "art": "naturschutzgebiet",
+  "breite": 50.8815,
+  "laenge": 7.15118,
+  "flaeche_km2": 6.58
+ },
+ {
+  "wikidata": "Q60667942",
+  "name": "Braken, Harselah, Kahles und Wildes Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.42222,
+  "laenge": 9.49278,
+  "flaeche_km2": 6.54
+ },
+ {
+  "wikidata": "Q1549223",
+  "name": "Großes und Weißes Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.05444,
+  "laenge": 9.39889,
+  "flaeche_km2": 6.52
+ },
+ {
+  "wikidata": "Q28150011",
+  "name": "Beverniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.42861,
+  "laenge": 9.2425,
+  "flaeche_km2": 6.51
+ },
+ {
+  "wikidata": "Q1971201",
+  "name": "Nordufer Plauer See",
+  "art": "naturschutzgebiet",
+  "breite": 53.526,
+  "laenge": 12.2978,
+  "flaeche_km2": 6.49
+ },
+ {
+  "wikidata": "Q1280415",
+  "name": "Obere Dummeniederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.8764,
+  "laenge": 10.9636,
+  "flaeche_km2": 6.49
+ },
+ {
+  "wikidata": "Q2381073",
+  "name": "Südlohner Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.6383,
+  "laenge": 8.29,
+  "flaeche_km2": 6.49
+ },
+ {
+  "wikidata": "Q1354063",
+  "name": "Leyhörn",
+  "art": "naturschutzgebiet",
+  "breite": 53.5156,
+  "laenge": 7.05863,
+  "flaeche_km2": 6.45
+ },
+ {
+  "wikidata": "Q1559139",
+  "name": "Mühlenberger Loch/Neßsand",
+  "art": "naturschutzgebiet",
+  "breite": 53.54764,
+  "laenge": 9.78433,
+  "flaeche_km2": 6.45
+ },
+ {
+  "wikidata": "Q69079125",
+  "name": "Naturschutzgebiet \"Nied\" (N 6605-301)",
+  "art": "naturschutzgebiet",
+  "breite": 49.3756,
+  "laenge": 6.6385,
+  "flaeche_km2": 6.45
+ },
+ {
+  "wikidata": "Q994131",
+  "name": "Gildehauser Venn",
+  "art": "naturschutzgebiet",
+  "breite": 52.2556,
+  "laenge": 7.09722,
+  "flaeche_km2": 6.44
+ },
+ {
+  "wikidata": "Q61867309",
+  "name": "Nethe",
+  "art": "naturschutzgebiet",
+  "breite": 51.6318,
+  "laenge": 9.0686,
+  "flaeche_km2": 6.42
+ },
+ {
+  "wikidata": "Q14524010",
+  "name": "Gipskarstlandschaft Hainholz",
+  "art": "naturschutzgebiet",
+  "breite": 51.686,
+  "laenge": 10.2703,
+  "flaeche_km2": 6.41
+ },
+ {
+  "wikidata": "Q60744080",
+  "name": "Hockenheimer Rheinbogen (30 Teilgebiete)",
+  "art": "naturschutzgebiet",
+  "breite": 49.3184,
+  "laenge": 8.5273,
+  "flaeche_km2": 6.4
+ },
+ {
+  "wikidata": "Q1623983",
+  "name": "Hohes Moor (Lüneburg)",
+  "art": "naturschutzgebiet",
+  "breite": 53.5519,
+  "laenge": 9.25889,
+  "flaeche_km2": 6.4
+ },
+ {
+  "wikidata": "Q21042017",
+  "name": "Saale-Ilm-Platten bei Bad Kösen",
+  "art": "naturschutzgebiet",
+  "breite": 51.1275,
+  "laenge": 11.7375,
+  "flaeche_km2": 6.4
+ },
+ {
+  "wikidata": "Q59243398",
+  "name": "Bienener Altrhein, Millinger Meer, Hurler Meer und Empeler Meer",
+  "art": "naturschutzgebiet",
+  "breite": 51.80366,
+  "laenge": 6.3596,
+  "flaeche_km2": 6.38
+ },
+ {
+  "wikidata": "Q1322451",
+  "name": "Ekelmoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.2556,
+  "laenge": 9.57222,
+  "flaeche_km2": 6.38
+ },
+ {
+  "wikidata": "Q1296895",
+  "name": "Goldenstedter Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.7181,
+  "laenge": 8.39028,
+  "flaeche_km2": 6.38
+ },
+ {
+  "wikidata": "Q27767485",
+  "name": "Jägersburger Wald/Königsbruch",
+  "art": "naturschutzgebiet",
+  "breite": 49.36083,
+  "laenge": 7.355,
+  "flaeche_km2": 6.38
+ },
+ {
+  "wikidata": "Q58388265",
+  "name": "Eschweiler Tal und Kalkkuppen",
+  "art": "naturschutzgebiet",
+  "breite": 50.5401,
+  "laenge": 6.6949,
+  "flaeche_km2": 6.36
+ },
+ {
+  "wikidata": "Q1648023",
+  "name": "Schweinebruch",
+  "art": "naturschutzgebiet",
+  "breite": 52.6408,
+  "laenge": 10.1681,
+  "flaeche_km2": 6.36
+ },
+ {
+  "wikidata": "Q2570682",
+  "name": "Wildes Moor bei Schwabstedt",
+  "art": "naturschutzgebiet",
+  "breite": 54.4158,
+  "laenge": 9.25,
+  "flaeche_km2": 6.36
+ },
+ {
+  "wikidata": "Q1323891",
+  "name": "Biotopverbund Spreeaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.81201,
+  "laenge": 14.35687,
+  "flaeche_km2": 6.35
+ },
+ {
+  "wikidata": "Q19890811",
+  "name": "Kaltes Feld mit Hornberg, Galgenberg und Eierberg",
+  "art": "naturschutzgebiet",
+  "breite": 48.73302,
+  "laenge": 9.85995,
+  "flaeche_km2": 6.34
+ },
+ {
+  "wikidata": "Q60724675",
+  "name": "Unterhölzer Wald",
+  "art": "naturschutzgebiet",
+  "breite": 47.94255,
+  "laenge": 8.6012,
+  "flaeche_km2": 6.34
+ },
+ {
+  "wikidata": "Q61709619",
+  "name": "Teichfledermausgewässer",
+  "art": "naturschutzgebiet",
+  "breite": 53.4025,
+  "laenge": 8.56778,
+  "flaeche_km2": 6.33
+ },
+ {
+  "wikidata": "Q123960837",
+  "name": "Unterwesermarsch",
+  "art": "naturschutzgebiet",
+  "breite": 53.24657,
+  "laenge": 8.50016,
+  "flaeche_km2": 6.33
+ },
+ {
+  "wikidata": "Q15135150",
+  "name": "Wipperdurchbruch",
+  "art": "naturschutzgebiet",
+  "breite": 51.31718,
+  "laenge": 11.04852,
+  "flaeche_km2": 6.32
+ },
+ {
+  "wikidata": "Q1588147",
+  "name": "Hasbruch",
+  "art": "naturschutzgebiet",
+  "breite": 53.07222,
+  "laenge": 8.48056,
+  "flaeche_km2": 6.3
+ },
+ {
+  "wikidata": "Q14544994",
+  "name": "Ahrensee und nordöstlicher Westensee",
+  "art": "naturschutzgebiet",
+  "breite": 54.2919,
+  "laenge": 9.96889,
+  "flaeche_km2": 6.28
+ },
+ {
+  "wikidata": "Q1760377",
+  "name": "Isarauen zwischen Hangenham und Moosburg",
+  "art": "naturschutzgebiet",
+  "breite": 48.4314,
+  "laenge": 11.9019,
+  "flaeche_km2": 6.28
+ },
+ {
+  "wikidata": "Q61438071",
+  "name": "Zschornoer Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.5937,
+  "laenge": 14.6717,
+  "flaeche_km2": 6.28
+ },
+ {
+  "wikidata": "Q52545316",
+  "name": "Rheinhänge von Burg Gutenfels bis zur Loreley",
+  "art": "naturschutzgebiet",
+  "breite": 50.1118,
+  "laenge": 7.75039,
+  "flaeche_km2": 6.26
+ },
+ {
+  "wikidata": "Q123554947",
+  "name": "Elstersteilhänge",
+  "art": "naturschutzgebiet",
+  "breite": 50.5701,
+  "laenge": 12.1614,
+  "flaeche_km2": 6.25
+ },
+ {
+  "wikidata": "Q62032791",
+  "name": "Alter Stolberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.5205,
+  "laenge": 10.8849,
+  "flaeche_km2": 6.23
+ },
+ {
+  "wikidata": "Q1623979",
+  "name": "Hohes Moor (Hannover)",
+  "art": "naturschutzgebiet",
+  "breite": 52.5958,
+  "laenge": 8.89306,
+  "flaeche_km2": 6.23
+ },
+ {
+  "wikidata": "Q61677033",
+  "name": "Hufeisen-Jenzig",
+  "art": "naturschutzgebiet",
+  "breite": 50.9404,
+  "laenge": 11.6528,
+  "flaeche_km2": 6.23
+ },
+ {
+  "wikidata": "Q1971360",
+  "name": "Techin",
+  "art": "naturschutzgebiet",
+  "breite": 53.57172,
+  "laenge": 10.94101,
+  "flaeche_km2": 6.22
+ },
+ {
+  "wikidata": "Q21409341",
+  "name": "Albtal und Seitentäler",
+  "art": "naturschutzgebiet",
+  "breite": 48.921,
+  "laenge": 8.45444,
+  "flaeche_km2": 6.21
+ },
+ {
+  "wikidata": "Q740268",
+  "name": "Asselersand",
+  "art": "naturschutzgebiet",
+  "breite": 53.7006,
+  "laenge": 9.44611,
+  "flaeche_km2": 6.21
+ },
+ {
+  "wikidata": "Q1184471",
+  "name": "Dellstedter Birkwildmoor",
+  "art": "naturschutzgebiet",
+  "breite": 54.2561,
+  "laenge": 9.36472,
+  "flaeche_km2": 6.2
+ },
+ {
+  "wikidata": "Q1568929",
+  "name": "Hahnenmoor",
+  "art": "naturschutzgebiet",
+  "breite": 52.6458,
+  "laenge": 7.64306,
+  "flaeche_km2": 6.2
+ },
+ {
+  "wikidata": "Q1625765",
+  "name": "Holzurburg am Bederkesaer See",
+  "art": "naturschutzgebiet",
+  "breite": 53.6411,
+  "laenge": 8.86056,
+  "flaeche_km2": 6.19
+ },
+ {
+  "wikidata": "Q9307115",
+  "name": "Stecknitz-Delvenau-Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.4314,
+  "laenge": 10.6178,
+  "flaeche_km2": 6.17
+ },
+ {
+  "wikidata": "Q59243215",
+  "name": "Droste Woy, Rheinaue zwischen Wesel und Bislich",
+  "art": "naturschutzgebiet",
+  "breite": 51.6674,
+  "laenge": 6.519,
+  "flaeche_km2": 6.16
+ },
+ {
+  "wikidata": "Q59353255",
+  "name": "Heronger Buschberge, Wankumer Heide",
+  "art": "naturschutzgebiet",
+  "breite": 51.3674,
+  "laenge": 6.2689,
+  "flaeche_km2": 6.16
+ },
+ {
+  "wikidata": "Q59390367",
+  "name": "Mainaue bei Augsfeld",
+  "art": "naturschutzgebiet",
+  "breite": 50.00872,
+  "laenge": 10.53739,
+  "flaeche_km2": 6.16
+ },
+ {
+  "wikidata": "Q27806025",
+  "name": "Schwarzatal",
+  "art": "naturschutzgebiet",
+  "breite": 50.66694,
+  "laenge": 11.24389,
+  "flaeche_km2": 6.15
+ },
+ {
+  "wikidata": "Q59593022",
+  "name": "Burgholz",
+  "art": "naturschutzgebiet",
+  "breite": 51.21754,
+  "laenge": 7.12035,
+  "flaeche_km2": 6.13
+ },
+ {
+  "wikidata": "Q1625187",
+  "name": "Holter Wald",
+  "art": "naturschutzgebiet",
+  "breite": 51.9,
+  "laenge": 8.58333,
+  "flaeche_km2": 6.13
+ },
+ {
+  "wikidata": "Q59416038",
+  "name": "Ruine Homburg",
+  "art": "naturschutzgebiet",
+  "breite": 50.00272,
+  "laenge": 9.81501,
+  "flaeche_km2": 6.13
+ },
+ {
+  "wikidata": "Q879323",
+  "name": "Großer Kranichsee",
+  "art": "naturschutzgebiet",
+  "breite": 50.4168,
+  "laenge": 12.6007,
+  "flaeche_km2": 6.12
+ },
+ {
+  "wikidata": "Q24036527",
+  "name": "Möhnetal",
+  "art": "naturschutzgebiet",
+  "breite": 51.47721,
+  "laenge": 8.19057,
+  "flaeche_km2": 6.11
+ },
+ {
+  "wikidata": "Q1971165",
+  "name": "Marienfließ",
+  "art": "naturschutzgebiet",
+  "breite": 53.3507,
+  "laenge": 12.1708,
+  "flaeche_km2": 6.1
+ },
+ {
+  "wikidata": "Q1804143",
+  "name": "Molberger Dose",
+  "art": "naturschutzgebiet",
+  "breite": 52.8558,
+  "laenge": 7.86361,
+  "flaeche_km2": 6.1
+ },
+ {
+  "wikidata": "Q889597",
+  "name": "Bodenmöser",
+  "art": "naturschutzgebiet",
+  "breite": 47.69394,
+  "laenge": 9.98536,
+  "flaeche_km2": 6.07
+ },
+ {
+  "wikidata": "Q17325355",
+  "name": "Hunau-Langer Rücken-Heidberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.20711,
+  "laenge": 8.421,
+  "flaeche_km2": 6.07
+ },
+ {
+  "wikidata": "Q26270254",
+  "name": "Wakenitz",
+  "art": "naturschutzgebiet",
+  "breite": 53.82056,
+  "laenge": 10.75694,
+  "flaeche_km2": 6.07
+ },
+ {
+  "wikidata": "Q47164494",
+  "name": "Wälder bei Blomberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.94922,
+  "laenge": 9.14649,
+  "flaeche_km2": 6.05
+ },
+ {
+  "wikidata": "Q61777147",
+  "name": "Menkhauser Bachtal mit Schopketal",
+  "art": "naturschutzgebiet",
+  "breite": 51.95866,
+  "laenge": 8.6485,
+  "flaeche_km2": 6.04
+ },
+ {
+  "wikidata": "Q56153887",
+  "name": "Vogelfreistätte Ammersee-Südufer",
+  "art": "naturschutzgebiet",
+  "breite": 47.9379,
+  "laenge": 11.1232,
+  "flaeche_km2": 6.04
+ },
+ {
+  "wikidata": "Q56153874",
+  "name": "Südlicher Drömling",
+  "art": "naturschutzgebiet",
+  "breite": 52.45417,
+  "laenge": 10.91917,
+  "flaeche_km2": 6.02
+ },
+ {
+  "wikidata": "Q15833449",
+  "name": "Mallertshofer Holz mit Heiden",
+  "art": "naturschutzgebiet",
+  "breite": 48.27148,
+  "laenge": 11.61928,
+  "flaeche_km2": 6.0
+ },
+ {
+  "wikidata": "Q61469019",
+  "name": "Luppeaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.3797,
+  "laenge": 12.2428,
+  "flaeche_km2": 5.98
+ },
+ {
+  "wikidata": "Q106066557",
+  "name": "Tideelbe von Rönne bis Bunthäuser Spitze",
+  "art": "naturschutzgebiet",
+  "breite": 53.39472,
+  "laenge": 10.23583,
+  "flaeche_km2": 5.98
+ },
+ {
+  "wikidata": "Q61437743",
+  "name": "Lehniner Mittelheide und Quellgebiet der Emster",
+  "art": "naturschutzgebiet",
+  "breite": 52.3073,
+  "laenge": 12.7629,
+  "flaeche_km2": 5.95
+ },
+ {
+  "wikidata": "Q61437824",
+  "name": "Oder-Neiße",
+  "art": "naturschutzgebiet",
+  "breite": 52.0992,
+  "laenge": 14.6916,
+  "flaeche_km2": 5.95
+ },
+ {
+  "wikidata": "Q61761869",
+  "name": "Momm-Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 51.59161,
+  "laenge": 6.6269,
+  "flaeche_km2": 5.94
+ },
+ {
+  "wikidata": "Q21972729",
+  "name": "Siebenbuchen",
+  "art": "naturschutzgebiet",
+  "breite": 51.53861,
+  "laenge": 8.86806,
+  "flaeche_km2": 5.94
+ },
+ {
+  "wikidata": "Q61952229",
+  "name": "Breitenbachtal bei Michelsrombach",
+  "art": "naturschutzgebiet",
+  "breite": 50.64351,
+  "laenge": 9.64313,
+  "flaeche_km2": 5.93
+ },
+ {
+  "wikidata": "Q61990476",
+  "name": "Emsaue bei Telgte",
+  "art": "naturschutzgebiet",
+  "breite": 51.99906,
+  "laenge": 7.77255,
+  "flaeche_km2": 5.93
+ },
+ {
+  "wikidata": "Q22693331",
+  "name": "Oberes Lenninger Tal mit Seitentälern",
+  "art": "naturschutzgebiet",
+  "breite": 48.52803,
+  "laenge": 9.51049,
+  "flaeche_km2": 5.93
+ },
+ {
+  "wikidata": "Q61314936",
+  "name": "BR ELB Pflegezone \"Rögnitzniederung\"",
+  "art": "naturschutzgebiet",
+  "breite": 53.2639,
+  "laenge": 11.0459,
+  "flaeche_km2": 5.9
+ },
+ {
+  "wikidata": "Q16054507",
+  "name": "Bachtäler des Lappwaldes",
+  "art": "naturschutzgebiet",
+  "breite": 52.26306,
+  "laenge": 11.05778,
+  "flaeche_km2": 5.9
+ },
+ {
+  "wikidata": "Q2529954",
+  "name": "Vogelfreistätte Mittlere Isarstauseen",
+  "art": "naturschutzgebiet",
+  "breite": 48.496,
+  "laenge": 12.006,
+  "flaeche_km2": 5.9
+ },
+ {
+  "wikidata": "Q1260645",
+  "name": "Drover Heide",
+  "art": "naturschutzgebiet",
+  "breite": 50.7304,
+  "laenge": 6.53103,
+  "flaeche_km2": 5.88
+ },
+ {
+  "wikidata": "Q1428224",
+  "name": "Fleuthkuhlen",
+  "art": "naturschutzgebiet",
+  "breite": 51.54111,
+  "laenge": 6.36639,
+  "flaeche_km2": 5.88
+ },
+ {
+  "wikidata": "Q17280793",
+  "name": "Kalltal und Nebentäler",
+  "art": "naturschutzgebiet",
+  "breite": 50.66623,
+  "laenge": 6.31435,
+  "flaeche_km2": 5.86
+ },
+ {
+  "wikidata": "Q1381942",
+  "name": "Schlavenkensee",
+  "art": "naturschutzgebiet",
+  "breite": 53.4228,
+  "laenge": 13.3995,
+  "flaeche_km2": 5.86
+ },
+ {
+  "wikidata": "Q57049344",
+  "name": "Rantumbecken",
+  "art": "naturschutzgebiet",
+  "breite": 54.87188,
+  "laenge": 8.31633,
+  "flaeche_km2": 5.84
+ },
+ {
+  "wikidata": "Q2138922",
+  "name": "Rehdener Geestmoor-Regenerationsgebiet",
+  "art": "naturschutzgebiet",
+  "breite": 52.5722,
+  "laenge": 8.50361,
+  "flaeche_km2": 5.84
+ },
+ {
+  "wikidata": "Q1821669",
+  "name": "Leutratal und Cospoth",
+  "art": "naturschutzgebiet",
+  "breite": 50.8701,
+  "laenge": 11.5507,
+  "flaeche_km2": 5.83
+ },
+ {
+  "wikidata": "Q60825204",
+  "name": "Flusslandschaft Donauwiesen zwischen Zwiefaltendorf und Munderkingen",
+  "art": "naturschutzgebiet",
+  "breite": 48.23415,
+  "laenge": 9.6361,
+  "flaeche_km2": 5.82
+ },
+ {
+  "wikidata": "Q1971188",
+  "name": "Niendorf-Bernstorffer Binnensee",
+  "art": "naturschutzgebiet",
+  "breite": 53.6459,
+  "laenge": 10.9599,
+  "flaeche_km2": 5.82
+ },
+ {
+  "wikidata": "Q62032798",
+  "name": "Assberg - Hasenleite",
+  "art": "naturschutzgebiet",
+  "breite": 50.5716,
+  "laenge": 11.2273,
+  "flaeche_km2": 5.81
+ },
+ {
+  "wikidata": "Q62603057",
+  "name": "Eichwald mit Tzschetzschnower Schweiz und Steiler Wand",
+  "art": "naturschutzgebiet",
+  "breite": 52.2989,
+  "laenge": 14.5728,
+  "flaeche_km2": 5.8
+ },
+ {
+  "wikidata": "Q133897814",
+  "name": "Himmelmoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.739,
+  "laenge": 9.85025,
+  "flaeche_km2": 5.8
+ },
+ {
+  "wikidata": "Q61712487",
+  "name": "Geldenberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.74662,
+  "laenge": 6.0572,
+  "flaeche_km2": 5.79
+ },
+ {
+  "wikidata": "Q67131062",
+  "name": "Moore und Wälder im Hochsolling, Hellental",
+  "art": "naturschutzgebiet",
+  "breite": 51.79361,
+  "laenge": 9.58583,
+  "flaeche_km2": 5.79
+ },
+ {
+  "wikidata": "Q15855149",
+  "name": "Wulfener Bruchwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 51.86139,
+  "laenge": 11.90278,
+  "flaeche_km2": 5.77
+ },
+ {
+  "wikidata": "Q2648491",
+  "name": "Allerdreckwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 52.59,
+  "laenge": 10.2892,
+  "flaeche_km2": 5.74
+ },
+ {
+  "wikidata": "Q53556062",
+  "name": "Buchenwälder zwischen Mühlenberg und Hasselburg",
+  "art": "naturschutzgebiet",
+  "breite": 51.6323,
+  "laenge": 9.3761,
+  "flaeche_km2": 5.72
+ },
+ {
+  "wikidata": "Q1705836",
+  "name": "Grambower Moor",
+  "art": "naturschutzgebiet",
+  "breite": 53.5942,
+  "laenge": 11.2816,
+  "flaeche_km2": 5.7
+ },
+ {
+  "wikidata": "Q45786622",
+  "name": "Kirchspielwald-Ibacher Moos",
+  "art": "naturschutzgebiet",
+  "breite": 47.72126,
+  "laenge": 8.03054,
+  "flaeche_km2": 5.7
+ },
+ {
+  "wikidata": "Q59360717",
+  "name": "Vogelfreistätte Salzachmündung",
+  "art": "naturschutzgebiet",
+  "breite": 48.20879,
+  "laenge": 12.94898,
+  "flaeche_km2": 5.7
+ },
+ {
+  "wikidata": "Q1246038",
+  "name": "Borgwallsee und Pütter See",
+  "art": "naturschutzgebiet",
+  "breite": 54.29611,
+  "laenge": 12.99167,
+  "flaeche_km2": 5.69
+ },
+ {
+  "wikidata": "Q61437527",
+  "name": "Endmoränenlandschaft bei Ringenwalde",
+  "art": "naturschutzgebiet",
+  "breite": 53.0746,
+  "laenge": 13.6949,
+  "flaeche_km2": 5.69
+ },
+ {
+  "wikidata": "Q2436748",
+  "name": "Tister Bauernmoor",
+  "art": "naturschutzgebiet",
+  "breite": 53.2684,
+  "laenge": 9.57077,
+  "flaeche_km2": 5.69
+ },
+ {
+  "wikidata": "Q1940712",
+  "name": "Mittleres Innerstetal mit Kanstein",
+  "art": "naturschutzgebiet",
+  "breite": 52.0869,
+  "laenge": 10.2197,
+  "flaeche_km2": 5.68
+ },
+ {
+  "wikidata": "Q61437479",
+  "name": "Buchheide",
+  "art": "naturschutzgebiet",
+  "breite": 53.0734,
+  "laenge": 13.5029,
+  "flaeche_km2": 5.66
+ },
+ {
+  "wikidata": "Q62032897",
+  "name": "Leite bei Harras",
+  "art": "naturschutzgebiet",
+  "breite": 50.397,
+  "laenge": 10.8672,
+  "flaeche_km2": 5.66
+ },
+ {
+  "wikidata": "Q62064472",
+  "name": "Bremerkopf bei Steinberg",
+  "art": "naturschutzgebiet",
+  "breite": 49.5785,
+  "laenge": 6.8407,
+  "flaeche_km2": 5.65
+ },
+ {
+  "wikidata": "Q35387830",
+  "name": "Hutelandschaft Altranft-Sonnenburg",
+  "art": "naturschutzgebiet",
+  "breite": 52.7518,
+  "laenge": 14.0728,
+  "flaeche_km2": 5.62
+ },
+ {
+  "wikidata": "Q57959659",
+  "name": "Rastatter Ried",
+  "art": "naturschutzgebiet",
+  "breite": 48.84455,
+  "laenge": 8.1633,
+  "flaeche_km2": 5.62
+ },
+ {
+  "wikidata": "Q47164272",
+  "name": "Wälder bei Blomberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.94999,
+  "laenge": 9.12214,
+  "flaeche_km2": 5.62
+ },
+ {
+  "wikidata": "Q30575073",
+  "name": "Rochauer Heide",
+  "art": "naturschutzgebiet",
+  "breite": 51.7952,
+  "laenge": 13.533,
+  "flaeche_km2": 5.6
+ },
+ {
+  "wikidata": "Q61437688",
+  "name": "Klobichsee",
+  "art": "naturschutzgebiet",
+  "breite": 52.5521,
+  "laenge": 14.1133,
+  "flaeche_km2": 5.59
+ },
+ {
+  "wikidata": "Q2147556",
+  "name": "Rheinaue Walsum",
+  "art": "naturschutzgebiet",
+  "breite": 51.5431,
+  "laenge": 6.69917,
+  "flaeche_km2": 5.59
+ },
+ {
+  "wikidata": "Q56604374",
+  "name": "Bannwaldsee",
+  "art": "naturschutzgebiet",
+  "breite": 47.60365,
+  "laenge": 10.77698,
+  "flaeche_km2": 5.58
+ },
+ {
+  "wikidata": "Q15842861",
+  "name": "Rohrhardsberg-Obere Elz",
+  "art": "naturschutzgebiet",
+  "breite": 48.11306,
+  "laenge": 8.15528,
+  "flaeche_km2": 5.58
+ },
+ {
+  "wikidata": "Q60946901",
+  "name": "Flußlandschaft Donauwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 48.18679,
+  "laenge": 9.5025,
+  "flaeche_km2": 5.57
+ },
+ {
+  "wikidata": "Q1354855",
+  "name": "Eriskircher Ried",
+  "art": "naturschutzgebiet",
+  "breite": 47.62472,
+  "laenge": 9.51861,
+  "flaeche_km2": 5.56
+ },
+ {
+  "wikidata": "Q123555189",
+  "name": "Beienroder Holz",
+  "art": "naturschutzgebiet",
+  "breite": 52.3293,
+  "laenge": 10.7142,
+  "flaeche_km2": 5.55
+ },
+ {
+  "wikidata": "Q54894020",
+  "name": "Gänsehals, Schorenberg, Burgberg und Schmitzkopf",
+  "art": "naturschutzgebiet",
+  "breite": 50.3949,
+  "laenge": 7.2018,
+  "flaeche_km2": 5.55
+ },
+ {
+  "wikidata": "Q1971256",
+  "name": "Recknitzwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 54.0578,
+  "laenge": 12.5296,
+  "flaeche_km2": 5.54
+ },
+ {
+  "wikidata": "Q111583781",
+  "name": "Kehdinger Moore II",
+  "art": "naturschutzgebiet",
+  "breite": 53.68667,
+  "laenge": 9.31778,
+  "flaeche_km2": 5.52
+ },
+ {
+  "wikidata": "Q59294191",
+  "name": "Gartroper Mühlenbach",
+  "art": "naturschutzgebiet",
+  "breite": 51.6411,
+  "laenge": 6.8457,
+  "flaeche_km2": 5.51
+ },
+ {
+  "wikidata": "Q62032881",
+  "name": "Kahle Schmücke bei Heldrungen",
+  "art": "naturschutzgebiet",
+  "breite": 51.2822,
+  "laenge": 11.2043,
+  "flaeche_km2": 5.51
+ },
+ {
+  "wikidata": "Q61761898",
+  "name": "Steinbach",
+  "art": "naturschutzgebiet",
+  "breite": 51.66812,
+  "laenge": 6.84966,
+  "flaeche_km2": 5.51
+ },
+ {
+  "wikidata": "Q19297099",
+  "name": "Waldreservat Obereimer",
+  "art": "naturschutzgebiet",
+  "breite": 51.40472,
+  "laenge": 8.03111,
+  "flaeche_km2": 5.48
+ },
+ {
+  "wikidata": "Q29968228",
+  "name": "Wurmtal südlich Herzogenrath, einschließlich Meisbach, Würselen",
+  "art": "naturschutzgebiet",
+  "breite": 50.84896,
+  "laenge": 6.09056,
+  "flaeche_km2": 5.48
+ },
+ {
+  "wikidata": "Q1229073",
+  "name": "Dosenmoor",
+  "art": "naturschutzgebiet",
+  "breite": 54.1317,
+  "laenge": 10.0194,
+  "flaeche_km2": 5.46
+ },
+ {
+  "wikidata": "Q59239745",
+  "name": "Oppenweher Moor",
+  "art": "naturschutzgebiet",
+  "breite": 52.51526,
+  "laenge": 8.50151,
+  "flaeche_km2": 5.46
+ },
+ {
+  "wikidata": "Q29346442",
+  "name": "Krayner Teiche/Lutzketal",
+  "art": "naturschutzgebiet",
+  "breite": 51.97361,
+  "laenge": 14.59333,
+  "flaeche_km2": 5.45
+ },
+ {
+  "wikidata": "Q61468884",
+  "name": "Naturschutzgebiet Bockwitz",
+  "art": "naturschutzgebiet",
+  "breite": 51.1166,
+  "laenge": 12.5493,
+  "flaeche_km2": 5.45
+ },
+ {
+  "wikidata": "Q1880193",
+  "name": "Lüchower Landgrabenniederung",
+  "art": "naturschutzgebiet",
+  "breite": 52.8825,
+  "laenge": 11.2478,
+  "flaeche_km2": 5.44
+ },
+ {
+  "wikidata": "Q61685743",
+  "name": "Spitzenberg-Schießplatz Rothenstein-Borntal",
+  "art": "naturschutzgebiet",
+  "breite": 50.8532,
+  "laenge": 11.5724,
+  "flaeche_km2": 5.44
+ },
+ {
+  "wikidata": "Q53538435",
+  "name": "Buchenwälder zwischen Ziegenberg und Langer Berg",
+  "art": "naturschutzgebiet",
+  "breite": 51.7623,
+  "laenge": 9.3591,
+  "flaeche_km2": 5.43
+ },
+ {
+  "wikidata": "Q1971027",
+  "name": "Heiligensee und Hütelmoor",
+  "art": "naturschutzgebiet",
+  "breite": 54.2131,
+  "laenge": 12.188,
+  "flaeche_km2": 5.43
+ },
+ {
+  "wikidata": "Q61819804",
+  "name": "Horbel - Hoflar - Birkenberg",
+  "art": "naturschutzgebiet",
+  "breite": 50.6214,
+  "laenge": 10.08695,
+  "flaeche_km2": 5.42
+ },
+ {
+  "wikidata": "Q62032942",
+  "name": "Schloßberg - Solwiesen",
+  "art": "naturschutzgebiet",
+  "breite": 51.4225,
+  "laenge": 10.9742,
+  "flaeche_km2": 5.42
+ },
+ {
+  "wikidata": "Q2570927",
+  "name": "Wildvogelreservat Nordkehdingen",
+  "art": "naturschutzgebiet",
+  "breite": 53.8447,
+  "laenge": 9.05,
+  "flaeche_km2": 5.42
+ },
+ {
+  "wikidata": "Q60776274",
+  "name": "Östlicher Teutoburger Wald (LP Bielefeld-Senne)",
+  "art": "naturschutzgebiet",
+  "breite": 51.98248,
+  "laenge": 8.54633,
+  "flaeche_km2": 5.42
+ },
+ {
+  "wikidata": "Q61685796",
+  "name": "Jenaer Forst",
+  "art": "naturschutzgebiet",
+  "breite": 50.8864,
+  "laenge": 11.5363,
+  "flaeche_km2": 5.41
+ },
+ {
+  "wikidata": "Q28657336",
+  "name": "Buchenwald Dedenborn",
+  "art": "naturschutzgebiet",
+  "breite": 50.55194,
+  "laenge": 6.35194,
+  "flaeche_km2": 5.4
+ },
+ {
+  "wikidata": "Q61470241",
+  "name": "NSG Großer Teich Torgau",
+  "art": "naturschutzgebiet",
+  "breite": 51.5376,
+  "laenge": 12.9696,
+  "flaeche_km2": 5.4
+ },
+ {
+  "wikidata": "Q1971198",
+  "name": "Neuendorfer Wiek mit Insel Beuchel",
+  "art": "naturschutzgebiet",
+  "breite": 54.53582,
+  "laenge": 13.30067,
+  "flaeche_km2": 5.39
+ },
+ {
+  "wikidata": "Q28777149",
+  "name": "Schaalelauf",
+  "art": "naturschutzgebiet",
+  "breite": 53.4347,
+  "laenge": 10.8779,
+  "flaeche_km2": 5.39
+ },
+ {
+  "wikidata": "Q57784591",
+  "name": "Rußheimer Altrhein-Elisabethenwört",
+  "art": "naturschutzgebiet",
+  "breite": 49.2022,
+  "laenge": 8.411,
+  "flaeche_km2": 5.38
+ },
+ {
+  "wikidata": "Q62032941",
+  "name": "Schlechtsarter Schweiz",
+  "art": "naturschutzgebiet",
+  "breite": 50.3103,
+  "laenge": 10.6003,
+  "flaeche_km2": 5.38
+ },
+ {
+  "wikidata": "Q1971399",
+  "name": "Upahler und Lenzener See",
+  "art": "naturschutzgebiet",
+  "breite": 53.7159,
+  "laenge": 12.0362,
+  "flaeche_km2": 5.37
+ },
+ {
+  "wikidata": "Q26833667",
+  "name": "Luerwald und Bieberbach",
+  "art": "naturschutzgebiet",
+  "breite": 51.43583,
+  "laenge": 7.87,
+  "flaeche_km2": 5.36
+ },
+ {
+  "wikidata": "Q1573909",
+  "name": "Siegaue",
+  "art": "naturschutzgebiet",
+  "breite": 50.7683,
+  "laenge": 7.07639,
+  "flaeche_km2": 5.36
+ },
+ {
+  "wikidata": "Q1504739",
+  "name": "Planken und Schletauer Post",
+  "art": "naturschutzgebiet",
+  "breite": 52.9186,
+  "laenge": 11.4092,
+  "flaeche_km2": 5.35
+ },
+ {
+  "wikidata": "Q15841104",
+  "name": "Provinzialmoor",
+  "art": "naturschutzgebiet",
+  "breite": 52.66889,
+  "laenge": 7.13722,
+  "flaeche_km2": 5.34
+ },
+ {
+  "wikidata": "Q61761879",
+  "name": "Rheinvorland zwischen Mehrum und Emmelsum",
+  "art": "naturschutzgebiet",
+  "breite": 51.59898,
+  "laenge": 6.59927,
+  "flaeche_km2": 5.34
+ },
+ {
+  "wikidata": "Q2151659",
+  "name": "Rickelsbüller Koog",
+  "art": "naturschutzgebiet",
+  "breite": 54.90249,
+  "laenge": 8.64849,
+  "flaeche_km2": 5.34
+ },
+ {
+  "wikidata": "Q2259400",
+  "name": "Schönower Heide",
+  "art": "naturschutzgebiet",
+  "breite": 52.6914,
+  "laenge": 13.5106,
+  "flaeche_km2": 5.33
+ },
+ {
+  "wikidata": "Q51248720",
+  "name": "Wiesen am Layenhof - Ober-Olmer Wald",
+  "art": "naturschutzgebiet",
+  "breite": 49.9596,
+  "laenge": 8.1726,
+  "flaeche_km2": 5.33
+ },
+ {
+  "wikidata": "Q61650469",
+  "name": "Kronenloch / Speicherkoog Dithmarschen",
+  "art": "naturschutzgebiet",
+  "breite": 54.0854,
+  "laenge": 8.98481,
+  "flaeche_km2": 5.32
+ },
+ {
+  "wikidata": "Q59878239",
+  "name": "Siegaue in den Gemeinden Windeck, Eitorf und der Stadt Hennef",
+  "art": "naturschutzgebiet",
+  "breite": 50.78414,
+  "laenge": 7.51703,
+  "flaeche_km2": 5.32
+ },
+ {
+  "wikidata": "Q972870",
+  "name": "Feuchtwiesen Hörste",
+  "art": "naturschutzgebiet",
+  "breite": 52.0369,
+  "laenge": 8.29107,
+  "flaeche_km2": 5.31
+ },
+ {
+  "wikidata": "Q1314427",
+  "name": "Leineaue zwischen Ruthe und Koldingen",
+  "art": "naturschutzgebiet",
+  "breite": 52.26111,
+  "laenge": 9.82222,
+  "flaeche_km2": 5.3
+ },
+ {
+  "wikidata": "Q1408182",
+  "name": "Hasenburger Bachtal",
+  "art": "naturschutzgebiet",
+  "breite": 53.2211,
+  "laenge": 10.3481,
+  "flaeche_km2": 5.29
+ },
+ {
+  "wikidata": "Q56102914",
+  "name": "Ampermoos",
+  "art": "naturschutzgebiet",
+  "breite": 48.1054,
+  "laenge": 11.1346,
+  "flaeche_km2": 5.28
+ },
+ {
+  "wikidata": "Q107155241",
+  "name": "Krahnberg - Kriegberg",
+  "art": "naturschutzgebiet",
+  "breite": 50.9691,
+  "laenge": 10.6487,
+  "flaeche_km2": 5.28
+ },
+ {
+  "wikidata": "Q1971121",
+  "name": "Küstenlandschaft zwischen Priwall und Barendorf mit Harkenbäkniederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.9648,
+  "laenge": 10.9509,
+  "flaeche_km2": 5.26
+ },
+ {
+  "wikidata": "Q65621746",
+  "name": "Seeve",
+  "art": "naturschutzgebiet",
+  "breite": 53.32444,
+  "laenge": 9.97972,
+  "flaeche_km2": 5.26
+ },
+ {
+  "wikidata": "Q62123757",
+  "name": "Schulenburgscher Drömling",
+  "art": "naturschutzgebiet",
+  "breite": 52.51966,
+  "laenge": 10.95318,
+  "flaeche_km2": 5.24
+ },
+ {
+  "wikidata": "Q54380046",
+  "name": "Barnstorfer Wald",
+  "art": "naturschutzgebiet",
+  "breite": 52.36639,
+  "laenge": 10.82694,
+  "flaeche_km2": 5.22
+ },
+ {
+  "wikidata": "Q1533566",
+  "name": "Riddagshausen",
+  "art": "naturschutzgebiet",
+  "breite": 52.2733,
+  "laenge": 10.59,
+  "flaeche_km2": 5.22
+ },
+ {
+  "wikidata": "Q56293034",
+  "name": "Südliches Federseeried",
+  "art": "naturschutzgebiet",
+  "breite": 48.05641,
+  "laenge": 9.64382,
+  "flaeche_km2": 5.22
+ },
+ {
+  "wikidata": "Q61882539",
+  "name": "Bischofswaldung mit Stedtlinger Moor",
+  "art": "naturschutzgebiet",
+  "breite": 50.5206,
+  "laenge": 10.24936,
+  "flaeche_km2": 5.2
+ },
+ {
+  "wikidata": "Q1971345",
+  "name": "Stepenitz- und Maurine-Niederung",
+  "art": "naturschutzgebiet",
+  "breite": 53.8791,
+  "laenge": 10.9716,
+  "flaeche_km2": 5.19
+ },
+ {
+  "wikidata": "Q60199217",
+  "name": "Glasebruch",
+  "art": "naturschutzgebiet",
+  "breite": 51.64458,
+  "laenge": 8.97182,
+  "flaeche_km2": 5.16
+ },
+ {
+  "wikidata": "Q1392470",
+  "name": "Lampertheimer Altrhein",
+  "art": "naturschutzgebiet",
+  "breite": 49.60444,
+  "laenge": 8.42861,
+  "flaeche_km2": 5.16
+ },
+ {
+  "wikidata": "Q16269259",
+  "name": "Polder I im Hochwasserrückhaltebecken Salzderhelden",
+  "art": "naturschutzgebiet",
+  "breite": 51.78806,
+  "laenge": 9.91583,
+  "flaeche_km2": 5.16
+ },
+ {
+  "wikidata": "Q15836417",
+  "name": "Putzarer See",
+  "art": "naturschutzgebiet",
+  "breite": 53.7028,
+  "laenge": 13.67249,
+  "flaeche_km2": 5.16
+ },
+ {
+  "wikidata": "Q61885259",
+  "name": "Rhönkopf - Streufelsberg",
+  "art": "naturschutzgebiet",
+  "breite": 50.56336,
+  "laenge": 10.10264,
+  "flaeche_km2": 5.16
+ },
+ {
+  "wikidata": "Q61896082",
+  "name": "Schweimker Moor und Lüderbruch (Landkreis Uelzen)",
+  "art": "naturschutzgebiet",
+  "breite": 52.7828,
+  "laenge": 10.6398,
+  "flaeche_km2": 5.16
+ },
+ {
+  "wikidata": "Q56359265",
+  "name": "Großes Torfmoor",
+  "art": "naturschutzgebiet",
+  "breite": 52.32515,
+  "laenge": 8.69994,
+  "flaeche_km2": 5.15
+ },
+ {
+  "wikidata": "Q1936395",
+  "name": "Mindenerwald",
+  "art": "naturschutzgebiet",
+  "breite": 52.3884,
+  "laenge": 8.80718,
+  "flaeche_km2": 5.15
+ },
+ {
+  "wikidata": "Q61469021",
+  "name": "Mittelgebirgslandschaft um Oelsen",
+  "art": "naturschutzgebiet",
+  "breite": 50.7928,
+  "laenge": 13.9415,
+  "flaeche_km2": 5.15
+ },
+ {
+  "wikidata": "Q57449322",
+  "name": "Siebengebirge Teilgebiet Ennert",
+  "art": "naturschutzgebiet",
+  "breite": 50.72874,
+  "laenge": 7.17267,
+  "flaeche_km2": 5.15
+ },
+ {
+  "wikidata": "Q59334649",
+  "name": "Elbinsel Pagensand",
+  "art": "naturschutzgebiet",
+  "breite": 53.69056,
+  "laenge": 9.51778,
+  "flaeche_km2": 5.14
+ },
+ {
+  "wikidata": "Q58440311",
+  "name": "Westliches Ahrgebiet",
+  "art": "naturschutzgebiet",
+  "breite": 50.3892,
+  "laenge": 6.7519,
+  "flaeche_km2": 5.13
+ },
+ {
+  "wikidata": "Q61415382",
+  "name": "Pritzerber Laake",
+  "art": "naturschutzgebiet",
+  "breite": 52.54556,
+  "laenge": 12.43704,
+  "flaeche_km2": 5.11
+ },
+ {
+  "wikidata": "Q1018972",
+  "name": "Bäken der Endeler und Holzhauser Heide",
+  "art": "naturschutzgebiet",
+  "breite": 52.8647,
+  "laenge": 8.29972,
+  "flaeche_km2": 5.09
+ },
+ {
+  "wikidata": "Q59315053",
+  "name": "Grietherorter Altrhein",
+  "art": "naturschutzgebiet",
+  "breite": 51.7996,
+  "laenge": 6.3238,
+  "flaeche_km2": 5.09
+ },
+ {
+  "wikidata": "Q28043050",
+  "name": "Laubwälder im Hils",
+  "art": "naturschutzgebiet",
+  "breite": 51.91083,
+  "laenge": 9.82972,
+  "flaeche_km2": 5.09
+ },
+ {
+  "wikidata": "Q1642508",
+  "name": "Oderaue",
+  "art": "naturschutzgebiet",
+  "breite": 51.6225,
+  "laenge": 10.2886,
+  "flaeche_km2": 5.09
+ },
+ {
+  "wikidata": "Q56160742",
+  "name": "Buckowseerinne",
+  "art": "naturschutzgebiet",
+  "breite": 52.88085,
+  "laenge": 13.70693,
+  "flaeche_km2": 5.07
+ },
+ {
+  "wikidata": "Q133897820",
+  "name": "Stein - Rachelsberg",
+  "art": "naturschutzgebiet",
+  "breite": 51.28548,
+  "laenge": 10.04947,
+  "flaeche_km2": 5.06
+ },
+ {
+  "wikidata": "Q49050679",
+  "name": "Talsperre Thülsfeld",
+  "art": "naturschutzgebiet",
+  "breite": 52.92361,
+  "laenge": 7.93417,
+  "flaeche_km2": 5.04
+ },
+ {
+  "wikidata": "Q1410811",
+  "name": "Weißer Graben",
+  "art": "naturschutzgebiet",
+  "breite": 52.70194,
+  "laenge": 9.36444,
+  "flaeche_km2": 5.04
+ },
+ {
+  "wikidata": "Q62027901",
+  "name": "NSG Borkenberge",
+  "art": "naturschutzgebiet",
+  "breite": 51.76146,
+  "laenge": 7.25037,
+  "flaeche_km2": 5.02
+ },
+ {
+  "wikidata": "Q62032963",
+  "name": "Sümpfe und Wälder bei Bad Klosterlausnitz",
+  "art": "naturschutzgebiet",
+  "breite": 50.9284,
+  "laenge": 11.8456,
+  "flaeche_km2": 5.02
+ },
+ {
+  "wikidata": "Q61777133",
+  "name": "Begatal",
+  "art": "naturschutzgebiet",
+  "breite": 52.01597,
+  "laenge": 8.95464,
+  "flaeche_km2": 5.01
+ },
+ {
+  "wikidata": "Q21486018",
+  "name": "Gevelsberger Stadtwald",
+  "art": "naturschutzgebiet",
+  "breite": 51.32236,
+  "laenge": 7.37036,
+  "flaeche_km2": 5.01
+ },
+ {
+  "wikidata": "Q1431194",
+  "name": "Lappwald",
+  "art": "naturschutzgebiet",
+  "breite": 52.2622,
+  "laenge": 11.0364,
+  "flaeche_km2": 5.01
+ },
+ {
+  "wikidata": "Q55496569",
+  "name": "Mittleres Ourtal zwischen Dreiländereck und Rellesmühle",
+  "art": "naturschutzgebiet",
+  "breite": 50.09216,
+  "laenge": 6.13365,
+  "flaeche_km2": 5.01
+ },
+ {
+  "wikidata": "Q61777134",
+  "name": "Windwehetal",
+  "art": "naturschutzgebiet",
+  "breite": 52.00814,
+  "laenge": 8.66371,
+  "flaeche_km2": 5.01
+ }
+]
