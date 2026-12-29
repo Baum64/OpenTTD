@@ -55,10 +55,12 @@ def bestand():
     start = int(gdb.parse_and_eval("(unsigned long)&Tile::base_tiles[0]"))
     daten = bytes(gdb.selected_inferior().read_memory(start, groesse * feld.sizeof))
     lage = {f.name: f.bitpos // 8 for f in feld.fields()}
-    # Baeume wachsen auch in den wenigen Ticks auf Wiesen (Feldart 4 statt 0), deshalb gelten beide als gleich.
-    arten = daten[lage["type"]::feld.sizeof].translate(bytes(i & 0x0F if i >> 4 == 4 else i for i in range(256)))
+    # Baeume breiten sich auch in den wenigen Ticks aus, auf Wiesen und auf Ufer. Sie gelten als das, was darunter liegt.
+    wasser, baeume = (int(gdb.parse_and_eval(f"(int)TileType::{n}")) for n in ("Water", "Trees"))
+    ufer = int(gdb.parse_and_eval("(int)TreeGround::Shore"))
+    arten = bytes(t if t >> 4 != baeume else t & 0x0F | (wasser << 4 if m2 >> 6 == ufer else 0)
+                  for t, m2 in zip(daten[lage["type"]::feld.sizeof], daten[lage["m2"]::feld.sizeof]))
     # Die Wasserart steht in m1 (Bits 5 und 6), bei anderen Feldarten bedeutet m1 etwas anderes.
-    wasser = int(gdb.parse_and_eval("(int)TileType::Water"))
     wasserart = bytes(m & 0x60 if t >> 4 == wasser else 0 for t, m in zip(arten, daten[lage["m1"]::feld.sizeof]))
     summe = hashlib.sha256(b"".join([arten, daten[lage["height"]::feld.sizeof], wasserart]))
     return {"staedte": [[ganzzahl(t["xy"]), int(t["cache"]["population"])] for t in pool("_town_pool")],
