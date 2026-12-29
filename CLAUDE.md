@@ -28,7 +28,8 @@ Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 
 ## Release für Mitspieler
 Ein gepushter Tag `deutschland-v*` startet `.github/workflows/release-deutschland.yml`: Pakete für Linux und Windows
-(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien und OpenGFX 8.0 hineinlegen, Release anlegen.
+(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien und OpenGFX2 High Def 0.9 hineinlegen, Release
+anlegen. Die Grafik (389 MB) nie ins Repository aufnehmen: GitHub lehnt Dateien über 100 MB ab.
 Den Push macht der Nutzer selbst:
 
 ```bash
@@ -60,10 +61,12 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Wagen und Lkw sind umrüstbar und fassen ab Werk eine Standardfracht. Beim Kauf auf die Fracht umrüsten.
 
 ## Steuerung
-- `gui.wasd_scrolling` (ab Werk aus, nur mit SDL-Treiber): W, A, S, D bewegen die Karte, mit Umschalttaste schneller.
-  Tastenkürzel auf diesen Buchstaben sind dann gesperrt (`HandleKeypress` in `src/window.cpp`), Strg-Kombinationen nicht.
-- Die Ersatztasten stehen nur in der eigenen `~/.config/openttd/hotkeys.cfg`, nicht im Code: Land anheben E, einebnen G,
-  Dynamit K, Autogleis H, Signale J, Auftrag überspringen Punkt. Die Datei nur bei geschlossenem Spiel von Hand ändern.
+- `gui.wasd_scrolling` (ab Werk an, nur mit SDL- und Windows-Treiber, siehe `WITH_WASD_SCROLLING`): W, A, S, D bewegen
+  die Karte, mit Umschalttaste schneller. Tastenkürzel auf diesen Buchstaben sind dann gesperrt (`HandleKeypress` in
+  `src/window.cpp`), Strg-Kombinationen nicht.
+- Die Ersatztasten sind Standard im Code, eine vorhandene `~/.config/openttd/hotkeys.cfg` hat Vorrang: Land anheben E,
+  einebnen G, Dynamit K, Autogleis H, Signale J, Auftrag überspringen Punkt. Die Datei nur bei geschlossenem Spiel von
+  Hand ändern.
 - Tastenmenü (`src/hotkeys_gui.cpp`, Einstellungsmenü → „Tastenbelegung“): ändert die Tasten im Spiel und speichert sofort.
   Rot = Konflikt: gleiche Liste, zwei überall wirksame Tasten oder durch WASD gesperrt. Teilt sich ein Fenster die Taste
   mit einem überall wirksamen Befehl, ist das nur ein Hinweis, denn das offene Fenster hat Vorrang.
