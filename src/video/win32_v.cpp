@@ -21,6 +21,7 @@
 #include "../progress.h"
 #include "../window_gui.h"
 #include "../window_func.h"
+#include "../settings_type.h"
 #include "../framerate_type.h"
 #include "../library_loader.h"
 #include "../core/utf8.hpp"
@@ -1056,10 +1057,16 @@ void VideoDriver_Win32Base::InputLoop()
 
 	/* Determine which directional keys are down. */
 	if (this->has_focus) {
-		_dirkeys.Set(DirectionKey::Left, GetAsyncKeyState(VK_LEFT));
-		_dirkeys.Set(DirectionKey::Up, GetAsyncKeyState(VK_UP));
-		_dirkeys.Set(DirectionKey::Right, GetAsyncKeyState(VK_RIGHT));
-		_dirkeys.Set(DirectionKey::Down, GetAsyncKeyState(VK_DOWN));
+		/* W, A, S and D act as directional keys if enabled, except as part of a hotkey like CTRL+S. */
+		bool use_wasd = _settings_client.gui.wasd_scrolling &&
+				GetAsyncKeyState(VK_CONTROL) >= 0 && GetAsyncKeyState(VK_MENU) >= 0 &&
+				GetAsyncKeyState(VK_LWIN) >= 0 && GetAsyncKeyState(VK_RWIN) >= 0;
+		auto is_wasd_down = [&](int key) { return use_wasd && GetAsyncKeyState(key) < 0; };
+
+		_dirkeys.Set(DirectionKey::Left, GetAsyncKeyState(VK_LEFT) || is_wasd_down('A'));
+		_dirkeys.Set(DirectionKey::Up, GetAsyncKeyState(VK_UP) || is_wasd_down('W'));
+		_dirkeys.Set(DirectionKey::Right, GetAsyncKeyState(VK_RIGHT) || is_wasd_down('D'));
+		_dirkeys.Set(DirectionKey::Down, GetAsyncKeyState(VK_DOWN) || is_wasd_down('S'));
 	} else {
 		_dirkeys.Reset();
 	}

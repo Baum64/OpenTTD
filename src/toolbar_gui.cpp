@@ -2183,7 +2183,7 @@ struct MainToolbarWindow : Window {
 
 	static inline HotkeyList hotkeys{"maintoolbar", {
 		Hotkey({WKC_F1, WKC_PAUSE}, "pause", MTHK_PAUSE),
-		Hotkey(0, "fastforward", MTHK_FASTFORWARD),
+		Hotkey('N', "fastforward", MTHK_FASTFORWARD),
 		Hotkey(WKC_F2, "settings", MTHK_SETTINGS),
 		Hotkey(WKC_F3, "saveload", MTHK_SAVEGAME),
 		Hotkey(0, "load_game", MTHK_LOADGAME),
@@ -2221,7 +2221,7 @@ struct MainToolbarWindow : Window {
 		Hotkey('V', "extra_viewport", MTHK_EXTRA_VIEWPORT),
 		Hotkey(0, "client_list", MTHK_CLIENT_LIST),
 		Hotkey(0, "sign_list", MTHK_SIGN_LIST),
-		Hotkey(0, "land_info", MTHK_LANDINFO),
+		Hotkey('Y', "land_info", MTHK_LANDINFO),
 	}};
 };
 

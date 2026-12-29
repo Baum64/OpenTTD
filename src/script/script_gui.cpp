@@ -1190,7 +1190,7 @@ struct ScriptDebugWindow : public Window {
 		Hotkey(0, "company_13", WID_SCRD_COMPANY_BUTTON_START + 12),
 		Hotkey(0, "company_14", WID_SCRD_COMPANY_BUTTON_START + 13),
 		Hotkey(0, "company_15", WID_SCRD_COMPANY_BUTTON_START + 14),
-		Hotkey('S', "settings", WID_SCRD_SETTINGS),
+		Hotkey('O', "settings", WID_SCRD_SETTINGS),
 		Hotkey('0', "game_script", WID_SCRD_SCRIPT_GAME),
 		Hotkey(0, "reload", WID_SCRD_RELOAD_TOGGLE),
 		Hotkey('B', "break_toggle", WID_SCRD_BREAK_STR_ON_OFF_BTN),

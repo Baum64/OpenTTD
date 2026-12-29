@@ -1570,17 +1570,17 @@ public:
 	}
 
 	static inline HotkeyList hotkeys{"order", {
-		Hotkey('D', "skip", OHK_SKIP),
+		Hotkey(WKC_PERIOD, "skip", OHK_SKIP),
 		Hotkey('F', "delete", OHK_DELETE),
 		Hotkey('G', "goto", OHK_GOTO),
 		Hotkey('H', "nonstop", OHK_NONSTOP),
 		Hotkey('J', "fullload", OHK_FULLLOAD),
 		Hotkey('K', "unload", OHK_UNLOAD),
-		Hotkey(0, "nearest_depot", OHK_NEAREST_DEPOT),
+		Hotkey('N', "nearest_depot", OHK_NEAREST_DEPOT),
 		Hotkey(0, "always_service", OHK_ALWAYS_SERVICE),
-		Hotkey(0, "transfer", OHK_TRANSFER),
-		Hotkey(0, "no_unload", OHK_NO_UNLOAD),
-		Hotkey(0, "no_load", OHK_NO_LOAD),
+		Hotkey('T', "transfer", OHK_TRANSFER),
+		Hotkey('U', "no_unload", OHK_NO_UNLOAD),
+		Hotkey('L', "no_load", OHK_NO_LOAD),
 	}};
 };
 

@@ -626,8 +626,7 @@ SettingsContainer &GetSettingsTree()
 				viewports->Add(new SettingEntry("gui.auto_scrolling"));
 				viewports->Add(new SettingEntry("gui.scroll_mode"));
 				viewports->Add(new SettingEntry("gui.smooth_scroll"));
-#ifdef WITH_SDL3
-				/* Only the SDL video driver reads these keys. */
+#ifdef WITH_WASD_SCROLLING
 				viewports->Add(new SettingEntry("gui.wasd_scrolling"));
 #endif
 				/* While the horizontal scrollwheel scrolling is written as general code, only

@@ -26,6 +26,11 @@
 #include "signal_type.h"
 #include "timetable.h"
 
+#if defined(WITH_SDL3) || defined(_WIN32)
+/** Only the video drivers for SDL and Windows read W, A, S and D as directional keys. */
+#	define WITH_WASD_SCROLLING
+#endif
+
 /** Settings profiles and highscore tables. */
 enum SettingsProfile : uint8_t {
 	SP_BEGIN = 0,
