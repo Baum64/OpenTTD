@@ -52,6 +52,8 @@
 #include "base_media_graphics.h"
 #include "fileio_func.h"
 #include "settings_cmd.h"
+#include "order_func.h"
+#include "timer/timer_game_economy.h"
 
 #include "table/strings.h"
 
@@ -1888,12 +1890,39 @@ void SetDefaultCompanySettings(CompanyID cid)
 }
 
 /**
+ * Get the settings of the local client for a new company in the current game.
+ *
+ * The service intervals in the configuration are days or minutes, depending on the timekeeping units of the last game
+ * set up in the main menu. A scenario brings its own units, so intervals which are invalid there get the default value.
+ * Otherwise 150 days would become 150 minutes and vehicles would practically never be serviced.
+ * @return The settings to use for the new company.
+ */
+CompanySettings GetNewCompanySettings()
+{
+	CompanySettings settings = _settings_client.company;
+	VehicleDefaultSettings &vds = settings.vehicle;
+	if (vds.servint_ispercent) return settings;
+
+	bool minutes = TimerGameEconomy::UsingWallclockUnits();
+	auto fix = [minutes](uint16_t &interval, uint default_minutes, uint default_days) {
+		if (interval == 0) return; // Servicing is disabled on purpose.
+		if (minutes ? interval > MAX_SERVINT_MINUTES : interval < MIN_SERVINT_DAYS) interval = minutes ? default_minutes : default_days;
+	};
+	fix(vds.servint_trains, DEF_SERVINT_MINUTES_TRAINS, DEF_SERVINT_DAYS_TRAINS);
+	fix(vds.servint_roadveh, DEF_SERVINT_MINUTES_ROADVEH, DEF_SERVINT_DAYS_ROADVEH);
+	fix(vds.servint_aircraft, DEF_SERVINT_MINUTES_AIRCRAFT, DEF_SERVINT_DAYS_AIRCRAFT);
+	fix(vds.servint_ships, DEF_SERVINT_MINUTES_SHIPS, DEF_SERVINT_DAYS_SHIPS);
+	return settings;
+}
+
+/**
  * Sync all company settings in a multiplayer game.
  */
 void SyncCompanySettings()
 {
 	const void *old_object = &Company::Get(_current_company)->settings;
-	const void *new_object = &_settings_client.company;
+	const CompanySettings new_settings = GetNewCompanySettings();
+	const void *new_object = &new_settings;
 	for (auto &desc : _company_settings) {
 		const SettingDesc *sd = GetSettingDesc(desc);
 		uint32_t old_value = (uint32_t)sd->AsIntSetting()->Read(old_object);

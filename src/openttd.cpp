@@ -825,6 +825,11 @@ static void OnStartScenario()
 	for (Industry *i : Industry::Iterate()) {
 		i->last_prod_year = TimerGameEconomy::year;
 	}
+
+	/* A scenario which has been loaded in the editor before contains the company of the player, with the settings
+	 * from back then. Use the current settings of the player, like for a company created when starting the scenario. */
+	Company *c = Company::GetIfValid(GetFirstPlayableCompanyID());
+	if (!_network_dedicated && c != nullptr && !c->is_ai) c->settings = GetNewCompanySettings();
 }
 
 /**
@@ -858,7 +863,7 @@ static void MakeNewGameDone()
 	DoStartupNewCompany(false);
 
 	Company *c = Company::Get(CompanyID::Begin());
-	c->settings = _settings_client.company;
+	c->settings = GetNewCompanySettings();
 
 	/* Overwrite colour from settings if needed
 	 * Colours::End corresponds to Random colour */

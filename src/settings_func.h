@@ -35,6 +35,7 @@ void DeleteGRFPresetFromConfig(std::string_view config_name);
 
 void SetDefaultCompanySettings(CompanyID cid);
 
+struct CompanySettings GetNewCompanySettings();
 void SyncCompanySettings();
 
 #endif /* SETTINGS_FUNC_H */

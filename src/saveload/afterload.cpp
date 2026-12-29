@@ -7,6 +7,7 @@
 
 /** @file afterload.cpp Code updating data after game load. */
 
+#include "../settings_func.h"
 #include "../stdafx.h"
 #include "../void_map.h"
 #include "../signs_base.h"
@@ -3454,7 +3455,7 @@ bool AfterLoadGame()
 		CompanyID first_human_company = GetFirstPlayableCompanyID();
 		if (!Company::IsValidID(first_human_company)) {
 			Company *c = DoStartupNewCompany(false, first_human_company);
-			c->settings = _settings_client.company;
+			c->settings = GetNewCompanySettings();
 		}
 	}
 
