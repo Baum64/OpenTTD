@@ -6,7 +6,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: WASD-Steuerung,
-  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten.
+  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -79,6 +79,19 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Neuer Tastenbefehl: Namen in `src/table/hotkey_names.h` und beiden Sprachdateien ergänzen, sonst schlägt
   `src/tests/test_hotkeys.cpp` fehl. In `german.txt` heißt der Platzhalter `{STRING}`, auch wo Englisch `{RAW_STRING}` hat.
 
+## Automatische Wartung
+- Intervall: `GetNewCompanySettings` (`src/settings.cpp`) ersetzt für neue Firmen Werte, die nicht zur Zeiteinheit des
+  Spiels passen, durch die Voreinstellung (Wanduhr: Zug 5, Straße 5, Flugzeug 3, Schiff 12 Minuten). 0 = aus bleibt.
+  `OnStartScenario` ruft sie auch auf, weil Szenarien schon eine Firma mit eigenen Werten enthalten.
+- Nächstes Depot: Liegt keines im Umkreis von 20 Feldern, fahren Züge, Straßenfahrzeuge und Schiffe ohne Auftrag zum nächsten
+  erreichbaren, egal wie weit. Die Fahrt beginnt nur am Tag nach einem Halt (`Vehicle::ShouldSearchDistantDepot`), sonst kämen
+  Fahrzeuge auf langen Linien nie an. Flugzeuge nutzen wie bisher den Hangar am Ziel.
+- Gilt nicht für Fahrzeuge mit eigenem Depotauftrag und nicht bei ausgeschalteten Pannen.
+- Entpulken braucht weiter einen Auftrag, aber kein bestimmtes Depot: „Fahre zu“ → „Nächstes Depot“, dann „Entpulken“.
+- Host und Mitspieler brauchen denselben Build, sonst laufen die Spiele auseinander.
+- Geprüft am 29.12.2026: Bus und Zug mit Depot in 62 Feldern Abstand (`wartungstest.py`, auch mit 1 Minute Intervall),
+  Schiff Glückstadt–Hamburg rund 180 Felder, Entpulken am nächsten Depot auf einer Kopie des Spiels zu zweit.
+
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
 
@@ -98,6 +111,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
+../.venv/bin/python tools/karte/wartungstest.py braunschweig       # Wartungsintervall und Fahrt zum entfernten Depot
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
 ../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, ausweichen, zweigleisig, uebergang,
@@ -289,7 +303,8 @@ Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. End
 - Wartungsintervall: Neue Firmen übernehmen es aus der `openttd.cfg` des Spielers (150, gemeint als Tage). Mit Wanduhr
   (`timekeeping_units = 1`) zählt es in Minuten, also praktisch nie. 15 von 27 Fahrzeugen von Firma A standen bei 0 %
   Zuverlässigkeit. Mit 5 (Straße) und 3 Minuten (Flugzeuge) war es nach zwei Wirtschaftsjahren noch eines, der Gewinn
-  stieg. Jeder Spieler stellt es selbst um: Einstellungen → Firma. Nicht im C++-Code behoben.
+  stieg. Im C++-Code behoben, siehe „Automatische Wartung“. Alte Spielstände behalten ihren Wert, dort stellt jeder
+  Spieler um: Einstellungen → Firma. Das gilt auch für vorhandene Fahrzeuge ohne eigenes Intervall.
 
 ## Schiffstest (Stand 28.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
