@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob die Lieferketten mit Zuegen laufen und sich lohnen.
 
-Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig] [--preise] [--nur Kette]
+Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig] [--preise] [--nur Kette[,Kette]] [--zuglaenge Felder]
+--zuglaenge laesst die Bahnsteige, wie sie sind, die Zuege duerfen laenger sein.
 --preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
 Gegenstueck zu liefertest.py (Lkw). Jede Kette bekommt eine eingleisige Strecke. An beiden Enden liegen
@@ -60,7 +61,7 @@ function Liefertest::Schritt(s)
 	return ok;
 }
 
-/* Baut die staerkste Lok und so viele Wagen, wie an den Bahnsteig passen. */
+/* Baut die staerkste Lok und so viele Wagen, wie an den Bahnsteig passen, oder bis ZUGLAENGE. */
 function Liefertest::Zug(k, fracht, depot)
 {
 	local loks = AIEngineList(AIVehicle.VT_RAIL), wagen = AIEngineList(AIVehicle.VT_RAIL);
@@ -87,7 +88,7 @@ function Liefertest::Zug(k, fracht, depot)
 	while (true) {
 		local w = AIVehicle.BuildVehicleWithRefit(depot, wagen.Begin(), fracht);
 		if (!AIVehicle.IsValidVehicle(w)) return null;
-		if (AIVehicle.GetLength(zug) + AIVehicle.GetLength(w) > 16 * k.bahnsteig) { AIVehicle.SellVehicle(w); break; }
+		if (AIVehicle.GetLength(zug) + AIVehicle.GetLength(w) > 16 * (ZUGLAENGE ? ZUGLAENGE : k.bahnsteig)) { AIVehicle.SellVehicle(w); break; }
 		if (!AIVehicle.MoveWagon(w, 0, zug, AIVehicle.GetNumWagons(zug) - 1)) return null;
 	}
 	this.Melde("zug " + k.name + ": " + AIEngine.GetName(loks.Begin()) + ", " + AIEngine.GetMaxSpeed(loks.Begin()) + " km/h, "
@@ -297,20 +298,21 @@ def kette_planen(k, werke, name, fracht, von, nach, *, bahnsteig=None, zuege=Non
 
 def main():
     werte = [a for a in sys.argv[1:] if a != "--preise"]
-    # Reicht der Kredit nicht fuer alle Strecken, eine Kette einzeln testen: --nur Kohle
+    # Reicht der Kredit nicht fuer alle Strecken, nur einen Teil testen: --nur Kohle oder --nur Erz,Stahl
     nur = werte.pop(werte.index("--nur") + 1) if "--nur" in werte else None
-    werte = [a for a in werte if a != "--nur"]
+    zuglaenge = werte.pop(werte.index("--zuglaenge") + 1) if "--zuglaenge" in werte else None
+    werte = [a for a in werte if a not in ("--nur", "--zuglaenge")]
     region = werte[0] if werte else "niedersachsen"
     karte.region_setzen(region)
-    arbeit, ki = schiffstest.ordner_anlegen(f"zugtest_{region}", f"{region}_industrie", "Liefertest",
+    arbeit, ki = schiffstest.ordner_anlegen("_".join(filter(None, ("zugtest", region, nur, zuglaenge))), f"{region}_industrie", "Liefertest",
                                             region if "--preise" in sys.argv else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = liefertest.karte_lesen(arbeit)
-    ketten = [k for k in liefertest.KETTEN_REGION.get(region, liefertest.KETTEN) if nur in (None, k[0])]
+    ketten = [k for k in liefertest.KETTEN_REGION.get(region, liefertest.KETTEN) if nur is None or k[0] in nur.split(",")]
     werke = liefertest.werke_finden(k, ketten)
     print(region)
     tabellen = [kette_planen(k, werke, *kette) for kette in ketten if kette[0] in BAHNSTEIG]
-    (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
+    (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nZUGLAENGE <- {zuglaenge or 0};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(liefertest.INFO)
     (ki / "main.nut").write_text(liefertest.HAUPT + ZUG_KI + liefertest.BEOBACHTEN)
     schiffstest.spiel_starten(arbeit, 74 * 366 * (liefertest.JAHRE + 1))

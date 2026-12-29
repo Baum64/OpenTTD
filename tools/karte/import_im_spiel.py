@@ -5,7 +5,8 @@ SCHRITT=gewaesser  laedt die Hoehenkarte im Editor und setzt Fluesse und Seen mi
                    Entfernt ausserdem Felsen im Meer nahe der Kueste.
 SCHRITT=staedte    importiert die Staedte mit derselben Funktion wie der Knopf
                    "Aus Datei laden" (LoadTownData).
-SCHRITT=einstellungen  aendert nur Kalendertempo, Wertverlust der Fracht und Verteilung der Fahrgaeste.
+SCHRITT=einstellungen  aendert nur Kalendertempo, Wertverlust der Fracht, Verteilung der Fahrgaeste
+                       und Zuglaenge.
 
 Im ARBEITSORDNER liegt die geladene Datei DATEI; am Ende ist sie das neue Szenario.
 """
@@ -133,6 +134,8 @@ def einstellungen_setzen(breite):
     gdb.execute(f"set var _settings_game.economy.cargo_aging_rate = {int(os.environ['WERTVERLUST'])}")
     for was in ("pax", "mail"):
         gdb.execute(f"set var _settings_game.linkgraph.distribution_{was} = (DistributionType){int(os.environ['VERTEILUNG'])}")
+    gdb.execute(f"set var _settings_game.vehicle.max_train_length = {int(os.environ['ZUGLAENGE'])}")
+    gdb.execute(f"set var _settings_game.order.station_length_loading_penalty = {int(os.environ['LADESTRAFE'])}")
     # Wie beim Umschalten im Editor: stellt auch das Wirtschaftsdatum um.
     gdb.execute("call (void)ChangeTimekeepingUnits()")
     if vorher != (staedte(), wasserfelder(breite)):
@@ -148,6 +151,9 @@ def einstellungen_pruefen():
     for was in ("pax", "mail"):
         if int(gdb.parse_and_eval(f"(int)_settings_game.linkgraph.distribution_{was}")) != int(os.environ["VERTEILUNG"]):
             raise gdb.error(f"distribution_{was} wurde nicht uebernommen")
+    for einstellung, soll in (("vehicle.max_train_length", "ZUGLAENGE"), ("order.station_length_loading_penalty", "LADESTRAFE")):
+        if int(gdb.parse_and_eval(f"_settings_game.{einstellung}")) != int(os.environ[soll]):
+            raise gdb.error(f"{einstellung} wurde nicht uebernommen")
 
 
 SCHRITTE = {"gewaesser": gewaesser_setzen, "staedte": staedte_importieren, "einstellungen": einstellungen_setzen}
