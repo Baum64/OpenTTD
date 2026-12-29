@@ -542,7 +542,7 @@ struct ScriptSettings {
 /** Settings related to the yet another pathfinder. */
 struct YAPFSettings {
 	uint32_t max_search_nodes; ///< stop path-finding when this number of nodes visited
-	uint32_t maximum_go_to_depot_penalty; ///< What is the maximum penalty that may be endured for going to a depot
+	uint32_t maximum_go_to_depot_penalty; ///< Up to this penalty a vehicle goes for servicing at any time, to more distant depots only after a stop
 	uint32_t road_slope_penalty; ///< penalty for up-hill slope
 	uint32_t road_curve_penalty; ///< penalty for curves
 	uint32_t road_crossing_penalty; ///< penalty for level crossing

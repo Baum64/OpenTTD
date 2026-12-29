@@ -4251,8 +4251,12 @@ static void CheckIfTrainNeedsService(Train *v)
 	uint max_penalty = _settings_game.pf.yapf.maximum_go_to_depot_penalty;
 
 	FindDepotData tfdd = FindClosestTrainDepot(v, max_penalty);
-	/* Only go to the depot if it is not too far out of our way. */
 	if (tfdd.best_length == UINT_MAX || tfdd.best_length > max_penalty) {
+		/* No depot nearby, take the nearest one regardless of its distance. */
+		if (!v->ShouldSearchDistantDepot()) return;
+		tfdd = FindClosestTrainDepot(v, 0);
+	}
+	if (tfdd.best_length == UINT_MAX) {
 		if (v->current_order.IsType(OT_GOTO_DEPOT)) {
 			/* If we were already heading for a depot but it has
 			 * suddenly moved farther away, we continue our normal

@@ -301,6 +301,22 @@ bool Vehicle::NeedsAutomaticServicing() const
 	return NeedsServicing();
 }
 
+/**
+ * Checks if a vehicle, which needs servicing but has no depot nearby, should look for the nearest one at any distance.
+ *
+ * Such a trip only begins on the first day after leaving a station. This way every service is followed by at least one stop,
+ * even if the way between two stations takes longer than the service interval. It also limits the expensive search to one
+ * per stop. A vehicle already on its way checks once in a while whether it can still reach a depot.
+ * @pre NeedsAutomaticServicing() is true and there is no depot within the usual distance.
+ * @return true if the search should be made now.
+ */
+bool Vehicle::ShouldSearchDistantDepot() const
+{
+	if (this->current_order.IsType(OT_GOTO_DEPOT)) return (this->day_counter & 7) == 0;
+	return this->current_order.IsType(OT_GOTO_STATION) && this->last_station_visited != StationID::Invalid() &&
+			this->current_order_time < Ticks::DAY_TICKS;
+}
+
 uint Vehicle::Crash(bool)
 {
 	assert(!this->vehstatus.Test(VehState::Crashed));

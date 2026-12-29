@@ -216,6 +216,11 @@ static void CheckIfShipNeedsService(Vehicle *v)
 	uint max_distance = _settings_game.pf.yapf.maximum_go_to_depot_penalty / YAPF_TILE_LENGTH;
 
 	const Depot *depot = FindClosestShipDepot(v, max_distance);
+	if (depot == nullptr) {
+		/* No depot nearby, take the nearest one regardless of its distance. */
+		if (!v->ShouldSearchDistantDepot()) return;
+		depot = FindClosestShipDepot(v, Map::MaxX() + Map::MaxY());
+	}
 
 	if (depot == nullptr) {
 		if (v->current_order.IsType(OT_GOTO_DEPOT)) {

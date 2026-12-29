@@ -782,6 +782,7 @@ public:
 
 	bool NeedsServicing() const;
 	bool NeedsAutomaticServicing() const;
+	bool ShouldSearchDistantDepot() const;
 
 	/**
 	 * Determine the location for the station where the vehicle goes to next.
