@@ -49,7 +49,8 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 `build/newgrf/`, alle Szenarien enthalten sie.
 - OpenGFX+: Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
   Road Vehicles 0.4.1, Towns 1.
-- Eigenes 13. Paket „Flughafenpreise“ (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8. Bisher nur in den
+- Eigenes 13. Paket „Flughafenpreise“ 1.1 (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8,
+  Betriebskosten der Flugzeuge × 4. Bisher nur in den
   Szenarien `braunschweig*` enthalten, die übrigen sind älter.
 - Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
 - `media/newgrf/newgrf.cfg`: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
@@ -96,6 +97,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
+../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
 ../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, ausweichen, zweigleisig, uebergang,
@@ -163,7 +165,10 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Hannover drauf. Städte ab 20.000 Einwohnern (87, ohne Seelze, zu nah an Garbsen), 38 Werke. Raffinerie Holborn mit
   Koordinate von Hand (`OHNE_WIKIDATA`), sonst hätten die zwei Ölfelder keinen Abnehmer.
 - Flughafen kostet dort 43.200 (4 × 3 Felder) statt 5.400 und damit mehr als ein Flugzeug (rund 30.000).
-- Kalender in allen Szenarien fünfmal langsamer (60 Minuten je Jahr). Die Wirtschaft läuft gleich schnell weiter.
+- Betriebskosten der Flugzeuge dort × 4: `flugtest.py`, Braunschweig–Hannover, Gewinn je Flugzeug 7.032 statt rund
+  16.000 im Jahr. Im Spiel zu zweit wären aus 23.300 rund 14.900 geworden, je Pfund Kaufpreis so viel wie beim Bus.
+- Kalender fünfmal langsamer (60 Minuten je Jahr), in `braunschweig*` 20 Minuten: `szenario_bauen.sh braunschweig 16 20`.
+  Die Wirtschaft läuft gleich schnell weiter. Fahrzeuge altern nach dem Kalender, dort also dreimal so schnell.
 - Wertverlust der Fracht 25 %, sonst machen lange Strecken Verlust.
 - `deutschland.scn` stammt aus einem besonders guten Lauf (alle Städte ab 92 % der Zielgröße). Ein Neubau mit
   24 Läufen war schlechter. Einstellungen deshalb mit 0 Läufen ändern statt neu bauen.
@@ -281,7 +286,10 @@ Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. End
 - Bis Jahr 9 lag Firma B vorn. Dann baute A zwei Flughäfen (zusammen rund 11.000) für die Linie Braunschweig–Hannover.
 - Ein Flugzeug brachte rund 23.300 im Jahr bei 30.761 Kaufpreis, ein Bus rund 2.300 bei 4.921.
 - Ab Jahr 13 investierte niemand mehr. Keine Züge, 3 von 84 Werken bedient, genutzt wurden rund 110 × 190 Felder.
-- Der höhere Flughafenpreis bremst nur den Einstieg, der hohe Ertrag je Flugzeug bleibt.
+- Wartungsintervall: Neue Firmen übernehmen es aus der `openttd.cfg` des Spielers (150, gemeint als Tage). Mit Wanduhr
+  (`timekeeping_units = 1`) zählt es in Minuten, also praktisch nie. 15 von 27 Fahrzeugen von Firma A standen bei 0 %
+  Zuverlässigkeit. Mit 5 (Straße) und 3 Minuten (Flugzeuge) war es nach zwei Wirtschaftsjahren noch eines, der Gewinn
+  stieg. Jeder Spieler stellt es selbst um: Einstellungen → Firma. Nicht im C++-Code behoben.
 
 ## Schiffstest (Stand 28.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
