@@ -52,6 +52,9 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Eigenes 13. Paket „Flughafenpreise“ 1.1 (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8,
   Betriebskosten der Flugzeuge × 4. Bisher nur in den
   Szenarien `braunschweig*` enthalten, die übrigen sind älter.
+- Eigenes 14. Paket „Transportkosten“ 1.0 (`tools/preise/logistik/`), ebenfalls nur in `braunschweig*`, siehe „Transportkosten“.
+  Preise nie in einem veröffentlichten Paket ändern, sondern ein neues anlegen: Alte Spielstände bekämen sonst neue Preise.
+- Reine Preispakete am Ende der Liste setzt `newgrf_einsetzen.py` auch in fertige Industrie-Szenarien ein (Namen angeben).
 - Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
 - `media/newgrf/newgrf.cfg`: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
   `[newgrf]` in der eigenen `openttd.cfg` stehen, denn der C++-Code kennt keine Vorauswahl.
@@ -93,6 +96,31 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
   Schiff Glückstadt–Hamburg rund 180 Felder, Entpulken am nächsten Depot auf einer Kopie des Spiels zu zweit.
   Schiffs-, Liefer-, Zug- und Schutztest danach in allen drei Regionen bestanden.
 
+## Transportkosten (nur `braunschweig*`, Stand 30.12.2026)
+Ziel: Verhältnisse näher an der Wirklichkeit, ohne echte Gewinnspannen von wenigen Prozent. Kosten aus Betrieb und Kaufpreis je Tonne
+und Feld bei voller Dauerfahrt, Lkw : Zug : Schiff: vorher rund 1 : 0,2 : 0,5, jetzt 1 : 0,2 : 0,15. Echt laut DST-Bericht 1895
+(2008) Lkw : Schiff grob 1 : 0,1 bis 0,2.
+- Paket „Transportkosten“: Gleisbau × 4 (300 je Feld, Straße 142), Betrieb Züge und Straße × 2, Schiffe × 0,5, Güter und Post
+  + 20 %, Kohle und Eisenerz − 10 %.
+- Eilige Fracht: Bei 25 % Wertverlust kann eine NewGRF höchstens 0,8 % je 10 Tage abziehen, zu wenig. Deshalb 50 % und für Massengut
+  60 Perioden (300 Tage) ohne Verlust. Güter verlieren in 100 Tagen rund 14 %, Fahrgäste 11 %, Kohle nichts. Stahl ist unverändert, weil
+  Industries seine Nummer verschiebt.
+- Fahrgäste und Post haben feste Ziele (`linkgraph.distribution_*` = 2, symmetrisch).
+
+Jahre, bis Strecke und Fahrzeuge verdient sind (Gewinn der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken):
+
+| Kette | Lkw vorher | Lkw jetzt | Zug vorher | Zug jetzt |
+| --- | --- | --- | --- | --- |
+| Erz, rund 30 Felder | 2,2 | 3,3 | 4,2 | 6,5 |
+| Stahl, rund 160 Felder | 2,2 | 3,1 | 1,9 | 2,8 |
+| Kohle, rund 350 Felder | 1,4 | 1,7 | 1,2 | 3,0 |
+
+- Der Kredit von 300.000 reicht nicht mehr für drei Zugstrecken gleichzeitig: `zugtest.py braunschweig` baut nur Erz und Stahl, Kohle
+  extra mit `--nur Kohle`.
+- Kopie des Spiels zu zweit, viertes Jahr: Straßenfahrzeuge im Mittel 1.151 statt 1.797 (Firma A) und 1.768 statt 2.119 (Firma B),
+  Flugzeuge unverändert um 18.000. Sie bleiben damit die einträglichsten Fahrzeuge.
+- Unterhalt für Strecken und längere Züge sind noch nicht entschieden, nicht ohne Absprache einbauen.
+
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
 
@@ -124,7 +152,8 @@ Für `deutschland` 12 bis 24 Importläufe nehmen; die Ergebnisse schwanken stark
 Nach jedem Neubau die Schiffstests wiederholen.
 
 Drittes und viertes Argument von `szenario_bauen.sh`: Minuten je Kalenderjahr (Voreinstellung 60, im Spiel üblich 12)
-und Wertverlust der Fracht in Prozent (Voreinstellung 25, üblich 100). Mit 0 Läufen ändert das Skript nur diese beiden
+und Wertverlust der Fracht in Prozent (Voreinstellung 25, üblich 100). Fünftes: Verteilung von Fahrgästen und Post
+(0 = ohne Ziel, 2 = symmetrisch). Für Braunschweig also `szenario_bauen.sh braunschweig 16 20 50 2`. Mit 0 Läufen ändert das Skript nur diese
 Werte und lässt Gelände und Städte, wie sie sind. Danach `industrie_bauen.py` und `wald_bauen.py` wiederholen.
 
 Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/` kopieren: `*.scn` nach
@@ -182,9 +211,9 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Flughafen kostet dort 43.200 (4 × 3 Felder) statt 5.400 und damit mehr als ein Flugzeug (rund 30.000).
 - Betriebskosten der Flugzeuge dort × 4: `flugtest.py`, Braunschweig–Hannover, Gewinn je Flugzeug 7.032 statt rund
   16.000 im Jahr. Im Spiel zu zweit wären aus 23.300 rund 14.900 geworden, je Pfund Kaufpreis so viel wie beim Bus.
-- Kalender fünfmal langsamer (60 Minuten je Jahr), in `braunschweig*` 20 Minuten: `szenario_bauen.sh braunschweig 16 20`.
+- Kalender fünfmal langsamer (60 Minuten je Jahr), in `braunschweig*` 20 Minuten: `szenario_bauen.sh braunschweig 16 20 50 2`.
   Die Wirtschaft läuft gleich schnell weiter. Fahrzeuge altern nach dem Kalender, dort also dreimal so schnell.
-- Wertverlust der Fracht 25 %, sonst machen lange Strecken Verlust.
+- Wertverlust der Fracht 25 %, sonst machen lange Strecken Verlust. In `braunschweig*` 50 %, siehe „Transportkosten“.
 - `deutschland.scn` stammt aus einem besonders guten Lauf (alle Städte ab 92 % der Zielgröße). Ein Neubau mit
   24 Läufen war schlechter. Einstellungen deshalb mit 0 Läufen ändern statt neu bauen.
 - Projektion EPSG:3035: flächentreu und für ganz Europa geeignet. Höhenkarte und Städte rechnen damit.
