@@ -1,7 +1,10 @@
 #!/bin/bash
-# Legt Szenarien und OpenGFX in ein fertiges Spielpaket (.zip oder .tar.xz aus CPack).
+# Legt Szenarien und die Grafik OpenGFX2 High Def in ein fertiges Spielpaket (.zip oder .tar.xz aus CPack).
 # Aufruf: tools/release/paket_ergaenzen.sh <Paket> <Zielordner>
 # Wird vom Workflow release-deutschland.yml benutzt, läuft aber auch von Hand.
+# Die Grafik (389 MB) wird geladen, weil GitHub im Repository höchstens 100 MB je Datei annimmt.
+# Ist sie schon da, spart OPENGFX2_DATEI=<Pfad zur .tar> den Download. Geprüft wird sie immer.
+# Sie bleibt das einzige Grafikpaket: Bei mehreren hängt die Vorauswahl des Spiels von der Reihenfolge ab.
 set -euo pipefail
 
 if [ $# -ne 2 ]; then
@@ -9,8 +12,8 @@ if [ $# -ne 2 ]; then
 	exit 1
 fi
 
-OPENGFX_URL="https://cdn.openttd.org/opengfx-releases/8.0/opengfx-8.0-all.zip"
-OPENGFX_SHA256="43a0c1dabf39cb865394f3a6cc36d4da5c10ecfaaf55652043104806810903be"
+OPENGFX2_URL="https://github.com/OpenTTD/OpenGFX2/releases/download/0.9/OpenGFX2_HighDef-20261202-main-ge51dbe9556.tar"
+OPENGFX2_SHA256="3615a542fa22799c90d6740f2340737274c05c84e5ec7a7227424b192670ee87"
 SZENARIEN=(deutschland deutschland_industrie niedersachsen niedersachsen_industrie)
 
 wurzel=$(cd "$(dirname "$0")/../.." && pwd)
@@ -39,9 +42,13 @@ if [ ${#ordner[@]} -ne 1 ] || [ ! -d "${ordner[0]}/baseset" ] || [ ! -d "${ordne
 	exit 1
 fi
 
-curl -fsSL --retry 3 "$OPENGFX_URL" -o "$arbeit/opengfx.zip"
-echo "$OPENGFX_SHA256  $arbeit/opengfx.zip" | sha256sum --check --quiet
-unzip -q "$arbeit/opengfx.zip" -d "${ordner[0]}/baseset"
+grafik="${ordner[0]}/baseset/OpenGFX2_HighDef-0.9.tar"
+if [ -n "${OPENGFX2_DATEI:-}" ]; then
+	cp "$OPENGFX2_DATEI" "$grafik"
+else
+	curl -fsSL --retry 3 "$OPENGFX2_URL" -o "$grafik"
+fi
+echo "$OPENGFX2_SHA256  $grafik" | sha256sum --check --quiet
 
 mkdir -p "${ordner[0]}/scenario"
 for szenario in "${SZENARIEN[@]}"; do
@@ -51,7 +58,7 @@ done
 rm -f "$ziel"
 cd "$arbeit/inhalt"
 case "$paket" in
-	*.zip) zip -q -9 -r "$ziel" . ;;
-	*.tar.xz) tar --owner=0 --group=0 -cJf "$ziel" -- * ;;
+	*.zip) zip -q -r "$ziel" . ;;
+	*.tar.xz) XZ_OPT=-T0 tar --owner=0 --group=0 -cJf "$ziel" -- * ;;
 esac
 echo "Fertig: $ziel"
