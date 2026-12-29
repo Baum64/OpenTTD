@@ -88,6 +88,8 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/newgrf_einsetzen.py                # nur für ältere Szenarien oder nach Änderung der NewGRFs
 ../.venv/bin/python tools/wikidata/industrie_abrufen.py            # Werke und Rohstoffquellen; nach Änderung der Auswahl mit --neu
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
+../.venv/bin/python tools/wikidata/schutzgebiete_abrufen.py        # Nationalparks und Naturschutzgebiete, mit --neu frisch
+../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
@@ -101,7 +103,7 @@ Nach jedem Neubau die Schiffstests wiederholen.
 
 Drittes und viertes Argument von `szenario_bauen.sh`: Minuten je Kalenderjahr (Voreinstellung 60, im Spiel üblich 12)
 und Wertverlust der Fracht in Prozent (Voreinstellung 25, üblich 100). Mit 0 Läufen ändert das Skript nur diese beiden
-Werte und lässt Gelände und Städte, wie sie sind. Danach `industrie_bauen.py` wiederholen.
+Werte und lässt Gelände und Städte, wie sie sind. Danach `industrie_bauen.py` und `wald_bauen.py` wiederholen.
 
 Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/` kopieren: `*.scn` nach
 `scenario/`, `<Region>.png` und `<Region>_staedte.json` nach `scenario/heightmap/`.
@@ -143,6 +145,9 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Derselbe Abstand gilt zwischen Bergwerk und Kraftwerk, Ölquelle und Raffinerie, Erzmine und Stahlwerk,
   Wald und Sägewerk, Bauernhof und Fabrik.
   Ölquellen können im gemäßigten Klima nur schrumpfen; `NoProductionDecrease` hält ihre Förderung konstant.
+- **Bäume** (`src/tree_cmd.cpp`): Beim Laden einer Höhenkarte pflanzt das Spiel keine. `wald_im_spiel.py` schreibt sie
+  per gdb in den Kartenspeicher wie `MakeTree()`; ein Befehl je Feld wäre bei über einer Million Feldern zu langsam.
+  `construction.extra_tree_placement`: 2 = wachsen und ausbreiten (ab Werk), 0 = wachsen ohne Ausbreitung.
 - Kartengröße: 64 bis 4096 Felder je Seite, nur Zweierpotenzen.
 
 ## Entscheidungen
@@ -185,6 +190,11 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Landwirtschaft: 37 Bauernhöfe, je einer in der Mitte einer Agrarregion. Abnehmer für Getreide und Vieh sind im
   Spiel die Fabriken, hier also die Autowerke.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
+- Wald: echte Waldflächen aus Satellitendaten (2022) mit passenden Nadel- und Laubbäumen, 30 % junge Bäume. Bäume auf
+  29,8 % der deutschen Landfläche (echt rund 32 %). `<Region>_ohne_staedte.scn` bleibt ohne Wald.
+- Schutzgebiete: 16 Nationalparks und 640 Naturschutzgebiete ab 5 km² als Kreise gleicher Fläche, denn Wikidata kennt
+  keine Grenzen. Darin alter, dichter Wald, sonst raues Gelände. Schilder für Nationalparks und Gebiete ab 50 km².
+  Es gibt kein Bauverbot, das bräuchte C++-Code; Fällen senkt aber wie üblich das Ansehen bei der Stadt.
 - Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
   Drei Lieferketten sind mit Lkw und mit Zügen getestet, siehe „Lieferkettentest“ und „Zugtest“.
 
@@ -193,6 +203,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 | --- | --- | --- |
 | Höhen | NOAA NCEI, ETOPO 2022 15 Arc-Second, doi:10.25921/fd45-gt74 | CC0-1.0 |
 | Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
+| Wald | NASA, MODIS MCD12Q1 v061 über GIBS, doi:10.5067/MODIS/MCD12Q1.061 | ohne Einschränkung nutzbar |
+| Schutzgebiete | Wikidata | CC0 |
 | Städte, Industrie | Wikidata (Koordinate von Thyssenkrupp Duisburg von Hand) | CC0 |
 
 ## Bekannte Einschränkungen
@@ -206,6 +218,9 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Schleusen und Häfen baut der Spieler. Die Szenarien enthalten keine.
 - Schiffe sind nur auf Rhein, Elbe und Weser getestet, nicht auf Donau, Oder, Main und Nebenflüssen.
 - Quer gebaute Depots können einen zwei Felder breiten Strom sperren.
+- Einzelne Flächen von Schutzgebieten sind in Wikidata falsch. Sechs davon schließt `schutzgebiete_abrufen.py` aus.
+- Mit der Voreinstellung breitet sich der Wald aus: in Niedersachsen in acht Wirtschaftsjahren von 181.000 auf 273.000
+  Felder. Ohne Ausbreitung bleibt die Fläche gleich. Die Städte wuchsen mit und ohne Wald gleich gut.
 - `<Region>.scn` enthält keine Industrie, nur `<Region>_industrie.scn`.
 - Der Wald „Schwarzwald“ steht 17 km neben der Mitte des Gebirges, weil dort alles zu steil ist.
 - Erz ist auf der Deutschlandkarte knapp: vier Terminals und sechs Gruben für zwölf Stahlwerke,
@@ -238,6 +253,8 @@ NewGRFs, Gewinn im vierten Jahr:
 Mit dem Neubau haben sich auch die zufälligen Fördermengen geändert, die Werte sind deshalb nicht direkt mit den alten
 vergleichbar. Nicht wiederholt: übrige Netztests, Bahnübergänge und der Schließungstest. `NoClosure` gilt laut
 `industry_cmd.cpp` auch, wenn eine NewGRF die Schließung verlangt.
+
+Mit Wald (29.12.2026) bestanden: alle vier Schiffstests, Liefer- und Zugtest in beiden Regionen. Netztest nicht wiederholt.
 
 ## Schiffstest (Stand 28.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
