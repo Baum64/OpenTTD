@@ -15,9 +15,9 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
 | Wald | zufällig verteilt | echte Waldflächen nach Satellitendaten mit passenden Nadel- und Laubbäumen, rund 30 % der deutschen Landfläche |
 | Naturschutz | keiner | 16 Nationalparks und 640 Naturschutzgebiete, in denen [Bauen verboten](#naturschutzgebiete) ist |
-| Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr, die Wirtschaft läuft gleich schnell weiter |
+| Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr (Karte Braunschweig: 20), die Wirtschaft läuft gleich schnell weiter |
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
-| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | dreizehn [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots, Flughafenpreise) sind eingebaut und in den Szenarien aktiv (Flughafenpreise nur auf der Karte Braunschweig) |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | dreizehn [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots, Flughafen- und Flugzeugpreise) sind eingebaut und in den Szenarien aktiv (Flughafen- und Flugzeugpreise nur auf der Karte Braunschweig) |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
