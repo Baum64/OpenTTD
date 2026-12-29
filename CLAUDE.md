@@ -91,6 +91,7 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Host und Mitspieler brauchen denselben Build, sonst laufen die Spiele auseinander.
 - Geprüft am 29.12.2026: Bus und Zug mit Depot in 62 Feldern Abstand (`wartungstest.py`, auch mit 1 Minute Intervall),
   Schiff Glückstadt–Hamburg rund 180 Felder, Entpulken am nächsten Depot auf einer Kopie des Spiels zu zweit.
+  Schiffs-, Liefer-, Zug- und Schutztest danach in allen drei Regionen bestanden.
 
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
