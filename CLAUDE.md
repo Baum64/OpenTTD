@@ -6,7 +6,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: WASD-Steuerung,
-  Tastenmenü, Tasten in Hilfetexten.
+  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -90,6 +90,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/wikidata/schutzgebiete_abrufen.py        # Nationalparks und Naturschutzgebiete, mit --neu frisch
 ../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
+../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
@@ -194,7 +195,13 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   29,8 % der deutschen Landfläche (echt rund 32 %). `<Region>_ohne_staedte.scn` bleibt ohne Wald.
 - Schutzgebiete: 16 Nationalparks und 640 Naturschutzgebiete ab 5 km² als Kreise gleicher Fläche, denn Wikidata kennt
   keine Grenzen. Darin alter, dichter Wald, sonst raues Gelände. Schilder für Nationalparks und Gebiete ab 50 km².
-  Es gibt kein Bauverbot, das bräuchte C++-Code; Fällen senkt aber wie üblich das Ansehen bei der Stadt.
+- Bauverbot in Schutzgebieten (`IsNatureReserve` in `src/tile_map.h`, `CheckNatureReserve` in `src/landscape.cpp`): für
+  Firmen, Städte und neue Industrie; auch Abreißen, Erdarbeiten und Brücken darüber. Erlaubt sind Tunnel darunter,
+  Bäume pflanzen, Wasserfelder und Ufer. Im Editor gilt es nicht. Kennzeichen ist die Klimazone 3 (`NatureReserve`) im
+  Kartenfeld, das Spielstandformat bleibt gleich. Ein Spiel ohne diese Änderung lädt die Szenarien, kennt aber kein Verbot.
+- Um Häuser (8 Felder), Werke (6), Stationen und Straßen gilt kein Verbot (`ABSTAND` in `wald_im_spiel.py`). Schließt ein
+  Gebiet ein Werk ein, lässt `wald_bauen.py` einen Korridor offen: Deutschland 3, Niedersachsen 1.
+  Geschützt sind 65.349 und 34.721 Felder (Industrie-Szenarien).
 - Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
   Drei Lieferketten sind mit Lkw und mit Zügen getestet, siehe „Lieferkettentest“ und „Zugtest“.
 
@@ -254,7 +261,8 @@ Mit dem Neubau haben sich auch die zufälligen Fördermengen geändert, die Wert
 vergleichbar. Nicht wiederholt: übrige Netztests, Bahnübergänge und der Schließungstest. `NoClosure` gilt laut
 `industry_cmd.cpp` auch, wenn eine NewGRF die Schließung verlangt.
 
-Mit Wald (29.12.2026) bestanden: alle vier Schiffstests, Liefer- und Zugtest in beiden Regionen. Netztest nicht wiederholt.
+Mit Wald und Bauverbot (29.12.2026) bestanden: alle vier Schiffstests, Liefer-, Zug- und Schutztest in beiden Regionen.
+In sechs Wirtschaftsjahren (Niedersachsen) hat keine Stadt und kein Werk ins Schutzgebiet gebaut. Netztest nicht wiederholt.
 
 ## Schiffstest (Stand 28.12.2026, bestanden)
 `schiffstest.py` lässt eine Test-KI auf einer Kopie des Szenarios Schleusen, Häfen und Depots bauen. Je ein
