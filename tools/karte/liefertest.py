@@ -238,7 +238,9 @@ class Karte:
                 or self.roh[y * self.breite + x] & 0x0C:
             return False
         art = self.art(x, y)
-        return art in (FREI, BAEUME) or (art == STRASSE and self.m5[y * self.breite + x] >> 6 == 0)
+        if art in (FREI, BAEUME):
+            return self.roh[y * self.breite + x] & 3 != 3  # Naturschutzgebiet, siehe IsNatureReserve()
+        return (art == STRASSE and self.m5[y * self.breite + x] >> 6 == 0)
 
     def passt(self, x, y, hinein, hinaus):
         """Ebene Felder erlauben alles, geneigte nur die Fahrt gerade bergauf oder bergab."""

@@ -8,7 +8,8 @@ sind; das Skript prueft das. Es darf mehrfach laufen und kommt immer zuletzt, na
 Wald        Landbedeckung aus Satellitendaten. Nadel-, Laub- und Mischwald bekommen passende Baumarten, die Baeume sind
             unterschiedlich alt. Im Spiel wachsen sie weiter, sterben ab und breiten sich aus.
 Schutzgebiete  schutzgebiete.json nennt nur Mittelpunkt und Flaeche, daher Kreise gleicher Flaeche. Darin steht alter,
-            dichter Wald, offenes Land wird zu rauem Gelaende. Nationalparks und grosse Gebiete bekommen ein Schild.
+            dichter Wald, offenes Land wird zu rauem Gelaende. Bauen ist dort verboten, ausser nahe an
+            Staedten, Werken und Strassen (ABSTAND in wald_im_spiel.py). Nationalparks und grosse Gebiete bekommen ein Schild.
 
 Quelle Landbedeckung: NASA, MODIS MCD12Q1 v061 (IGBP), doi:10.5067/MODIS/MCD12Q1.061, ueber NASA GIBS;
 frei nutzbar und weitergebbar.
@@ -27,6 +28,7 @@ import urllib.request
 
 import numpy as np
 from PIL import Image
+from rasterio.features import rasterize, shapes
 from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject
 
@@ -54,6 +56,7 @@ ARTEN = {NADEL: [2, 3, 3, 11], LAUB: [1, 8, 9, 10], MISCH: [0, 1, 2, 3, 8, 10], 
 ANTEIL = {NADEL: 1, LAUB: 1, MISCH: 1, LICHT: 0.8, EINZELN: 0.2}  # Anteil der Felder mit Baeumen
 BAEUME = {NADEL: (2, 4), LAUB: (2, 4), MISCH: (2, 4), LICHT: (1, 3), EINZELN: (1, 2)}  # je Feld, von bis
 AUSGEWACHSEN = 0.7  # Rest: junge Baeume in den drei Wachstumsstufen
+KORRIDOR = 3  # Felder beiderseits der Mitte, die eingeschlossene Werke mit dem Rest der Karte verbinden
 SCHILD_AB_KM2 = 50  # Naturschutzgebiete ab dieser Flaeche; Nationalparks immer
 # Schilder fassen 31 Zeichen.
 KURZ = {"Nationalpark Schleswig-Holsteinisches Wattenmeer": "NP S.-H. Wattenmeer",
@@ -72,6 +75,7 @@ KURZ = {"Nationalpark Schleswig-Holsteinisches Wattenmeer": "NP S.-H. Wattenmeer
         "Kienhorst/Köllnseen/Eichheide": "NSG Kienhorst"}
 # Werte, die wald_im_spiel.py versteht
 LASSEN, RAU, BAUM = 0, 1, 2
+WIESE, BAUMFELD, GESCHUETZT = 0, 4, 3  # Feldarten und Klimazone im Spiel (src/tile_type.h)
 
 
 def bedeckung():
@@ -140,10 +144,37 @@ def pflanzplan(wald, geschuetzt):
     anzahl[geschuetzt] = np.maximum(anzahl[geschuetzt], 3)
     alt = geschuetzt | (zufall.random(was.shape) < AUSGEWACHSEN)
     stufe = np.where(alt, 3, zufall.integers(0, 3, was.shape)).astype("uint8")
-    return was, baumart, (anzahl - 1) << 6 | stufe
+    return was, baumart, (anzahl - 1) << 6 | stufe, geschuetzt
 
 
-def einsetzen(name, plan, schilder):
+def eingeschlossen(typen, orte):
+    """Sucht Orte, die Schutzgebiete vom Rest der Karte abschneiden.
+
+    Liefert die Zahl der geschuetzten Felder und je Ort die Strecke (Start, Ziel) zum naechsten Feld ausserhalb.
+    """
+    verboten = np.isin(typen >> 4, (WIESE, BAUMFELD)) & (typen & 3 == GESCHUETZT)
+    flaechen = [f for f, wert in shapes((~verboten).astype("uint8"), connectivity=4) if wert]
+    # Die groesste zusammenhaengende Flaeche ist der Rest der Karte.
+    groessen = [rasterize([f], out_shape=typen.shape).sum() for f in flaechen] if len(flaechen) > 1 else [1]
+    rest = rasterize([flaechen[int(np.argmax(groessen))]], out_shape=typen.shape).astype(bool)
+    draussen, strecken = np.argwhere(rest), []
+    for ort in orte:
+        if not rest.flat[ort]:
+            start = np.array(divmod(ort, typen.shape[1]))
+            strecken.append((start, draussen[((draussen - start) ** 2).sum(axis=1).argmin()]))
+    return int(verboten.sum()), strecken
+
+
+def korridore(geschuetzt, strecken):
+    """Hebt das Bauverbot entlang der Strecken auf. Sie zaehlen wie im Spiel (y, x), der Plan umgekehrt."""
+    frei = geschuetzt.copy()
+    for start, ziel in strecken:
+        for y, x in np.linspace(start, ziel, 2 * int(np.abs(ziel - start).max()) + 2).round().astype(int):
+            frei[max(x - KORRIDOR, 0):x + KORRIDOR + 1, max(y - KORRIDOR, 0):y + KORRIDOR + 1] = False
+    return frei
+
+
+def einsetzen(name, plan, schilder, korridor=0):
     arbeit = karte.CACHE / "wald" / name
     shutil.rmtree(arbeit, ignore_errors=True)
     arbeit.mkdir(parents=True)
@@ -172,9 +203,17 @@ def einsetzen(name, plan, schilder):
     # In den wenigen Ticks beim Speichern wachsen einzelne Baeume dazu.
     if abs(danach["baumfelder"] - davor["gepflanzt"]) > davor["gepflanzt"] * 0.02:
         raise RuntimeError(f"{name}: {davor['gepflanzt']} Felder bepflanzt, aber {danach['baumfelder']} gefunden")
+    typen = np.fromfile(arbeit / "typen.bin", dtype="uint8").reshape(karte.GROESSE, karte.GROESSE)
+    verboten, abgeschnitten = eingeschlossen(typen, [o for o, _ in danach["staedte"] + danach["industrien"]])
+    if verboten != davor["geschuetzt"]:
+        raise RuntimeError(f"{name}: {davor['geschuetzt']} Felder geschuetzt, aber {verboten} gespeichert")
+    if abgeschnitten:
+        if korridor:
+            raise RuntimeError(f"{name}: Trotz Korridor eingeschlossen: {abgeschnitten}")
+        return einsetzen(name, (*plan[:3], korridore(plan[3], abgeschnitten)), schilder, len(abgeschnitten))
     shutil.copy(arbeit / "karte.scn", karte.AUSGABE / f"{name}.scn")
     return (f"{name}: {danach['baumfelder']} Felder mit Baeumen, {davor['rau']} raue Felder in Schutzgebieten, "
-            f"{danach['schilder']} Schilder; {len(danach['staedte'])} Staedte, {len(danach['industrien'])} Werke unveraendert")
+            f"Bauverbot auf {verboten} Feldern, {korridor} Korridore, {danach['schilder']} Schilder; {len(danach['staedte'])} Staedte, {len(danach['industrien'])} Werke unveraendert")
 
 
 def main():

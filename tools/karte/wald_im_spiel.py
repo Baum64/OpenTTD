@@ -3,6 +3,8 @@
 SCHRITT=pflanzen  schreibt die Baeume in den Kartenspeicher, genau so wie MakeTree() (src/tree_map.h), und setzt die
                   Schilder mit CmdPlaceSign. Ein Befehl je Feld wie bei der Industrie wuerde bei ueber einer Million
                   Feldern zu lange dauern. Geaendert werden nur Wiesen, raues Gelaende und schon vorhandene Baeume.
+                  Danach bekommt unbebautes Land in Schutzgebieten die Klimazone NatureReserve (src/tile_type.h):
+                  Dort verbietet das Spiel das Bauen.
 SCHRITT=pruefen   liest nur, was im Szenario steht.
 """
 
@@ -16,6 +18,8 @@ import gdb
 ORDNER = os.environ["ARBEITSORDNER"]
 SCHRITT = os.environ["SCHRITT"]
 RAU, BAUM = 1, 2  # wie in wald_bauen.py
+# Felder Abstand, die um Bestehendes ohne Bauverbot bleiben: Staedte sollen wachsen, Werke und Strassen Anschluss finden.
+ABSTAND = {"House": 8, "Industry": 6, "Station": 4, "Railway": 2, "Road": 1, "TunnelBridge": 2, "Object": 1}
 
 
 def zahl(ausdruck):
@@ -44,7 +48,8 @@ def bestand(daten, lage, breite):
     auf Wiesen und auf Ufer. Sie gelten deshalb als das, was darunter liegt."""
     wiese, wasser, baeume = (zahl(f"(int)TileType::{n}") for n in ("Clear", "Water", "Trees"))
     ufer = zahl("(int)TreeGround::Shore")
-    arten = bytes(t if t >> 4 != baeume else t & 0x0F | (wasser if m2 >> 6 == ufer else wiese) << 4
+    # Bits 0 und 1 sind die Klimazone, also das Bauverbot; das setzt erst dieses Skript.
+    arten = bytes(t & 0xFC if t >> 4 != baeume else t & 0x0C | (wasser if m2 >> 6 == ufer else wiese) << 4
                   for t, m2 in zip(daten[lage["type"]::breite], daten[lage["m2"]::breite]))
     summe = hashlib.sha256(arten + daten[lage["height"]::breite])
     return {"staedte": [[ganzzahl(t["xy"]), int(t["cache"]["population"])] for t in pool("_town_pool")],
@@ -102,6 +107,38 @@ def pflanzen(daten, lage, breite):
     return gepflanzt, raue
 
 
+def schuetzen(daten, lage, breite, seite):
+    """Verbietet das Bauen auf unbebautem Land in Schutzgebieten; liefert die Zahl der Felder."""
+    n = len(daten) // breite
+    with open(ORDNER + "/plan.bin", "rb") as datei:
+        datei.seek(3 * n)
+        gebiet = bytearray(datei.read(n))
+    typ, m2 = lage["type"], lage["m2"]
+    abstand = {zahl(f"(int)TileType::{name}"): weite for name, weite in ABSTAND.items()}
+    for i, t in enumerate(daten[typ::breite]):
+        weite = abstand.get(t >> 4)
+        if weite is None:
+            continue
+        x, y = i % seite, i // seite
+        links, rechts = max(x - weite, 0), min(x + weite + 1, seite)
+        for zeile in range(max(y - weite, 0), min(y + weite + 1, seite)):
+            gebiet[zeile * seite + links:zeile * seite + rechts] = bytes(rechts - links)
+    wiese, baum, nichts = (zahl(f"(int)TileType::{name}") for name in ("Clear", "Trees", "Void"))
+    ufer, zone = zahl("(int)TreeGround::Shore"), zahl("(int)TropicZone::NatureReserve")
+    anzahl = 0
+    for i in range(n):
+        o = i * breite
+        art = daten[o + typ] >> 4
+        if art == nichts:
+            continue
+        # Ufer bleiben frei, damit Haefen moeglich sind.
+        frei = art == wiese or art == baum and daten[o + m2] >> 6 != ufer
+        schutz = gebiet[i] and frei
+        daten[o + typ] = daten[o + typ] & 0xFC | (zone if schutz else 0)
+        anzahl += bool(schutz)
+    return anzahl
+
+
 def schilder_setzen(seite):
     """Setzt die Schilder, die es noch nicht gibt."""
     vorhanden = {s["name"]["_M_dataplus"]["_M_p"].string("utf-8", length=int(s["name"]["_M_string_length"]))
@@ -138,6 +175,7 @@ try:
     ergebnis = bestand(daten, lage, feld.sizeof)
     if SCHRITT == "pflanzen":
         ergebnis["gepflanzt"], ergebnis["rau"] = pflanzen(daten, lage, feld.sizeof)
+        ergebnis["geschuetzt"] = schuetzen(daten, lage, feld.sizeof, ganzzahl(gdb.parse_and_eval("Map::size_x")))
         gdb.selected_inferior().write_memory(start, bytes(daten))
         ergebnis["neue_schilder"] = schilder_setzen(ganzzahl(gdb.parse_and_eval("Map::size_x")))
         gdb.execute("set var _switch_mode = SwitchMode::SaveGame")
@@ -145,6 +183,8 @@ try:
     else:
         baeume = zahl("(int)TileType::Trees")
         ergebnis["baumfelder"] = sum(t >> 4 == baeume for t in daten[lage["type"]::feld.sizeof])
+        with open(ORDNER + "/typen.bin", "wb") as ausgabe:
+            ausgabe.write(daten[lage["type"]::feld.sizeof])
         gdb.execute("kill")
     with open(f"{ORDNER}/{SCHRITT}.json", "w", encoding="utf-8") as ausgabe:
         json.dump(ergebnis, ausgabe)
