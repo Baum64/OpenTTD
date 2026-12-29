@@ -1,0 +1,140 @@
+# Baut die Pakete für Mitspieler und veröffentlicht sie als GitHub-Release.
+# Start: einen Tag pushen, der mit "deutschland-v" beginnt, zum Beispiel deutschland-v0.1.
+#
+# Der ursprüngliche Ablauf release.yml passt hier nicht: Er lädt zu den Servern von OpenTTD, Steam und GOG hoch.
+# Ein mit GITHUB_TOKEN angelegtes Release startet ihn nicht, ein von Hand veröffentlichtes schon.
+name: Release (Deutschland)
+
+on:
+  push:
+    tags:
+    - 'deutschland-v*'
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  source:
+    name: Quellcode
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        # Die Versionskennung kommt aus den Tags.
+        fetch-depth: 0
+
+    - name: Versionskennung festlegen
+      run: |
+        cmake -DGENERATE_OTTDREV=1 -P cmake/scripts/FindVersion.cmake
+        VERSION=$(cut -f 1 .ottdrev)
+        echo "Version: ${VERSION}"
+
+        # Das Spiel vergleicht diese Kennung beim Beitritt zu einem Server.
+        if [ "${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+          echo "::error::Die Version ${VERSION} passt nicht zum Tag ${GITHUB_REF_NAME}. Hat der Commit mehrere Tags?"
+          exit 1
+        fi
+        # NETWORK_REVISION_LENGTH ist 33 einschließlich Endzeichen, der Rest würde abgeschnitten.
+        if [ ${#VERSION} -gt 32 ]; then
+          echo "::error::Der Tag darf höchstens 32 Zeichen lang sein."
+          exit 1
+        fi
+
+    - name: Quellcode packen
+      run: |
+        git archive --format=tar.gz --prefix=openttd/ --add-file=.ottdrev -o source.tar.gz HEAD
+
+    - name: Quellcode ablegen
+      uses: actions/upload-artifact@v7
+      with:
+        name: internal-source
+        path: source.tar.gz
+        retention-days: 1
+
+  linux:
+    name: Linux
+    needs: source
+
+    uses: ./.github/workflows/release-linux.yml
+
+  windows:
+    name: Windows
+    needs: source
+
+    uses: ./.github/workflows/release-windows.yml
+
+    with:
+      # Alles außer 'true' heißt: ohne Installationsprogramm, nur die ZIP-Datei.
+      is_tag: 'nein'
+
+  release:
+    name: Veröffentlichen
+    needs:
+    - source
+    - linux
+    - windows
+
+    # Windows baut auch x86 und arm64. Scheitern nur diese, soll das Release trotzdem erscheinen.
+    # Fehlt das Paket für x64, bricht der Download unten ab.
+    if: ${{ !cancelled() && needs.source.result == 'success' && needs.linux.result == 'success' }}
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Linux-Paket holen
+      uses: actions/download-artifact@v8
+      with:
+        name: openttd-linux-generic
+        path: pakete
+
+    - name: Windows-Paket holen
+      uses: actions/download-artifact@v8
+      with:
+        name: openttd-windows-x64
+        path: pakete
+
+    - name: Szenarien und Grafik ergänzen
+      run: |
+        for PAKET in \
+          "pakete/openttd-${GITHUB_REF_NAME}-linux-generic-amd64.tar.xz" \
+          "pakete/openttd-${GITHUB_REF_NAME}-windows-win64.zip"
+        do
+          tools/release/paket_ergaenzen.sh "${PAKET}" fertig
+        done
+        cd fertig
+        sha256sum -- * > SHA256SUMS.txt
+
+    - name: Release anlegen
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        cat > hinweise.md <<HINWEISE
+        Fertige Pakete mit Spiel, Szenarien, NewGRFs und Grafik. Entpacken und \`openttd\` starten.
+
+        - **Windows (64 Bit):** \`openttd-${GITHUB_REF_NAME}-windows-win64.zip\`
+        - **Linux (64 Bit):** \`openttd-${GITHUB_REF_NAME}-linux-generic-amd64.tar.xz\`
+
+        Für ein gemeinsames Spiel brauchen alle dasselbe Release, auch der Host.
+        Anleitung: [Mehrspieler](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md#mehrspieler)
+
+        Inoffizieller Fork von OpenTTD, Fehler bitte nicht dort melden. Quellcode: dieser Tag. Lizenz: GPL v2.
+        HINWEISE
+
+        gh release create "${GITHUB_REF_NAME}" fertig/* \
+          --repo "${GITHUB_REPOSITORY}" \
+          --verify-tag \
+          --title "Logistikspiel Deutschland ${GITHUB_REF_NAME#deutschland-}" \
+          --notes-file hinweise.md
