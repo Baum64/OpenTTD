@@ -3,7 +3,7 @@
 set -euo pipefail
 hier=$(cd "$(dirname "$0")" && pwd)
 wurzel=$(cd "$hier/../../.." && pwd)
-name=4c445003-Transportkosten-1.0
+name=4c445003-Transportkosten-1.1
 arbeit=$(mktemp -d)
 trap 'rm -rf "$arbeit"' EXIT
 mkdir "$arbeit/$name"

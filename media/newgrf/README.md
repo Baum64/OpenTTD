@@ -25,7 +25,7 @@ Industrial Trackset: Die Versionen 1.0 und 1.3 stehen unter der GPL v3 und passe
 Vor einem Wechsel der Version die Lizenz prüfen.
 
 „Flughafenpreise“ 1.1 ist ein eigenes Paket dieses Projekts (GPL v2), Quelle in `tools/preise/flughafen/`.
-„Transportkosten“ 1.0 ebenso, Quelle in `tools/preise/logistik/`. Beide sind nur auf der Karte Braunschweig aktiv.
+„Transportkosten“ 1.1 ebenso, Quelle in `tools/preise/logistik/`. Beide sind nur auf der Karte Braunschweig aktiv.
 
 `newgrf.cfg` legt Reihenfolge und Prüfsummen fest. Neue Fassung: Archiv austauschen, MD5 dort ändern, dann
 `ninja -C build newgrf_files` und `tools/karte/newgrf_einsetzen.py`.

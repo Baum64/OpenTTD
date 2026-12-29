@@ -6,7 +6,7 @@ grf {
 	grfid: "LDP\03";
 	name: string(STR_NAME);
 	desc: string(STR_BESCHREIBUNG);
-	version: 1;
+	version: 2;
 	min_compatible_version: 1;
 }
 
@@ -19,6 +19,8 @@ basecost {
 	PR_RUNNING_TRAIN_ELECTRIC: 1;
 	PR_RUNNING_ROADVEH: 1;
 	PR_RUNNING_SHIP: -1;
+	/* Ein Flugzeug kostete nur sechsmal so viel wie ein Bus und verdiente das Zehnfache. */
+	PR_BUILD_VEHICLE_AIRCRAFT: 1;
 }
 
 /* price_factor: Pfund fuer 10 Einheiten ueber 20 Felder. Eine Periode ist bei 50 % Wertverlust fuenf Wirtschaftstage lang.
