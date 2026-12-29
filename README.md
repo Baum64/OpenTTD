@@ -1,6 +1,6 @@
 # Logistikspiel Deutschland (inoffizieller Fork von OpenTTD)
 
-Dieses Projekt bringt echte deutsche Geografie nach [OpenTTD](https://github.com/OpenTTD/OpenTTD): Höhenprofil, Flüsse, Städte und Industrie liegen dort, wo sie in Wirklichkeit sind.
+Dieses Projekt bringt echte deutsche Geografie nach [OpenTTD](https://github.com/OpenTTD/OpenTTD): Höhenprofil, Flüsse, Wälder, Städte und Industrie liegen dort, wo sie in Wirklichkeit sind.
 Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutschland, später für Europa.
 
 ![Vorschau der Niedersachsen-Karte](tools/karte/ausgabe/niedersachsen_vorschau.png)
@@ -13,6 +13,8 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Städte | meist erfundene Namen, zufällige Lage | echte Städte an ihrer echten Position (eng benachbarte leicht verschoben), Einwohnerzahl durch 100 geteilt |
 | Gewässer | zufällige Flüsse | echte Flüsse und Seen; Rhein, Elbe und Weser sind schiffbar, sobald der Spieler Schleusen baut |
 | Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
+| Wald | zufällig verteilt | echte Waldflächen nach Satellitendaten mit passenden Nadel- und Laubbäumen, rund 30 % der deutschen Landfläche |
+| Naturschutz | keiner | 16 Nationalparks und 640 Naturschutzgebiete, in denen [Bauen verboten](#naturschutzgebiete) ist |
 | Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr, die Wirtschaft läuft gleich schnell weiter |
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen |
 | Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots) sind eingebaut und in den Szenarien aktiv |
@@ -21,8 +23,8 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
 | Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 
-Kalender und Wertverlust sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung und die Tasten in den Hilfetexten neu.**
-Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und zwei CMake-Dateien, die die Pakete in den Build übernehmen.
+Kalender und Wertverlust sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten und das Bauverbot in Naturschutzgebieten neu.**
+Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und drei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 
 ## Karten
@@ -35,11 +37,22 @@ Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/O
 Beide gibt es mit und ohne Industrie. Zum Spielen eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
 
 - `deutschland_industrie.scn` oder `niedersachsen_industrie.scn`: mit Industrie
-- `deutschland.scn` oder `niedersachsen.scn`: nur Städte und Gewässer
+- `deutschland.scn` oder `niedersachsen.scn`: ohne Industrie, nur Städte, Gewässer, Wald und Schutzgebiete
 
 Die Szenarien brauchen die Pakete aus [media/newgrf/](media/newgrf/). Der Build dieses Branches bringt sie mit; für ein anderes OpenTTD die `.tar`-Dateien nach `~/.local/share/openttd/newgrf/` kopieren.
 
-Die Szenarien sind mit einer Entwicklungsversion von OpenTTD 17.0 gespeichert. Am sichersten laufen sie mit dem Spiel aus diesem Branch, siehe [COMPILING.md](COMPILING.md).
+Die Szenarien sind mit einer Entwicklungsversion von OpenTTD 17.0 gespeichert. Am sichersten laufen sie mit dem Spiel aus diesem Branch, siehe [COMPILING.md](COMPILING.md). Andere Versionen kennen das Bauverbot nicht.
+
+### Naturschutzgebiete
+
+In Nationalparks und Naturschutzgebieten dürfen weder Spieler noch Städte bauen, und es entsteht dort keine neue Industrie. Strecken müssen die Gebiete umfahren oder unterqueren.
+
+- **Verboten:** bauen, abreißen, Gelände verändern und Brücken darüber.
+- **Erlaubt:** Tunnel darunter, Bäume pflanzen und Bauten auf Wasser und am Ufer.
+- **Erkennen:** auf der Weltkarte in der Ansicht „Vegetation“ gelb, dazu als Zeile „Naturschutzgebiet: Bauen verboten“ in der Gebietsinformation. Nationalparks und Gebiete ab 50 km² haben ein Schild.
+- **Ausnahmen:** Rund um bestehende Häuser, Werke und Straßen bleibt Platz zum Bauen. Im Szenarieneditor gilt das Verbot nicht.
+
+Die Gebiete sind als Kreise mit der echten Fläche eingezeichnet, weil die Datenquelle keine Grenzen enthält. Aufgenommen sind Naturschutzgebiete ab 5 km².
 
 ## Mehrspieler
 
@@ -107,6 +120,8 @@ Bedienung, Entscheidungen, Testergebnisse und bekannte Einschränkungen stehen i
 | Höhen | NOAA NCEI, ETOPO 2022 15 Arc-Second, [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74) | CC0 1.0 |
 | Küsten, Grenzen, Flüsse, Seen | Natural Earth 1:10m | gemeinfrei |
 | Städte, Industrie | Wikidata, einzelne Standorte von Hand ergänzt | CC0 1.0 |
+| Wald | NASA, MODIS MCD12Q1 v061 über GIBS, [doi:10.5067/MODIS/MCD12Q1.061](https://doi.org/10.5067/MODIS/MCD12Q1.061) | ohne Einschränkung nutzbar |
+| Schutzgebiete | Wikidata | CC0 1.0 |
 | NewGRF-Pakete | BaNaNaS, Autoren in [media/newgrf/README.md](media/newgrf/README.md) | GPL v2 |
 
 ## Verhältnis zu OpenTTD
