@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob Lieferketten laufen und sich lohnen.
 
-Aufruf: liefertest.py [niedersachsen|deutschland] [--preise]
+Aufruf: liefertest.py [niedersachsen|deutschland|braunschweig] [--preise]
 --preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
 Arbeitet auf einer Kopie von ausgabe/<Region>_industrie.scn. Das Skript liest die Karte aus dem
@@ -26,6 +26,8 @@ KETTEN = [
     ("Stahl", "STEL", "Salzgitter AG", "Volkswagenwerk Wolfsburg"),
     ("Kohle", "COAL", "Bergwerk Ost", "Kraftwerk Bergkamen"),
 ]
+# Bergkamen liegt nicht auf der Karte.
+KETTEN_REGION = {"braunschweig": [*KETTEN[:2], ("Kohle", "COAL", "Tagebau Schöningen", "Gemeinschaftskraftwerk Hannover")]}
 
 LESEN = '''
 import gdb, json
@@ -37,7 +39,7 @@ def zahl(w):
 feld = gdb.lookup_type("Tile::TileBase")
 breite = zahl(gdb.parse_and_eval("Map::size_x"))
 start = int(gdb.parse_and_eval("(unsigned long)&Tile::base_tiles[0]"))
-daten = bytes(gdb.selected_inferior().read_memory(start, breite * breite * feld.sizeof))
+daten = bytes(gdb.selected_inferior().read_memory(start, zahl(gdb.parse_and_eval("Map::size")) * feld.sizeof))
 lage = {f.name: f.bitpos // 8 for f in feld.fields()}
 for name in ("type", "height", "m5"):
     open(ORDNER + "/" + name + ".bin", "wb").write(daten[lage[name]::feld.sizeof])
@@ -217,6 +219,7 @@ class Karte:
         kopf = json.loads((ordner / "karte.json").read_text())
         self.breite, self.industrien = kopf["breite"], kopf["industrien"]
         self.roh, self.hoehen, self.m5 = (bytearray((ordner / f"{n}.bin").read_bytes()) for n in ("type", "height", "m5"))
+        self.hoehe = len(self.roh) // self.breite
         self.strecken = {}     # je Kette der geplante Weg, fuer netztest.py
         self.belegt = set()    # Haltestellen und Depots
         self.strassen = set()  # von frueheren Ketten geplant
@@ -232,9 +235,13 @@ class Karte:
     def eben(self, x, y):
         return len(set(self.ecken(x, y))) == 1
 
+    def innen(self, x, y, rand=4):
+        """Liegt das Feld mindestens rand Felder vom Kartenrand?"""
+        return rand <= x < self.breite - rand and rand <= y < self.hoehe - rand
+
     def befahrbar(self, x, y):
         """Darf hier eine Strasse liegen? Unter Bruecken nicht, vorhandene Strassen gehoeren dazu."""
-        if (x, y) in self.belegt or not (4 <= x < self.breite - 4 and 4 <= y < self.breite - 4) \
+        if (x, y) in self.belegt or not self.innen(x, y) \
                 or self.roh[y * self.breite + x] & 0x0C:
             return False
         art = self.art(x, y)
@@ -261,7 +268,7 @@ class Karte:
         hoehe = self.ecken(x, y)[0]
         for n in range(1, 14):
             a, b = x + n * r[0], y + n * r[1]
-            if not (4 <= a < self.breite - 4 and 4 <= b < self.breite - 4):
+            if not self.innen(a, b):
                 return 0
             if self.art(a, b) == WASSER and max(self.ecken(a, b)) <= hoehe and not self.roh[b * self.breite + a] & 0x0C:
                 continue
@@ -409,9 +416,10 @@ def main():
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = karte_lesen(arbeit)
 
-    werke = werke_finden(k)
+    ketten = KETTEN_REGION.get(region, KETTEN)
+    werke = werke_finden(k, ketten)
     print(region)
-    tabellen = [kette_planen(k, werke, *kette) for kette in KETTEN]
+    tabellen = [kette_planen(k, werke, *kette) for kette in ketten]
     (ki / "daten.nut").write_text(f"JAHRE <- {JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(INFO)
     (ki / "main.nut").write_text(HAUPT + BEOBACHTEN)

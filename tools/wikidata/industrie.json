@@ -1091,6 +1091,14 @@
   "laenge": 11.48165
  },
  {
+  "wikidata": null,
+  "name": "Holborn Europa Raffinerie",
+  "art": "raffinerie",
+  "breite": 53.474,
+  "laenge": 9.968,
+  "stufe": 5
+ },
+ {
   "wikidata": "Q1761694",
   "name": "MiRO",
   "art": "raffinerie",

@@ -28,7 +28,12 @@ OFFENES_MEER = 5000  # Felder; kleinere Wasserflaechen gelten nur am Kartenrand 
 RICHTUNGEN = ((-1, 0), (1, 0), (0, -1), (0, 1))
 
 
-def linie_zu_feldern(zeilen, spalten, groesse):
+def im_feld(feld, form, rand=RAND):
+    """Liegt das Feld mindestens rand Felder vom Rand eines Gitters mit form = (Zeilen, Spalten)?"""
+    return rand <= feld[0] < form[0] - rand and rand <= feld[1] < form[1] - rand
+
+
+def linie_zu_feldern(zeilen, spalten, form):
     """Rastert eine Linie zu Feldern, die ueber Kanten zusammenhaengen."""
     felder = []
     for i in range(len(zeilen) - 1):
@@ -40,7 +45,7 @@ def linie_zu_feldern(zeilen, spalten, groesse):
             if felder and feld[0] != felder[-1][0] and feld[1] != felder[-1][1]:
                 felder.append((felder[-1][0], feld[1]))
             felder.append(feld)
-    return {f for f in felder if all(RAND <= w < groesse - RAND for w in f)}
+    return {f for f in felder if im_feld(f, form)}
 
 
 def nachbarn(feld):
@@ -75,7 +80,7 @@ class Netz:
         self.tief = np.maximum(eck.min(axis=0), 1)
         self.see_von = {}
         self.felder = {}
-        self._seen_trennen({f for f in seen if all(RAND <= w < len(stufen) - RAND for w in f)
+        self._seen_trennen({f for f in seen if im_feld(f, stufen.shape)
                             and not self.meer[f]})
         for f in fluesse:
             if not self.meer[f] and f not in self.see_von:
@@ -321,7 +326,7 @@ def meeresfelder(stufen):
 def _naechstes_meer(meer, schiffbar):
     """Meeresfelder, an denen schiffbare Fluesse ankommen, auch wenn ihre Linie kurz davor endet."""
     weg = huelle(np.where(meer, 0, 9999))
-    ziele, offen = set(), {f for f in schiffbar if f[0] < len(meer) and f[1] < len(meer)}
+    ziele, offen = set(), {f for f in schiffbar if im_feld(f, meer.shape, 0)}
     while offen:
         gruppe = [offen.pop()]
         for f in gruppe:
@@ -344,18 +349,18 @@ def muendungen_oeffnen(stufen, schiffbar):
     ueber eine Feldecke mit der Nordsee zusammen. Dort kommt kein Schiff durch.
     """
     meer = meeresfelder(stufen)
-    innen = range(RAND, len(stufen) - RAND - 1)
+    innen = meer.shape  # ein Feld weniger als Ecken
     anschluss = _naechstes_meer(meer, schiffbar)
     offen, teile = np.zeros_like(meer), []
     gesehen = np.zeros_like(meer)
-    for start in map(tuple, np.argwhere(meer).tolist()):  # Python-Zahlen, sonst ist "in innen" langsam
+    for start in map(tuple, np.argwhere(meer).tolist()):  # Python-Zahlen sind hier schneller
         if gesehen[start]:
             continue
         teil, reihe, am_rand = [start], [start], False
         gesehen[start] = True
         while reihe:
             for n in nachbarn(reihe.pop()):
-                if n[0] not in innen or n[1] not in innen:
+                if not im_feld(n, innen):
                     am_rand = True
                 elif meer[n] and not gesehen[n]:
                     gesehen[n] = True
@@ -384,7 +389,7 @@ def muendungen_oeffnen(stufen, schiffbar):
             if k > kosten[f] or k > DURCHSTICH:
                 continue
             for n in nachbarn(f):
-                if n[0] not in innen or n[1] not in innen:
+                if not im_feld(n, innen):
                     continue
                 kn = k + (0.01 if meer[n] else 1 if n in schiffbar else 3)
                 if kn < kosten.get(n, 9999):
@@ -404,7 +409,7 @@ def muendungen_oeffnen(stufen, schiffbar):
             offen[ziel] = True
             ziel = vor[ziel]
         graben.add(ziel)
-    graben |= {f for f in schiffbar if f[0] in innen and f[1] in innen and offen[f]}
+    graben |= {f for f in schiffbar if im_feld(f, innen) and offen[f]}
     for z, s in graben:
         neu[z:z + BREITE + 1, s:s + BREITE + 1] = 0
     return huelle(neu), f"{durchstiche} Muendungen zum Meer geoeffnet, {zugeschuettet} Senken geschlossen"

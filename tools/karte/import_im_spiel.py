@@ -40,18 +40,18 @@ def pool(name):
     return [z.dereference() for z in zeiger if int(z.cast(gdb.lookup_type("unsigned long")))]
 
 
-def kartenspeicher(breite):
+def kartenspeicher():
     """Liest die Felder Typ, m1 und m5 aller Kartenfelder."""
     feld = gdb.lookup_type("Tile::TileBase")
     lage = {f.name: f.bitpos // 8 for f in feld.fields()}
     start = int(gdb.parse_and_eval("(unsigned long)&Tile::base_tiles[0]"))
-    daten = bytes(gdb.selected_inferior().read_memory(start, breite * breite * feld.sizeof))
+    daten = bytes(gdb.selected_inferior().read_memory(start, ganzzahl(gdb.parse_and_eval("Map::size")) * feld.sizeof))
     return [daten[lage[name]::feld.sizeof] for name in ("type", "m1", "m5")]
 
 
 def wasserfelder(breite):
     """Liest aus dem Kartenspeicher, welche Felder Fluss sind."""
-    typen, m1, _ = kartenspeicher(breite)
+    typen, m1, _ = kartenspeicher()
     wasser = int(gdb.parse_and_eval("(int)TileType::Water"))
     fluss = int(gdb.parse_and_eval("(int)WaterClass::River"))
     return {i for i, t in enumerate(typen) if t >> 4 == wasser and m1[i] >> 5 & 3 == fluss}
@@ -59,7 +59,7 @@ def wasserfelder(breite):
 
 def kuestenfelsen(breite):
     """Felsen im Meer nahe am Land. Schiffe kommen dort nicht durch, das Spiel verteilt sie zufaellig."""
-    typen, _, m5 = kartenspeicher(breite)
+    typen, _, m5 = kartenspeicher()
     wasser = int(gdb.parse_and_eval("(int)TileType::Water"))
     frei, fels = (int(gdb.parse_and_eval(f"(int)WaterTileType::{name}")) for name in ("Clear", "ClearRocks"))
 
@@ -69,8 +69,8 @@ def kuestenfelsen(breite):
     nah = range(-KUESTENNAH, KUESTENNAH + 1)
     felsen = (i for i, t in enumerate(typen) if t >> 4 == wasser and m5[i] >> 4 == fels)
     # Am Kartenrand liegen Sonderfelder; dort fahren ohnehin keine Schiffe.
-    innen = range(KUESTENNAH + 1, breite - KUESTENNAH - 1)
-    return [i for i in felsen if i % breite in innen and i // breite in innen
+    innen_x, innen_y = (range(KUESTENNAH + 1, n - KUESTENNAH - 1) for n in (breite, len(typen) // breite))
+    return [i for i in felsen if i % breite in innen_x and i // breite in innen_y
             and not all(meer(i + a + b * breite) for a in nah for b in nah)]
 
 

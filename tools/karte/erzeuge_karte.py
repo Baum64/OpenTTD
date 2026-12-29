@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt Hoehenkarte, Gewaesser und Staedtedatei einer Region fuer OpenTTD.
 
-Aufruf: erzeuge_karte.py [deutschland|niedersachsen]
+Aufruf: erzeuge_karte.py [deutschland|niedersachsen|braunschweig]
 
 Alle Dateien verwenden denselben Ausschnitt und dieselbe Projektion
 (EPSG:3035, flaechentreu, fuer ganz Europa geeignet).
@@ -53,39 +53,50 @@ KRS = "EPSG:3035"
 # Bekannte Stadtmitten (Breite, Laenge), unabhaengig von Wikidata angegeben.
 STADTMITTEN = {"Hamburg": (53.550, 9.993), "Berlin": (52.520, 13.405), "Köln": (50.938, 6.957),
                "München": (48.137, 11.575), "Dresden": (51.050, 13.739), "Hannover": (52.374, 9.738),
+               "Braunschweig": (52.264, 10.527), "Magdeburg": (52.131, 11.640),
                "Bremen": (53.076, 8.807), "Osnabrück": (52.279, 8.047), "Göttingen": (51.534, 9.935)}
 
 # Neue Regionen (etwa Oesterreich) brauchen nur einen weiteren Eintrag.
-#   groesse  Felder je Seite, zugleich Pixel der Hoehenkarte (Zweierpotenz bis 4096)
-#   seite_m  Kantenlaenge des Ausschnitts in Metern
+#   groesse  Felder von Nord nach Sued und von West nach Ost, zugleich Pixel der Hoehenkarte (Zweierpotenzen bis 4096)
+#   seite_m  Ausdehnung des Ausschnitts von Nord nach Sued in Metern
 #   mitte    Kartenmitte in EPSG:3035
 #   grenze   (Datei, Feld, Wert) der Grenze fuer Vorschau und Pruefung
 #   auswahl  welche Staedte aus staedte.json auf die Karte kommen
 REGIONEN = {
     "deutschland": {
-        "groesse": 2048, "seite_m": 900_000, "mitte": (4_351_000, 3_118_000),
+        "groesse": (2048, 2048), "seite_m": 900_000, "mitte": (4_351_000, 3_118_000),
         "grenze": (LAENDER, "ADM0_A3", "DEU"),
         "auswahl": lambda alle: alle[:150],
         "kontrolle": ["Hamburg", "Berlin", "Köln", "München", "Dresden"],
     },
     "niedersachsen": {
-        "groesse": 1024, "seite_m": 360_000, "mitte": (4_270_000, 3_290_000),
+        "groesse": (1024, 1024), "seite_m": 360_000, "mitte": (4_270_000, 3_290_000),
         "grenze": (BUNDESLAENDER, "iso_3166_2", "DE-NI"),
         # Gemeindeschluessel 03 = Niedersachsen; dazu groessere Staedte der Nachbarlaender.
         "auswahl": lambda alle: [s for s in alle if s["einwohner"] >=
                                  (20_000 if s["gemeindeschluessel"].startswith("03") else 75_000)],
         "kontrolle": ["Hannover", "Hamburg", "Bremen", "Osnabrück", "Göttingen"],
     },
+    # Gleicher Massstab wie Niedersachsen, halbe Flaeche: 360 km hoch, 180 km breit, Braunschweig in der Mitte.
+    "braunschweig": {
+        "groesse": (1024, 512), "seite_m": 360_000, "mitte": (4_357_000, 3_239_500),
+        "grenze": (BUNDESLAENDER, "iso_3166_2", "DE-NI"),
+        # Seelze liegt nur 7 Felder neben Garbsen, das Spiel verlangt 20.
+        "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 20_000 and s["name"] != "Seelze"],
+        "kontrolle": ["Braunschweig", "Hannover", "Hamburg", "Magdeburg", "Göttingen"],
+    },
 }
 
 
 def region_setzen(name):
     """Legt Ausschnitt und Raster fuer alle folgenden Schritte fest."""
-    global NAME, REGION, GROESSE, FELD_M, LINKS, OBEN, SEITE_M, TRANSFORM
+    global NAME, REGION, ZEILEN, SPALTEN, FELD_M, LINKS, OBEN, HOEHE_M, BREITE_M, TRANSFORM
     NAME, REGION = name, REGIONEN[name]
-    GROESSE, SEITE_M = REGION["groesse"], REGION["seite_m"]
-    FELD_M = SEITE_M / GROESSE
-    LINKS, OBEN = REGION["mitte"][0] - SEITE_M / 2, REGION["mitte"][1] + SEITE_M / 2
+    ZEILEN, SPALTEN = REGION["groesse"]
+    HOEHE_M = REGION["seite_m"]
+    FELD_M = HOEHE_M / ZEILEN
+    BREITE_M = FELD_M * SPALTEN
+    LINKS, OBEN = REGION["mitte"][0] - BREITE_M / 2, REGION["mitte"][1] + HOEHE_M / 2
     TRANSFORM = Affine(FELD_M, 0, LINKS, 0, -FELD_M, OBEN)
 
 
@@ -104,6 +115,11 @@ GROSSSTADT_AB = 200_000   # ab hier "city": waechst im Spiel schneller
 NACH_KARTE = Transformer.from_crs("EPSG:4326", KRS, always_xy=True)
 NACH_GEO = Transformer.from_crs(KRS, "EPSG:4326", always_xy=True)
 GEOD = Geod(ellps="GRS80")
+
+
+def auf_karte(zeile, spalte):
+    """Liegt das Feld weit genug vom Rand fuer Staedte, Werke und Schutzgebiete?"""
+    return 12 <= zeile < ZEILEN - 12 and 12 <= spalte < SPALTEN - 12
 
 
 def quellen_laden():
@@ -145,7 +161,7 @@ def polygone(datei, feld=None, wert=None):
 
 def maske(formen):
     """Rastert Polygone auf das Kartengitter."""
-    return rasterize(formen, out_shape=(GROESSE, GROESSE), transform=TRANSFORM, dtype="uint8").astype(bool)
+    return rasterize(formen, out_shape=(ZEILEN, SPALTEN), transform=TRANSFORM, dtype="uint8").astype(bool)
 
 
 def flussfelder(dateien=FLUESSE):
@@ -158,13 +174,13 @@ def flussfelder(dateien=FLUESSE):
                 for linie in geo["coordinates"] if geo["type"] == "MultiLineString" else [geo["coordinates"]]:
                     # Weit entfernte Punkte wegkuerzen, sie sind in EPSG:3035 ungenau.
                     x, y = NACH_KARTE.transform(*np.clip(np.array([p[:2] for p in linie]), [-20, 32], [45, 68]).T)
-                    felder |= gewaesser.linie_zu_feldern((OBEN - y) / FELD_M, (x - LINKS) / FELD_M, GROESSE)
+                    felder |= gewaesser.linie_zu_feldern((OBEN - y) / FELD_M, (x - LINKS) / FELD_M, (ZEILEN, SPALTEN))
     return felder
 
 
 def gelaende():
     """Liefert die Hoehe in Metern je Feld."""
-    hoehe = np.full((GROESSE, GROESSE), np.nan, dtype="float32")
+    hoehe = np.full((ZEILEN, SPALTEN), np.nan, dtype="float32")
     for name in HOEHENDATEIEN:
         teil = np.full_like(hoehe, np.nan)
         with rasterio.open(CACHE / name) as quelle:
@@ -172,10 +188,10 @@ def gelaende():
                       src_crs="EPSG:4326", dst_nodata=np.nan, resampling=Resampling.bilinear)
         hoehe = np.where(np.isnan(hoehe), teil, hoehe)
     fehlend = int(np.isnan(hoehe).sum())
-    if fehlend > GROESSE * 2:
+    if fehlend > ZEILEN * 2:
         raise SystemExit(f"{fehlend} Felder ohne Hoehenwert, Ausschnitt nicht abgedeckt")
     if fehlend:  # schmale Naht zwischen den Kacheln: von links auffuellen
-        for spalte in range(1, GROESSE):
+        for spalte in range(1, SPALTEN):
             luecke = np.isnan(hoehe[:, spalte])
             hoehe[luecke, spalte] = hoehe[luecke, spalte - 1]
     return hoehe
@@ -216,21 +232,21 @@ def main():
     (AUSGABE / f"{NAME}_gewaesser.json").write_text(
         json.dumps(gewaesser.rechtecke(wasser), separators=(",", ":")) + "\n", encoding="utf-8")
 
-    bericht = [f"Ausschnitt: {KRS}, Rechtswert {LINKS:.0f} bis {LINKS + SEITE_M:.0f}, "
-               f"Hochwert {OBEN - SEITE_M:.0f} bis {OBEN:.0f}",
-               f"{GROESSE} x {GROESSE} Felder, {FELD_M:.1f} m je Feld, Landanteil {land.mean():.1%}", wasserbericht, ""]
+    bericht = [f"Ausschnitt: {KRS}, Rechtswert {LINKS:.0f} bis {LINKS + BREITE_M:.0f}, "
+               f"Hochwert {OBEN - HOEHE_M:.0f} bis {OBEN:.0f}",
+               f"{ZEILEN} x {SPALTEN} Felder, {FELD_M:.1f} m je Feld, Landanteil {land.mean():.1%}", wasserbericht, ""]
 
     # Staedte. Im Spiel ist x die Bildzeile und y die Bildspalte (Drehung im Uhrzeigersinn).
-    # TranslateCoordinates() rechnet x * MaxX() und schneidet ab; MaxX() ist GROESSE - 1.
+    # TranslateCoordinates() rechnet x * MaxX() und schneidet ab; MaxX() ist ZEILEN - 1, MaxY() ist SPALTEN - 1.
     liste, punkte = [], []
     for s in REGION["auswahl"](json.loads(STAEDTE.read_text(encoding="utf-8"))):
         rechts, hoch = NACH_KARTE.transform(s["laenge"], s["breite"])
         spalte, zeile = int((rechts - LINKS) / FELD_M), int((OBEN - hoch) / FELD_M)
-        if not (12 <= spalte < GROESSE - 12 and 12 <= zeile < GROESSE - 12):
+        if not auf_karte(zeile, spalte):
             continue  # Stadt eines Nachbarlandes ausserhalb des Ausschnitts
         liste.append({"name": s["name"], "population": round(s["einwohner"] / EINWOHNER_TEILER),
                       "city": s["einwohner"] >= GROSSSTADT_AB,
-                      "x": round((zeile + 0.5) / (GROESSE - 1), 7), "y": round((spalte + 0.5) / (GROESSE - 1), 7)})
+                      "x": round((zeile + 0.5) / (ZEILEN - 1), 7), "y": round((spalte + 0.5) / (SPALTEN - 1), 7)})
         punkte.append((s["name"], zeile, spalte))
         if not deutschland[zeile, spalte]:
             bericht.append(f"HINWEIS {s['name']}: Feld liegt laut Natural Earth nicht auf deutschem Land")
@@ -246,7 +262,7 @@ def main():
     for s in json.loads((AUSGABE / f"{NAME}_staedte.json").read_text(encoding="utf-8")):
         if s["name"] not in kontrolle:
             continue
-        x, y = (int(np.float32(s[k]) * np.float32(GROESSE - 1)) for k in "xy")
+        x, y = (int(np.float32(s[k]) * np.float32(n - 1)) for k, n in (("x", ZEILEN), ("y", SPALTEN)))
         laenge, breite = NACH_GEO.transform(LINKS + (y + 0.5) * FELD_M, OBEN - (x + 0.5) * FELD_M)
         soll = kontrolle[s["name"]]
         abweichung = GEOD.inv(laenge, breite, soll[1], soll[0])[2] / 1000
@@ -295,8 +311,8 @@ def vorschau(stufen, grenze, liste, punkte, kontrolle):
     """Zeichnet Gelaende, Landesgrenze und Staedte; Norden ist oben."""
     farben = np.array([(70, 120, 170)] + [tuple(int(a + (b - a) * i / (STUFEN - 1)) for a, b in
                                                  zip((95, 150, 80), (250, 245, 235))) for i in range(STUFEN)], dtype="uint8")
-    bild = Image.fromarray(farben[stufen]).resize((1400, 1400), Image.LANCZOS)
-    f = 1400 / GROESSE
+    bild = Image.fromarray(farben[stufen]).resize((1400 * SPALTEN // ZEILEN, 1400), Image.LANCZOS)
+    f = 1400 / ZEILEN
     stift = ImageDraw.Draw(bild)
     schrift, gross = schriftart(11), schriftart(20)
     for form in grenze:

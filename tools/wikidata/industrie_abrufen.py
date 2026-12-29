@@ -72,6 +72,10 @@ AUSWAHL = {
 AUCH_STILLGELEGT = {"kohlebergwerk", "oelfeld", "erzhafen", "erzgrube", "holzwerk", "wald", "bauernhof"}
 # Von Hand ergaenzt (Breite, Laenge), weil Wikidata keine Koordinate nennt.
 VON_HAND = {"Q2430478": (51.49, 6.735)}  # Thyssenkrupp Steel Europe, Duisburg-Bruckhausen
+# Ganz ohne brauchbaren Eintrag in Wikidata, Koordinate ungefaehr und von Hand. "stufe" stellt sie beim Bauen ans Ende,
+# damit die uebrigen Standorte bleiben, wo sie sind (industrie_bauen.py).
+OHNE_WIKIDATA = [{"wikidata": None, "name": "Holborn Europa Raffinerie", "art": "raffinerie", "breite": 53.474, "laenge": 9.968,
+                  "stufe": 5}]
 
 ABFRAGE_KRAFTWERKE = """
 SELECT ?i ?name ?koord ?mw ?ende ?zustand WHERE {
@@ -139,7 +143,7 @@ def main():
     if fehlend or len(werke) < 50:
         sys.exit(f"Unvollstaendige Antwort ({len(werke)} Werke, ohne Treffer: {sorted(fehlend)}). Nichts geschrieben.")
 
-    liste = sorted(werke.values(), key=lambda s: (s["art"], -s.get("leistung_mw", 0), s["name"]))
+    liste = sorted([*werke.values(), *OHNE_WIKIDATA], key=lambda s: (s["art"], -s.get("leistung_mw", 0), s["name"]))
     AUSGABE.write_text(json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for art in ("kraftwerk", *AUSWAHL):
         namen = [s["name"] for s in liste if s["art"] == art]

@@ -12,15 +12,15 @@ hier=$(dirname "$(readlink -f "$0")")
 # VS Code als Flatpak: das Spiel ist gegen die Bibliotheken des Hostsystems gebaut.
 if [ -e /.flatpak-info ]; then exec flatpak-spawn --host "$hier/szenario_bauen.sh" "$@"; fi
 
-region=${1:?Region fehlt, zum Beispiel deutschland oder niedersachsen}
+region=${1:?Region fehlt, zum Beispiel deutschland, niedersachsen oder braunschweig}
 laeufe=${2:-12}
 minuten=${3:-60}
 wertverlust=${4:-25}
 [ "$minuten" = 12 ] && zeit=0 || zeit=1  # Zeiteinheit: 0 = Kalender, 1 = Wanduhr
 arbeit=$hier/cache/szenario_$region
 karte=$hier/ausgabe/$region
-# Kartengroesse als Zweierpotenz, aus der Bildbreite im PNG-Kopf gelesen.
-bits=$(python3 -c 'import sys; print(int.from_bytes(open(sys.argv[1], "rb").read(20)[16:], "big").bit_length() - 1)' "$karte.png")
+# Kartengroesse als Zweierpotenzen, aus dem PNG-Kopf gelesen. Im Spiel ist x die Bildzeile, also die Bildhoehe.
+read -r bits_x bits_y < <(python3 -c 'import sys, struct; b, h = struct.unpack(">II", open(sys.argv[1], "rb").read(24)[16:]); print(h.bit_length() - 1, b.bit_length() - 1)' "$karte.png")
 rm -rf "$arbeit"
 cd "$hier/../../build"
 
@@ -28,7 +28,7 @@ cd "$hier/../../build"
 spiel() {
 	export ARBEITSORDNER=$arbeit/$1 SCHRITT=$2 DATEI=$3 STARTWERT=$4 MINUTEN=$minuten WERTVERLUST=$wertverlust
 	printf '[game_creation]\nmap_x = %d\nmap_y = %d\nheightmap_rotation = 1\nheightmap_height = 30\namount_of_rivers = 0\n[economy]\ntimekeeping_units = %d\nminutes_per_calendar_year = %d\ncargo_aging_rate = %d\n' \
-		"$bits" "$bits" "$zeit" "$minuten" "$wertverlust" > "$ARBEITSORDNER/openttd.cfg"
+		"$bits_x" "$bits_y" "$zeit" "$minuten" "$wertverlust" > "$ARBEITSORDNER/openttd.cfg"
 	timeout 110 gdb -q -batch -x "$hier/import_im_spiel.py" --args ./openttd -c "$ARBEITSORDNER/openttd.cfg" \
 		-v null:ticks=20 -s null -m null -b null -e -g "$ARBEITSORDNER/$DATEI" > "$ARBEITSORDNER/log.txt" 2>&1
 }
@@ -67,4 +67,4 @@ for ((i = 1; i <= laeufe; i++)); do
 	((i % 4)) || wait
 done
 wait
-python3 "$hier/bestes_szenario.py" "$arbeit" "$karte" $((1 << bits))
+python3 "$hier/bestes_szenario.py" "$arbeit" "$karte" $((1 << bits_x)) $((1 << bits_y))

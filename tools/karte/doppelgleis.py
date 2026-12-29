@@ -124,7 +124,7 @@ def bruecke(k, f, n, s):
         gut = True
         for a in (f, plus(f, s)):
             hoehe, b = k.ecken(*a)[0], plus(a, n, weite)
-            if not (4 <= b[0] < k.breite - 4 and 4 <= b[1] < k.breite - 4):
+            if not k.innen(*b):
                 return 0
             for i in range(1, weite):
                 m = plus(a, n, i)

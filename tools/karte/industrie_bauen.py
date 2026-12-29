@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Setzt echte Industriestandorte in ein fertiges Szenario.
 
-Aufruf: industrie_bauen.py [deutschland|niedersachsen]
+Aufruf: industrie_bauen.py [deutschland|niedersachsen|braunschweig]
 Liest ausgabe/<Region>.scn und schreibt ausgabe/<Region>_industrie.scn. Das Ausgangsszenario
 bleibt unveraendert. Nach jedem Lauf von szenario_bauen.sh wiederholen.
 Braucht gdb und einen Build mit Debug-Infos (RelWithDebInfo) in build/.
@@ -46,11 +46,11 @@ def main():
     (arbeit / "openttd.cfg").write_text("", encoding="utf-8")
 
     liste = []
-    for s in sorted(json.loads(STANDORTE.read_text(encoding="utf-8")), key=lambda s: STUFE.get(s["art"], 0)):
+    for s in sorted(json.loads(STANDORTE.read_text(encoding="utf-8")), key=lambda s: s.get("stufe", STUFE.get(s["art"], 0))):
         rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])
         # Wie bei den Staedten: x ist die Bildzeile, y die Bildspalte.
         x, y = int((karte.OBEN - hoch) / karte.FELD_M), int((rechts - karte.LINKS) / karte.FELD_M)
-        if 12 <= x < karte.GROESSE - 12 and 12 <= y < karte.GROESSE - 12:
+        if karte.auf_karte(x, y):
             liste.append({"name": s["name"], "art": s["art"], "typ": TYPEN[s["art"]], "x": x, "y": y,
                           "umkreis": UMKREIS.get(s["art"], 30 if s["art"] in ROHSTOFFE else 20),
                           # Oelquellen koennen im gemaessigten Klima nur schrumpfen, nie wachsen.

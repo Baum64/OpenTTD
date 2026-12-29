@@ -33,6 +33,8 @@ STRECKEN = {
                               "Cuxhaven": (53.88, 8.70)},
     ("niedersachsen", "weser"): {"HannMuenden": (51.42, 9.65), "Hameln": (52.10, 9.35), "Minden": (52.29, 8.92),
                                  "Bremen": (53.07, 8.80), "Bremerhaven": (53.55, 8.56)},
+    ("braunschweig", "elbe"): {"Hitzacker": (53.15, 11.05), "Lauenburg": (53.37, 10.55), "Hamburg": (53.54, 9.98),
+                              "Glueckstadt": (53.78, 9.41)},
 }
 
 # Ecken auf der Landseite (Hangwerte des Spiels: W 1, S 2, O 4, N 8).

@@ -1,0 +1,611 @@
+[
+ {
+  "name": "Hamburg",
+  "population": 18695,
+  "city": true,
+  "x": 0.1031281,
+  "y": 0.3003914
+ },
+ {
+  "name": "Hannover",
+  "population": 5228,
+  "city": true,
+  "x": 0.4667644,
+  "y": 0.2005871
+ },
+ {
+  "name": "Braunschweig",
+  "population": 2528,
+  "city": true,
+  "x": 0.4990225,
+  "y": 0.4980431
+ },
+ {
+  "name": "Magdeburg",
+  "population": 2445,
+  "city": true,
+  "x": 0.5381232,
+  "y": 0.9246575
+ },
+ {
+  "name": "Erfurt",
+  "population": 2172,
+  "city": true,
+  "x": 0.8968719,
+  "y": 0.7035225
+ },
+ {
+  "name": "Kassel",
+  "population": 1968,
+  "city": false,
+  "x": 0.7942326,
+  "y": 0.1066536
+ },
+ {
+  "name": "Göttingen",
+  "population": 1305,
+  "city": false,
+  "x": 0.726784,
+  "y": 0.2749511
+ },
+ {
+  "name": "Wolfsburg",
+  "population": 1298,
+  "city": false,
+  "x": 0.4511241,
+  "y": 0.5978474
+ },
+ {
+  "name": "Jena",
+  "population": 1094,
+  "city": false,
+  "x": 0.9105572,
+  "y": 0.9207436
+ },
+ {
+  "name": "Salzgitter",
+  "population": 1044,
+  "city": false,
+  "x": 0.5361681,
+  "y": 0.4373777
+ },
+ {
+  "name": "Hildesheim",
+  "population": 982,
+  "city": false,
+  "x": 0.5361681,
+  "y": 0.2808219
+ },
+ {
+  "name": "Schwerin",
+  "population": 979,
+  "city": false,
+  "x": 0.0757576,
+  "y": 0.8209393
+ },
+ {
+  "name": "Norderstedt",
+  "population": 832,
+  "city": false,
+  "x": 0.0542522,
+  "y": 0.3043053
+ },
+ {
+  "name": "Lüneburg",
+  "population": 745,
+  "city": false,
+  "x": 0.1950147,
+  "y": 0.4549902
+ },
+ {
+  "name": "Celle",
+  "population": 669,
+  "city": false,
+  "x": 0.388563,
+  "y": 0.3317025
+ },
+ {
+  "name": "Weimar",
+  "population": 656,
+  "city": false,
+  "x": 0.8949169,
+  "y": 0.8209393
+ },
+ {
+  "name": "Garbsen",
+  "population": 600,
+  "city": false,
+  "x": 0.4530792,
+  "y": 0.1477495
+ },
+ {
+  "name": "Hameln",
+  "population": 582,
+  "city": false,
+  "x": 0.5498534,
+  "y": 0.055773
+ },
+ {
+  "name": "Langenhagen",
+  "population": 541,
+  "city": false,
+  "x": 0.4462366,
+  "y": 0.202544
+ },
+ {
+  "name": "Wolfenbüttel",
+  "population": 525,
+  "city": false,
+  "x": 0.5322581,
+  "y": 0.5058708
+ },
+ {
+  "name": "Elmshorn",
+  "population": 514,
+  "city": false,
+  "x": 0.0395894,
+  "y": 0.1731898
+ },
+ {
+  "name": "Peine",
+  "population": 510,
+  "city": false,
+  "x": 0.4833822,
+  "y": 0.388454
+ },
+ {
+  "name": "Stade",
+  "population": 487,
+  "city": false,
+  "x": 0.0865103,
+  "y": 0.1066536
+ },
+ {
+  "name": "Goslar",
+  "population": 475,
+  "city": false,
+  "x": 0.611437,
+  "y": 0.464775
+ },
+ {
+  "name": "Gotha",
+  "population": 459,
+  "city": false,
+  "x": 0.9066471,
+  "y": 0.574364
+ },
+ {
+  "name": "Pinneberg",
+  "population": 449,
+  "city": false,
+  "x": 0.068915,
+  "y": 0.2279843
+ },
+ {
+  "name": "Neustadt am Rübenberge",
+  "population": 447,
+  "city": false,
+  "x": 0.4257087,
+  "y": 0.0968689
+ },
+ {
+  "name": "Lehrte",
+  "population": 441,
+  "city": false,
+  "x": 0.4677419,
+  "y": 0.2925636
+ },
+ {
+  "name": "Seevetal",
+  "population": 441,
+  "city": false,
+  "x": 0.1549365,
+  "y": 0.3121331
+ },
+ {
+  "name": "Gifhorn",
+  "population": 428,
+  "city": false,
+  "x": 0.4305963,
+  "y": 0.5078278
+ },
+ {
+  "name": "Laatzen",
+  "population": 417,
+  "city": false,
+  "x": 0.4872923,
+  "y": 0.2299413
+ },
+ {
+  "name": "Buchholz in der Nordheide",
+  "population": 416,
+  "city": false,
+  "x": 0.1715543,
+  "y": 0.2495108
+ },
+ {
+  "name": "Wunstorf",
+  "population": 411,
+  "city": false,
+  "x": 0.4511241,
+  "y": 0.0870841
+ },
+ {
+  "name": "Buxtehude",
+  "population": 411,
+  "city": false,
+  "x": 0.1256109,
+  "y": 0.1908023
+ },
+ {
+  "name": "Eisenach",
+  "population": 405,
+  "city": false,
+  "x": 0.8998045,
+  "y": 0.427593
+ },
+ {
+  "name": "Nordhausen",
+  "population": 403,
+  "city": false,
+  "x": 0.7346041,
+  "y": 0.6056751
+ },
+ {
+  "name": "Ilmenau",
+  "population": 387,
+  "city": false,
+  "x": 0.987781,
+  "y": 0.6604697
+ },
+ {
+  "name": "Winsen (Luhe)",
+  "population": 370,
+  "city": false,
+  "x": 0.159824,
+  "y": 0.3806262
+ },
+ {
+  "name": "Halberstadt",
+  "population": 366,
+  "city": false,
+  "x": 0.613392,
+  "y": 0.7015656
+ },
+ {
+  "name": "Mühlhausen/Thüringen",
+  "population": 362,
+  "city": false,
+  "x": 0.8245357,
+  "y": 0.4765166
+ },
+ {
+  "name": "Wedel",
+  "population": 349,
+  "city": false,
+  "x": 0.0923754,
+  "y": 0.1908023
+ },
+ {
+  "name": "Ahrensburg",
+  "population": 345,
+  "city": false,
+  "x": 0.0640274,
+  "y": 0.388454
+ },
+ {
+  "name": "Geesthacht",
+  "population": 340,
+  "city": false,
+  "x": 0.1373412,
+  "y": 0.4373777
+ },
+ {
+  "name": "Barsinghausen",
+  "population": 338,
+  "city": false,
+  "x": 0.4882698,
+  "y": 0.0949119
+ },
+ {
+  "name": "Uelzen",
+  "population": 327,
+  "city": false,
+  "x": 0.2839687,
+  "y": 0.5117417
+ },
+ {
+  "name": "Wernigerode",
+  "population": 318,
+  "city": false,
+  "x": 0.6329423,
+  "y": 0.6017613
+ },
+ {
+  "name": "Burgdorf",
+  "population": 311,
+  "city": false,
+  "x": 0.445259,
+  "y": 0.3043053
+ },
+ {
+  "name": "Walsrode",
+  "population": 309,
+  "city": false,
+  "x": 0.3162268,
+  "y": 0.1457926
+ },
+ {
+  "name": "Bad Hersfeld",
+  "population": 306,
+  "city": false,
+  "x": 0.9320626,
+  "y": 0.1849315
+ },
+ {
+  "name": "Bernburg",
+  "population": 306,
+  "city": false,
+  "x": 0.6407625,
+  "y": 0.9657534
+ },
+ {
+  "name": "Schönebeck",
+  "population": 302,
+  "city": false,
+  "x": 0.5733138,
+  "y": 0.9696673
+ },
+ {
+  "name": "Wedemark",
+  "population": 296,
+  "city": false,
+  "x": 0.4178886,
+  "y": 0.1927593
+ },
+ {
+  "name": "Einbeck",
+  "population": 295,
+  "city": false,
+  "x": 0.6388074,
+  "y": 0.2495108
+ },
+ {
+  "name": "Springe",
+  "population": 289,
+  "city": false,
+  "x": 0.5156403,
+  "y": 0.130137
+ },
+ {
+  "name": "Arnstadt",
+  "population": 285,
+  "city": false,
+  "x": 0.9418377,
+  "y": 0.6722114
+ },
+ {
+  "name": "Henstedt-Ulzburg",
+  "population": 283,
+  "city": false,
+  "x": 0.0307918,
+  "y": 0.3003914
+ },
+ {
+  "name": "Reinbek",
+  "population": 281,
+  "city": false,
+  "x": 0.1158358,
+  "y": 0.3923679
+ },
+ {
+  "name": "Höxter",
+  "population": 279,
+  "city": false,
+  "x": 0.6544477,
+  "y": 0.0577299
+ },
+ {
+  "name": "Baunatal",
+  "population": 278,
+  "city": false,
+  "x": 0.8108504,
+  "y": 0.0753425
+ },
+ {
+  "name": "Northeim",
+  "population": 272,
+  "city": false,
+  "x": 0.6730205,
+  "y": 0.3003914
+ },
+ {
+  "name": "Aschersleben",
+  "population": 254,
+  "city": false,
+  "x": 0.6573803,
+  "y": 0.8639922
+ },
+ {
+  "name": "Sangerhausen",
+  "population": 252,
+  "city": false,
+  "x": 0.7453568,
+  "y": 0.8033268
+ },
+ {
+  "name": "Helmstedt",
+  "population": 250,
+  "city": false,
+  "x": 0.5107527,
+  "y": 0.68591
+ },
+ {
+  "name": "Bad Oldesloe",
+  "population": 250,
+  "city": false,
+  "x": 0.0219941,
+  "y": 0.4373777
+ },
+ {
+  "name": "Rudolstadt",
+  "population": 246,
+  "city": false,
+  "x": 0.9770283,
+  "y": 0.8228963
+ },
+ {
+  "name": "Isernhagen",
+  "population": 240,
+  "city": false,
+  "x": 0.4481916,
+  "y": 0.2455969
+ },
+ {
+  "name": "Ronnenberg",
+  "population": 238,
+  "city": false,
+  "x": 0.4833822,
+  "y": 0.1692759
+ },
+ {
+  "name": "Kaltenkirchen",
+  "population": 236,
+  "city": false,
+  "x": 0.0131965,
+  "y": 0.2866928
+ },
+ {
+  "name": "Neu Wulmstorf",
+  "population": 236,
+  "city": false,
+  "x": 0.129521,
+  "y": 0.2240705
+ },
+ {
+  "name": "Sehnde",
+  "population": 234,
+  "city": false,
+  "x": 0.4843597,
+  "y": 0.2866928
+ },
+ {
+  "name": "Hann. Münden",
+  "population": 234,
+  "city": false,
+  "x": 0.7629521,
+  "y": 0.165362
+ },
+ {
+  "name": "Rotenburg",
+  "population": 232,
+  "city": false,
+  "x": 0.2380254,
+  "y": 0.0812133
+ },
+ {
+  "name": "Quedlinburg",
+  "population": 231,
+  "city": false,
+  "x": 0.64565,
+  "y": 0.7407045
+ },
+ {
+  "name": "Salzwedel",
+  "population": 229,
+  "city": false,
+  "x": 0.3181818,
+  "y": 0.7309198
+ },
+ {
+  "name": "Staßfurt",
+  "population": 229,
+  "city": false,
+  "x": 0.6251222,
+  "y": 0.909002
+ },
+ {
+  "name": "Quickborn",
+  "population": 227,
+  "city": false,
+  "x": 0.0464321,
+  "y": 0.2632094
+ },
+ {
+  "name": "Apolda",
+  "population": 226,
+  "city": false,
+  "x": 0.8812317,
+  "y": 0.8913894
+ },
+ {
+  "name": "Soltau",
+  "population": 225,
+  "city": false,
+  "x": 0.2781036,
+  "y": 0.2377691
+ },
+ {
+  "name": "Bad Salzungen",
+  "population": 222,
+  "city": false,
+  "x": 0.9496579,
+  "y": 0.3923679
+ },
+ {
+  "name": "Eisleben",
+  "population": 222,
+  "city": false,
+  "x": 0.728739,
+  "y": 0.8992172
+ },
+ {
+  "name": "Gardelegen",
+  "population": 217,
+  "city": false,
+  "x": 0.416911,
+  "y": 0.8268102
+ },
+ {
+  "name": "Ilsede",
+  "population": 215,
+  "city": false,
+  "x": 0.5,
+  "y": 0.3864971
+ },
+ {
+  "name": "Osterode am Harz",
+  "population": 215,
+  "city": false,
+  "x": 0.6661779,
+  "y": 0.3982387
+ },
+ {
+  "name": "Sondershausen",
+  "population": 206,
+  "city": false,
+  "x": 0.7776149,
+  "y": 0.6369863
+ },
+ {
+  "name": "Burgwedel",
+  "population": 203,
+  "city": false,
+  "x": 0.4276637,
+  "y": 0.2495108
+ },
+ {
+  "name": "Duderstadt",
+  "population": 202,
+  "city": false,
+  "x": 0.7336266,
+  "y": 0.4001957
+ },
+ {
+  "name": "Uetze",
+  "population": 201,
+  "city": false,
+  "x": 0.4384164,
+  "y": 0.3786693
+ }
+]

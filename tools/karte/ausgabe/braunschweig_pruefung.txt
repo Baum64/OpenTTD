@@ -1,0 +1,25 @@
+Ausschnitt: EPSG:3035, Rechtswert 4267000 bis 4447000, Hochwert 3059500 bis 3419500
+1024 x 512 Felder, 351.6 m je Feld, Landanteil 99.8%
+Gewaesser: 7840 Felder, davon 863 in 3 Seen und 30 mit Gefaelle (alle schleusentauglich); 2000 zur Verbreiterung; 6 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 5 Stufen; 0 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
+
+87 Staedte, kleinste: Uetze
+Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
+  Hamburg  X= 105 Y= 153  53.549 N 9.999 O  0.43 km  10 m = Stufe 2
+  Hannover X= 477 Y= 102  52.374 N 9.736 O  0.12 km  56 m = Stufe 3
+  Braunschweig X= 510 Y= 254  52.269 N 10.520 O  0.73 km  74 m = Stufe 3
+  Magdeburg X= 550 Y= 472  52.132 N 11.637 O  0.22 km  57 m = Stufe 3
+  Göttingen X= 743 Y= 140  51.534 N 9.934 O  0.10 km  152 m = Stufe 5
+Entfernungen (Karte gegen Erdoberflaeche):
+  Braunschweig-Hannover: 54.7 km / 55.2 km
+  Braunschweig-Hamburg: 146.7 km / 147.6 km
+  Braunschweig-Magdeburg: 77.9 km / 77.5 km
+  Braunschweig-Göttingen: 91.2 km / 90.9 km
+  Hannover-Hamburg: 132.0 km / 132.0 km
+  Hannover-Magdeburg: 132.6 km / 132.7 km
+  Hannover-Göttingen: 94.5 km / 94.4 km
+  Hamburg-Magdeburg: 192.5 km / 193.0 km
+  Hamburg-Göttingen: 224.3 km / 224.4 km
+  Magdeburg-Göttingen: 135.0 km / 135.0 km
+Hoechster Punkt der Region: 926 m bei 51.756 N 10.616 O
+Stadtpaare unter dem Mindestabstand von 20 Feldern: Peine-Ilsede (18)
+ERGEBNIS: alle Kontrollen bestanden

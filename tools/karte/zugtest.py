@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob die Lieferketten mit Zuegen laufen und sich lohnen.
 
-Aufruf: zugtest.py [niedersachsen|deutschland] [--preise]
+Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig] [--preise]
 --preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
 Gegenstueck zu liefertest.py (Lkw). Jede Kette bekommt eine eingleisige Strecke. An beiden Enden liegen
@@ -303,9 +303,10 @@ def main():
                                             region if "--preise" in sys.argv else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = liefertest.karte_lesen(arbeit)
-    werke = liefertest.werke_finden(k)
+    ketten = liefertest.KETTEN_REGION.get(region, liefertest.KETTEN)
+    werke = liefertest.werke_finden(k, ketten)
     print(region)
-    tabellen = [kette_planen(k, werke, *kette) for kette in liefertest.KETTEN if kette[0] in BAHNSTEIG]
+    tabellen = [kette_planen(k, werke, *kette) for kette in ketten if kette[0] in BAHNSTEIG]
     (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(liefertest.INFO)
     (ki / "main.nut").write_text(liefertest.HAUPT + ZUG_KI + liefertest.BEOBACHTEN)

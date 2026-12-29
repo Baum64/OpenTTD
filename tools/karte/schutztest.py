@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prueft das Bauverbot in Naturschutzgebieten im echten Spiel.
 
-Aufruf: schutztest.py [niedersachsen|deutschland]; braucht ausgabe/<Region>_industrie.scn mit Schutzgebieten (wald_bauen.py).
+Aufruf: schutztest.py [niedersachsen|deutschland|braunschweig]; braucht ausgabe/<Region>_industrie.scn mit Schutzgebieten (wald_bauen.py).
 
 Eine Test-KI versucht jede Bauart an vielen Stellen im Schutzgebiet und zum Vergleich ausserhalb. Im Schutzgebiet muss
 jeder Versuch scheitern, mindestens einer davon mit der passenden Meldung (beim Kraftwerk greift manchmal
@@ -93,7 +93,7 @@ def stellen_suchen(k):
         return all(i + a + b * n in menge and k.hoehen[i + a + b * n] == h for a in range(breite) for b in range(hoehe))
 
     def flaechen(menge):
-        auswahl = [i for i in sorted(menge) if 20 < i % n < n - 20 and 20 < i // n < n - 20]
+        auswahl = [i for i in sorted(menge) if k.innen(i % n, i // n, 21)]
         zufall.shuffle(auswahl)
         treffer = []
         for i in auswahl:
@@ -106,7 +106,7 @@ def stellen_suchen(k):
     def bruecken(mitte):
         """Enden auf offenem Land, dazwischen ein bis sechs Felder aus mitte, alles eben."""
         treffer = []
-        auswahl = [i for i in sorted(mitte) if 20 < i % n < n - 20 and 20 < i // n < n - 20]
+        auswahl = [i for i in sorted(mitte) if k.innen(i % n, i // n, 21)]
         zufall.shuffle(auswahl)
         for i in auswahl:
             if len(treffer) >= STELLEN:
@@ -123,7 +123,7 @@ def stellen_suchen(k):
         drin, draussen = [], []
         for i in sorted(offen):
             x, y = i % n, i // n
-            if not (20 < x < n - 20 and 20 < y < n - 20):
+            if not k.innen(x, y, 21):
                 continue
             nord, west, ost, sued = k.ecken(x, y)
             if nord == ost and west == sued and west == nord + 1:

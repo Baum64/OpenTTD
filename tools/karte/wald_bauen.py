@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pflanzt die echten Waelder in fertige Szenarien und legt Schutzgebiete an.
 
-Aufruf: wald_bauen.py [deutschland|niedersachsen]
+Aufruf: wald_bauen.py [deutschland|niedersachsen|braunschweig]
 Aendert ausgabe/<Region>.scn und ausgabe/<Region>_industrie.scn. Staedte, Werke, Wasser und Hoehen bleiben, wie sie
 sind; das Skript prueft das. Es darf mehrfach laufen und kommt immer zuletzt, nach industrie_bauen.py.
 
@@ -98,7 +98,7 @@ def bedeckung():
     quelle = np.zeros(bild.shape[:2], dtype="uint8")
     for farbe, art in FARBEN.items():
         quelle[(bild == farbe).all(axis=2)] = art
-    wald = np.zeros((karte.GROESSE, karte.GROESSE), dtype="uint8")
+    wald = np.zeros((karte.ZEILEN, karte.SPALTEN), dtype="uint8")
     reproject(quelle, wald, src_transform=from_bounds(WEST, SUED, OST, NORD, bild.shape[1], bild.shape[0]),
               src_crs="EPSG:4326", dst_transform=karte.TRANSFORM, dst_crs=karte.KRS, resampling=Resampling.nearest)
     return wald
@@ -106,12 +106,12 @@ def bedeckung():
 
 def schutzgebiete():
     """Liefert die geschuetzten Felder und die Schilder (Text, Zeile, Spalte)."""
-    geschuetzt = np.zeros((karte.GROESSE, karte.GROESSE), dtype=bool)
+    geschuetzt = np.zeros((karte.ZEILEN, karte.SPALTEN), dtype=bool)
     schilder, anzahl = [], 0
     for g in json.loads(GEBIETE.read_text(encoding="utf-8")):
         rechts, hoch = karte.NACH_KARTE.transform(g["laenge"], g["breite"])
         z, s = (karte.OBEN - hoch) / karte.FELD_M, (rechts - karte.LINKS) / karte.FELD_M
-        if not (12 <= z < karte.GROESSE - 12 and 12 <= s < karte.GROESSE - 12):
+        if not karte.auf_karte(z, s):
             continue
         anzahl += 1
         radius = math.sqrt(g["flaeche_km2"] / math.pi) * 1000 / karte.FELD_M
@@ -203,7 +203,7 @@ def einsetzen(name, plan, schilder, korridor=0):
     # In den wenigen Ticks beim Speichern wachsen einzelne Baeume dazu.
     if abs(danach["baumfelder"] - davor["gepflanzt"]) > davor["gepflanzt"] * 0.02:
         raise RuntimeError(f"{name}: {davor['gepflanzt']} Felder bepflanzt, aber {danach['baumfelder']} gefunden")
-    typen = np.fromfile(arbeit / "typen.bin", dtype="uint8").reshape(karte.GROESSE, karte.GROESSE)
+    typen = np.fromfile(arbeit / "typen.bin", dtype="uint8").reshape(karte.SPALTEN, karte.ZEILEN)
     verboten, abgeschnitten = eingeschlossen(typen, [o for o, _ in danach["staedte"] + danach["industrien"]])
     if verboten != davor["geschuetzt"]:
         raise RuntimeError(f"{name}: {davor['geschuetzt']} Felder geschuetzt, aber {verboten} gespeichert")

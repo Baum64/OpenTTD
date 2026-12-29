@@ -39,7 +39,7 @@ def suchreihenfolge(x, y, umkreis):
     return ((x + a, y + b) for _, a, b in felder)
 
 
-def setzen(standorte, breite):
+def setzen(standorte, breite, hoehe):
     """Baut jeden Standort und schuetzt ihn vor Schliessung, Oelfelder auch vor dem Schrumpfen."""
     gdb.execute("set var $platz = (char *)malloc(64)")
     gdb.execute("call (void *)memset($platz, 0, 64)")
@@ -58,7 +58,7 @@ def setzen(standorte, breite):
         gefunden = None
         # Das Startfeld ist die obere Ecke; Industrien sind rund vier Felder gross.
         for x, y in suchreihenfolge(s["x"] - 2, s["y"] - 2, s["umkreis"]):
-            if not (4 <= x < breite - 8 and 4 <= y < breite - 8):
+            if not (4 <= x < breite - 8 and 4 <= y < hoehe - 8):
                 continue
             speicher.write_memory(platz + 16, (y * breite + x).to_bytes(4, "little"))
             gdb.parse_and_eval(f"CmdBuildIndustry(*(DoCommandFlags *)$platz, *(TileIndex *)($platz + 16), "
@@ -83,7 +83,7 @@ try:
         gdb.execute(vorbereitung)
     with open(ORDNER + "/industrie.json", encoding="utf-8") as datei:
         liste = json.load(datei)
-    ergebnis = setzen(liste, ganzzahl(gdb.parse_and_eval("Map::size_x")))
+    ergebnis = setzen(liste, *(ganzzahl(gdb.parse_and_eval(f"Map::size_{a}")) for a in "xy"))
     gdb.execute("set var _switch_mode = SwitchMode::SaveGame")
     gdb.execute("continue")
     with open(ORDNER + "/industrie_ergebnis.json", "w", encoding="utf-8") as ausgabe:

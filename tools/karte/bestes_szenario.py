@@ -5,7 +5,7 @@ import pathlib
 import shutil
 import sys
 
-arbeit, karte, groesse = pathlib.Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+arbeit, karte, zeilen, spalten = pathlib.Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 soll = {s["name"]: s for s in json.loads(pathlib.Path(karte + "_staedte.json").read_text(encoding="utf-8"))}
 laeufe = []
 for ordner in sorted(arbeit.glob("lauf*"), key=lambda p: int(p.name[4:])):
@@ -15,7 +15,7 @@ for ordner in sorted(arbeit.glob("lauf*"), key=lambda p: int(p.name[4:])):
         continue
     e = json.loads((ordner / "staedte_ergebnis.json").read_text(encoding="utf-8"))
     anteil = {s["name"]: s["population"] / soll[s["name"]]["population"] for s in e["staedte"]}
-    versatz = max(max(abs(s["x"] - int(soll[s["name"]]["x"] * (groesse - 1))), abs(s["y"] - int(soll[s["name"]]["y"] * (groesse - 1))))
+    versatz = max(max(abs(s["x"] - int(soll[s["name"]]["x"] * (zeilen - 1))), abs(s["y"] - int(soll[s["name"]]["y"] * (spalten - 1))))
                   for s in e["staedte"])
     klein = {n: a for n, a in anteil.items() if a < 0.9}
     print(f"{ordner.name}: {len(anteil)}/{len(soll)} Staedte, {e['schilder']} Schilder, {e['ueberbrueckt']} Flussfelder bebaut, groesster Versatz {versatz} Felder, "
