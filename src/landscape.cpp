@@ -680,6 +680,18 @@ bool IsMapSurroundedByWater()
 }
 
 /**
+ * Check whether a nature reserve prevents building on, or over, a tile.
+ * The scenario editor and the world generator are not restricted.
+ * @param tile The tile to check.
+ * @return An error if the tile is protected, otherwise a cost of zero.
+ */
+CommandCost CheckNatureReserve(TileIndex tile)
+{
+	if (_game_mode == GameMode::Editor || _generating_world || !IsNatureReserve(tile)) return CommandCost();
+	return CommandCost(STR_ERROR_NATURE_RESERVE);
+}
+
+/**
  * Clear a piece of landscape
  * @param flags of operation to conduct
  * @param tile tile to clear
@@ -687,6 +699,12 @@ bool IsMapSurroundedByWater()
  */
 CommandCost CmdLandscapeClear(DoCommandFlags flags, TileIndex tile)
 {
+	/* Building and terraforming clear the tile first, so this check covers them as well. Flooding and game scripts are exempt. */
+	if (_current_company != OWNER_WATER && _current_company != OWNER_DEITY) {
+		CommandCost ret = CheckNatureReserve(tile);
+		if (ret.Failed()) return ret;
+	}
+
 	CommandCost cost(ExpensesType::Construction);
 	bool do_clear = false;
 	/* Test for stuff which results in water when cleared. Then add the cost to also clear the water. */

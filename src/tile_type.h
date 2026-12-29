@@ -77,11 +77,14 @@ static_assert(TileType::End <= TileType::MaxSize);
  *  TropicZone::Normal: Default value.
  *  TropicZone::Desert: Placed manually.
  *  TropicZone::Rainforest: Placed if you plant certain rainforest-trees.
+ *
+ * TropicZone::NatureReserve is available in every climate. It is only set in scenarios and prevents building on the tile.
  */
 enum class TropicZone : uint8_t {
 	Normal = 0, ///< Normal tropiczone
 	Desert = 1, ///< Tile is desert
 	Rainforest = 2, ///< Rainforest tile
+	NatureReserve = 3, ///< Protected tile, see #IsNatureReserve
 };
 
 /**

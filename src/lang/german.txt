@@ -794,6 +794,7 @@ STR_SMALLMAP_LEGENDA_BARE_LAND                                  :{TINY_FONT}{BLA
 STR_SMALLMAP_LEGENDA_RAINFOREST                                 :{TINY_FONT}{BLACK}Regenwald
 STR_SMALLMAP_LEGENDA_FIELDS                                     :{TINY_FONT}{BLACK}Ackerland
 STR_SMALLMAP_LEGENDA_TREES                                      :{TINY_FONT}{BLACK}Bäume
+STR_SMALLMAP_LEGENDA_NATURE_RESERVE                             :{TINY_FONT}{BLACK}Naturschutzgebiet
 STR_SMALLMAP_LEGENDA_ROCKS                                      :{TINY_FONT}{BLACK}Felsen
 STR_SMALLMAP_LEGENDA_WATER                                      :{TINY_FONT}{BLACK}Wasser
 STR_SMALLMAP_LEGENDA_NO_OWNER                                   :{TINY_FONT}{BLACK}Kein Eigentümer
@@ -3131,6 +3132,7 @@ STR_LAND_AREA_INFORMATION_TRAM_OWNER                            :{BLACK}Straßen
 STR_LAND_AREA_INFORMATION_RAIL_OWNER                            :{BLACK}Gleiseigentümer: {LTBLUE}{STRING}
 STR_LAND_AREA_INFORMATION_LOCAL_AUTHORITY                       :{BLACK}Gehört zur Gemeinde: {LTBLUE}{STRING}
 STR_LAND_AREA_INFORMATION_LOCAL_AUTHORITY_NONE                  :Keine
+STR_LAND_AREA_INFORMATION_NATURE_RESERVE                        :{BLACK}Naturschutzgebiet: {LTBLUE}Bauen verboten
 STR_LAND_AREA_INFORMATION_LANDINFO_COORDS                       :{BLACK}Koordinaten: {LTBLUE}{NUM} × {NUM} × {NUM}
 STR_LAND_AREA_INFORMATION_LANDINFO_INDEX                        :{BLACK}Kachelindex: {LTBLUE}{NUM} ({HEX})
 STR_LAND_AREA_INFORMATION_BUILD_DATE                            :{BLACK}Errichtet/renoviert am: {LTBLUE}{DATE_LONG}
@@ -5273,6 +5275,7 @@ STR_ERROR_BUILDING_MUST_BE_DEMOLISHED                           :{WHITE}Gebäude
 STR_ERROR_BUILDING_IS_PROTECTED                                 :{WHITE}… Gebäude ist geschützt
 STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :{WHITE}Gebiet kann nicht geräumt werden ...
 STR_ERROR_SITE_UNSUITABLE                                       :{WHITE}... ungeeigneter Standort
+STR_ERROR_NATURE_RESERVE                                        :{WHITE}... im Naturschutzgebiet ist Bauen verboten
 STR_ERROR_ALREADY_BUILT                                         :{WHITE}... ist bereits gebaut
 STR_ERROR_OWNED_BY                                              :{WHITE}… Eigentum von {STRING}
 STR_ERROR_AREA_IS_OWNED_BY_ANOTHER                              :{WHITE}... das Gebiet gehört einer anderen Firma

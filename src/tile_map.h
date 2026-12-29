@@ -242,6 +242,18 @@ inline TropicZone GetTropicZone(Tile tile)
 }
 
 /**
+ * Check whether a tile is undeveloped land in a nature reserve.
+ * Anything that already stands in a reserve is not protected and can be modified or removed.
+ * @param tile the tile to check
+ * @pre tile < Map::Size()
+ * @return true iff nothing may be built on the tile
+ */
+inline bool IsNatureReserve(Tile tile)
+{
+	return GetTropicZone(tile) == TropicZone::NatureReserve && (IsTileType(tile, TileType::Clear) || IsTileType(tile, TileType::Trees));
+}
+
+/**
  * Get the current animation frame
  * @param t the tile
  * @pre IsTileType(t, TileType::House) || IsTileType(t, TileType::Object) || IsTileType(t, TileType::Industry) || IsTileType(t, TileType::Station)

@@ -178,6 +178,8 @@ public:
 			this->landinfo_data.push_back(GetString(STR_LAND_AREA_INFORMATION_COST_TO_CLEAR_N_A));
 		}
 
+		if (IsNatureReserve(this->tile)) this->landinfo_data.push_back(GetString(STR_LAND_AREA_INFORMATION_NATURE_RESERVE));
+
 		/* Location */
 		this->landinfo_data.push_back(GetString(STR_LAND_AREA_INFORMATION_LANDINFO_COORDS, TileX(this->tile), TileY(this->tile), GetTileZ(this->tile)));
 

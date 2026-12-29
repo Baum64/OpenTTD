@@ -119,6 +119,7 @@ static const LegendAndColour _legend_vegetation[] = {
 	{.legend = STR_SMALLMAP_LEGENDA_RAINFOREST, .colour = PC_RAINFOREST},
 	{.legend = STR_SMALLMAP_LEGENDA_FIELDS, .colour = PC_FIELDS},
 	{.legend = STR_SMALLMAP_LEGENDA_TREES, .colour = PC_TREES},
+	{.legend = STR_SMALLMAP_LEGENDA_NATURE_RESERVE, .colour = PC_YELLOW},
 
 	{.legend = STR_SMALLMAP_LEGENDA_FOREST, .colour = PC_GREEN, .col_break = true},
 	{.legend = STR_SMALLMAP_LEGENDA_ROCKS, .colour = PC_GREY},
@@ -559,6 +560,10 @@ static constexpr EnumIndexArray<uint32_t, ClearGround, ClearGround::MaxSize> _ve
  */
 static inline uint32_t GetSmallMapVegetationPixels(TileIndex tile, TileType t)
 {
+	if ((t == TileType::Clear || t == TileType::Trees) && IsNatureReserve(tile)) {
+		return t == TileType::Trees ? MKCOLOUR_XYYX(PC_YELLOW, PC_TREES) : MKCOLOUR_XXXX(PC_YELLOW);
+	}
+
 	switch (t) {
 		case TileType::Clear:
 			if (IsSnowTile(tile)) return MKCOLOUR_XXXX(PC_LIGHT_BLUE);

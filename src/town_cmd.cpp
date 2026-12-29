@@ -2099,6 +2099,9 @@ static CommandCost TownCanBePlacedHere(TileIndex tile, bool check_surrounding)
 		return CommandCost(STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN);
 	}
 
+	CommandCost ret = CheckNatureReserve(tile);
+	if (ret.Failed()) return ret;
+
 	/* Can only build on clear flat areas, possibly with trees. */
 	if ((!IsTileType(tile, TileType::Clear) && !IsTileType(tile, TileType::Trees)) || !IsTileFlat(tile)) {
 		return CommandCost(STR_ERROR_SITE_UNSUITABLE);

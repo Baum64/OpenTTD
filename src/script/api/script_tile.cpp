@@ -30,8 +30,8 @@
 
 	switch (::GetTileType(tile)) {
 		default: return false;
-		case TileType::Clear: return true;
-		case TileType::Trees: return true;
+		case TileType::Clear:
+		case TileType::Trees: return !::IsNatureReserve(tile);
 		case TileType::Water: return IsCoast(tile);
 		case TileType::Road:
 			/* Tram bits aren't considered buildable */

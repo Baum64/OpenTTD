@@ -139,4 +139,6 @@ void RunTileLoop();
 void InitializeLandscape();
 bool GenerateLandscape(uint8_t mode);
 
+CommandCost CheckNatureReserve(TileIndex tile);
+
 #endif /* LANDSCAPE_H */

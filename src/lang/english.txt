@@ -833,6 +833,7 @@ STR_SMALLMAP_LEGENDA_BARE_LAND                                  :{TINY_FONT}{BLA
 STR_SMALLMAP_LEGENDA_RAINFOREST                                 :{TINY_FONT}{BLACK}Rainforest
 STR_SMALLMAP_LEGENDA_FIELDS                                     :{TINY_FONT}{BLACK}Fields
 STR_SMALLMAP_LEGENDA_TREES                                      :{TINY_FONT}{BLACK}Trees
+STR_SMALLMAP_LEGENDA_NATURE_RESERVE                             :{TINY_FONT}{BLACK}Nature reserve
 STR_SMALLMAP_LEGENDA_ROCKS                                      :{TINY_FONT}{BLACK}Rocks
 STR_SMALLMAP_LEGENDA_WATER                                      :{TINY_FONT}{BLACK}Water
 STR_SMALLMAP_LEGENDA_NO_OWNER                                   :{TINY_FONT}{BLACK}No Owner
@@ -3226,6 +3227,7 @@ STR_LAND_AREA_INFORMATION_TRAM_OWNER                            :{BLACK}Tramway 
 STR_LAND_AREA_INFORMATION_RAIL_OWNER                            :{BLACK}Railway owner: {LTBLUE}{STRING1}
 STR_LAND_AREA_INFORMATION_LOCAL_AUTHORITY                       :{BLACK}Local authority: {LTBLUE}{STRING1}
 STR_LAND_AREA_INFORMATION_LOCAL_AUTHORITY_NONE                  :None
+STR_LAND_AREA_INFORMATION_NATURE_RESERVE                        :{BLACK}Nature reserve: {LTBLUE}Building prohibited
 STR_LAND_AREA_INFORMATION_LANDINFO_COORDS                       :{BLACK}Coordinates: {LTBLUE}{NUM} x {NUM} x {NUM}
 STR_LAND_AREA_INFORMATION_LANDINFO_INDEX                        :{BLACK}Tile index: {LTBLUE}{NUM} ({HEX})
 STR_LAND_AREA_INFORMATION_BUILD_DATE                            :{BLACK}Built/renovated: {LTBLUE}{DATE_LONG}
@@ -5407,6 +5409,7 @@ STR_ERROR_BUILDING_MUST_BE_DEMOLISHED                           :building must b
 STR_ERROR_BUILDING_IS_PROTECTED                                 :building is protected
 STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :Can't clear this area...
 STR_ERROR_SITE_UNSUITABLE                                       :site unsuitable
+STR_ERROR_NATURE_RESERVE                                        :building is prohibited in a nature reserve
 STR_ERROR_ALREADY_BUILT                                         :already built
 STR_ERROR_OWNED_BY                                              :owned by {STRING1}
 STR_ERROR_AREA_IS_OWNED_BY_ANOTHER                              :area is owned by another company
