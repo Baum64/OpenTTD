@@ -829,7 +829,7 @@ static void OnStartScenario()
 	/* A scenario which has been loaded in the editor before contains the company of the player, with the settings
 	 * from back then. Use the current settings of the player, like for a company created when starting the scenario. */
 	Company *c = Company::GetIfValid(GetFirstPlayableCompanyID());
-	if (!_network_dedicated && c != nullptr && !c->is_ai) c->settings = GetNewCompanySettings();
+	if (c != nullptr && !c->is_ai) c->settings = GetNewCompanySettings();
 }
 
 /**
