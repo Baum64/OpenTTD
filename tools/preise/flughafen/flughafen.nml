@@ -1,0 +1,15 @@
+/* Logistikspiel: Flughaefen kosten beim Bau das Achtfache.
+ * Ab Werk kostet ein kleiner Flughafen nur rund ein Sechstel eines Flugzeugs. Bauen: siehe bauen.sh
+ * Basispreise sind Zweierpotenzen: 3 = x8.
+ */
+grf {
+	grfid: "LDP\02";
+	name: string(STR_NAME);
+	desc: string(STR_BESCHREIBUNG);
+	version: 1;
+	min_compatible_version: 1;
+}
+
+basecost {
+	PR_BUILD_STATION_AIRPORT: 3;
+}

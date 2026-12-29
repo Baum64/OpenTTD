@@ -24,5 +24,7 @@ Nur der Name dieses Archivs ist deshalb angepasst.
 Industrial Trackset: Die Versionen 1.0 und 1.3 stehen unter der GPL v3 und passen nicht zu diesem Projekt.
 Vor einem Wechsel der Version die Lizenz prüfen.
 
+„Flughafenpreise“ 1.0 ist ein eigenes Paket dieses Projekts (GPL v2), Quelle in `tools/preise/flughafen/`.
+
 `newgrf.cfg` legt Reihenfolge und Prüfsummen fest. Neue Fassung: Archiv austauschen, MD5 dort ändern, dann
 `ninja -C build newgrf_files` und `tools/karte/newgrf_einsetzen.py`.
