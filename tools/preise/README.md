@@ -1,5 +1,8 @@
 # Preis-Erweiterung (Entwurf)
 
+Für die Karte Braunschweig durch das Paket in `logistik/` ersetzt, siehe „Transportkosten“ in `CLAUDE.md`. Der Entwurf gilt nur noch
+als Versuch für Niedersachsen und Deutschland.
+
 Rückt die Preisverhältnisse näher an die Realität. Der C++-Code bleibt unverändert, die Werte stehen in `preise.nml`.
 
 | Änderung | Faktor |

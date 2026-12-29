@@ -1,0 +1,40 @@
+/* Logistikspiel: Kostenverhaeltnisse der Verkehrsmittel naeher an der Wirklichkeit. Bauen: siehe bauen.sh
+ * Gehoert zu einem Wertverlust der Fracht von 50 % (economy.cargo_aging_rate).
+ * Basispreise sind Zweierpotenzen: 1 = x2, 2 = x4, -1 = x0,5.
+ */
+grf {
+	grfid: "LDP\03";
+	name: string(STR_NAME);
+	desc: string(STR_BESCHREIBUNG);
+	version: 1;
+	min_compatible_version: 1;
+}
+
+basecost {
+	/* Ab Werk kostet ein Feld Gleis nur halb so viel wie ein Feld Strasse. */
+	PR_BUILD_RAIL: 2;
+	/* Lkw : Zug : Schiff je Tonne und Feld danach rund 1 : 0,2 : 0,15. Das Vierfache war im Test zu viel. */
+	PR_RUNNING_TRAIN_STEAM: 1;
+	PR_RUNNING_TRAIN_DIESEL: 1;
+	PR_RUNNING_TRAIN_ELECTRIC: 1;
+	PR_RUNNING_ROADVEH: 1;
+	PR_RUNNING_SHIP: -1;
+}
+
+/* price_factor: Pfund fuer 10 Einheiten ueber 20 Felder. Eine Periode ist bei 50 % Wertverlust fuenf Wirtschaftstage lang.
+ * penalty_lowerbound: Perioden ohne Verlust. single_penalty_length: danach so viele mit 0,4 % je Periode, dann 0,8 %.
+ * Stahl fehlt, weil OpenGFX+ Industries ihm eine andere Nummer gibt. Die uebrigen sind gleich.
+ */
+if (climate == CLIMATE_TEMPERATE) {
+	/* Eilig */
+	item(FEAT_CARGOS, passagiere, 0) { property { penalty_lowerbound: 0; single_penalty_length: 10; } }
+	item(FEAT_CARGOS, post, 2)       { property { price_factor: 132.78; penalty_lowerbound: 5; single_penalty_length: 10; } }  // + 20 %
+	item(FEAT_CARGOS, vieh, 4)       { property { penalty_lowerbound: 2; single_penalty_length: 10; } }
+	item(FEAT_CARGOS, gueter, 5)     { property { price_factor: 179.30; penalty_lowerbound: 0; single_penalty_length: 5; } }   // + 20 %
+	/* Massengut */
+	item(FEAT_CARGOS, kohle, 1)      { property { price_factor: 129.48; penalty_lowerbound: 60; single_penalty_length: 255; } } // - 10 %
+	item(FEAT_CARGOS, oel, 3)        { property { penalty_lowerbound: 60; single_penalty_length: 255; } }
+	item(FEAT_CARGOS, getreide, 6)   { property { penalty_lowerbound: 30; single_penalty_length: 255; } }
+	item(FEAT_CARGOS, holz, 7)       { property { penalty_lowerbound: 60; single_penalty_length: 255; } }
+	item(FEAT_CARGOS, eisenerz, 8)   { property { price_factor: 112.06; penalty_lowerbound: 60; single_penalty_length: 255; } } // - 10 %
+}

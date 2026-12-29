@@ -1,0 +1,3 @@
+##grflangid 0x01
+STR_NAME         :Logistikspiel: transport costs
+STR_BESCHREIBUNG :Track costs four times as much, running trains and road vehicles twice, ships half. Goods and mail pay 20% more, coal and iron ore 10% less. Urgent cargo loses value faster, bulk cargo later. License: GPL v2.
