@@ -3459,6 +3459,9 @@ bool AfterLoadGame()
 		}
 	}
 
+	/* The currency is a matter of taste: every player sees their own, not the one stored in the scenario or savegame. */
+	_settings_game.locale.currency = _settings_newgame.locale.currency;
+
 	return true;
 }
 

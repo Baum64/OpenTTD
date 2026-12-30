@@ -1420,6 +1420,7 @@ struct GameOptionsWindow : Window {
 				Currency currency = static_cast<Currency>(index);
 				if (currency == Currency::Custom) ShowCustCurrency();
 				this->settings_ptr->locale.currency = currency;
+				_settings_newgame.locale.currency = currency; // Keep the choice for games loaded later.
 				ReInitAllWindows(false);
 				break;
 			}
