@@ -131,7 +131,7 @@ Jahre, bis Strecke und Fahrzeuge verdient sind (Gewinn der Jahre 2 bis 4, je ein
 - Unterhalt für Strecken ist noch nicht entschieden, nicht ohne Absprache einbauen.
 
 ### Bezahlung für Waren (Paket 1.2, Stand 30.12.2026, noch in keinem Release)
-Ab Werk wächst die Bezahlung endlos mit der Entfernung. Jetzt: Grundbetrag wie für 30 Felder (über die ersten 15 Felder ansteigend),
+Ab Werk wächst die Bezahlung endlos mit der Entfernung. Jetzt: Grundbetrag wie für 15 Felder (über die ersten 15 Felder ansteigend),
 volle Bezahlung bis 100 Felder, dahinter 40 % je Feld. Der Zeitverlust bleibt. Fahrgäste, Post und Wertsachen unverändert.
 - NewGRF-Callback `profit`, kein C++-Code. `tools/preise/bezahltest.py` vergleicht die Beträge im Spiel mit der Formel: bestanden.
 - Paket 1.1 bleibt in `media/newgrf/` liegen: Spielstände aus v0.4 laden es und behalten ihre Preise (`bezahltest.py --alt <Szenario>`).
@@ -140,16 +140,18 @@ Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken. „Jah
 
 | Kette | vorher | jetzt | Jahre vorher | Jahre jetzt |
 | --- | --- | --- | --- | --- |
-| Erz, LKW, 33 Felder | 8.800 | 25.900 | 2,9 | 1,0 |
-| Erz, Zug, 22 Felder | 9.500 | 31.400 | 4,8 | 1,5 |
-| Stahl, LKW, 171 Felder | 53.000 | 48.200 | 3,4 | 3,3 |
-| Stahl, Zug, 157 Felder | 57.400 | 54.900 | 2,3 | 2,4 |
-| Kohle, LKW, 343 Felder | 177.800 | 98.400 | 1,8 | 3,1 |
-| Kohle, LKW auf der Autobahn | 237.300 | 141.700 | 1,9 | 3,5 |
-| Kohle, Zug mit 10 Feldern | 118.700 | 75.900 | 1,5 | 2,4 |
+| Erz, LKW, 33 Felder | 8.800 | 18.300 | 2,9 | 1,9 |
+| Erz, Zug, 22 Felder | 9.500 | 19.600 | 4,8 | 2,3 |
+| Stahl, LKW, 171 Felder | 53.000 | 42.000 | 3,4 | 3,6 |
+| Stahl, Zug, 157 Felder | 57.400 | 53.000 | 2,3 | 2,5 |
+| Kohle, LKW, 343 Felder | 177.800 | 79.100 | 1,8 | 3,4 |
+| Kohle, LKW auf der Autobahn | 237.300 | 108.200 | 1,9 | 3,9 |
+| Kohle, Zug mit 10 Feldern | rund 87.000 | 50.500 | 2,0 | 3,5 |
 
-- Schiff mit 100 Einheiten Kohle: 171 Felder 10.200 statt 11.000, 512 Felder 18.100 statt 31.500. Kosten 299 und 1.108.
-- Offen, mit dem Nutzer klären: Kurze Erzstrecken sind jetzt am schnellsten verdient. Ein Grundbetrag von 15 Feldern läge dazwischen.
+- Der Kohlezug braucht für einen Umlauf gut ein Jahr, jedes vierte Jahr fehlt deshalb eine Lieferung (−7.600). „Jetzt“ ist das Mittel
+  aus acht Jahren, „vorher“ daraus geschätzt (drei Jahre mit 118.700, eines ohne). Für ihn mindestens acht Jahre messen.
+- Schiff mit 100 Einheiten Kohle: 171 Felder 9.200 statt 11.000, 512 Felder 17.200 statt 31.500. Kosten 299 und 1.108.
+- Ein Grundbetrag von 30 Feldern war zu viel: Kurze Erzstrecken mit LKW hatten ihre Kosten schon nach einem Jahr verdient.
 
 ## Autobahn (nur `braunschweig*`, Stand 30.12.2026, noch in keinem Release)
 Eigener Straßentyp `AUTB` aus dem Paket „Autobahn“ (`tools/autobahn/`, bauen mit `bauen.sh`). Alle Fahrzeuge der Straße dürfen darauf.
@@ -169,7 +171,7 @@ Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneb
 | Stahl, 171 Felder (mit Erz) | 35, 53.000 | 19, 57.700 | 88.900 |
 | Kohle, 343 Felder | 61, 177.800 | 53, 237.300 | 177.400 |
 
-Lohnt sich nur auf langen Strecken. Zum Vergleich der Kohlezug mit 10 Feldern: rund 118.700 bei 178.000 Einsatz, die Autobahn mit
+Lohnt sich nur auf langen Strecken. Zum Vergleich der Kohlezug mit 10 Feldern: rund 87.000 im langen Mittel bei 178.000 Einsatz, die Autobahn mit
 53 LKW braucht rund 459.000.
 
 ## Karte erzeugen
