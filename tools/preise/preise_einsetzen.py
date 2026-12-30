@@ -32,7 +32,7 @@ def main():
     subprocess.run([sys.executable, "-c", "from nml.main import run; run()", "--grf", str(grf), "--lang-dir", str(HIER / "lang"),
                     "--cache-dir", str(arbeit / "nml"), str(HIER / "preise.nml")], cwd=arbeit, check=True)
     # Ohne das Paket "Transportkosten": Es aendert dieselben Preise.
-    liste = "".join(z for z in NEWGRFS.read_text(encoding="utf-8").splitlines(True) if not z.startswith("4C445003"))
+    liste = "".join(z for z in NEWGRFS.read_text(encoding="utf-8").splitlines(True) if not z.startswith(("4C445003", "4C445004")))
     shutil.copy(karte.AUSGABE / f"{region}_industrie.scn", arbeit / "karte.scn")
     (arbeit / "openttd.cfg").write_text("[network]\nparticipate_survey = no\n" + liste
                                          + "preise.grf = \n", encoding="utf-8")

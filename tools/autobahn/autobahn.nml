@@ -1,0 +1,50 @@
+/* Logistikspiel: Autobahn als eigener Strassentyp. Bauen: siehe bauen.sh
+ * Das hoehere Tempo steht im Spiel selbst (MOTORWAY_SPEED_PERCENT in src/road_type.h), es erkennt die Kennung "AUTB".
+ */
+grf {
+	grfid: "LDP\04";
+	name: string(STR_NAME);
+	desc: string(STR_BESCHREIBUNG);
+	version: 1;
+	min_compatible_version: 1;
+}
+
+roadtypetable { ROAD, AUTB }
+
+/* Bucht am Strassenrand: Die Haltestelle sieht aus wie an jeder Strasse, die Autobahn zeichnet nichts darueber. */
+spriteset(bilder_halt, "leer.png") { [0, 0, 1, 1, 0, 0] [0, 0, 1, 1, 0, 0] [0, 0, 1, 1, 0, 0] [0, 0, 1, 1, 0, 0] }
+
+/* Alle Fahrzeuge der normalen Strasse duerfen auf die Autobahn. */
+item(FEAT_ROADTYPES, strasse) {
+	property {
+		label: "ROAD";
+		powered_roadtype_list: ["AUTB"];
+	}
+}
+
+item(FEAT_ROADTYPES, autobahn) {
+	property {
+		label: "AUTB";
+		name: string(STR_AUTOBAHN);
+		menu_text: string(STR_AUTOBAHN);
+		toolbar_caption: string(STR_BAUEN);
+		build_window_caption: string(STR_KAUFEN);
+		autoreplace_text: string(STR_AUTOBAHN);
+		new_engine_text: string(STR_AUTOBAHN);
+		powered_roadtype_list: ["ROAD"];
+		/* Keine Haeuser direkt daneben. Staedte bauen den Typ nicht, denn TOWN_BUILD fehlt. */
+		roadtype_flags: bitmask(ROADTYPE_FLAG_NO_HOUSES);
+		construction_cost: 24;  // Strasse: 8
+		maintenance_cost: 48;   // Strasse: 16
+		speed_limit: 0;
+		map_colour: 0x25;
+		introduction_date: 0;
+		sort_order: 0x08;       // gleich hinter der Strasse (0x07)
+	}
+	graphics {
+		underlay: bilder_strasse;
+		tunnels: bilder_tunnel;
+		bridge_surfaces: bilder_bruecke;
+		roadstops: bilder_halt;
+	}
+}

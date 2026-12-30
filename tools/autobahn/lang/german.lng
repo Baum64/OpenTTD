@@ -1,0 +1,6 @@
+##grflangid 0x02
+STR_NAME         :Logistikspiel: Autobahn
+STR_BESCHREIBUNG :Autobahn als zusätzlicher Straßentyp. Kostet dreimal so viel wie eine Straße; Busse und LKW fahren dort bis zu 50 % schneller. Grafik abgeleitet aus OpenGFX2. Lizenz: GPL v2.
+STR_AUTOBAHN     :Autobahn
+STR_BAUEN        :Autobahn bauen
+STR_KAUFEN       :Neue Straßenfahrzeuge (Autobahn)

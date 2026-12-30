@@ -1,0 +1,6 @@
+##grflangid 0x01
+STR_NAME         :Logistikspiel: Autobahn
+STR_BESCHREIBUNG :Motorway as an additional road type. Costs three times as much as a road; buses and lorries drive up to 50 % faster on it. Graphics derived from OpenGFX2. License: GPL v2.
+STR_AUTOBAHN     :Motorway
+STR_BAUEN        :Motorway Construction
+STR_KAUFEN       :New Road Vehicles (Motorway)
