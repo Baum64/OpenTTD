@@ -86,8 +86,6 @@ REGIONEN = {
         "kontrolle": ["Braunschweig", "Hannover", "Hamburg", "Magdeburg", "Göttingen"],
     },
 }
-# Testkarte mit feinerem Massstab (200 statt 352 m je Feld), sonst wie "braunschweig": 410 km hoch, 205 km breit.
-REGIONEN["braunschweig200"] = {**REGIONEN["braunschweig"], "groesse": (2048, 1024), "seite_m": 409_600}
 
 
 def region_setzen(name):

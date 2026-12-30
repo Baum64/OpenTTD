@@ -278,11 +278,6 @@ Für einen eigenen Build `*_industrie.scn` nach `build/scenario/` kopieren.
 - Nach einem frischen Klon fehlen sie. Letzter Stand im Git: `git show a35c71cf85:tools/karte/ausgabe/<Name>.scn > tools/karte/ausgabe/<Name>.scn`.
   Lieber so holen als neu bauen, vor allem `deutschland.scn` (besonders guter Lauf).
 
-### Testkarte `braunschweig200` (31.12.2026, nur lokal)
-2048 × 1024 Felder, 200 m je Feld, 410 × 205 km, Braunschweig in der Mitte, 103 Städte, 166 Industrien (Raffinerie Lehrte fand keinen Platz).
-Frage des Nutzers, ob 200 m die Proportionen besser abbilden; Entscheidung offen. Nicht ins Repository (`tools/.gitignore`) und nicht ins Release.
-Bauen wie oben mit `szenario_bauen.sh braunschweig200 8 20 50 2 10 0`, rund eine Minute. Industrie- und Schutztest bestanden, Transporttests nicht gemacht.
-
 ### Neue Region (zum Beispiel Österreich)
 1. Eintrag in `REGIONEN` in `erzeuge_karte.py`: Mitte in EPSG:3035, Kantenlänge, Kartengröße, Städteauswahl.
 2. Städte: Die Abfrage nutzt den deutschen Gemeindeschlüssel (P439). Österreich hat eine eigene
@@ -340,6 +335,7 @@ Bauen wie oben mit `szenario_bauen.sh braunschweig200 8 20 50 2 10 0`, rund eine
 - Wertverlust der Fracht 25 %, sonst machen lange Strecken Verlust. In `braunschweig*` 50 %, siehe „Transportkosten“.
 - `deutschland.scn` stammt aus einem besonders guten Lauf (alle Städte ab 92 % der Zielgröße). Ein Neubau mit
   24 Läufen war schlechter. Einstellungen deshalb mit 0 Läufen ändern statt neu bauen.
+- Verworfen: Braunschweig mit 200 statt 352 m je Feld (31.12.2026, angespielt). Die weiteren Wege machen nach Ansicht des Nutzers keinen Spaß mehr.
 - Projektion EPSG:3035: flächentreu und für ganz Europa geeignet. Höhenkarte und Städte rechnen damit.
 - 30 Höhenstufen (Voreinstellung im Spiel), Mittelgebirge gegenüber den Alpen angehoben (Exponent 0,7).
 - Einwohner im Spiel = echte Einwohner / 100. Ab 200.000 echten Einwohnern gilt eine Stadt als Großstadt.

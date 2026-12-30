@@ -4,4 +4,3 @@ __pycache__/
 # Zwischenstufen der Karten (ohne Städte, ohne Industrie): nur lokal, nicht spielbar
 karte/ausgabe/*.scn
 !karte/ausgabe/*_industrie.scn
-karte/ausgabe/braunschweig200*
