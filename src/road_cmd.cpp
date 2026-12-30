@@ -591,6 +591,16 @@ static CommandCost CheckRoadSlope(Slope tileh, RoadBits *pieces, RoadBits existi
 }
 
 /**
+ * Is this road type the motorway of the NewGRF "Autobahn"?
+ * @param rt The road type.
+ * @return \c true iff it is the motorway.
+ */
+static bool IsMotorway(RoadType rt)
+{
+	return GetRoadTypeInfo(rt)->label == ROADTYPE_LABEL_MOTORWAY;
+}
+
+/**
  * Build a piece of road.
  * @param flags operation to perform
  * @param tile tile where to build road
@@ -632,6 +642,12 @@ CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, 
 	Slope tileh = GetTileSlope(tile);
 	RoadTramType rtt = GetRoadTramType(rt);
 
+	/* Companies may build a motorway right on top of an existing road, which converts it. Only call these for tiles with road. */
+	const bool is_motorway = Company::IsValidID(_current_company) && IsMotorway(rt);
+	auto needs_upgrade = [&]() { return is_motorway && HasTileRoadType(tile, rtt) && GetRoadType(tile, rtt) != rt; };
+	auto upgrade_road = [&](DoCommandFlags convert_flags) { return Command<Commands::ConvertRoad>::Do(convert_flags, tile, tile, rt, false); };
+	bool upgrade = false; // Convert the road that is already on this normal road tile.
+
 	bool need_to_clear = false;
 	switch (GetTileType(tile)) {
 		case TileType::Road:
@@ -643,6 +659,11 @@ CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, 
 					if (!HasTileRoadType(tile, rtt)) break;
 
 					existing = GetRoadBits(tile, rtt);
+					CommandCost upgrade_test;
+					if (needs_upgrade()) {
+						upgrade_test = upgrade_road(DoCommandFlags{flags}.Reset(DoCommandFlag::Execute));
+						upgrade = upgrade_test.Succeeded();
+					}
 					bool crossing = !IsStraightRoad(existing | pieces);
 					if (rtt == RoadTramType::Road && (GetDisallowedRoadDirections(tile).Any() || toggle_drd.Any()) && crossing) {
 						/* Junctions cannot be one-way */
@@ -674,8 +695,10 @@ CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, 
 								SetDisallowedRoadDirections(tile, dis_new);
 								MarkTileDirtyByTile(tile);
 							}
-							return CommandCost();
+							return upgrade ? upgrade_road(flags) : CommandCost();
 						}
+						if (upgrade) return upgrade_road(flags);
+						if (upgrade_test.Failed()) return upgrade_test;
 						return CommandCost(STR_ERROR_ALREADY_BUILT);
 					}
 					/* Disallow breaking end-of-line of someone else
@@ -699,6 +722,7 @@ CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, 
 					if (pieces.Any(ComplementRoadBits(other_bits))) goto do_clear;
 					pieces = other_bits; // we need to pay for both roadbits
 
+					if (needs_upgrade()) return upgrade_road(flags);
 					if (HasTileRoadType(tile, rtt)) return CommandCost(STR_ERROR_ALREADY_BUILT);
 					break;
 
@@ -779,7 +803,10 @@ CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, 
 		}
 
 		case TileType::Station: {
-			if (GetAnyRoadBits(tile, rtt).All(pieces)) return CommandCost(STR_ERROR_ALREADY_BUILT);
+			if (GetAnyRoadBits(tile, rtt).All(pieces)) {
+				if (IsDriveThroughStopTile(tile) && needs_upgrade()) return upgrade_road(flags);
+				return CommandCost(STR_ERROR_ALREADY_BUILT);
+			}
 			if (!IsDriveThroughStopTile(tile)) goto do_clear;
 
 			RoadBits curbits = AxisToRoadBits(GetDriveThroughStopAxis(tile));
@@ -792,6 +819,10 @@ CommandCost CmdBuildRoad(DoCommandFlags flags, TileIndex tile, RoadBits pieces, 
 
 		case TileType::TunnelBridge: {
 			if (GetTunnelBridgeTransportType(tile) != TransportType::Road) goto do_clear;
+			/* A motorway continues over existing bridges and through existing tunnels. */
+			if (is_motorway && HasTileRoadType(tile, rtt) && AxisToRoadBits(DiagDirToAxis(GetTunnelBridgeDirection(tile))).All(pieces)) {
+				return needs_upgrade() ? upgrade_road(flags) : CommandCost(STR_ERROR_ALREADY_BUILT);
+			}
 			/* Only allow building the outer roadbit, so building long roads stops at existing bridges */
 			if (MirrorRoadBits(DiagDirToRoadBits(GetTunnelBridgeDirection(tile))) != pieces) goto do_clear;
 			if (HasTileRoadType(tile, rtt)) return CommandCost(STR_ERROR_ALREADY_BUILT);
@@ -852,7 +883,11 @@ do_clear:;
 			 * the present road type are powered on the new road type. */
 			RoadType existing_rt = GetRoadType(tile, rtt);
 			if (existing_rt != INVALID_ROADTYPE && existing_rt != rt) {
-				if (HasPowerOnRoad(rt, existing_rt)) {
+				if (upgrade) {
+					ret = upgrade_road(flags);
+					if (ret.Failed()) return ret;
+					cost.AddCost(ret.GetCost());
+				} else if (HasPowerOnRoad(rt, existing_rt)) {
 					rt = existing_rt;
 				} else if (HasPowerOnRoad(existing_rt, rt)) {
 					ret = Command<Commands::ConvertRoad>::Do(flags, tile, tile, rt, false);
@@ -1043,6 +1078,13 @@ CommandCost CmdBuildLongRoad(DoCommandFlags flags, TileIndex end_tile, TileIndex
 			} else {
 				cost.AddCost(ret.GetCost());
 			}
+		}
+
+		/* A motorway converts bridges and tunnels as a whole, so go on behind them. */
+		if (IsMotorway(rt) && IsTileType(tile, TileType::TunnelBridge) && GetTunnelBridgeTransportType(tile) == TransportType::Road && GetTunnelBridgeDirection(tile) == dir) {
+			TileIndex other_end = GetOtherTunnelBridgeEnd(tile);
+			if (DistanceManhattan(tile, other_end) >= DistanceManhattan(tile, end_tile)) break;
+			tile = other_end;
 		}
 
 		if (tile == end_tile) break;

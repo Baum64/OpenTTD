@@ -26,6 +26,7 @@ class Autobahntest extends AIController {
 	function Weg(a, b, typ) { AIRoad.SetCurrentRoadType(typ); return AIRoad.BuildRoad(a, b); }
 	function Wegwahl(umweg, erwartet, ab);
 	function Tunnel();
+	function Ueberbauen();
 }
 
 /* Sucht ein ebenes, bebaubares Rechteck ab Zeile nach. */
@@ -122,6 +123,61 @@ function Autobahntest::Tunnel()
 	this.Melde(false, "keine Stelle fuer einen Tunnel");
 }
 
+/* Zieht die Autobahn ueber eine Strasse mit Einmuendung, Haltestellen, Bahnuebergang, Bruecke und fahrendem Bus. */
+function Autobahntest::Ueberbauen()
+{
+	local lang = 30, s = this.Flaeche(lang, 9, 5);
+	if (s == null) { this.Melde(false, "keine ebene Flaeche zum Ueberbauen"); return; }
+	local x = s[0], y = s[1] + 2, e = x + lang - 1, bus = AIRoad.ROADVEHTYPE_BUS, neu = AIStation.STATION_NEW;
+	AILog.Info("@ort ueberbauen " + x + " " + y);
+	AIRoad.SetCurrentRoadType(this.strasse);
+	local arten = AIBridgeList_Length(5);
+	local ok = this.Weg(this.Feld(x, y), this.Feld(x + 18, y), this.strasse) && this.Weg(this.Feld(x + 22, y), this.Feld(e, y), this.strasse)
+		&& AIBridge.BuildBridge(AIVehicle.VT_ROAD, arten.Begin(), this.Feld(x + 18, y), this.Feld(x + 22, y))
+		&& this.Weg(this.Feld(x + 6, y - 1), this.Feld(x + 6, y), this.strasse)
+		&& AIRoad.BuildDriveThroughRoadStation(this.Feld(x + 10, y), this.Feld(x + 11, y), bus, neu)
+		&& AIRoad.BuildDriveThroughRoadStation(this.Feld(x + 26, y), this.Feld(x + 27, y), bus, neu)
+		&& AIRoad.BuildRoadDepot(this.Feld(x + 8, y - 1), this.Feld(x + 8, y)) && AIRoad.BuildRoad(this.Feld(x + 8, y - 1), this.Feld(x + 8, y));
+	AIRail.SetCurrentRailType(AIRailTypeList().Begin());
+	ok = ok && AIRail.BuildRailTrack(this.Feld(x + 14, y), AIRail.RAILTRACK_NW_SE);
+	local typen = AIEngineList(AIVehicle.VT_ROAD);
+	foreach (c, _ in AICargoList()) if (AICargo.HasCargoClass(c, AICargo.CC_PASSENGERS)) { typen.Valuate(AIEngine.GetCargoType); typen.KeepValue(c); break; }
+	typen.Valuate(AIEngine.GetRoadType);
+	typen.KeepValue(this.strasse);
+	typen.Valuate(AIEngine.IsBuildable);
+	typen.KeepValue(1);
+	local v = AIVehicle.BuildVehicle(this.Feld(x + 8, y - 1), typen.Begin());
+	ok = ok && AIVehicle.IsValidVehicle(v) && AIOrder.AppendOrder(v, this.Feld(x + 10, y), AIOrder.OF_NONE)
+		&& AIOrder.AppendOrder(v, this.Feld(x + 26, y), AIOrder.OF_NONE) && AIVehicle.StartStopVehicle(v);
+	this.Melde(ok, "Strasse zum Ueberbauen fertig" + (ok ? "" : ": " + AIError.GetLastErrorString()));
+	if (!ok) return;
+	for (local i = 0; i < 400 && AIMap.GetTileX(AIVehicle.GetLocation(v)) != x + 16; i++) this.Sleep(1);
+	this.Melde(AIMap.GetTileY(AIVehicle.GetLocation(v)) == y, "Bus ist unterwegs, Feld " + (AIMap.GetTileX(AIVehicle.GetLocation(v)) - x));
+	local vorab = 0;
+	{
+		local probe = AITestMode(), kosten = AIAccounting();
+		this.Weg(this.Feld(x, y), this.Feld(e, y), this.bahn);
+		vorab = kosten.GetCosts();
+	}
+	local kosten = AIAccounting();
+	ok = this.Weg(this.Feld(x, y), this.Feld(e, y), this.bahn);
+	local preis = kosten.GetCosts(), fehlt = "";
+	for (local i = 0; i < lang; i++) if ((i <= 18 || i >= 22) && !AIRoad.HasRoadType(this.Feld(x + i, y), this.bahn)) fehlt += " " + i;
+	this.Melde(ok && fehlt == "", "Autobahn in einem Zug ueber die Strasse gebaut" + (ok ? "" : ": " + AIError.GetLastErrorString()) + (fehlt == "" ? "" : ", keine Autobahn auf Feld" + fehlt));
+	this.Melde(preis > 0 && preis == vorab, "Preis " + preis + ", Kostenvoranschlag " + vorab);
+	this.Melde(!AIRoad.HasRoadType(this.Feld(x + 6, y - 1), this.bahn), "Seitenstrasse bleibt Strasse");
+	this.Melde(AIRail.IsLevelCrossingTile(this.Feld(x + 14, y)), "Bahnuebergang ist noch da");
+	kosten.ResetCosts();
+	this.Weg(this.Feld(x, y), this.Feld(e, y), this.bahn);
+	this.Weg(this.Feld(x, y), this.Feld(x + 9, y), this.strasse);
+	this.Melde(kosten.GetCosts() == 0 && AIRoad.HasRoadType(this.Feld(x + 3, y), this.bahn), "Noch einmal bauen kostet nichts, eine Strasse darueber laesst die Autobahn stehen");
+	ok = this.Weg(this.Feld(x, y + 4), this.Feld(x + 8, y + 4), this.strasse) && this.Weg(this.Feld(x + 4, y + 2), this.Feld(x + 4, y + 6), this.bahn);
+	this.Melde(ok && AIRoad.HasRoadType(this.Feld(x + 4, y + 4), this.bahn) && !AIRoad.HasRoadType(this.Feld(x + 5, y + 4), this.bahn), "Autobahn quer ueber eine Strasse ohne Luecke");
+	local spitze = 0;
+	for (local i = 0; i < 300; i++) { this.Sleep(3); local tempo = AIVehicle.GetCurrentSpeed(v); if (tempo > spitze) spitze = tempo; }
+	this.Melde(spitze > AIEngine.GetMaxSpeed(typen.Begin()), "Bus faehrt nach dem Umbau weiter, Spitze " + spitze + " km/h");
+}
+
 function Autobahntest::Start()
 {
 	this.Sleep(5);
@@ -135,6 +191,7 @@ function Autobahntest::Start()
 	local preis = AIRoad.GetBuildCost(this.bahn, AIRoad.BT_ROAD), alt = AIRoad.GetBuildCost(this.strasse, AIRoad.BT_ROAD);
 	this.Melde(preis >= alt * 29 / 10 && preis <= alt * 31 / 10, "Baupreis je Stueck " + preis + ", Strasse " + alt);
 	this.Tunnel();
+	this.Ueberbauen();
 	this.Wegwahl(3, true, 5);
 	this.Wegwahl(12, false, 5);
 	AILog.Info("@fertig");
