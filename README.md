@@ -21,7 +21,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Autobahn (nur Karte Braunschweig) | keine | eigener Straßentyp zum dreifachen Preis; Busse und LKW fahren dort bis zu 50 % schneller und wählen sie, wenn sie damit eher ankommen |
 | Zuglänge (nur Karte Braunschweig) | bis 7 Felder, überlange Züge laden sehr langsam | bis 10 Felder, auch an kürzeren Bahnhöfen ohne Verzögerung |
 | Fahrgäste und Post (nur Karte Braunschweig) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
-| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) je Karte (Braunschweig im modernen Stil mit ModernGFX und U&GUI, dazu eigene Preise und Autobahn; die übrigen Karten mit OpenGFX+) sind eingebaut und in den Szenarien aktiv (die beiden Preispakete und die Autobahn nur auf der Karte Braunschweig) |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv; auf der Karte Braunschweig dazu größere Symbole (U&GUI), zwei Preispakete und die Autobahn |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
@@ -40,7 +40,7 @@ Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/O
 | Niedersachsen und Umland | 1024 × 1024 Felder | rund 350 m je Feld | 128 |
 | Raum Braunschweig mit Hamburg und Hannover | 1024 × 512 Felder | rund 350 m je Feld | 87 |
 
-Alle gibt es mit und ohne Industrie. Zum Spielen eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
+Alle gibt es mit und ohne Industrie. Die Release-Pakete enthalten sie schon. Nur für einen eigenen Build eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
 
 - `deutschland_industrie.scn`, `niedersachsen_industrie.scn` oder `braunschweig_industrie.scn`: mit Industrie
 - `deutschland.scn`, `niedersachsen.scn` oder `braunschweig.scn`: ohne Industrie, nur Städte, Gewässer, Wald und Schutzgebiete

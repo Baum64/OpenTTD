@@ -28,7 +28,7 @@ Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 
 ## Release für Mitspieler
 Ein gepushter Tag `deutschland-v*` startet `.github/workflows/release-deutschland.yml`: Pakete für Linux und Windows
-(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien, OpenGFX2 High Def 0.9 und ModernGFX hineinlegen, Release
+(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien und OpenGFX2 High Def 0.9 hineinlegen, Release
 anlegen. Die Grafik (389 MB) nie ins Repository aufnehmen: GitHub lehnt Dateien über 100 MB ab.
 Linux hat Vorrang: Das Release erscheint mit dem Linux-Paket, Windows reicht der Ablauf danach nach. Scheitert Windows, bleibt
 das Release mit Linux bestehen.
@@ -51,7 +51,7 @@ git tag deutschland-v0.1 && git push fork deutschland-v0.1
 
 ## Fest eingebaute NewGRFs
 Alle Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach `build/newgrf/`.
-Zwei Listen: `newgrf.cfg` für `braunschweig*` (12 Pakete, moderner Stil, siehe unten), `newgrf_klassisch.cfg` für Deutschland und
+Zwei Listen: `newgrf.cfg` für `braunschweig*` (16 Pakete), `newgrf_klassisch.cfg` für Deutschland und
 Niedersachsen (die ersten zwölf Pakete der folgenden Aufzählung). `newgrf_einsetzen.py` wählt nach dem Namen der Karte.
 - OpenGFX+: Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
   Road Vehicles 0.4.1, Towns 1.
@@ -72,19 +72,17 @@ Niedersachsen (die ersten zwölf Pakete der folgenden Aufzählung). `newgrf_eins
   Industrienummern bleiben gleich.
 - Wagen und Lkw sind umrüstbar und fassen ab Werk eine Standardfracht. Beim Kauf auf die Fracht umrüsten.
 
-### Moderner Stil (nur `braunschweig*`, Stand 30.12.2026, noch in keinem Release)
-ModernGFX 0.1.0 (32 Bit, vierfache Auflösung) und U&GUI 2.2 (größere, klarere Symbole), beide GPL v2.
-- Dafür fehlen dort OpenGFX+ Landscape, Trees, Stations, Airports und Towns: Sie sind 8 Bit und überdecken die neue Grafik.
-- ModernGFX ersetzt nur Sprites des Grundspiels. LKW und Züge aus OpenGFX+, Schiffe aus SHARK, Industriebahnhöfe und einige eigene Sprites
-  von OpenGFX+ Industries bleiben 8 Bit. Neue Fahrzeugpakete würden Preise und Kapazität ändern, erst nach Absprache.
-- ModernGFX ist entpackt 131 MB groß und liegt nicht im Repository (GitHub: höchstens 100 MB). Nach einem frischen Klon:
-  `tools/release/moderngfx_laden.sh`. `paket_ergaenzen.sh` legt es ins Release.
-- Stadt und Industrie sind neu gebaut (87 von 87 Städten, 130 Industrien, Hamburg 18.803 Einwohner). Die Städte haben andere Haustypen.
-- Bestanden: Industrie-, Schutz-, Wartungs-, Lager-, Bezahl- und Autobahntest, ctest 105/105. Schiffs-, Liefer- und Zugtest laufen durch.
-  Kohle einzeln (`--nur Kohle`), Gewinn im vierten Jahr mit LKW auf der Autobahn 95.256.
-- Fluglinie Braunschweig–Hannover: je Flugzeug im Mittel 1.100 statt 4.500 im Jahr. Das liegt an der zufälligen Stadtform: Neun Importläufe
-  mit denselben Paketen brachten 300 bis 6.800, im Mittel 4.300.
-- Bildschirmfotos per gdb nur mit `SC_ZOOMEDIN`: `SC_VIEWPORT` liest den Bildpuffer, der zwischen zwei Bildern leer ist, und stürzt meist ab.
+### Grafikstil (Stand 30.12.2026)
+Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, klarere Symbole, GPL v2).
+- Verworfen: ModernGFX 0.1.0, nur in v0.5 enthalten. Dem Nutzer war es zu grell, unnatürlich und zu wenig detailreich. Grafik nahe am
+  Original halten, einen neuen Stil erst mit Bildern zeigen und absprechen.
+- Die Karte Braunschweig ist wieder die von vor v0.5 (Commit 32b8930281), mit Autobahn 1.1 und U&GUI. Gelände und 87 Städte unverändert.
+- Spielstände aus v0.5 laden ohne ModernGFX: Hinweis auf fehlende NewGRF, das Spiel ist pausiert, die Häuser kommen aus OpenGFX2 High Def.
+- Danach bestanden: Industrie-, Schutz-, Wartungs-, Lager-, Umlade-, Bezahl- und Autobahntest, ctest 105/105. Schiffs-, Liefer-, Zug- und
+  Flugtest laufen durch.
+- `industrietest.py` vergleicht mit `cache/industrie_<Region>/industrie_ergebnis.json`. Wer ein altes Szenario zurückholt, braucht auch die alte
+  Liste, sonst meldet der Test fehlende Werke. Für diese Karte ist sie aus dem Szenario nachgetragen.
+- Bildschirmfotos per gdb nur mit `SC_ZOOMEDIN`: `SC_VIEWPORT` liest den Bildpuffer, der zwischen zwei Bildern leer sein kann, und stürzt oft ab.
 
 ## Steuerung
 - `gui.wasd_scrolling` (ab Werk an, nur mit SDL- und Windows-Treiber, siehe `WITH_WASD_SCROLLING`): W, A, S, D bewegen
@@ -196,7 +194,7 @@ Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneb
   `src/road_type.h`, angewendet in `GroundVehicle::PowerChanged()`. Der Luftwiderstand richtet sich nach dem höheren Tempo.
 - Wegsuche (`SlowRoadCost()` in `yapf_road.cpp`): Andere Straßen kosten die Hälfte mehr, sonst nähmen Fahrzeuge immer den kürzeren Weg.
   Ohne `AUTB` im Spiel und bei Suchen mit begrenzter Entfernung (Depots) bleibt alles wie vorher.
-- Grafik: `grafik.py` leitet sie aus den Straßen von ModernGFX ab (GPL v2), dunkler, bläulich, durchgehende Linien. Tunnelportale bleiben grau.
+- Grafik: `grafik.py` leitet sie aus den Straßen von OpenGFX2 High Def ab (GPL v2), dunkler, bläulich, durchgehende Linien. Tunnelportale bleiben grau.
 - `autobahntest.py`: Preis, Brücke, Tunnel, Umbau, Tempo (Bus 90 statt 60 km/h), Wegwahl, Zwischenspeicher: bestanden.
 
 `liefertest.py braunschweig --nur <Kette>` ohne und mit `--autobahn`, noch mit der alten Bezahlung (1.1), Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken:
@@ -248,7 +246,8 @@ und Wertverlust der Fracht in Prozent (Voreinstellung 25, üblich 100). Fünftes
 Für Braunschweig also `szenario_bauen.sh braunschweig 16 20 50 2 10 0`. Mit 0 Läufen ändert das Skript nur diese
 Werte und lässt Gelände und Städte, wie sie sind. Danach `industrie_bauen.py` und `wald_bauen.py` wiederholen.
 
-Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/` kopieren: `*.scn` nach
+Alles liegt in `tools/karte/ausgabe/`. Die Release-Pakete enthalten die Szenarien schon, zusätzlich kopiert stehen sie doppelt in der Liste.
+Nur für einen eigenen Build nach `~/.local/share/openttd/` kopieren: `*.scn` nach
 `scenario/`, `<Region>.png` und `<Region>_staedte.json` nach `scenario/heightmap/`.
 
 ### Neue Region (zum Beispiel Österreich)

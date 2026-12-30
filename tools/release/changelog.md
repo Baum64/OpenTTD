@@ -2,6 +2,17 @@
 
 Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-deutschland.yml`).
 
+## v0.5.1
+
+**Karte Braunschweig**
+- Der Grafikstil ist wieder der alte, näher am Original. Die größeren Symbole der Oberfläche bleiben.
+- Gelände, Städte und Industrie sind wieder wie vor v0.5. Autobahn und neue Bezahlung bleiben.
+
+**Gut zu wissen**
+- Host und Mitspieler brauchen beide v0.5.1.
+- Für den alten Stil ein neues Spiel beginnen. Spielstände aus v0.5 laden mit einem Hinweis auf eine fehlende NewGRF und sind zuerst pausiert.
+- Karten nicht zusätzlich in den eigenen Spielordner kopieren, sonst stehen sie doppelt in der Liste.
+
 ## v0.5
 
 **Karte Braunschweig**
