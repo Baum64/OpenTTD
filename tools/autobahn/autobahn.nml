@@ -5,7 +5,7 @@ grf {
 	grfid: "LDP\04";
 	name: string(STR_NAME);
 	desc: string(STR_BESCHREIBUNG);
-	version: 1;
+	version: 2;
 	min_compatible_version: 1;
 }
 

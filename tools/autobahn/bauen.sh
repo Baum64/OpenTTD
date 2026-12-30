@@ -1,12 +1,12 @@
 #!/bin/bash
 # Baut autobahn.nml und legt das Archiv nach media/newgrf/. Danach die MD5 (letzte Ausgabe) in newgrf.cfg eintragen.
-# Aufruf: bauen.sh [52564d01-ModernGFX-0.1.0.tar]
+# Aufruf: bauen.sh [OpenGFX2_HighDef-0.9.tar]
 set -euo pipefail
 hier=$(cd "$(dirname "$0")" && pwd)
 wurzel=$(cd "$hier/../.." && pwd)
 python="$wurzel/../.venv/bin/python"
-basis=${1:-$wurzel/media/newgrf/52564d01-ModernGFX-0.1.0.tar}
-name=4c445004-Autobahn-1.0
+basis=${1:-$HOME/.local/share/openttd/baseset/OpenGFX2_HighDef-0.9.tar}
+name=4c445004-Autobahn-1.1
 arbeit=$(mktemp -d)
 trap 'rm -rf "$arbeit"' EXIT
 mkdir "$arbeit/$name"
