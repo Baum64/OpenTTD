@@ -28,10 +28,11 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Kaufliste für Fahrzeuge | öffnet mit 3 Zeilen | öffnet mit bis zu 5 Zeilen, wenn genug Fahrzeuge zur Auswahl stehen |
 | Größe der Oberfläche (automatisch) | bei 1080 Pixeln Höhe 225 % | 175 %, verdeckt weniger von der Karte; in den Spieloptionen einstellbar |
 | Einzugsgebiet der Bahnhöfe | 4 Felder | 5 Felder |
+| Währung | Pfund | Euro, Beträge zehnmal so groß angezeigt, Spiel rechnet unverändert |
 | Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 | Wartung | automatisch nur mit Depot in der Nähe; das Intervall kann beim Spielen nach Wanduhr viel zu lang sein | Züge, Straßenfahrzeuge und Schiffe fahren ohne Auftrag zum nächsten Depot, auch wenn es weit weg ist; das Intervall passt bei neuen Firmen zur Zeiteinheit des Spiels |
 
-Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, das größere Einzugsgebiet der Bahnhöfe, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
+Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, Euro als Währung, das größere Einzugsgebiet der Bahnhöfe, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
 Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und drei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 

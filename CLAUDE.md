@@ -8,7 +8,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
-  Einzugsgebiet der Bahnhöfe.
+  Einzugsgebiet der Bahnhöfe, Euro als Währung.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -126,6 +126,13 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 `CA_TRAIN` = 5 statt 4 (`src/station_type.h`), auf Wunsch des Nutzers, weil Bahnhöfe mit Fahrgästen leer blieben. Gilt für alle Karten, auch für
 Güter und alte Spielstände. Haltestellen 3, Häfen 5 und Flughäfen unverändert. Der Sollwert in `regression/regression/result.txt` ist angepasst.
 - Größerer Hebel ist die Bewertung: Im Spielstand lagen Personenbahnhöfe bei 20 bis 32 %, weil ein Zug sie nur alle 20 bis 78 Tage bediente.
+
+## Währung (Stand 31.12.2026)
+Standard ist Euro, ein interner Betrag erscheint als das Zehnfache (`src/currency.cpp`, ab Werk Faktor 2). Nur die Anzeige, das Spiel rechnet wie bisher.
+- Die Währung aus Szenario oder Spielstand wird nach dem Laden durch die eigene ersetzt (`src/saveload/afterload.cpp`). Wer in seiner
+  `openttd.cfg` noch `currency = GBP` hat, stellt einmal um: Spieleinstellungen → Währung.
+- Euro ist schon vor dem Jahr 2000 wählbar.
+- Alle Geldbeträge in dieser Datei sind interne Werte (Anzeige mit ursprünglich Faktor 1 in Pfund). In Euro im Spiel: mal 10.
 
 ## Lager an Stationen (Stand 30.12.2026, noch in keinem Release)
 Ab Werk sammelten sich Tausende Einheiten an, egal wie klein die Station ist. C++ ist nötig, weil eine NewGRF nur die Bewertung
