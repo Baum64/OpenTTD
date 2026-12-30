@@ -1,9 +1,10 @@
 #!/bin/bash
-# Legt Szenarien und die Grafik OpenGFX2 High Def in ein fertiges Spielpaket (.zip oder .tar.xz aus CPack).
+# Legt Szenarien, die Grafik OpenGFX2 High Def und die NewGRF ModernGFX in ein fertiges Spielpaket (.zip oder .tar.xz aus CPack).
 # Aufruf: tools/release/paket_ergaenzen.sh <Paket> <Zielordner>
 # Wird vom Workflow release-deutschland.yml benutzt, läuft aber auch von Hand.
 # Die Grafik (389 MB) wird geladen, weil GitHub im Repository höchstens 100 MB je Datei annimmt.
 # Ist sie schon da, spart OPENGFX2_DATEI=<Pfad zur .tar> den Download. Geprüft wird sie immer.
+# ModernGFX (131 MB) kommt aus demselben Grund erst hier dazu. Liegt es in media/newgrf/, wird diese Datei benutzt.
 # Sie bleibt das einzige Grafikpaket: Bei mehreren hängt die Vorauswahl des Spiels von der Reihenfolge ab.
 set -euo pipefail
 
@@ -49,6 +50,10 @@ else
 	curl -fsSL --retry 3 "$OPENGFX2_URL" -o "$grafik"
 fi
 echo "$OPENGFX2_SHA256  $grafik" | sha256sum --check --quiet
+
+moderngfx="52564d01-ModernGFX-0.1.0.tar"
+if [ -e "$wurzel/media/newgrf/$moderngfx" ]; then cp "$wurzel/media/newgrf/$moderngfx" "${ordner[0]}/newgrf/"; fi
+"$wurzel/tools/release/moderngfx_laden.sh" "${ordner[0]}/newgrf"
 
 mkdir -p "${ordner[0]}/scenario"
 for szenario in "${SZENARIEN[@]}"; do
