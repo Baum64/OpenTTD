@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Setzt die fest eingebauten NewGRFs (media/newgrf/newgrf.cfg) in fertige Szenarien ein.
+"""Setzt die fest eingebauten NewGRFs in fertige Szenarien ein: media/newgrf/newgrf.cfg, in Karten ausser Braunschweig
+newgrf_klassisch.cfg.
 
 Aufruf: newgrf_einsetzen.py [--ziel ORDNER] [Szenario ...]    zum Beispiel: newgrf_einsetzen.py niedersachsen
 Ohne Namen werden alle Szenarien ohne Industrie aus ausgabe/ bearbeitet. Gelaende und Staedte bleiben, wie sie sind; das
@@ -22,8 +23,14 @@ import subprocess
 
 HIER = pathlib.Path(__file__).resolve().parent
 BUILD = HIER.parents[1] / "build"
-LISTE = HIER.parents[1] / "media" / "newgrf" / "newgrf.cfg"
+LISTEN = HIER.parents[1] / "media" / "newgrf"
 KOPF = "[network]\nparticipate_survey = no\n"
+
+
+def liste_lesen(name):
+    """NewGRF-Liste fuer eine Region oder ein Szenario."""
+    datei = "newgrf.cfg" if name.startswith("braunschweig") else "newgrf_klassisch.cfg"
+    return (LISTEN / datei).read_text(encoding="utf-8")
 
 
 def spiel(arbeit, schritt, einstellungen):
@@ -47,7 +54,7 @@ def einsetzen(name, ziel):
     shutil.rmtree(arbeit, ignore_errors=True)
     arbeit.mkdir(parents=True)
     shutil.copy(HIER / "ausgabe" / f"{name}.scn", arbeit / "karte.scn")
-    liste = LISTE.read_text(encoding="utf-8")
+    liste = liste_lesen(name)
     soll = [z.split("|")[0].upper() for z in liste.splitlines() if "|" in z and not z.startswith(";")]
     davor = spiel(arbeit, "einsetzen", KOPF + liste)
     # Ohne NewGRF-Liste in der openttd.cfg: Was jetzt aktiv ist, steht wirklich im Szenario.
