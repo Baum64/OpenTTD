@@ -47,6 +47,7 @@ git tag deutschland-v0.1 && git push fork deutschland-v0.1
 - Releases nicht von Hand auf GitHub veröffentlichen: Das startet den ursprünglichen `release.yml`, der zu den Servern
   von OpenTTD hochladen will.
 - Neue Szenarien für Spieler in der Liste `SZENARIEN` im Skript ergänzen.
+- Vor jedem Tag einen Abschnitt `## vX.Y` in `tools/release/changelog.md` schreiben, kurz und für Spieler. Er kommt automatisch in die Release-Hinweise.
 
 ## Fest eingebaute NewGRFs
 Alle Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach `build/newgrf/`.
@@ -80,7 +81,7 @@ ModernGFX 0.1.0 (32 Bit, vierfache Auflösung) und U&GUI 2.2 (größere, klarere
   `tools/release/moderngfx_laden.sh`. `paket_ergaenzen.sh` legt es ins Release.
 - Stadt und Industrie sind neu gebaut (87 von 87 Städten, 130 Industrien, Hamburg 18.803 Einwohner). Die Städte haben andere Haustypen.
 - Bestanden: Industrie-, Schutz-, Wartungs-, Lager-, Bezahl- und Autobahntest, ctest 105/105. Schiffs-, Liefer- und Zugtest laufen durch.
-  Kohle einzeln (`--nur Kohle`), Gewinn im vierten Jahr mit LKW auf der Autobahn 95.256. Nicht geprüft: Mehrspieler.
+  Kohle einzeln (`--nur Kohle`), Gewinn im vierten Jahr mit LKW auf der Autobahn 95.256.
 - Fluglinie Braunschweig–Hannover: je Flugzeug im Mittel 1.100 statt 4.500 im Jahr. Das liegt an der zufälligen Stadtform: Neun Importläufe
   mit denselben Paketen brachten 300 bis 6.800, im Mittel 4.300.
 - Bildschirmfotos per gdb nur mit `SC_ZOOMEDIN`: `SC_VIEWPORT` liest den Bildpuffer, der zwischen zwei Bildern leer ist, und stürzt meist ab.
@@ -421,6 +422,13 @@ NewGRFs unverändert. Schiffstests nicht wiederholt, sie nutzen `<Region>.scn`, 
 
 Karte `braunschweig` (29.12.2026) bestanden: Schiffstest Hitzacker–Glückstadt (318 Tage), Liefer-, Zug- und Schutztest,
 Flughafenpreis. Bestehende Regionen erzeugt `erzeuge_karte.py` nach dem Umbau auf rechteckige Karten bit-identisch.
+
+Vor v0.5 (30.12.2026) bestanden, alle drei Karten: Industrie-, Schutz-, Schiffs- (fünf Strecken), Liefer-, Zug- und Lagertest. Dazu
+Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz, zweigleisig, uebergang; Deutschland: ausweichen),
+Umlade-, Autobahn- und Bezahltest, auch mit dem Szenario aus v0.4. ctest 105/105.
+- Der Netztest war seit den Zügen bis 10 Felder kaputt (`ZUGLAENGE` fehlte, die Test-KI brach ab), jetzt repariert.
+- Netzwerkspiel auf einem Rechner: Server mit Autobahn-Test-KI und zwei Mitspielern, einer steigt mitten im Spiel ein.
+  Fünf Minuten (rund 150 Wirtschaftstage) ohne Abweichung. Nicht geprüft: lange Spiele und volle Stationen im Netz.
 
 ## Auswertung des ersten Spiels zu zweit (29.12.2026)
 Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. Endstand: Firma A 482.939 ohne Kredit,
