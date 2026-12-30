@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob Lieferketten laufen und sich lohnen.
 
-Aufruf: liefertest.py [niedersachsen|deutschland|braunschweig] [--preise]
+Aufruf: liefertest.py [niedersachsen|deutschland|braunschweig] [--preise] [--autobahn] [--nur Kette[,Kette]]
 --preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
+--autobahn baut die Strecken nach dem Bau zur Autobahn um (nur Braunschweig), zum Vergleich mit einem Lauf ohne.
+--nur baut nur diese Ketten, dann stoeren sich die Ketten nicht gegenseitig.
 
 Arbeitet auf einer Kopie von ausgabe/<Region>_industrie.scn. Das Skript liest die Karte aus dem
 Spiel, sucht fuer jede Kette einen Strassenweg, und eine Test-KI baut Strassen, Haltestellen und
 Lkw. Nach jedem Wirtschaftsjahr meldet sie Transport, Produktion und Gewinn.
 """
 
+import argparse
 import heapq
 import json
 import math
@@ -64,6 +67,7 @@ class Liefertest extends AIController {
 	function Feld(x, y) { return AIMap.GetTileIndex(x, y); }
 	function Fracht(name);
 	function LkwKette(k);
+	function Umbauen(k);
 	function ZugKette(k);  // in zugtest.py
 	function Beobachten(ketten);
 	function Melde(text) { AILog.Info("@" + text); }
@@ -86,6 +90,32 @@ function Liefertest::Start()
 function Liefertest::Fracht(name)
 {
 	foreach (c, _ in AICargoList()) if (AICargo.GetCargoLabel(c) == name) return c;
+}
+
+/* Baut die Strecke der Kette zur Autobahn um. */
+function Liefertest::Umbauen(k)
+{
+	local typ = null;
+	foreach (t, _ in AIRoadTypeList(AIRoad.ROADTRAMTYPES_ROAD)) {
+		local name = AIRoad.GetName(t);
+		if (name == "Motorway" || name == "Autobahn") typ = t;
+	}
+	if (typ == null) { this.Melde("keine Autobahn im Spiel"); return false; }
+	local vorher = AICompany.GetBankBalance(AICompany.COMPANY_SELF), felder = 0, autobahn = 0;
+	foreach (s in k.strecke) {
+		local a = this.Feld(s[1], s[2]), b = this.Feld(s[3], s[4]);
+		AIRoad.ConvertRoadType(a, b, typ);
+		if (s[0] == 1) { felder += 2; if (AIRoad.HasRoadType(a, typ) && AIRoad.HasRoadType(b, typ)) autobahn += 2; continue; }
+		for (local x = min(s[1], s[3]); x <= max(s[1], s[3]); x++) {
+			for (local y = min(s[2], s[4]); y <= max(s[2], s[4]); y++) {
+				felder++;
+				if (AIRoad.HasRoadType(this.Feld(x, y), typ)) autobahn++;
+			}
+		}
+	}
+	this.Melde(k.name + " Autobahn auf " + autobahn + " von " + felder + " Feldern (Ecken doppelt), Umbau "
+		+ (vorher - AICompany.GetBankBalance(AICompany.COMPANY_SELF)));
+	return autobahn > felder * 9 / 10;
 }
 
 /* Baut eine Kette mit Lkw; liefert null, wenn etwas fehlschlaegt. */
@@ -112,6 +142,7 @@ function Liefertest::LkwKette(k)
 		}
 		if (!ok) { fehler++; this.Melde(k.name + " Strecke " + s[1] + "/" + s[2] + "-" + s[3] + "/" + s[4] + ": " + AIError.GetLastErrorString()); }
 	}
+	if (AUTOBAHN && !this.Umbauen(k)) fehler++;
 	local art = AIRoad.GetRoadVehicleTypeForCargo(fracht), halte = [];
 	foreach (h in [k.von, k.nach]) {
 		local ok = AIRoad.BuildDriveThroughRoadStation(this.Feld(h[0], h[1]), this.Feld(h[2], h[3]), art, AIStation.STATION_NEW);
@@ -158,7 +189,7 @@ function Liefertest::LkwKette(k)
 BEOBACHTEN = '''
 function Liefertest::Beobachten(ketten)
 {
-	foreach (k in ketten) { k.erzeugt <- 0; k.bewegt <- 0; k.ergebnis <- 0; k.fahrten <- 0; k.unfaelle <- 0; k.auftrag <- {}; }
+	foreach (k in ketten) { k.erzeugt <- 0; k.bewegt <- 0; k.ergebnis <- 0; k.fahrten <- 0; k.unfaelle <- 0; k.auftrag <- {}; k.tempo <- 0; k.tempi <- 0; k.spitze <- 0; }
 	local monat = AIDate.GetMonth(AIDate.GetCurrentDate()), jahr = 0;
 	while (jahr < JAHRE && ketten.len() > 0) {
 		this.Sleep(74);
@@ -174,6 +205,10 @@ function Liefertest::Beobachten(ketten)
 				local o = AIOrder.ResolveOrderPosition(v, AIOrder.ORDER_CURRENT);
 				if (v in k.auftrag && k.auftrag[v] == 1 && o == 0) k.fahrten++;
 				k.auftrag[v] <- o;
+				if (AIVehicle.GetState(v) != AIVehicle.VS_RUNNING) continue;
+				local tempo = AIVehicle.GetCurrentSpeed(v);
+				k.tempo += tempo; k.tempi++;
+				if (tempo > k.spitze) k.spitze = tempo;
 			}
 		}
 		local neu = AIDate.GetMonth(AIDate.GetCurrentDate());
@@ -199,8 +234,9 @@ function Liefertest::Beobachten(ketten)
 			local gewinn = 0;
 			foreach (v in k.fahrzeuge) gewinn += AIVehicle.GetProfitLastYear(v);
 			this.Melde("jahr " + jahr + " " + k.name + ": " + k.fahrzeuge.len() + " " + k.art + ", abgeholt " + k.bewegt + " von " + k.erzeugt
-				+ " t, Gewinn der Fahrzeuge " + gewinn + ", Zielwerk erzeugt " + k.ergebnis + ", Fahrten " + k.fahrten + ", Unfaelle " + k.unfaelle);
-			k.erzeugt = 0; k.bewegt = 0; k.ergebnis = 0; k.fahrten = 0; k.unfaelle = 0;
+				+ " t, Gewinn der Fahrzeuge " + gewinn + ", Zielwerk erzeugt " + k.ergebnis + ", Fahrten " + k.fahrten + ", Unfaelle " + k.unfaelle
+				+ ", unterwegs im Mittel " + (k.tempi > 0 ? k.tempo / k.tempi : 0) + " km/h, hoechstens " + k.spitze);
+			k.erzeugt = 0; k.bewegt = 0; k.ergebnis = 0; k.fahrten = 0; k.unfaelle = 0; k.tempo = 0; k.tempi = 0; k.spitze = 0;
 		}
 	}
 	this.Melde("fertig");
@@ -408,19 +444,26 @@ def werke_finden(k, ketten=None):
 
 
 def main():
-    werte = [a for a in sys.argv[1:] if a != "--preise"]
-    region = werte[0] if werte else "niedersachsen"
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("region", nargs="?", default="niedersachsen")
+    p.add_argument("--preise", action="store_true")
+    p.add_argument("--autobahn", action="store_true")
+    p.add_argument("--nur")
+    a = p.parse_args()
+    region = a.region
     karte.region_setzen(region)
-    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}", f"{region}_industrie", "Liefertest",
-                                            region if "--preise" in sys.argv else None)
+    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}" + (f"_{a.nur}" if a.nur else "") + ("_autobahn" if a.autobahn else ""), f"{region}_industrie", "Liefertest",
+                                            region if a.preise else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = karte_lesen(arbeit)
 
-    ketten = KETTEN_REGION.get(region, KETTEN)
+    ketten = [kette for kette in KETTEN_REGION.get(region, KETTEN) if a.nur is None or kette[0] in a.nur.split(",")]
+    if not ketten:
+        raise SystemExit(f"Kette {a.nur} gibt es nicht")
     werke = werke_finden(k, ketten)
     print(region)
     tabellen = [kette_planen(k, werke, *kette) for kette in ketten]
-    (ki / "daten.nut").write_text(f"JAHRE <- {JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
+    (ki / "daten.nut").write_text(f"JAHRE <- {JAHRE};\nAUTOBAHN <- {str(a.autobahn).lower()};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(INFO)
     (ki / "main.nut").write_text(HAUPT + BEOBACHTEN)
     schiffstest.spiel_starten(arbeit, 74 * 366 * (JAHRE + 1))

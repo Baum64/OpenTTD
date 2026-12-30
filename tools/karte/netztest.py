@@ -94,7 +94,7 @@ def main():
     werke = liefertest.werke_finden(k, KETTEN)
     print(" ".join(sys.argv[1:]))
     tabellen = planen(k, werke, o)
-    (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
+    (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nAUTOBAHN <- false;\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(liefertest.INFO)
     (ki / "main.nut").write_text(liefertest.HAUPT + zugtest.ZUG_KI + liefertest.BEOBACHTEN)
     schiffstest.spiel_starten(arbeit, 74 * 366 * (liefertest.JAHRE + 1), pannen=o.pannen,

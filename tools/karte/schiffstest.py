@@ -345,7 +345,7 @@ def ordner_anlegen(name, szenario, ki_name, preise=None):
     return arbeit, ki
 
 
-def spiel_starten(arbeit, ticks, pannen=0, viel_geld=False):
+def spiel_starten(arbeit, ticks, pannen=0, viel_geld=False, meldungen="script=4"):
     """Startet das Spiel ohne Fenster und zeigt die Meldungen der Test-KI, bis sie fertig ist."""
     # Beide Werte setzen: Die Einstellung allein wirkt erst bei der naechsten Preisberechnung.
     kredit = ["-ex", "set var _settings_game.difficulty.max_loan = 500000000",
@@ -354,7 +354,7 @@ def spiel_starten(arbeit, ticks, pannen=0, viel_geld=False):
               "-ex", "run", *kredit,
               "-ex", f"set var _settings_game.difficulty.vehicle_breakdowns = {pannen}", "-ex", "disable 1", "-ex", "continue",
               "--args", "./openttd", "-c", str(arbeit / "openttd.cfg"), "-v", f"null:ticks={ticks}", "-s", "null", "-m", "null",
-              "-b", "null", "-d", "script=4", "-g", str(arbeit / "karte.scn")]
+              "-b", "null", "-d", meldungen, "-g", str(arbeit / "karte.scn")]
     if pathlib.Path("/.flatpak-info").exists():
         befehl = ["flatpak-spawn", "--host", "--watch-bus", f"--directory={karte.ORDNER.parents[1] / 'build'}"] + befehl
     start = time.time()
