@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Leitet die Grafik der Autobahn aus den Strassen von OpenGFX2 High Def ab (GPL v2 oder neuer, wie dieses Projekt).
+"""Leitet die Grafik der Autobahn aus den Strassen von ModernGFX ab (GPL v2, wie dieses Projekt).
 
-Aufruf: grafik.py <OpenGFX2_HighDef-0.9.tar> <Zielordner>    aufgerufen von bauen.sh
+Aufruf: grafik.py <52564d01-ModernGFX-0.1.0.tar> <Zielordner>    aufgerufen von bauen.sh
 Uebernommen wird nur der Asphalt, dunkler und blaeulich, mit durchgehender Mittellinie und Randstreifen. Gras und Schnee
 daneben bleiben durchsichtig, denn die zeichnet das Spiel. Schreibt PNG-Dateien und bilder.pnml fuer autobahn.nml.
 """
@@ -38,9 +38,19 @@ class Grf:
         if self.d[:10] != b"\0\0GRF\x82\r\n\x1a\n":
             raise SystemExit("Keine GRF-Datei mit Container-Format 2")
         ende = 14 + struct.unpack("<I", self.d[10:14])[0]
-        p, self.nummern = 15, []
+        # Action A ersetzt Sprites des Grundspiels: Anzahl der Bloecke, je Block Laenge und erste Nummer, danach die Bilder.
+        p, self.nummern, offen = 15, {}, []
         while (n := struct.unpack("<I", self.d[p:p + 4])[0]):
-            self.nummern.append(struct.unpack("<I", self.d[p + 5:p + 9])[0] if self.d[p + 4] == 0xFD else None)
+            inhalt = self.d[p + 5:p + 5 + n]
+            if self.d[p + 4] == 0xFD:
+                if offen:
+                    self.nummern.setdefault(offen.pop(0), struct.unpack("<I", inhalt)[0])
+            else:
+                offen = []
+                if self.d[p + 4] == 0xFF and inhalt[:1] == b"\x0A":
+                    for i in range(inhalt[1]):
+                        laenge, erste = struct.unpack("<BH", inhalt[2 + 3 * i:5 + 3 * i])
+                        offen += range(erste, erste + laenge)
             p += 5 + n
         p, self.bilder = ende, {}
         while (nummer := struct.unpack("<I", self.d[p:p + 4])[0]):
@@ -136,6 +146,9 @@ def faerben(grf, sprite, zoom, form=None):
     r = 3 if zoom else 1
     asphalt = deckend & (umgebung(grau, r) > 0.5 * umgebung(deckend, r))
     hell = rgb.max(2)
+    if form is None:  # Tunnel: Portal (warmes Grau) und Oeffnung (fast schwarz) bleiben, wie sie sind
+        kalt = grau & (rgb[:, :, 2] > rgb[:, :, 0] + 3) & (hell > 45) & (hell < 125)
+        asphalt &= kalt | (hell > 125) & (umgebung(kalt, 4 if zoom else 1) > 0.6)
     grundton = np.where(grau, hell, np.median(hell[asphalt & grau]))  # gruene Pixel im Asphalt
     markierung = asphalt & (grundton > 190)
     if linien(form, zoom, y):  # alte Striche entfernen, sonst laegen sie in Kurven neben der neuen Linie
@@ -183,7 +196,7 @@ def main():
     archiv, ziel = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     ziel.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archiv) as t:
-        grf = Grf(t.extractfile(next(m for m in t if m.name.endswith("ogfx21_base_32ez.grf"))).read())
+        grf = Grf(t.extractfile(next(m for m in t if m.name.endswith("moderngfx.grf"))).read())
     formen = [(ERSTE_STRASSE + i, i) for i in range(19)]
     text = []
     for name, liste in (("strasse", formen), ("bruecke", [formen[i] for i in (0, 1, 11, 12, 13, 14)]), ("tunnel", [(s, None) for s in TUNNEL])):
