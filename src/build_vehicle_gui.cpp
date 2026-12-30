@@ -1234,6 +1234,8 @@ struct BuildVehicleWindow : Window {
 	TestedEngineDetails te{}; ///< Tested cost and capacity after refit.
 	GUIBadgeClasses badge_classes{};
 
+	static constexpr int MIN_LIST_ROWS = 3; ///< Smallest number of rows in the engine list.
+	static constexpr int DEFAULT_LIST_ROWS = 5; ///< Number of rows when opening the window, if there are enough engines.
 	static constexpr int BADGE_COLUMNS = 3; ///< Number of columns available for badges (0 = left of image, 1 = between image and name, 2 = after name)
 
 	StringFilter string_filter{}; ///< Filter for vehicle name
@@ -1310,6 +1312,19 @@ struct BuildVehicleWindow : Window {
 		auto it = std::ranges::find_if(this->eng_list, [](const GUIEngineListItem &item) { return !item.flags.Test(EngineDisplayFlag::Shaded); });
 		if (it != this->eng_list.end()) engine = it->engine_id;
 		this->SelectEngine(engine);
+
+		this->EnlargeListToContent();
+	}
+
+	/** Show more than the minimum number of rows if there are enough engines, unless the player saved a default size for this window. */
+	void EnlargeListToContent()
+	{
+		if (this->window_desc.pref_height != 0) return;
+
+		int step = this->resize.step_height;
+		int rows = std::min<int>(DEFAULT_LIST_ROWS, static_cast<int>(this->eng_list.size()));
+		int missing = rows - static_cast<int>(this->GetWidget<NWidgetBase>(WID_BV_LIST)->current_y) / step;
+		if (missing > 0) ResizeWindow(this, 0, missing * step, true, false);
 	}
 
 	/** Set the filter type according to the depot type */
@@ -1871,7 +1886,7 @@ struct BuildVehicleWindow : Window {
 		switch (widget) {
 			case WID_BV_LIST:
 				fill.height = resize.height = GetEngineListHeight(this->vehicle_type);
-				size.height = 3 * resize.height;
+				size.height = MIN_LIST_ROWS * resize.height;
 				size.width = std::max(size.width, this->badge_classes.GetTotalColumnsWidth() + GetVehicleImageCellSize(this->vehicle_type, EngineImageType::Purchase).extend_left + GetVehicleImageCellSize(this->vehicle_type, EngineImageType::Purchase).extend_right + 165) + padding.width;
 				break;
 
