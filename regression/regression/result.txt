@@ -8762,7 +8762,7 @@ ERROR: IsEnd() is invalid as Begin() is never called
   HasStationType(3, TRAIN): false
   GetCoverageRadius(BUS):   3
   GetCoverageRadius(TRUCK): 3
-  GetCoverageRadius(TRAIN): 4
+  GetCoverageRadius(TRAIN): 5
   GetNearestTown():         15
   GetNearestTown():         65535
   GetNearestTown():         10
