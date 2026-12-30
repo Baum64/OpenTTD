@@ -39,6 +39,16 @@ def suchreihenfolge(x, y, umkreis):
     return ((x + a, y + b) for _, a, b in felder)
 
 
+def halbieren(werk, speicher):
+    """Halbe Foerderung fuer kleine Quellen. Werke ohne eigene Foerderung haben die Rate 0, dort aendert sich nichts."""
+    stufe = werk["prod_level"]
+    speicher.write_memory(int(stufe.address), bytes([int(stufe) // 2]))
+    waren = werk["produced"]["_M_impl"]
+    for n in range(int(waren["_M_finish"] - waren["_M_start"])):
+        rate = waren["_M_start"][n]["rate"]
+        speicher.write_memory(int(rate.address), bytes([(int(rate) + 1) // 2]))
+
+
 def setzen(standorte, breite, hoehe):
     """Baut jeden Standort und schuetzt ihn vor Schliessung, Oelfelder auch vor dem Schrumpfen."""
     gdb.execute("set var $platz = (char *)malloc(64)")
@@ -70,6 +80,8 @@ def setzen(standorte, breite, hoehe):
         if gefunden is not None:
             adresse = int(industrien()[gefunden].dereference()["ctlflags"].address)
             speicher.write_memory(adresse, (dauerhaft if s["schrumpft"] else dauerhaft | stabil).to_bytes(1, "little"))
+            if s["klein"]:
+                halbieren(industrien()[gefunden].dereference(), speicher)
             ergebnis.append({**s, "nummer": gefunden, "gebaut": [x + 2, y + 2]})
         else:
             ergebnis.append({**s, "nummer": None, "gebaut": None})

@@ -3,7 +3,8 @@
 
 Kohlekraftwerke werden nach Regel gewaehlt (Leistung, nicht stillgelegt). Bei den anderen
 Gruppen sind die Typangaben in Wikidata zu lueckenhaft: Dort steht die Auswahl fest in
-AUSWAHL, Name und Koordinate kommen aus Wikidata.
+AUSWAHL, Name und Koordinate kommen aus Wikidata. Kleinere Zentren stehen nach Orten in kleine_standorte.py
+und brauchen staedte.json.
 
 Ergebnis: industrie.json. Mit --neu wird erneut abgefragt. Wikidata-Daten stehen unter CC0.
 """
@@ -14,6 +15,7 @@ import pathlib
 import re
 import sys
 
+from kleine_standorte import kleine_standorte
 from staedte_abrufen import abfragen
 
 ORDNER = pathlib.Path(__file__).resolve().parent
@@ -144,10 +146,12 @@ def main():
         sys.exit(f"Unvollstaendige Antwort ({len(werke)} Werke, ohne Treffer: {sorted(fehlend)}). Nichts geschrieben.")
 
     liste = sorted([*werke.values(), *OHNE_WIKIDATA], key=lambda s: (s["art"], -s.get("leistung_mw", 0), s["name"]))
+    kleine = kleine_standorte(json.loads((ORDNER / "staedte.json").read_text(encoding="utf-8")))
+    liste += sorted(kleine, key=lambda s: (s["art"], s["name"]))
     AUSGABE.write_text(json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for art in ("kraftwerk", *AUSWAHL):
-        namen = [s["name"] for s in liste if s["art"] == art]
-        print(f"{art}: {len(namen)} - {', '.join(namen)}")
+        namen = [s["name"] for s in liste if s["art"] == art and not s.get("klein")]
+        print(f"{art}: {len(namen)}, dazu {sum(s['art'] == art for s in kleine)} kleine - {', '.join(namen)}")
     print("Ausgelassen:", "; ".join(sorted(ausgelassen.values())))
 
 

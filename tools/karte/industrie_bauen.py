@@ -31,7 +31,16 @@ STUFE = {"kohlebergwerk": 1, "oelfeld": 1, "erzhafen": 1, "holzwerk": 2, "wald":
          "erzgrube": 4}
 # Waelder und Agrarregionen sind grosse Flaechen, die Koordinate ist nur ihre Mitte.
 UMKREIS = {"wald": 50, "bauernhof": 50}
+# Kleine Zentren (kleine_standorte.py) kommen ganz zuletzt: Werke in Stufe 6, Rohstoffe in Stufe 7. Ihre Koordinate ist
+# die Stadtmitte, deshalb der groessere Umkreis.
+KLEIN_STUFE, KLEIN_UMKREIS = 6, 40
 HINWEIS_AB = 8  # Felder Abstand zum echten Standort
+
+
+def stufe(s):
+    if s.get("klein"):
+        return KLEIN_STUFE + (s["art"] in ROHSTOFFE)
+    return s.get("stufe", STUFE.get(s["art"], 0))
 
 
 def main():
@@ -46,20 +55,21 @@ def main():
     (arbeit / "openttd.cfg").write_text("", encoding="utf-8")
 
     liste = []
-    for s in sorted(json.loads(STANDORTE.read_text(encoding="utf-8")), key=lambda s: s.get("stufe", STUFE.get(s["art"], 0))):
+    for s in sorted(json.loads(STANDORTE.read_text(encoding="utf-8")), key=stufe):
         rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])
         # Wie bei den Staedten: x ist die Bildzeile, y die Bildspalte.
         x, y = int((karte.OBEN - hoch) / karte.FELD_M), int((rechts - karte.LINKS) / karte.FELD_M)
         if karte.auf_karte(x, y):
             liste.append({"name": s["name"], "art": s["art"], "typ": TYPEN[s["art"]], "x": x, "y": y,
-                          "umkreis": UMKREIS.get(s["art"], 30 if s["art"] in ROHSTOFFE else 20),
+                          "klein": s.get("klein", False),
+                          "umkreis": KLEIN_UMKREIS if s.get("klein") else UMKREIS.get(s["art"], 30 if s["art"] in ROHSTOFFE else 20),
                           # Oelquellen koennen im gemaessigten Klima nur schrumpfen, nie wachsen.
                           "schrumpft": s["art"] != "oelfeld"})
     (arbeit / "industrie.json").write_text(json.dumps(liste, ensure_ascii=False), encoding="utf-8")
 
     # VS Code als Flatpak: das Spiel ist gegen die Bibliotheken des Hostsystems gebaut.
     host = ["flatpak-spawn", "--host"] if os.path.exists("/.flatpak-info") else []
-    befehl = [*host, "env", f"ARBEITSORDNER={arbeit}", "timeout", "110", "gdb", "-q", "-batch",
+    befehl = [*host, "env", f"ARBEITSORDNER={arbeit}", "timeout", "300", "gdb", "-q", "-batch",
               "-x", str(karte.ORDNER / "industrie_im_spiel.py"), "--args", str(BUILD / "openttd"),
               "-c", str(arbeit / "openttd.cfg"), "-v", "null:ticks=20", "-s", "null", "-m", "null", "-b", "null",
               "-e", "-g", str(arbeit / "karte.scn")]
@@ -74,10 +84,11 @@ def main():
         e["abstand"] = math.dist(e["gebaut"], (e["x"], e["y"]))
     print(f"{len(gebaut)} von {len(ergebnis)} Standorten gebaut: "
           + ", ".join(f"{sum(e['art'] == a for e in gebaut)} {a}" for a in TYPEN))
+    print(f"davon {sum(e['klein'] for e in gebaut)} kleine")
     abstaende = sorted(e["abstand"] for e in gebaut)
     print(f"Abstand zum echten Standort: Median {abstaende[len(abstaende) // 2]:.1f} Felder, groesster {abstaende[-1]:.1f}")
     for e in sorted(gebaut, key=lambda e: -e["abstand"]):
-        if e["abstand"] >= HINWEIS_AB:
+        if e["abstand"] >= (20 if e["klein"] else HINWEIS_AB):
             print(f"  {e['name']} ({e['art']}): {e['abstand']:.1f} Felder, {e['abstand'] * karte.FELD_M / 1000:.1f} km")
     for e in ergebnis:
         if not e["gebaut"]:

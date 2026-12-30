@@ -1496,5 +1496,3197 @@
   "art": "wald",
   "breite": 50.6667,
   "laenge": 7.83333
+ },
+ {
+  "wikidata": "Q1017",
+  "name": "Aachen",
+  "art": "autowerk",
+  "breite": 50.77621,
+  "laenge": 6.08379,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486543",
+  "name": "Alfeld",
+  "art": "autowerk",
+  "breite": 51.98861,
+  "laenge": 9.82694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7042",
+  "name": "Amberg",
+  "art": "autowerk",
+  "breite": 49.44444,
+  "laenge": 11.84833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14859",
+  "name": "Ansbach",
+  "art": "autowerk",
+  "breite": 49.3,
+  "laenge": 10.58333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2749",
+  "name": "Augsburg",
+  "art": "autowerk",
+  "breite": 48.36889,
+  "laenge": 10.89778,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16145",
+  "name": "Bad Hersfeld",
+  "art": "autowerk",
+  "breite": 50.86833,
+  "laenge": 9.70667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3936",
+  "name": "Bamberg",
+  "art": "autowerk",
+  "breite": 49.89167,
+  "laenge": 10.89167,
+  "klein": true
+ },
+ {
+  "wikidata": "Q516581",
+  "name": "Baunatal",
+  "art": "autowerk",
+  "breite": 51.25889,
+  "laenge": 9.41833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14835",
+  "name": "Bautzen",
+  "art": "autowerk",
+  "breite": 51.18139,
+  "laenge": 14.42389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16069",
+  "name": "Biberach an der Riß",
+  "art": "autowerk",
+  "breite": 48.09806,
+  "laenge": 9.78861,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2112",
+  "name": "Bielefeld",
+  "art": "autowerk",
+  "breite": 52.01667,
+  "laenge": 8.53333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3917",
+  "name": "Bocholt",
+  "art": "autowerk",
+  "breite": 51.83333,
+  "laenge": 6.61667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2773",
+  "name": "Braunschweig",
+  "art": "autowerk",
+  "breite": 52.26917,
+  "laenge": 10.52111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3933",
+  "name": "Celle",
+  "art": "autowerk",
+  "breite": 52.62556,
+  "laenge": 10.0825,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2795",
+  "name": "Chemnitz",
+  "art": "autowerk",
+  "breite": 50.83235,
+  "laenge": 12.91891,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14821",
+  "name": "Coburg",
+  "art": "autowerk",
+  "breite": 50.25847,
+  "laenge": 10.95787,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3214",
+  "name": "Cottbus",
+  "art": "autowerk",
+  "breite": 51.76081,
+  "laenge": 14.33186,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2973",
+  "name": "Darmstadt",
+  "art": "autowerk",
+  "breite": 49.86667,
+  "laenge": 8.65,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3828",
+  "name": "Dessau-Roßlau",
+  "art": "autowerk",
+  "breite": 51.83333,
+  "laenge": 12.23333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498534",
+  "name": "Diepholz",
+  "art": "autowerk",
+  "breite": 52.60722,
+  "laenge": 8.37111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q53742",
+  "name": "Donauwörth",
+  "art": "autowerk",
+  "breite": 48.71843,
+  "laenge": 10.77699,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1731",
+  "name": "Dresden",
+  "art": "autowerk",
+  "breite": 51.04933,
+  "laenge": 13.73814,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1718",
+  "name": "Düsseldorf",
+  "art": "autowerk",
+  "breite": 51.22556,
+  "laenge": 6.77667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q9306",
+  "name": "Eberswalde",
+  "art": "autowerk",
+  "breite": 52.83306,
+  "laenge": 13.83306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4051",
+  "name": "Friedrichshafen",
+  "art": "autowerk",
+  "breite": 47.65417,
+  "laenge": 9.47917,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3963",
+  "name": "Fulda",
+  "art": "autowerk",
+  "breite": 50.55278,
+  "laenge": 9.6775,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3750",
+  "name": "Gera",
+  "art": "autowerk",
+  "breite": 50.87818,
+  "laenge": 12.08242,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14813",
+  "name": "Gifhorn",
+  "art": "autowerk",
+  "breite": 52.48861,
+  "laenge": 10.54639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3896",
+  "name": "Goslar",
+  "art": "autowerk",
+  "breite": 51.906,
+  "laenge": 10.42916,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6986",
+  "name": "Gotha",
+  "art": "autowerk",
+  "breite": 50.94944,
+  "laenge": 10.70139,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4072",
+  "name": "Göppingen",
+  "art": "autowerk",
+  "breite": 48.7025,
+  "laenge": 9.65278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4077",
+  "name": "Görlitz",
+  "art": "autowerk",
+  "breite": 51.15632,
+  "laenge": 14.99102,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3033",
+  "name": "Göttingen",
+  "art": "autowerk",
+  "breite": 51.53389,
+  "laenge": 9.93556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7072",
+  "name": "Halberstadt",
+  "art": "autowerk",
+  "breite": 51.89583,
+  "laenge": 11.04667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2814",
+  "name": "Halle (Saale)",
+  "art": "autowerk",
+  "breite": 51.48278,
+  "laenge": 11.96972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4062",
+  "name": "Hameln",
+  "art": "autowerk",
+  "breite": 52.10306,
+  "laenge": 9.36,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3802",
+  "name": "Hanau",
+  "art": "autowerk",
+  "breite": 50.13278,
+  "laenge": 8.91694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q225729",
+  "name": "Harsewinkel",
+  "art": "autowerk",
+  "breite": 51.96667,
+  "laenge": 8.23306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6869",
+  "name": "Heidenheim an der Brenz",
+  "art": "autowerk",
+  "breite": 48.67611,
+  "laenge": 10.15444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486562",
+  "name": "Helmstedt",
+  "art": "autowerk",
+  "breite": 52.22806,
+  "laenge": 11.01056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3185",
+  "name": "Hildesheim",
+  "art": "autowerk",
+  "breite": 52.15,
+  "laenge": 9.95,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6938",
+  "name": "Hof",
+  "art": "autowerk",
+  "breite": 50.31667,
+  "laenge": 11.91667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q55425",
+  "name": "Holzminden",
+  "art": "autowerk",
+  "breite": 51.82972,
+  "laenge": 9.44833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7040",
+  "name": "Homburg",
+  "art": "autowerk",
+  "breite": 49.31667,
+  "laenge": 7.33333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3150",
+  "name": "Jena",
+  "art": "autowerk",
+  "breite": 50.92722,
+  "laenge": 11.58639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3758",
+  "name": "Kaiserslautern",
+  "art": "autowerk",
+  "breite": 49.44472,
+  "laenge": 7.76889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3994",
+  "name": "Kempten",
+  "art": "autowerk",
+  "breite": 47.73333,
+  "laenge": 10.31667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1707",
+  "name": "Kiel",
+  "art": "autowerk",
+  "breite": 54.32333,
+  "laenge": 10.13944,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3104",
+  "name": "Koblenz",
+  "art": "autowerk",
+  "breite": 50.35972,
+  "laenge": 7.59778,
+  "klein": true
+ },
+ {
+  "wikidata": "Q545177",
+  "name": "Künzelsau",
+  "art": "autowerk",
+  "breite": 49.28038,
+  "laenge": 9.69015,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3943",
+  "name": "Lippstadt",
+  "art": "autowerk",
+  "breite": 51.66667,
+  "laenge": 8.35,
+  "klein": true
+ },
+ {
+  "wikidata": "Q574170",
+  "name": "Ludwigsfelde",
+  "art": "autowerk",
+  "breite": 52.29972,
+  "laenge": 13.26667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2843",
+  "name": "Lübeck",
+  "art": "autowerk",
+  "breite": 53.86972,
+  "laenge": 10.68639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3893",
+  "name": "Lüdenscheid",
+  "art": "autowerk",
+  "breite": 51.21977,
+  "laenge": 7.6273,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3920",
+  "name": "Lüneburg",
+  "art": "autowerk",
+  "breite": 53.2525,
+  "laenge": 10.41444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1733",
+  "name": "Magdeburg",
+  "art": "autowerk",
+  "breite": 52.13159,
+  "laenge": 11.63996,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2758",
+  "name": "Mönchengladbach",
+  "art": "autowerk",
+  "breite": 51.2,
+  "laenge": 6.43333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q488708",
+  "name": "Neckarsulm",
+  "art": "autowerk",
+  "breite": 49.19167,
+  "laenge": 9.22444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3958",
+  "name": "Neubrandenburg",
+  "art": "autowerk",
+  "breite": 53.55694,
+  "laenge": 13.26083,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3879",
+  "name": "Neumünster",
+  "art": "autowerk",
+  "breite": 54.07139,
+  "laenge": 9.99,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16079",
+  "name": "Nienburg/Weser",
+  "art": "autowerk",
+  "breite": 52.64111,
+  "laenge": 9.20694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q503711",
+  "name": "Nordenham",
+  "art": "autowerk",
+  "breite": 53.5,
+  "laenge": 8.46667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7033",
+  "name": "Nordhausen",
+  "art": "autowerk",
+  "breite": 51.505,
+  "laenge": 10.79111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4133",
+  "name": "Nordhorn",
+  "art": "autowerk",
+  "breite": 52.43333,
+  "laenge": 7.06667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498575",
+  "name": "Northeim",
+  "art": "autowerk",
+  "breite": 51.70667,
+  "laenge": 10.00111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2090",
+  "name": "Nürnberg",
+  "art": "autowerk",
+  "breite": 49.45389,
+  "laenge": 11.0775,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4044",
+  "name": "Offenburg",
+  "art": "autowerk",
+  "breite": 48.47083,
+  "laenge": 7.94083,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2971",
+  "name": "Paderborn",
+  "art": "autowerk",
+  "breite": 51.71667,
+  "laenge": 8.76667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14957",
+  "name": "Papenburg",
+  "art": "autowerk",
+  "breite": 53.06667,
+  "laenge": 7.4,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4190",
+  "name": "Passau",
+  "art": "autowerk",
+  "breite": 48.57482,
+  "laenge": 13.46097,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3952",
+  "name": "Plauen",
+  "art": "autowerk",
+  "breite": 50.495,
+  "laenge": 12.13833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6874",
+  "name": "Rastatt",
+  "art": "autowerk",
+  "breite": 48.85722,
+  "laenge": 8.20306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q525425",
+  "name": "Rathenow",
+  "art": "autowerk",
+  "breite": 52.6,
+  "laenge": 12.33333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3097",
+  "name": "Remscheid",
+  "art": "autowerk",
+  "breite": 51.17987,
+  "laenge": 7.19435,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3085",
+  "name": "Reutlingen",
+  "art": "autowerk",
+  "breite": 48.48333,
+  "laenge": 9.21667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3890",
+  "name": "Rheine",
+  "art": "autowerk",
+  "breite": 52.28333,
+  "laenge": 7.43333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4007",
+  "name": "Rosenheim",
+  "art": "autowerk",
+  "breite": 47.85611,
+  "laenge": 12.12889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2861",
+  "name": "Rostock",
+  "art": "autowerk",
+  "breite": 54.08333,
+  "laenge": 12.13333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14912",
+  "name": "Saarlouis",
+  "art": "autowerk",
+  "breite": 49.31667,
+  "laenge": 6.75,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4126",
+  "name": "Schweinfurt",
+  "art": "autowerk",
+  "breite": 50.05,
+  "laenge": 10.23333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q504754",
+  "name": "Soltau",
+  "art": "autowerk",
+  "breite": 52.98333,
+  "laenge": 9.83333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q499278",
+  "name": "Sonneberg",
+  "art": "autowerk",
+  "breite": 50.35,
+  "laenge": 11.16667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6949",
+  "name": "Stade",
+  "art": "autowerk",
+  "breite": 53.60083,
+  "laenge": 9.47639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q573514",
+  "name": "Stadtallendorf",
+  "art": "autowerk",
+  "breite": 50.83333,
+  "laenge": 9.01667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7082",
+  "name": "Stendal",
+  "art": "autowerk",
+  "breite": 52.6,
+  "laenge": 11.85,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4065",
+  "name": "Stralsund",
+  "art": "autowerk",
+  "breite": 54.30917,
+  "laenge": 13.08194,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7027",
+  "name": "Straubing",
+  "art": "autowerk",
+  "breite": 48.87722,
+  "laenge": 12.57583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1022",
+  "name": "Stuttgart",
+  "art": "autowerk",
+  "breite": 48.7775,
+  "laenge": 9.18,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14891",
+  "name": "Suhl",
+  "art": "autowerk",
+  "breite": 50.61056,
+  "laenge": 10.69306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q530794",
+  "name": "Sömmerda",
+  "art": "autowerk",
+  "breite": 51.16167,
+  "laenge": 11.11694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q257379",
+  "name": "Traunreut",
+  "art": "autowerk",
+  "breite": 47.96667,
+  "laenge": 12.58333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15987",
+  "name": "Tuttlingen",
+  "art": "autowerk",
+  "breite": 47.985,
+  "laenge": 8.82333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15989",
+  "name": "Uelzen",
+  "art": "autowerk",
+  "breite": 52.96472,
+  "laenge": 10.56583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3012",
+  "name": "Ulm",
+  "art": "autowerk",
+  "breite": 48.39861,
+  "laenge": 9.99111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q496056",
+  "name": "Varel",
+  "art": "autowerk",
+  "breite": 53.39694,
+  "laenge": 8.13611,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16096",
+  "name": "Vechta",
+  "art": "autowerk",
+  "breite": 52.73056,
+  "laenge": 8.28861,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3865",
+  "name": "Villingen-Schwenningen",
+  "art": "autowerk",
+  "breite": 48.06315,
+  "laenge": 8.49296,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15982",
+  "name": "Wernigerode",
+  "art": "autowerk",
+  "breite": 51.835,
+  "laenge": 10.78528,
+  "klein": true
+ },
+ {
+  "wikidata": "Q251678",
+  "name": "Aichach",
+  "art": "bauernhof",
+  "breite": 48.45,
+  "laenge": 11.13333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q488314",
+  "name": "Alsfeld",
+  "art": "bauernhof",
+  "breite": 50.75111,
+  "laenge": 9.27111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15976",
+  "name": "Altenburg",
+  "art": "bauernhof",
+  "breite": 50.985,
+  "laenge": 12.43333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q450726",
+  "name": "Alzey",
+  "art": "bauernhof",
+  "breite": 49.75167,
+  "laenge": 8.11611,
+  "klein": true
+ },
+ {
+  "wikidata": "Q488513",
+  "name": "Anklam",
+  "art": "bauernhof",
+  "breite": 53.85,
+  "laenge": 13.68333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q490689",
+  "name": "Apolda",
+  "art": "bauernhof",
+  "breite": 51.02472,
+  "laenge": 11.51389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q574332",
+  "name": "Bad Bentheim",
+  "art": "bauernhof",
+  "breite": 52.30306,
+  "laenge": 7.15972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7047",
+  "name": "Bad Kreuznach",
+  "art": "bauernhof",
+  "breite": 49.84694,
+  "laenge": 7.86694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q518368",
+  "name": "Bad Langensalza",
+  "art": "bauernhof",
+  "breite": 51.10806,
+  "laenge": 10.64667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q61942",
+  "name": "Bad Mergentheim",
+  "art": "bauernhof",
+  "breite": 49.49083,
+  "laenge": 9.77306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q155226",
+  "name": "Bad Oldesloe",
+  "art": "bauernhof",
+  "breite": 53.81167,
+  "laenge": 10.37417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q515423",
+  "name": "Bad Waldsee",
+  "art": "bauernhof",
+  "breite": 47.92111,
+  "laenge": 9.75194,
+  "klein": true
+ },
+ {
+  "wikidata": "Q501865",
+  "name": "Bassum",
+  "art": "bauernhof",
+  "breite": 52.84944,
+  "laenge": 8.72667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14938",
+  "name": "Bernburg",
+  "art": "bauernhof",
+  "breite": 51.8,
+  "laenge": 11.73333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q489911",
+  "name": "Breisach am Rhein",
+  "art": "bauernhof",
+  "breite": 48.02889,
+  "laenge": 7.58,
+  "klein": true
+ },
+ {
+  "wikidata": "Q501875",
+  "name": "Bremervörde",
+  "art": "bauernhof",
+  "breite": 53.48333,
+  "laenge": 9.13333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q555618",
+  "name": "Burgdorf",
+  "art": "bauernhof",
+  "breite": 52.44378,
+  "laenge": 10.00783,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14914",
+  "name": "Coesfeld",
+  "art": "bauernhof",
+  "breite": 51.94583,
+  "laenge": 7.1675,
+  "klein": true
+ },
+ {
+  "wikidata": "Q50960",
+  "name": "Demmin",
+  "art": "bauernhof",
+  "breite": 53.905,
+  "laenge": 13.04389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q494702",
+  "name": "Dillingen an der Donau",
+  "art": "bauernhof",
+  "breite": 48.57694,
+  "laenge": 10.49389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q83062",
+  "name": "Donaueschingen",
+  "art": "bauernhof",
+  "breite": 47.95306,
+  "laenge": 8.50333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498596",
+  "name": "Duderstadt",
+  "art": "bauernhof",
+  "breite": 51.5125,
+  "laenge": 10.25972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q71163",
+  "name": "Döbeln",
+  "art": "bauernhof",
+  "breite": 51.11944,
+  "laenge": 13.11278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q158523",
+  "name": "Ehingen",
+  "art": "bauernhof",
+  "breite": 48.28333,
+  "laenge": 9.72361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q47244",
+  "name": "Einbeck",
+  "art": "bauernhof",
+  "breite": 51.81667,
+  "laenge": 9.86667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4074",
+  "name": "Euskirchen",
+  "art": "bauernhof",
+  "breite": 50.66128,
+  "laenge": 6.78726,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492503",
+  "name": "Fritzlar",
+  "art": "bauernhof",
+  "breite": 51.13333,
+  "laenge": 9.26667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16024",
+  "name": "Geldern",
+  "art": "bauernhof",
+  "breite": 51.51972,
+  "laenge": 6.3325,
+  "klein": true
+ },
+ {
+  "wikidata": "Q517353",
+  "name": "Grevesmühlen",
+  "art": "bauernhof",
+  "breite": 53.86446,
+  "laenge": 11.19089,
+  "klein": true
+ },
+ {
+  "wikidata": "Q8714",
+  "name": "Großenhain",
+  "art": "bauernhof",
+  "breite": 51.29194,
+  "laenge": 13.53417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q503640",
+  "name": "Gunzenhausen",
+  "art": "bauernhof",
+  "breite": 49.11472,
+  "laenge": 10.75417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q186557",
+  "name": "Haldensleben",
+  "art": "bauernhof",
+  "breite": 52.28333,
+  "laenge": 11.41667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492659",
+  "name": "Haßfurt",
+  "art": "bauernhof",
+  "breite": 50.03533,
+  "laenge": 10.51231,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492322",
+  "name": "Heide",
+  "art": "bauernhof",
+  "breite": 54.19611,
+  "laenge": 9.09333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q490449",
+  "name": "Hofgeismar",
+  "art": "bauernhof",
+  "breite": 51.49596,
+  "laenge": 9.38718,
+  "klein": true
+ },
+ {
+  "wikidata": "Q21159",
+  "name": "Husum",
+  "art": "bauernhof",
+  "breite": 54.47694,
+  "laenge": 9.05111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16045",
+  "name": "Jülich",
+  "art": "bauernhof",
+  "breite": 50.92222,
+  "laenge": 6.35833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486541",
+  "name": "Jüterbog",
+  "art": "bauernhof",
+  "breite": 51.99333,
+  "laenge": 13.07278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q269447",
+  "name": "Kitzingen",
+  "art": "bauernhof",
+  "breite": 49.73333,
+  "laenge": 10.16667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6842",
+  "name": "Kleve",
+  "art": "bauernhof",
+  "breite": 51.79,
+  "laenge": 6.14,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1796771",
+  "name": "Köthen",
+  "art": "bauernhof",
+  "breite": 51.75111,
+  "laenge": 11.97361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q509536",
+  "name": "Landau an der Isar",
+  "art": "bauernhof",
+  "breite": 48.6749,
+  "laenge": 12.6913,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16026",
+  "name": "Limburg an der Lahn",
+  "art": "bauernhof",
+  "breite": 50.38333,
+  "laenge": 8.06667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q574146",
+  "name": "Luckenwalde",
+  "art": "bauernhof",
+  "breite": 52.08306,
+  "laenge": 13.16667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q156768",
+  "name": "Löbau",
+  "art": "bauernhof",
+  "breite": 51.09444,
+  "laenge": 14.66667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q502955",
+  "name": "Marktoberdorf",
+  "art": "bauernhof",
+  "breite": 47.76667,
+  "laenge": 10.61667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q516611",
+  "name": "Mayen",
+  "art": "bauernhof",
+  "breite": 50.33333,
+  "laenge": 7.21667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15977",
+  "name": "Meppen",
+  "art": "bauernhof",
+  "breite": 52.69064,
+  "laenge": 7.29097,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16130",
+  "name": "Merzig",
+  "art": "bauernhof",
+  "breite": 49.44222,
+  "laenge": 6.6375,
+  "klein": true
+ },
+ {
+  "wikidata": "Q518579",
+  "name": "Mindelheim",
+  "art": "bauernhof",
+  "breite": 48.05313,
+  "laenge": 10.49152,
+  "klein": true
+ },
+ {
+  "wikidata": "Q502615",
+  "name": "Mühldorf am Inn",
+  "art": "bauernhof",
+  "breite": 48.24556,
+  "laenge": 12.52278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q581994",
+  "name": "Nauen",
+  "art": "bauernhof",
+  "breite": 52.6,
+  "laenge": 12.88306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16085",
+  "name": "Neuruppin",
+  "art": "bauernhof",
+  "breite": 52.92222,
+  "laenge": 12.8,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7014",
+  "name": "Neustadt am Rübenberge",
+  "art": "bauernhof",
+  "breite": 52.5055,
+  "laenge": 9.46358,
+  "klein": true
+ },
+ {
+  "wikidata": "Q31503",
+  "name": "Neustadt an der Aisch",
+  "art": "bauernhof",
+  "breite": 49.58,
+  "laenge": 10.60889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q499861",
+  "name": "Neustadt in Holstein",
+  "art": "bauernhof",
+  "breite": 54.10722,
+  "laenge": 10.81583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492366",
+  "name": "Norden",
+  "art": "bauernhof",
+  "breite": 53.59667,
+  "laenge": 7.20556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q12056",
+  "name": "Oschatz",
+  "art": "bauernhof",
+  "breite": 51.30028,
+  "laenge": 13.10722,
+  "klein": true
+ },
+ {
+  "wikidata": "Q559010",
+  "name": "Parchim",
+  "art": "bauernhof",
+  "breite": 53.42772,
+  "laenge": 11.84821,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6850",
+  "name": "Peine",
+  "art": "bauernhof",
+  "breite": 52.32028,
+  "laenge": 10.23361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498540",
+  "name": "Perleberg",
+  "art": "bauernhof",
+  "breite": 53.06667,
+  "laenge": 11.86667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q545359",
+  "name": "Pfarrkirchen",
+  "art": "bauernhof",
+  "breite": 48.44195,
+  "laenge": 12.9443,
+  "klein": true
+ },
+ {
+  "wikidata": "Q537214",
+  "name": "Prenzlau",
+  "art": "bauernhof",
+  "breite": 53.30975,
+  "laenge": 13.86267,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486985",
+  "name": "Salzwedel",
+  "art": "bauernhof",
+  "breite": 52.85,
+  "laenge": 11.15,
+  "klein": true
+ },
+ {
+  "wikidata": "Q501661",
+  "name": "Schleswig",
+  "art": "bauernhof",
+  "breite": 54.51528,
+  "laenge": 9.56972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14910",
+  "name": "Schwäbisch Hall",
+  "art": "bauernhof",
+  "breite": 49.11222,
+  "laenge": 9.7375,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14950",
+  "name": "Sinsheim",
+  "art": "bauernhof",
+  "breite": 49.25,
+  "laenge": 8.88333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6149",
+  "name": "Soest",
+  "art": "bauernhof",
+  "breite": 51.57111,
+  "laenge": 8.10917,
+  "klein": true
+ },
+ {
+  "wikidata": "Q517407",
+  "name": "Sondershausen",
+  "art": "bauernhof",
+  "breite": 51.36667,
+  "laenge": 10.86667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q503751",
+  "name": "Syke",
+  "art": "bauernhof",
+  "breite": 52.91611,
+  "laenge": 8.81861,
+  "klein": true
+ },
+ {
+  "wikidata": "Q521018",
+  "name": "Vilsbiburg",
+  "art": "bauernhof",
+  "breite": 48.44745,
+  "laenge": 12.3475,
+  "klein": true
+ },
+ {
+  "wikidata": "Q700769",
+  "name": "Wanzleben-Börde",
+  "art": "bauernhof",
+  "breite": 52.06667,
+  "laenge": 11.43333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q968",
+  "name": "Warburg",
+  "art": "bauernhof",
+  "breite": 51.48806,
+  "laenge": 9.14,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2769",
+  "name": "Warendorf",
+  "art": "bauernhof",
+  "breite": 51.95389,
+  "laenge": 7.99333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14803",
+  "name": "Weiden in der Oberpfalz",
+  "art": "bauernhof",
+  "breite": 49.67353,
+  "laenge": 12.16606,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492360",
+  "name": "Westerstede",
+  "art": "bauernhof",
+  "breite": 53.25,
+  "laenge": 7.91667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16000",
+  "name": "Winsen (Luhe)",
+  "art": "bauernhof",
+  "breite": 53.36667,
+  "laenge": 10.21667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q509353",
+  "name": "Wittmund",
+  "art": "bauernhof",
+  "breite": 53.57472,
+  "laenge": 7.78083,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4122",
+  "name": "Wolfenbüttel",
+  "art": "bauernhof",
+  "breite": 52.16222,
+  "laenge": 10.53694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q155981",
+  "name": "Zerbst/Anhalt",
+  "art": "bauernhof",
+  "breite": 51.96806,
+  "laenge": 12.08444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7042",
+  "name": "Amberg",
+  "art": "erzgrube",
+  "breite": 49.44444,
+  "laenge": 11.84833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q522459",
+  "name": "Bad Harzburg",
+  "art": "erzgrube",
+  "breite": 51.88278,
+  "laenge": 10.56167,
+  "klein": true
+ },
+ {
+  "wikidata": "Q309505",
+  "name": "Bad Lauterberg im Harz",
+  "art": "erzgrube",
+  "breite": 51.63167,
+  "laenge": 10.47056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q543583",
+  "name": "Betzdorf",
+  "art": "erzgrube",
+  "breite": 50.78556,
+  "laenge": 7.87278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q525960",
+  "name": "Blankenburg",
+  "art": "erzgrube",
+  "breite": 51.79528,
+  "laenge": 10.96222,
+  "klein": true
+ },
+ {
+  "wikidata": "Q83062",
+  "name": "Donaueschingen",
+  "art": "erzgrube",
+  "breite": 47.95306,
+  "laenge": 8.50333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q80836",
+  "name": "Geislingen an der Steige",
+  "art": "erzgrube",
+  "breite": 48.62444,
+  "laenge": 9.83056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14813",
+  "name": "Gifhorn",
+  "art": "erzgrube",
+  "breite": 52.48861,
+  "laenge": 10.54639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q516448",
+  "name": "Haiger",
+  "art": "erzgrube",
+  "breite": 50.74222,
+  "laenge": 8.20389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q506864",
+  "name": "Herbolzheim",
+  "art": "erzgrube",
+  "breite": 48.22194,
+  "laenge": 7.7775,
+  "klein": true
+ },
+ {
+  "wikidata": "Q5645",
+  "name": "Marsberg",
+  "art": "erzgrube",
+  "breite": 51.46,
+  "laenge": 8.85556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498575",
+  "name": "Northeim",
+  "art": "erzgrube",
+  "breite": 51.70667,
+  "laenge": 10.00111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q668316",
+  "name": "Oebisfelde-Weferlingen",
+  "art": "erzgrube",
+  "breite": 52.43333,
+  "laenge": 10.98333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q26461",
+  "name": "Pegnitz",
+  "art": "erzgrube",
+  "breite": 49.75639,
+  "laenge": 11.545,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6477",
+  "name": "Pirna",
+  "art": "erzgrube",
+  "breite": 50.96222,
+  "laenge": 13.94028,
+  "klein": true
+ },
+ {
+  "wikidata": "Q155984",
+  "name": "Saalfeld/Saale",
+  "art": "erzgrube",
+  "breite": 50.65056,
+  "laenge": 11.35417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q489147",
+  "name": "Schmalkalden",
+  "art": "erzgrube",
+  "breite": 50.71667,
+  "laenge": 10.45,
+  "klein": true
+ },
+ {
+  "wikidata": "Q57953",
+  "name": "Schwarzenberg/Erzgeb.",
+  "art": "erzgrube",
+  "breite": 50.54528,
+  "laenge": 12.77917,
+  "klein": true
+ },
+ {
+  "wikidata": "Q11119",
+  "name": "Warstein",
+  "art": "erzgrube",
+  "breite": 51.45,
+  "laenge": 8.36667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q573599",
+  "name": "Weilburg",
+  "art": "erzgrube",
+  "breite": 50.48333,
+  "laenge": 8.25,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2861",
+  "name": "Rostock",
+  "art": "erzhafen",
+  "breite": 54.08333,
+  "laenge": 12.13333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486543",
+  "name": "Alfeld",
+  "art": "holzwerk",
+  "breite": 51.98861,
+  "laenge": 9.82694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q10944",
+  "name": "Bad Berleburg",
+  "art": "holzwerk",
+  "breite": 51.04972,
+  "laenge": 8.4,
+  "klein": true
+ },
+ {
+  "wikidata": "Q502662",
+  "name": "Bad Salzungen",
+  "art": "holzwerk",
+  "breite": 50.81167,
+  "laenge": 10.23333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q81241",
+  "name": "Baiersbronn",
+  "art": "holzwerk",
+  "breite": 48.50583,
+  "laenge": 8.37111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q501875",
+  "name": "Bremervörde",
+  "art": "holzwerk",
+  "breite": 53.48333,
+  "laenge": 9.13333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q179252",
+  "name": "Buchen",
+  "art": "holzwerk",
+  "breite": 49.52167,
+  "laenge": 9.32333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q382481",
+  "name": "Büdingen",
+  "art": "holzwerk",
+  "breite": 50.29083,
+  "laenge": 9.1125,
+  "klein": true
+ },
+ {
+  "wikidata": "Q257859",
+  "name": "Cham",
+  "art": "holzwerk",
+  "breite": 49.21833,
+  "laenge": 12.66583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q12055",
+  "name": "Eilenburg",
+  "art": "holzwerk",
+  "breite": 51.46083,
+  "laenge": 12.63583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1468",
+  "name": "Eschwege",
+  "art": "holzwerk",
+  "breite": 51.18806,
+  "laenge": 10.05278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14819",
+  "name": "Freiberg",
+  "art": "holzwerk",
+  "breite": 50.91194,
+  "laenge": 13.34278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492374",
+  "name": "Gardelegen",
+  "art": "holzwerk",
+  "breite": 52.52639,
+  "laenge": 11.3925,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16147",
+  "name": "Güstrow",
+  "art": "holzwerk",
+  "breite": 53.79389,
+  "laenge": 12.17639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q565611",
+  "name": "Hagenow",
+  "art": "holzwerk",
+  "breite": 53.43167,
+  "laenge": 11.19306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q205929",
+  "name": "Ilmenau",
+  "art": "holzwerk",
+  "breite": 50.68722,
+  "laenge": 10.91417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q513446",
+  "name": "Isny im Allgäu",
+  "art": "holzwerk",
+  "breite": 47.69194,
+  "laenge": 10.03944,
+  "klein": true
+ },
+ {
+  "wikidata": "Q494305",
+  "name": "Kelheim",
+  "art": "holzwerk",
+  "breite": 48.91849,
+  "laenge": 11.87228,
+  "klein": true
+ },
+ {
+  "wikidata": "Q500147",
+  "name": "Korbach",
+  "art": "holzwerk",
+  "breite": 51.27194,
+  "laenge": 8.87306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q494537",
+  "name": "Kronach",
+  "art": "holzwerk",
+  "breite": 50.24111,
+  "laenge": 11.32806,
+  "klein": true
+ },
+ {
+  "wikidata": "Q622569",
+  "name": "Lauterbach",
+  "art": "holzwerk",
+  "breite": 50.63778,
+  "laenge": 9.39444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q504774",
+  "name": "Lohr am Main",
+  "art": "holzwerk",
+  "breite": 49.99361,
+  "laenge": 9.57833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q5632",
+  "name": "Meschede",
+  "art": "holzwerk",
+  "breite": 51.35028,
+  "laenge": 8.28361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q632991",
+  "name": "Montabaur",
+  "art": "holzwerk",
+  "breite": 50.4375,
+  "laenge": 7.82583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q662244",
+  "name": "Morbach",
+  "art": "holzwerk",
+  "breite": 49.81667,
+  "laenge": 7.11667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q327727",
+  "name": "Osterode am Harz",
+  "art": "holzwerk",
+  "breite": 51.72861,
+  "laenge": 10.25222,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14957",
+  "name": "Papenburg",
+  "art": "holzwerk",
+  "breite": 53.06667,
+  "laenge": 7.4,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14849",
+  "name": "Pirmasens",
+  "art": "holzwerk",
+  "breite": 49.2,
+  "laenge": 7.6,
+  "klein": true
+ },
+ {
+  "wikidata": "Q509566",
+  "name": "Plattling",
+  "art": "holzwerk",
+  "breite": 48.77667,
+  "laenge": 12.87361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q489059",
+  "name": "Regen",
+  "art": "holzwerk",
+  "breite": 48.97,
+  "laenge": 13.12639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q571959",
+  "name": "Ribnitz-Damgarten",
+  "art": "holzwerk",
+  "breite": 54.25,
+  "laenge": 12.46667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q518663",
+  "name": "Schongau",
+  "art": "holzwerk",
+  "breite": 47.81667,
+  "laenge": 10.9,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16008",
+  "name": "Schwedt/Oder",
+  "art": "holzwerk",
+  "breite": 53.06306,
+  "laenge": 14.28306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q61752",
+  "name": "Stockach",
+  "art": "holzwerk",
+  "breite": 47.85139,
+  "laenge": 9.01139,
+  "klein": true
+ },
+ {
+  "wikidata": "Q519157",
+  "name": "Templin",
+  "art": "holzwerk",
+  "breite": 53.12169,
+  "laenge": 13.50826,
+  "klein": true
+ },
+ {
+  "wikidata": "Q505504",
+  "name": "Titisee-Neustadt",
+  "art": "holzwerk",
+  "breite": 47.91222,
+  "laenge": 8.21472,
+  "klein": true
+ },
+ {
+  "wikidata": "Q12062",
+  "name": "Torgau",
+  "art": "holzwerk",
+  "breite": 51.56028,
+  "laenge": 13.00556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q253119",
+  "name": "Traunstein",
+  "art": "holzwerk",
+  "breite": 47.86833,
+  "laenge": 12.64333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15989",
+  "name": "Uelzen",
+  "art": "holzwerk",
+  "breite": 52.96472,
+  "laenge": 10.56583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q159814",
+  "name": "Uslar",
+  "art": "holzwerk",
+  "breite": 51.65972,
+  "laenge": 9.63583,
+  "klein": true
+ },
+ {
+  "wikidata": "Q496056",
+  "name": "Varel",
+  "art": "holzwerk",
+  "breite": 53.39694,
+  "laenge": 8.13611,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486551",
+  "name": "Verden (Aller)",
+  "art": "holzwerk",
+  "breite": 52.92111,
+  "laenge": 9.23056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q520369",
+  "name": "Walsrode",
+  "art": "holzwerk",
+  "breite": 52.8592,
+  "laenge": 9.58525,
+  "klein": true
+ },
+ {
+  "wikidata": "Q44500",
+  "name": "Weißenburg in Bayern",
+  "art": "holzwerk",
+  "breite": 49.03056,
+  "laenge": 10.97194,
+  "klein": true
+ },
+ {
+  "wikidata": "Q559514",
+  "name": "Wittlich",
+  "art": "holzwerk",
+  "breite": 49.98694,
+  "laenge": 6.88972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1132",
+  "name": "Ahlen",
+  "art": "kohlebergwerk",
+  "breite": 51.76333,
+  "laenge": 7.89111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6992",
+  "name": "Alsdorf",
+  "art": "kohlebergwerk",
+  "breite": 50.87436,
+  "laenge": 6.16153,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486991",
+  "name": "Aschersleben",
+  "art": "kohlebergwerk",
+  "breite": 51.75,
+  "laenge": 11.46667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16022",
+  "name": "Barsinghausen",
+  "art": "kohlebergwerk",
+  "breite": 52.30306,
+  "laenge": 9.46056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7007",
+  "name": "Bitterfeld-Wolfen",
+  "art": "kohlebergwerk",
+  "breite": 51.6425,
+  "laenge": 12.30763,
+  "klein": true
+ },
+ {
+  "wikidata": "Q519640",
+  "name": "Braunsbedra",
+  "art": "kohlebergwerk",
+  "breite": 51.28333,
+  "laenge": 11.9,
+  "klein": true
+ },
+ {
+  "wikidata": "Q157035",
+  "name": "Bückeburg",
+  "art": "kohlebergwerk",
+  "breite": 52.26083,
+  "laenge": 9.04917,
+  "klein": true
+ },
+ {
+  "wikidata": "Q588905",
+  "name": "Finsterwalde",
+  "art": "kohlebergwerk",
+  "breite": 51.62824,
+  "laenge": 13.71021,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6823",
+  "name": "Frechen",
+  "art": "kohlebergwerk",
+  "breite": 50.91667,
+  "laenge": 6.81667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q558616",
+  "name": "Homberg (Efze)",
+  "art": "kohlebergwerk",
+  "breite": 51.03389,
+  "laenge": 9.40556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q602629",
+  "name": "Hungen",
+  "art": "kohlebergwerk",
+  "breite": 50.47308,
+  "laenge": 8.89961,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14884",
+  "name": "Hückelhoven",
+  "art": "kohlebergwerk",
+  "breite": 51.06083,
+  "laenge": 6.21972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q589247",
+  "name": "Lauchhammer",
+  "art": "kohlebergwerk",
+  "breite": 51.4693,
+  "laenge": 13.76319,
+  "klein": true
+ },
+ {
+  "wikidata": "Q518356",
+  "name": "Meuselwitz",
+  "art": "kohlebergwerk",
+  "breite": 51.05,
+  "laenge": 12.3,
+  "klein": true
+ },
+ {
+  "wikidata": "Q269157",
+  "name": "Miesbach",
+  "art": "kohlebergwerk",
+  "breite": 47.78903,
+  "laenge": 11.83382,
+  "klein": true
+ },
+ {
+  "wikidata": "Q57929",
+  "name": "Oelsnitz/Erzgeb.",
+  "art": "kohlebergwerk",
+  "breite": 50.72222,
+  "laenge": 12.69861,
+  "klein": true
+ },
+ {
+  "wikidata": "Q562147",
+  "name": "Ottweiler",
+  "art": "kohlebergwerk",
+  "breite": 49.40142,
+  "laenge": 7.16343,
+  "klein": true
+ },
+ {
+  "wikidata": "Q521535",
+  "name": "Peißenberg",
+  "art": "kohlebergwerk",
+  "breite": 47.795,
+  "laenge": 11.06028,
+  "klein": true
+ },
+ {
+  "wikidata": "Q254271",
+  "name": "Penzberg",
+  "art": "kohlebergwerk",
+  "breite": 47.75,
+  "laenge": 11.36667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q504768",
+  "name": "Schwandorf",
+  "art": "kohlebergwerk",
+  "breite": 49.3236,
+  "laenge": 12.09935,
+  "klein": true
+ },
+ {
+  "wikidata": "Q491754",
+  "name": "Senftenberg",
+  "art": "kohlebergwerk",
+  "breite": 51.51667,
+  "laenge": 14.01667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14907",
+  "name": "St. Ingbert",
+  "art": "kohlebergwerk",
+  "breite": 49.27889,
+  "laenge": 7.115,
+  "klein": true
+ },
+ {
+  "wikidata": "Q525409",
+  "name": "Staßfurt",
+  "art": "kohlebergwerk",
+  "breite": 51.85149,
+  "laenge": 11.58892,
+  "klein": true
+ },
+ {
+  "wikidata": "Q157200",
+  "name": "Zittau",
+  "art": "kohlebergwerk",
+  "breite": 50.89611,
+  "laenge": 14.80722,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3778",
+  "name": "Zwickau",
+  "art": "kohlebergwerk",
+  "breite": 50.71889,
+  "laenge": 12.49611,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3942",
+  "name": "Aschaffenburg",
+  "art": "kraftwerk",
+  "breite": 49.97405,
+  "laenge": 9.14936,
+  "klein": true
+ },
+ {
+  "wikidata": "Q61825",
+  "name": "Besigheim",
+  "art": "kraftwerk",
+  "breite": 48.99889,
+  "laenge": 9.14139,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2773",
+  "name": "Braunschweig",
+  "art": "kraftwerk",
+  "breite": 52.26917,
+  "laenge": 10.52111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2795",
+  "name": "Chemnitz",
+  "art": "kraftwerk",
+  "breite": 50.83235,
+  "laenge": 12.91891,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3214",
+  "name": "Cottbus",
+  "art": "kraftwerk",
+  "breite": 51.76081,
+  "laenge": 14.33186,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3828",
+  "name": "Dessau-Roßlau",
+  "art": "kraftwerk",
+  "breite": 51.83333,
+  "laenge": 12.23333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1731",
+  "name": "Dresden",
+  "art": "kraftwerk",
+  "breite": 51.04933,
+  "laenge": 13.73814,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1729",
+  "name": "Erfurt",
+  "art": "kraftwerk",
+  "breite": 50.97806,
+  "laenge": 11.02889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3126",
+  "name": "Erlangen",
+  "art": "kraftwerk",
+  "breite": 49.5925,
+  "laenge": 11.005,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3798",
+  "name": "Flensburg",
+  "art": "kraftwerk",
+  "breite": 54.78194,
+  "laenge": 9.43667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4024",
+  "name": "Frankfurt (Oder)",
+  "art": "kraftwerk",
+  "breite": 52.34208,
+  "laenge": 14.55167,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3750",
+  "name": "Gera",
+  "art": "kraftwerk",
+  "breite": 50.87818,
+  "laenge": 12.08242,
+  "klein": true
+ },
+ {
+  "wikidata": "Q373077",
+  "name": "Gräfenhainichen",
+  "art": "kraftwerk",
+  "breite": 51.72917,
+  "laenge": 12.45556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4077",
+  "name": "Görlitz",
+  "art": "kraftwerk",
+  "breite": 51.15632,
+  "laenge": 14.99102,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3033",
+  "name": "Göttingen",
+  "art": "kraftwerk",
+  "breite": 51.53389,
+  "laenge": 9.93556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2871",
+  "name": "Hagen",
+  "art": "kraftwerk",
+  "breite": 51.35944,
+  "laenge": 7.475,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2814",
+  "name": "Halle (Saale)",
+  "art": "kraftwerk",
+  "breite": 51.48278,
+  "laenge": 11.96972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q486562",
+  "name": "Helmstedt",
+  "art": "kraftwerk",
+  "breite": 52.22806,
+  "laenge": 11.01056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2865",
+  "name": "Kassel",
+  "art": "kraftwerk",
+  "breite": 51.31578,
+  "laenge": 9.49792,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1707",
+  "name": "Kiel",
+  "art": "kraftwerk",
+  "breite": 54.32333,
+  "laenge": 10.13944,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2805",
+  "name": "Krefeld",
+  "art": "kraftwerk",
+  "breite": 51.33333,
+  "laenge": 6.56667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q147895",
+  "name": "Lübbenau/Spreewald",
+  "art": "kraftwerk",
+  "breite": 51.86787,
+  "laenge": 13.96883,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2843",
+  "name": "Lübeck",
+  "art": "kraftwerk",
+  "breite": 53.86972,
+  "laenge": 10.68639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3920",
+  "name": "Lüneburg",
+  "art": "kraftwerk",
+  "breite": 53.2525,
+  "laenge": 10.41444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1733",
+  "name": "Magdeburg",
+  "art": "kraftwerk",
+  "breite": 52.13159,
+  "laenge": 11.63996,
+  "klein": true
+ },
+ {
+  "wikidata": "Q508231",
+  "name": "Marktredwitz",
+  "art": "kraftwerk",
+  "breite": 50.0,
+  "laenge": 12.06667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3958",
+  "name": "Neubrandenburg",
+  "art": "kraftwerk",
+  "breite": 53.55694,
+  "laenge": 13.26083,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3046",
+  "name": "Pforzheim",
+  "art": "kraftwerk",
+  "breite": 48.89088,
+  "laenge": 8.70295,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14954",
+  "name": "Porta Westfalica",
+  "art": "kraftwerk",
+  "breite": 52.2401,
+  "laenge": 8.92137,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4007",
+  "name": "Rosenheim",
+  "art": "kraftwerk",
+  "breite": 47.85611,
+  "laenge": 12.12889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1709",
+  "name": "Schwerin",
+  "art": "kraftwerk",
+  "breite": 53.62889,
+  "laenge": 11.415,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6949",
+  "name": "Stade",
+  "art": "kraftwerk",
+  "breite": 53.60083,
+  "laenge": 9.47639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7082",
+  "name": "Stendal",
+  "art": "kraftwerk",
+  "breite": 52.6,
+  "laenge": 11.85,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3012",
+  "name": "Ulm",
+  "art": "kraftwerk",
+  "breite": 48.39861,
+  "laenge": 9.99111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3014",
+  "name": "Wolfsburg",
+  "art": "kraftwerk",
+  "breite": 52.42306,
+  "laenge": 10.78722,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2107",
+  "name": "Wuppertal",
+  "art": "kraftwerk",
+  "breite": 51.26667,
+  "laenge": 7.18333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2999",
+  "name": "Würzburg",
+  "art": "kraftwerk",
+  "breite": 49.79444,
+  "laenge": 9.92944,
+  "klein": true
+ },
+ {
+  "wikidata": "Q523987",
+  "name": "Bad Bramstedt",
+  "art": "oelfeld",
+  "breite": 53.91861,
+  "laenge": 9.88444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q516635",
+  "name": "Brunsbüttel",
+  "art": "oelfeld",
+  "breite": 53.89639,
+  "laenge": 9.13861,
+  "klein": true
+ },
+ {
+  "wikidata": "Q555618",
+  "name": "Burgdorf",
+  "art": "oelfeld",
+  "breite": 52.44378,
+  "laenge": 10.00783,
+  "klein": true
+ },
+ {
+  "wikidata": "Q264395",
+  "name": "Dorfen",
+  "art": "oelfeld",
+  "breite": 48.26667,
+  "laenge": 12.15,
+  "klein": true
+ },
+ {
+  "wikidata": "Q629287",
+  "name": "Edemissen",
+  "art": "oelfeld",
+  "breite": 52.38556,
+  "laenge": 10.26056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q14813",
+  "name": "Gifhorn",
+  "art": "oelfeld",
+  "breite": 52.48861,
+  "laenge": 10.54639,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7052",
+  "name": "Landau in der Pfalz",
+  "art": "oelfeld",
+  "breite": 49.19944,
+  "laenge": 8.12306,
+  "klein": true
+ },
+ {
+  "wikidata": "Q584815",
+  "name": "Lübben",
+  "art": "oelfeld",
+  "breite": 51.95,
+  "laenge": 13.9,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16079",
+  "name": "Nienburg/Weser",
+  "art": "oelfeld",
+  "breite": 52.64111,
+  "laenge": 9.20694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q82917",
+  "name": "Pfullendorf",
+  "art": "oelfeld",
+  "breite": 47.92417,
+  "laenge": 9.25667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q569656",
+  "name": "Riedstadt",
+  "art": "oelfeld",
+  "breite": 49.83583,
+  "laenge": 8.4975,
+  "klein": true
+ },
+ {
+  "wikidata": "Q509676",
+  "name": "Schwabmünchen",
+  "art": "oelfeld",
+  "breite": 48.17889,
+  "laenge": 10.755,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6829",
+  "name": "Speyer",
+  "art": "oelfeld",
+  "breite": 49.31656,
+  "laenge": 8.43361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492543",
+  "name": "Wolgast",
+  "art": "oelfeld",
+  "breite": 54.05,
+  "laenge": 13.76667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3939",
+  "name": "Dinslaken",
+  "art": "raffinerie",
+  "breite": 51.56667,
+  "laenge": 6.73333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q492380",
+  "name": "Lauenburg/Elbe",
+  "art": "raffinerie",
+  "breite": 53.37583,
+  "laenge": 10.55889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q7057",
+  "name": "Lehrte",
+  "art": "raffinerie",
+  "breite": 52.3725,
+  "laenge": 9.97694,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2119",
+  "name": "Mannheim",
+  "art": "raffinerie",
+  "breite": 49.48778,
+  "laenge": 8.46611,
+  "klein": true
+ },
+ {
+  "wikidata": "Q623474",
+  "name": "Raunheim",
+  "art": "raffinerie",
+  "breite": 50.00972,
+  "laenge": 8.45,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3857",
+  "name": "Wilhelmshaven",
+  "art": "raffinerie",
+  "breite": 53.52861,
+  "laenge": 8.10556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2999",
+  "name": "Würzburg",
+  "art": "raffinerie",
+  "breite": 49.79444,
+  "laenge": 9.92944,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16087",
+  "name": "Zeitz",
+  "art": "raffinerie",
+  "breite": 51.04916,
+  "laenge": 12.135,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3951",
+  "name": "Aalen",
+  "art": "stahlwerk",
+  "breite": 48.83722,
+  "laenge": 10.09361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2103",
+  "name": "Bochum",
+  "art": "stahlwerk",
+  "breite": 51.48333,
+  "laenge": 7.21667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3931",
+  "name": "Brandenburg an der Havel",
+  "art": "stahlwerk",
+  "breite": 52.41414,
+  "laenge": 12.55408,
+  "klein": true
+ },
+ {
+  "wikidata": "Q525632",
+  "name": "Burg",
+  "art": "stahlwerk",
+  "breite": 52.2725,
+  "laenge": 11.855,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1295",
+  "name": "Dortmund",
+  "art": "stahlwerk",
+  "breite": 51.51389,
+  "laenge": 7.46528,
+  "klein": true
+ },
+ {
+  "wikidata": "Q5870",
+  "name": "Freital",
+  "art": "stahlwerk",
+  "breite": 51.01667,
+  "laenge": 13.65,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2871",
+  "name": "Hagen",
+  "art": "stahlwerk",
+  "breite": 51.35944,
+  "laenge": 7.475,
+  "klein": true
+ },
+ {
+  "wikidata": "Q1055",
+  "name": "Hamburg",
+  "art": "stahlwerk",
+  "breite": 53.55,
+  "laenge": 10.0,
+  "klein": true
+ },
+ {
+  "wikidata": "Q583462",
+  "name": "Hennigsdorf",
+  "art": "stahlwerk",
+  "breite": 52.63778,
+  "laenge": 13.20361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q15979",
+  "name": "Kehl",
+  "art": "stahlwerk",
+  "breite": 48.57111,
+  "laenge": 7.80889,
+  "klein": true
+ },
+ {
+  "wikidata": "Q2805",
+  "name": "Krefeld",
+  "art": "stahlwerk",
+  "breite": 51.33333,
+  "laenge": 6.56667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4185",
+  "name": "Lingen",
+  "art": "stahlwerk",
+  "breite": 52.52333,
+  "laenge": 7.31722,
+  "klein": true
+ },
+ {
+  "wikidata": "Q10921",
+  "name": "Olsberg",
+  "art": "stahlwerk",
+  "breite": 51.35,
+  "laenge": 8.48333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q8775",
+  "name": "Riesa",
+  "art": "stahlwerk",
+  "breite": 51.30806,
+  "laenge": 13.29389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3167",
+  "name": "Siegen",
+  "art": "stahlwerk",
+  "breite": 50.87556,
+  "laenge": 8.01667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q6979",
+  "name": "Singen (Hohentwiel)",
+  "art": "stahlwerk",
+  "breite": 47.76278,
+  "laenge": 8.84,
+  "klein": true
+ },
+ {
+  "wikidata": "Q503633",
+  "name": "Sulzbach-Rosenberg",
+  "art": "stahlwerk",
+  "breite": 49.5,
+  "laenge": 11.75,
+  "klein": true
+ },
+ {
+  "wikidata": "Q506460",
+  "name": "Thale",
+  "art": "stahlwerk",
+  "breite": 51.75111,
+  "laenge": 11.04278,
+  "klein": true
+ },
+ {
+  "wikidata": "Q3138",
+  "name": "Trier",
+  "art": "stahlwerk",
+  "breite": 49.75565,
+  "laenge": 6.63935,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4178",
+  "name": "Wetzlar",
+  "art": "stahlwerk",
+  "breite": 50.56667,
+  "laenge": 8.5,
+  "klein": true
+ },
+ {
+  "wikidata": "Q46843",
+  "name": "Auerbach/Vogtl.",
+  "art": "wald",
+  "breite": 50.50944,
+  "laenge": 12.4,
+  "klein": true
+ },
+ {
+  "wikidata": "Q523642",
+  "name": "Bad Belzig",
+  "art": "wald",
+  "breite": 52.14222,
+  "laenge": 12.59556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q427655",
+  "name": "Bad Freienwalde",
+  "art": "wald",
+  "breite": 52.78556,
+  "laenge": 14.0325,
+  "klein": true
+ },
+ {
+  "wikidata": "Q522459",
+  "name": "Bad Harzburg",
+  "art": "wald",
+  "breite": 51.88278,
+  "laenge": 10.56167,
+  "klein": true
+ },
+ {
+  "wikidata": "Q501621",
+  "name": "Bad Iburg",
+  "art": "wald",
+  "breite": 52.15917,
+  "laenge": 8.04722,
+  "klein": true
+ },
+ {
+  "wikidata": "Q488346",
+  "name": "Bad Kissingen",
+  "art": "wald",
+  "breite": 50.2,
+  "laenge": 10.06667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q309505",
+  "name": "Bad Lauterberg im Harz",
+  "art": "wald",
+  "breite": 51.63167,
+  "laenge": 10.47056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q556352",
+  "name": "Bad Pyrmont",
+  "art": "wald",
+  "breite": 51.98667,
+  "laenge": 9.26361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q496050",
+  "name": "Bad Segeberg",
+  "art": "wald",
+  "breite": 53.93611,
+  "laenge": 10.30972,
+  "klein": true
+ },
+ {
+  "wikidata": "Q280491",
+  "name": "Bad Tölz",
+  "art": "wald",
+  "breite": 47.76028,
+  "laenge": 11.55667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q516462",
+  "name": "Bad Wildungen",
+  "art": "wald",
+  "breite": 51.11667,
+  "laenge": 9.11667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q505665",
+  "name": "Bergen",
+  "art": "wald",
+  "breite": 52.81028,
+  "laenge": 9.96111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q258974",
+  "name": "Bitburg",
+  "art": "wald",
+  "breite": 49.97472,
+  "laenge": 6.52556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q521148",
+  "name": "Boppard",
+  "art": "wald",
+  "breite": 50.23139,
+  "laenge": 7.59083,
+  "klein": true
+ },
+ {
+  "wikidata": "Q504590",
+  "name": "Clausthal-Zellerfeld",
+  "art": "wald",
+  "breite": 51.805,
+  "laenge": 10.33556,
+  "klein": true
+ },
+ {
+  "wikidata": "Q490453",
+  "name": "Eckernförde",
+  "art": "wald",
+  "breite": 54.47417,
+  "laenge": 9.83778,
+  "klein": true
+ },
+ {
+  "wikidata": "Q163973",
+  "name": "Ellwangen",
+  "art": "wald",
+  "breite": 48.96111,
+  "laenge": 10.13056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q82838",
+  "name": "Freudenstadt",
+  "art": "wald",
+  "breite": 48.46333,
+  "laenge": 8.41111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q559637",
+  "name": "Friesoythe",
+  "art": "wald",
+  "breite": 53.02056,
+  "laenge": 7.85861,
+  "klein": true
+ },
+ {
+  "wikidata": "Q262684",
+  "name": "Füssen",
+  "art": "wald",
+  "breite": 47.56667,
+  "laenge": 10.7,
+  "klein": true
+ },
+ {
+  "wikidata": "Q127043",
+  "name": "Garmisch-Partenkirchen",
+  "art": "wald",
+  "breite": 47.5,
+  "laenge": 11.08333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4181",
+  "name": "Gummersbach",
+  "art": "wald",
+  "breite": 51.03333,
+  "laenge": 7.56667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q165380",
+  "name": "Hann. Münden",
+  "art": "wald",
+  "breite": 51.41667,
+  "laenge": 9.65,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498521",
+  "name": "Haselünne",
+  "art": "wald",
+  "breite": 52.66667,
+  "laenge": 7.46667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q564765",
+  "name": "Heilbad Heiligenstadt",
+  "art": "wald",
+  "breite": 51.3775,
+  "laenge": 10.13444,
+  "klein": true
+ },
+ {
+  "wikidata": "Q55425",
+  "name": "Holzminden",
+  "art": "wald",
+  "breite": 51.82972,
+  "laenge": 9.44833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q16119",
+  "name": "Idar-Oberstein",
+  "art": "wald",
+  "breite": 49.70194,
+  "laenge": 7.32528,
+  "klein": true
+ },
+ {
+  "wikidata": "Q81722",
+  "name": "Kamenz",
+  "art": "wald",
+  "breite": 51.27,
+  "laenge": 14.09528,
+  "klein": true
+ },
+ {
+  "wikidata": "Q156119",
+  "name": "Ludwigslust",
+  "art": "wald",
+  "breite": 53.33325,
+  "laenge": 11.50235,
+  "klein": true
+ },
+ {
+  "wikidata": "Q57951",
+  "name": "Marienberg",
+  "art": "wald",
+  "breite": 50.65083,
+  "laenge": 13.16472,
+  "klein": true
+ },
+ {
+  "wikidata": "Q516517",
+  "name": "Michelstadt",
+  "art": "wald",
+  "breite": 49.67861,
+  "laenge": 9.00417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q506599",
+  "name": "Munster",
+  "art": "wald",
+  "breite": 52.98861,
+  "laenge": 10.09111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q81768",
+  "name": "Murrhardt",
+  "art": "wald",
+  "breite": 48.97944,
+  "laenge": 9.57833,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498036",
+  "name": "Mölln",
+  "art": "wald",
+  "breite": 53.62694,
+  "laenge": 10.68472,
+  "klein": true
+ },
+ {
+  "wikidata": "Q20352",
+  "name": "Neustrelitz",
+  "art": "wald",
+  "breite": 53.36472,
+  "laenge": 13.06361,
+  "klein": true
+ },
+ {
+  "wikidata": "Q10898",
+  "name": "Olpe",
+  "art": "wald",
+  "breite": 51.02944,
+  "laenge": 7.84389,
+  "klein": true
+ },
+ {
+  "wikidata": "Q26461",
+  "name": "Pegnitz",
+  "art": "wald",
+  "breite": 49.75639,
+  "laenge": 11.545,
+  "klein": true
+ },
+ {
+  "wikidata": "Q273949",
+  "name": "Roding",
+  "art": "wald",
+  "breite": 49.19361,
+  "laenge": 12.51917,
+  "klein": true
+ },
+ {
+  "wikidata": "Q498560",
+  "name": "Rotenburg",
+  "art": "wald",
+  "breite": 53.11139,
+  "laenge": 9.41083,
+  "klein": true
+ },
+ {
+  "wikidata": "Q241358",
+  "name": "Schleiden",
+  "art": "wald",
+  "breite": 50.53306,
+  "laenge": 6.46667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q504914",
+  "name": "Schleusingen",
+  "art": "wald",
+  "breite": 50.51165,
+  "laenge": 10.75055,
+  "klein": true
+ },
+ {
+  "wikidata": "Q569671",
+  "name": "Schlüchtern",
+  "art": "wald",
+  "breite": 50.35,
+  "laenge": 9.51667,
+  "klein": true
+ },
+ {
+  "wikidata": "Q503006",
+  "name": "Schneverdingen",
+  "art": "wald",
+  "breite": 53.11667,
+  "laenge": 9.8,
+  "klein": true
+ },
+ {
+  "wikidata": "Q82886",
+  "name": "Schramberg",
+  "art": "wald",
+  "breite": 48.22694,
+  "laenge": 8.38417,
+  "klein": true
+ },
+ {
+  "wikidata": "Q572559",
+  "name": "Spremberg",
+  "art": "wald",
+  "breite": 51.57167,
+  "laenge": 14.37944,
+  "klein": true
+ },
+ {
+  "wikidata": "Q505961",
+  "name": "Waldkirchen",
+  "art": "wald",
+  "breite": 48.73056,
+  "laenge": 13.60111,
+  "klein": true
+ },
+ {
+  "wikidata": "Q4346",
+  "name": "Waren",
+  "art": "wald",
+  "breite": 53.51667,
+  "laenge": 12.68333,
+  "klein": true
+ },
+ {
+  "wikidata": "Q10923",
+  "name": "Winterberg",
+  "art": "wald",
+  "breite": 51.195,
+  "laenge": 8.53,
+  "klein": true
+ },
+ {
+  "wikidata": "Q552390",
+  "name": "Wittingen",
+  "art": "wald",
+  "breite": 52.72805,
+  "laenge": 10.7391,
+  "klein": true
+ },
+ {
+  "wikidata": "Q159572",
+  "name": "Wittstock/Dosse",
+  "art": "wald",
+  "breite": 53.16329,
+  "laenge": 12.48562,
+  "klein": true
+ },
+ {
+  "wikidata": "Q62268",
+  "name": "Zeulenroda-Triebes",
+  "art": "wald",
+  "breite": 50.64861,
+  "laenge": 11.98056,
+  "klein": true
+ },
+ {
+  "wikidata": "Q197045",
+  "name": "Zeven",
+  "art": "wald",
+  "breite": 53.29694,
+  "laenge": 9.27889,
+  "klein": true
  }
 ]

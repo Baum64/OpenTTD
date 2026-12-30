@@ -142,6 +142,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/wikidata/schutzgebiete_abrufen.py        # Nationalparks und Naturschutzgebiete, mit --neu frisch
 ../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
+../.venv/bin/python tools/karte/industrietest.py niedersachsen     # alle Industrien nach drei Jahren noch da, alle Quellen fördern
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
@@ -212,7 +213,7 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
 - Niedersachsen: 1024 × 1024 Felder, 360 × 360 km, 351,6 m je Feld. Städte ab 20.000 Einwohnern, im Umland
   ab 75.000. Gleicher Code wie Deutschland, dadurch schneller zu testen.
 - Braunschweig: 1024 × 512 Felder, 360 × 180 km, Maßstab wie Niedersachsen, Braunschweig in der Mitte, Hamburg und
-  Hannover drauf. Städte ab 20.000 Einwohnern (87, ohne Seelze, zu nah an Garbsen), 38 Werke. Raffinerie Holborn mit
+  Hannover drauf. Städte ab 20.000 Einwohnern (87, ohne Seelze, zu nah an Garbsen), 130 Industrien, davon 92 kleine. Raffinerie Holborn mit
   Koordinate von Hand (`OHNE_WIKIDATA`), sonst hätten die zwei Ölfelder keinen Abnehmer.
 - Flughafen kostet dort 43.200 (4 × 3 Felder) statt 5.400 und damit mehr als ein Flugzeug (rund 30.000).
 - Betriebskosten der Flugzeuge dort × 4: `flugtest.py`, Braunschweig–Hannover, Gewinn je Flugzeug 7.032 statt rund
@@ -253,6 +254,11 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Sägewerke an Orten mit großen Säge- und Holzwerkstoffwerken (Auswahl von Hand, Koordinate des Ortes).
 - Landwirtschaft: 37 Bauernhöfe, je einer in der Mitte einer Agrarregion. Abnehmer für Getreide und Vieh sind im
   Spiel die Fabriken, hier also die Autowerke.
+- Kleine Zentren (30.12.2026, auf Wunsch des Nutzers, weil die Karten zu leer wirkten): 399 weitere Standorte nach Orten in
+  `tools/wikidata/kleine_standorte.py`, Koordinate des Ortes aus `staedte.json`. Zuordnung von Ort und Branche von Hand,
+  nicht einzeln belegt. Deutschland jetzt 608, Niedersachsen 230, Braunschweig 130 Industrien.
+  Kleine Quellen starten mit halber Förderung (`halbieren`), entwickeln sich danach nach den normalen Regeln. Kleine Werke
+  verarbeiten so viel wie große, denn das Spiel kennt dort keine Obergrenze. Große Standorte blieben am Platz.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
 - Wald: echte Waldflächen aus Satellitendaten (2022) mit passenden Nadel- und Laubbäumen, 30 % junge Bäume. Bäume auf
   29,8 % der deutschen Landfläche (echt rund 32 %). `<Region>_ohne_staedte.scn` bleibt ohne Wald.
@@ -264,8 +270,8 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Kartenfeld, das Spielstandformat bleibt gleich. Ein Spiel ohne diese Änderung lädt die Szenarien, kennt aber kein Verbot.
 - Um Häuser (8 Felder), Werke (6), Stationen und Straßen gilt kein Verbot (`ABSTAND` in `wald_im_spiel.py`). Schließt ein
   Gebiet ein Werk ein, lässt `wald_bauen.py` einen Korridor offen: Deutschland 3, Niedersachsen 1.
-  Geschützt sind 65.349 und 34.721 Felder (Industrie-Szenarien).
-- Test über drei Wirtschaftsjahre: alle Standorte da (Deutschland 208, Niedersachsen 84), alle Quellen fördern.
+  Geschützt sind 63.554 und 34.455 Felder (Industrie-Szenarien).
+- `industrietest.py` über drei Wirtschaftsjahre (30.12.2026): alle Standorte da (608, 230, 130), alle Quellen fördern.
   Drei Lieferketten sind mit Lkw und mit Zügen getestet, siehe „Lieferkettentest“ und „Zugtest“.
 
 ## Datenquellen
@@ -293,14 +299,13 @@ Alles liegt in `tools/karte/ausgabe/`. Zum Spielen nach `~/.local/share/openttd/
   Felder. Ohne Ausbreitung bleibt die Fläche gleich. Die Städte wuchsen mit und ohne Wald gleich gut.
 - `<Region>.scn` enthält keine Industrie, nur `<Region>_industrie.scn`.
 - Der Wald „Schwarzwald“ steht 17 km neben der Mitte des Gebirges, weil dort alles zu steil ist.
-- Erz ist auf der Deutschlandkarte knapp: vier Terminals und sechs Gruben für zwölf Stahlwerke,
-  die Gruben alle im Norden. Unbelieferte Quellen schrumpfen nach den normalen Spielregeln.
-- Ölfelder außerhalb Niedersachsens fehlen (Mittelplate, Landau, Römerberg, Lütow). Raffinerien im Süden und Osten
-  haben deshalb sehr weite Wege.
+- Erz für 32 Stahlwerke auf der Deutschlandkarte: 5 Häfen und 26 Gruben, die kleinen Gruben fördern wenig. Unbelieferte
+  Quellen schrumpfen nach den normalen Spielregeln.
 - Das Spiel benennt Industrien nach der nächsten Stadt der Karte, nicht nach dem echten Werk.
-- Ohne Koordinate in Wikidata und deshalb nicht enthalten: Audi Neckarsulm, Mercedes Rastatt und Düsseldorf,
-  Porsche Zuffenhausen, Badische Stahlwerke Kehl, ArcelorMittal Hamburg.
-- Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 Kohlekraftwerke können außer Betrieb sein.
+- Ohne Koordinate in Wikidata: Audi Neckarsulm, Mercedes Rastatt und Düsseldorf, Porsche Zuffenhausen, Badische Stahlwerke
+  Kehl, ArcelorMittal Hamburg. Dort steht jetzt je ein kleiner Standort an der Koordinate der Stadt.
+- Kleine Stahlwerke und Raffinerien in Großstädten können bis 11 km neben dem Ort stehen (Hamburg, Lehrte).
+- Wikidata vermerkt Stilllegungen lückenhaft; einzelne der 34 großen Kohlekraftwerke können außer Betrieb sein.
 
 ## Tests mit den NewGRFs (Stand 28.12.2026, bestanden)
 Mit allen zwölf Paketen: Schiffstests (alle vier Strecken), Lieferkettentest und Zugtest (beide Regionen), Netztest
@@ -326,6 +331,9 @@ vergleichbar. Nicht wiederholt: übrige Netztests, Bahnübergänge und der Schli
 
 Mit Wald und Bauverbot (29.12.2026) bestanden: alle vier Schiffstests, Liefer-, Zug- und Schutztest in beiden Regionen.
 In sechs Wirtschaftsjahren (Niedersachsen) hat keine Stadt und kein Werk ins Schutzgebiet gebaut. Netztest nicht wiederholt.
+
+Mit den kleinen Zentren (30.12.2026) bestanden: Industrie-, Liefer-, Zug- und Schutztest in allen drei Regionen, Einstellungen und
+NewGRFs unverändert. Schiffstests nicht wiederholt, sie nutzen `<Region>.scn`, und das blieb gleich.
 
 Karte `braunschweig` (29.12.2026) bestanden: Schiffstest Hitzacker–Glückstadt (318 Tage), Liefer-, Zug- und Schutztest,
 Flughafenpreis. Bestehende Regionen erzeugt `erzeuge_karte.py` nach dem Umbau auf rechteckige Karten bit-identisch.
@@ -567,5 +575,4 @@ Unfälle in vier Wirtschaftsjahren, jeweils ein Lkw am Übergang. „–“ hei�
 
 ## Ideen für später (noch nicht begonnen)
 - Häfen, Bahnhöfe und Flughäfen aus Wikidata
-- Weitere Ölfelder
 - Übriges Europa: gleiche Projektion, größerer Ausschnitt
