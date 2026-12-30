@@ -118,6 +118,13 @@ jobs:
         Inoffizieller Fork von OpenTTD, Fehler bitte nicht dort melden. Quellcode: dieser Tag. Lizenz: GPL v2.
         HINWEISE
 
+        # Abschnitt dieser Version aus dem Changelog voranstellen, falls vorhanden.
+        awk -v v="${GITHUB_REF_NAME#deutschland-}" '/^## /{p = ($2 == v); next} p' tools/release/changelog.md > neu.md
+        if grep -q . neu.md; then
+          { echo "## Neu in ${GITHUB_REF_NAME#deutschland-}"; cat neu.md; echo; echo "## Pakete"; cat hinweise.md; } > alles.md
+          mv alles.md hinweise.md
+        fi
+
         gh release create "${GITHUB_REF_NAME}" fertig/* \
           --repo "${GITHUB_REPOSITORY}" \
           --verify-tag \
