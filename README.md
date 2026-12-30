@@ -18,7 +18,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr (Karte Braunschweig: 20), die Wirtschaft läuft gleich schnell weiter |
 | Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen (Karte Braunschweig: 50 %, dafür verliert Massengut erst nach etwa 300 Wirtschaftstagen an Wert) |
 | Transportkosten (nur Karte Braunschweig) | Gleise halb so teuer wie Straßen, Betrieb sehr billig | Gleise × 4; Betrieb von Zügen und Straßenfahrzeugen × 2, von Schiffen × 0,5; Güter und Post bringen 20 % mehr, Kohle und Eisenerz 10 % weniger; Waren bringen einen Grundbetrag und ab 100 Feldern nur noch 40 % je Feld; Flugzeuge kosten das Doppelte, Flughäfen das Achtfache |
-| Autobahn (nur Karte Braunschweig) | keine | eigener Straßentyp zum dreifachen Preis; Busse und LKW fahren dort bis zu 50 % schneller und wählen sie, wenn sie damit eher ankommen |
+| Autobahn (nur Karte Braunschweig) | keine | eigener Straßentyp zum dreifachen Preis; Busse und LKW fahren dort bis zu 50 % schneller und wählen sie, wenn sie damit eher ankommen; Knopf in der Straßenbau-Leiste, lässt sich direkt über vorhandene Straßen ziehen |
 | Zuglänge (nur Karte Braunschweig) | bis 7 Felder, überlange Züge laden sehr langsam | bis 10 Felder, auch an kürzeren Bahnhöfen ohne Verzögerung |
 | Fahrgäste und Post (nur Karte Braunschweig) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
 | Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv; auf der Karte Braunschweig dazu größere Symbole (U&GUI), zwei Preispakete und die Autobahn |
@@ -30,7 +30,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 | Wartung | automatisch nur mit Depot in der Nähe; das Intervall kann beim Spielen nach Wanduhr viel zu lang sein | Züge, Straßenfahrzeuge und Schiffe fahren ohne Auftrag zum nächsten Depot, auch wenn es weit weg ist; das Intervall passt bei neuen Firmen zur Zeiteinheit des Spiels |
 
-Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, das höhere Tempo auf der Autobahn, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
+Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
 Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und drei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 

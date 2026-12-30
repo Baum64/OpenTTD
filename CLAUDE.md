@@ -7,7 +7,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
-  Höhe der Kaufliste, automatische Größe der Oberfläche.
+  Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -202,7 +202,12 @@ Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneb
 - Wegsuche (`SlowRoadCost()` in `yapf_road.cpp`): Andere Straßen kosten die Hälfte mehr, sonst nähmen Fahrzeuge immer den kürzeren Weg.
   Ohne `AUTB` im Spiel und bei Suchen mit begrenzter Entfernung (Depots) bleibt alles wie vorher.
 - Grafik: `grafik.py` leitet sie aus den Straßen von OpenGFX2 High Def ab (GPL v2), dunkler, bläulich, durchgehende Linien. Tunnelportale bleiben grau.
-- `autobahntest.py`: Preis, Brücke, Tunnel, Umbau, Tempo (Bus 90 statt 60 km/h), Wegwahl, Zwischenspeicher: bestanden.
+- Auswahl: Knopf „Autobahn“ in der Straßenbau-Leiste (Taste 0, `WID_ROT_MOTORWAY`), nicht im Hauptmenü. Auf Karten ohne `AUTB` fehlt er. Er schaltet
+  alle Werkzeuge der Leiste um und wählt „Autostraße“, wenn noch kein Werkzeug aktiv ist.
+- Direkt über eine Straße ziehen baut sie um (`CmdBuildRoad`, `CmdBuildLongRoad`), auch mit Fahrzeugen darauf: Kreuzungen, Bahnübergänge,
+  Durchfahrtshaltestellen, Brücken und Tunnel als Ganzes. Depots und Haltebuchten bleiben. Eine Straße über die Autobahn zu ziehen ändert nichts.
+  Straßen der Stadt nur bei genügend Ansehen, fremde Straßen nicht. Host und Mitspieler brauchen denselben Build.
+- `autobahntest.py`: direktes Überbauen samt Kostenvoranschlag, Preis, Brücke, Tunnel, Umbau, Tempo (Bus 90 statt 60 km/h), Wegwahl, Zwischenspeicher: bestanden.
 
 `liefertest.py braunschweig --nur <Kette>` ohne und mit `--autobahn`, noch mit der alten Bezahlung (1.1), Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken:
 

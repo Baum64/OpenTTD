@@ -7,6 +7,7 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 **Karte Braunschweig**
 - Der Grafikstil ist wieder der alte, näher am Original. Die größeren Symbole der Oberfläche bleiben.
 - Gelände, Städte und Industrie sind wieder wie vor v0.5. Autobahn und neue Bezahlung bleiben.
+- Die Autobahn wählst du jetzt mit einem Knopf in der Straßenbau-Leiste (Taste 0) und ziehst sie direkt über eine vorhandene Straße, auch über Brücken und durch Tunnel. Abreißen ist nicht mehr nötig.
 
 **Alle Karten**
 - Die Karten ohne Industrie sind nicht mehr dabei. In der Liste steht jede Region nur noch einmal.
