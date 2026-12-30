@@ -25,8 +25,9 @@ public:
 
 protected:
 	int max_cost;
+	RoadType motorway; ///< Road type of the motorway, #INVALID_ROADTYPE if there is none in this game.
 
-	CYapfCostRoadT() : max_cost(0) {};
+	CYapfCostRoadT() : max_cost(0), motorway(GetRoadTypeByLabel(ROADTYPE_LABEL_MOTORWAY, false)) {};
 
 	/** @copydoc CYapfBaseT::Yapf */
 	Tpf &Yapf()
@@ -51,6 +52,21 @@ protected:
 			return Yapf().PfGetSettings().road_slope_penalty;
 		}
 		return 0;
+	}
+
+	/**
+	 * Extra cost of a tile compared to the motorway, where vehicles are faster. Without it they would take the
+	 * shorter way even if it takes longer. The motorway keeps the base cost, so the estimate stays a lower bound.
+	 * Searches with a limited distance count tiles and not time, so they are not affected.
+	 * @param tile The tile to consider.
+	 * @return The cost.
+	 */
+	inline int SlowRoadCost(TileIndex tile)
+	{
+		if (this->motorway == INVALID_ROADTYPE || this->max_cost > 0) return 0;
+		RoadTramType rtt = GetRoadTramType(Yapf().GetVehicle()->roadtype);
+		if (rtt != RoadTramType::Road || GetRoadType(tile, rtt) == this->motorway) return 0;
+		return YAPF_TILE_LENGTH * (MOTORWAY_SPEED_PERCENT - 100) / 100;
 	}
 
 	/**
@@ -122,7 +138,7 @@ public:
 
 		for (;;) {
 			/* base tile cost depending on distance between edges */
-			segment_cost += Yapf().OneTileCost(tile, trackdir);
+			segment_cost += Yapf().OneTileCost(tile, trackdir) + Yapf().SlowRoadCost(tile);
 
 			const RoadVehicle *v = Yapf().GetVehicle();
 			/* we have reached the vehicle's destination - segment should end here to avoid target skipping */
@@ -153,7 +169,7 @@ public:
 			if (follower_local.new_tile == n.key.tile && new_td == n.key.td) return false;
 
 			/* if we skipped some tunnel tiles, add their cost */
-			segment_cost += follower_local.tiles_skipped * YAPF_TILE_LENGTH;
+			segment_cost += follower_local.tiles_skipped * (YAPF_TILE_LENGTH + Yapf().SlowRoadCost(tile));
 			tiles += follower_local.tiles_skipped + 1;
 
 			/* add hilly terrain penalty */

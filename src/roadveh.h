@@ -282,6 +282,15 @@ protected: // These functions should not be called outside acceleration code.
 	}
 
 	/**
+	 * Is this vehicle part on a motorway? Vehicles that are there with all parts may exceed their maximum speed.
+	 * @return \c true iff the road type of the tile is the motorway.
+	 */
+	inline bool IsOnMotorway() const
+	{
+		return GetRoadTypeInfo(GetRoadType(this->tile, GetRoadTramType(this->roadtype)))->label == ROADTYPE_LABEL_MOTORWAY;
+	}
+
+	/**
 	 * Checks if the vehicle is at a tile that can be sloped.
 	 * @return True if the tile can be sloped.
 	 */

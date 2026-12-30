@@ -17,6 +17,9 @@ using RoadTypeLabel = Label<struct RoadTypeLabelTag>;
 
 static const RoadTypeLabel ROADTYPE_LABEL_ROAD{"ROAD"};
 static const RoadTypeLabel ROADTYPE_LABEL_TRAM{"ELRL"};
+static const RoadTypeLabel ROADTYPE_LABEL_MOTORWAY{"AUTB"}; ///< Motorway of the NewGRF "Autobahn"; road vehicles drive faster on it.
+
+static const int MOTORWAY_SPEED_PERCENT = 150; ///< Speed of road vehicles on a motorway, in percent of their maximum speed.
 
 /**
  * The different roadtypes we support

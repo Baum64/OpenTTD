@@ -27,6 +27,7 @@ void GroundVehicle<T, Type>::PowerChanged()
 	uint32_t max_te = 0;
 	uint32_t number_of_parts = 0;
 	uint16_t max_track_speed = this->vcache.cached_max_speed; // Max track speed in internal units.
+	bool motorway = Type == VehicleType::Road; // Are all parts on a motorway?
 
 	for (const T *u = v; u != nullptr; u = u->Next()) {
 		uint32_t current_power = u->GetPower() + u->GetPoweredPartPower();
@@ -39,6 +40,15 @@ void GroundVehicle<T, Type>::PowerChanged()
 		/* Get minimum max speed for this track. */
 		uint16_t track_speed = u->GetMaxTrackSpeed();
 		if (track_speed > 0) max_track_speed = std::min(max_track_speed, track_speed);
+
+		if constexpr (Type == VehicleType::Road) motorway &= u->IsOnMotorway();
+	}
+
+	uint max_speed = v->GetDisplayMaxSpeed();
+	if (motorway) {
+		/* The air drag has to follow, or most vehicles could not reach the higher speed. */
+		max_track_speed = ClampTo<uint16_t>(max_track_speed * MOTORWAY_SPEED_PERCENT / 100);
+		max_speed = max_speed * MOTORWAY_SPEED_PERCENT / 100;
 	}
 
 	uint8_t air_drag;
@@ -46,9 +56,8 @@ void GroundVehicle<T, Type>::PowerChanged()
 
 	/* If air drag is set to zero (default), the resulting air drag coefficient is dependent on max speed. */
 	if (air_drag_value == 0) {
-		uint16_t max_speed = v->GetDisplayMaxSpeed();
 		/* Simplification of the method used in TTDPatch. It uses <= 10 to change more steadily from 128 to 196. */
-		air_drag = (max_speed <= 10) ? 192 : std::max(2048 / max_speed, 1);
+		air_drag = (max_speed <= 10) ? 192 : std::max(2048 / static_cast<int>(max_speed), 1);
 	} else {
 		/* According to the specs, a value of 0x01 in the air drag property means "no air drag". */
 		air_drag = (air_drag_value == 1) ? 0 : air_drag_value;
