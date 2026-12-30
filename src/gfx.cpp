@@ -1818,7 +1818,8 @@ static int GetTargetScale(float width, float height)
  */
 int GetAutomaticScale()
 {
-	return GetTargetScale(640, 480);
+	/* Larger than the original 640x480, so the interface covers less of the map. */
+	return GetTargetScale(800, 600);
 }
 
 /**
