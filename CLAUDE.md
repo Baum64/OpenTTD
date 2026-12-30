@@ -116,7 +116,7 @@ beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auc
 - `umladetest.py [Erz|Fahrgaeste] [--echt]` (umladen auf eine Haltestelle mit einem Feld, die niemand bedient), alle vier Läufe bestanden.
   Bewertung fest auf 100 %: Erz steigt beim Umladen bis 340 t, nach dem Halt der Lkw binnen 30 Tagen auf 300 t, danach in 180 Tagen auf 94,3 %
   (erwartet 94,1 %). Fahrgäste: nach 60 Tagen ohne Zufluss noch 25 % (36 auf 9, erwartet 25 %), höchstens 115 an einer Haltestelle.
-- Mit normaler Bewertung (`--echt`) verliert eine Umladestation, die niemand bedient, deutlich mehr: Erz in 200 Tagen von 195 auf 44 t.
+- Mit normaler Bewertung (`--echt`) verliert eine Umladestation, die niemand bedient, deutlich mehr: Erz in 180 Tagen von 195 auf 44 t.
   Das macht die Regel ab Werk für schlecht bewertete Stationen, nicht der neue Schwund.
 - Nicht im Spiel getestet: Mehrspieler, volle Haltestellen mit Fahrgästen.
 
