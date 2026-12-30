@@ -10,7 +10,7 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Die Autobahn wählst du jetzt mit einem Knopf in der Straßenbau-Leiste (Taste 0) und ziehst sie direkt über eine vorhandene Straße, auch über Brücken und durch Tunnel. Abreißen ist nicht mehr nötig.
 
 **Geld**
-- Die Währung ist jetzt Euro, und alle Beträge sind zehnmal so groß wie bisher in Pfund. Am Spiel selbst ändert sich nichts.
+- Die Währung ist jetzt Euro, und alle Beträge sind dreißigmal so groß wie bisher in Pfund. Am Spiel selbst ändert sich nichts.
 - Zeigt dein Spiel noch Pfund: Spieleinstellungen → Währung → Euro.
 
 **Bahnhöfe**

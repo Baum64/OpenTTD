@@ -28,7 +28,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Kaufliste für Fahrzeuge | öffnet mit 3 Zeilen | öffnet mit bis zu 5 Zeilen, wenn genug Fahrzeuge zur Auswahl stehen |
 | Größe der Oberfläche (automatisch) | bei 1080 Pixeln Höhe 225 % | 175 %, verdeckt weniger von der Karte; in den Spieloptionen einstellbar |
 | Einzugsgebiet der Bahnhöfe | 4 Felder | 5 Felder |
-| Währung | Pfund | Euro, Beträge zehnmal so groß angezeigt, Spiel rechnet unverändert |
+| Währung | Pfund | Euro, Beträge dreißigmal so groß angezeigt, Spiel rechnet unverändert |
 | Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 | Wartung | automatisch nur mit Depot in der Nähe; das Intervall kann beim Spielen nach Wanduhr viel zu lang sein | Züge, Straßenfahrzeuge und Schiffe fahren ohne Auftrag zum nächsten Depot, auch wenn es weit weg ist; das Intervall passt bei neuen Firmen zur Zeiteinheit des Spiels |
 

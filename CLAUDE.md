@@ -128,11 +128,11 @@ Güter und alte Spielstände. Haltestellen 3, Häfen 5 und Flughäfen unverände
 - Größerer Hebel ist die Bewertung: Im Spielstand lagen Personenbahnhöfe bei 20 bis 32 %, weil ein Zug sie nur alle 20 bis 78 Tage bediente.
 
 ## Währung (Stand 31.12.2026)
-Standard ist Euro, ein interner Betrag erscheint als das Zehnfache (`src/currency.cpp`, ab Werk Faktor 2). Nur die Anzeige, das Spiel rechnet wie bisher.
+Standard ist Euro, ein interner Betrag erscheint als das Dreißigfache (`src/currency.cpp`, ab Werk Faktor 2). Nur die Anzeige, das Spiel rechnet wie bisher.
 - Die Währung aus Szenario oder Spielstand wird nach dem Laden durch die eigene ersetzt (`src/saveload/afterload.cpp`). Wer in seiner
   `openttd.cfg` noch `currency = GBP` hat, stellt einmal um: Spieleinstellungen → Währung.
 - Euro ist schon vor dem Jahr 2000 wählbar.
-- Alle Geldbeträge in dieser Datei sind interne Werte (Anzeige mit ursprünglich Faktor 1 in Pfund). In Euro im Spiel: mal 10.
+- Alle Geldbeträge in dieser Datei sind interne Werte (Anzeige mit ursprünglich Faktor 1 in Pfund). In Euro im Spiel: mal 30.
 
 ## Lager an Stationen (Stand 30.12.2026, noch in keinem Release)
 Ab Werk sammelten sich Tausende Einheiten an, egal wie klein die Station ist. C++ ist nötig, weil eine NewGRF nur die Bewertung
@@ -277,6 +277,11 @@ Für einen eigenen Build `*_industrie.scn` nach `build/scenario/` kopieren.
   für die Bauskripte und den Schiffstest. Auf Wunsch des Nutzers nur lokal (`tools/.gitignore`), nie ins Repository, Release oder in Spielordner.
 - Nach einem frischen Klon fehlen sie. Letzter Stand im Git: `git show a35c71cf85:tools/karte/ausgabe/<Name>.scn > tools/karte/ausgabe/<Name>.scn`.
   Lieber so holen als neu bauen, vor allem `deutschland.scn` (besonders guter Lauf).
+
+### Testkarte `braunschweig200` (31.12.2026, nur lokal)
+2048 × 1024 Felder, 200 m je Feld, 410 × 205 km, Braunschweig in der Mitte, 103 Städte, 166 Industrien (Raffinerie Lehrte fand keinen Platz).
+Frage des Nutzers, ob 200 m die Proportionen besser abbilden; Entscheidung offen. Nicht ins Repository (`tools/.gitignore`) und nicht ins Release.
+Bauen wie oben mit `szenario_bauen.sh braunschweig200 8 20 50 2 10 0`, rund eine Minute. Industrie- und Schutztest bestanden, Transporttests nicht gemacht.
 
 ### Neue Region (zum Beispiel Österreich)
 1. Eintrag in `REGIONEN` in `erzeuge_karte.py`: Mitte in EPSG:3035, Kantenlänge, Kartengröße, Städteauswahl.
