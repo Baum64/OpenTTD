@@ -6,8 +6,9 @@ grf {
 	grfid: "LDP\03";
 	name: string(STR_NAME);
 	desc: string(STR_BESCHREIBUNG);
-	version: 2;
-	min_compatible_version: 1;
+	version: 3;
+	/* Spielstaende mit 1.1 behalten ihre Preise, deshalb liegt auch das alte Paket weiter in media/newgrf/. */
+	min_compatible_version: 3;
 }
 
 basecost {
@@ -23,20 +24,42 @@ basecost {
 	PR_BUILD_VEHICLE_AIRCRAFT: 1;
 }
 
+/* Bezahlung fuer Waren: Grundbetrag, dann je Feld voll bis 100 Felder, dahinter 40 %. Fahrgaeste, Post und Wertsachen
+ * behalten die Formel des Spiels (Menge x Entfernung x Zeitfaktor).
+ * FELDER liefert, fuer wie viele Felder bezahlt wird. Der Grundbetrag entspricht 30 Feldern und waechst ueber die ersten
+ * 15 Felder an, sonst lohnte sich eine Haltestelle gleich neben dem Werk am meisten.
+ * ZEITFAKTOR ist der des Spiels: 255 abzueglich der Perioden nach a und nach a + b, mindestens 31.
+ * extra_callback_info2: Entfernung (Bit 0 bis 15), Menge (16 bis 23), Fahrzeit in Perioden (24 bis 31).
+ * Das Spiel rechnet: Ergebnis x Menge x Preis / 8192.
+ */
+#define ENTFERNUNG (extra_callback_info2 & 0xFFFF)
+#define ZEIT ((extra_callback_info2 >> 24) & 0xFF)
+#define FELDER (ENTFERNUNG < 15 ? 3 * ENTFERNUNG : (ENTFERNUNG <= 100 ? ENTFERNUNG + 30 : 130 + (ENTFERNUNG - 100) * 2 / 5))
+#define ZEITFAKTOR(a, b) max(31, 255 - max(ZEIT - (a), 0) - max(ZEIT - (a) - (b), 0))
+#define BEZAHLUNG(name, a, b) switch (FEAT_CARGOS, SELF, name, (FELDER * ZEITFAKTOR(a, b) + 128) / 256) { return; }
+
+BEZAHLUNG(zahlt_vieh, 2, 10)
+BEZAHLUNG(zahlt_gueter, 0, 5)
+BEZAHLUNG(zahlt_getreide, 30, 255)
+BEZAHLUNG(zahlt_massengut, 60, 255)
+BEZAHLUNG(zahlt_stahl, 7, 255)
+
 /* price_factor: Pfund fuer 10 Einheiten ueber 20 Felder. Eine Periode ist bei 50 % Wertverlust fuenf Wirtschaftstage lang.
  * penalty_lowerbound: Perioden ohne Verlust. single_penalty_length: danach so viele mit 0,4 % je Periode, dann 0,8 %.
- * Stahl fehlt, weil OpenGFX+ Industries ihm eine andere Nummer gibt. Die uebrigen sind gleich.
+ * OpenGFX+ Industries gibt Stahl die Nummer 12 statt 9. Die uebrigen sind gleich.
+ * Die Werte fuer die Zeit muessen zu denen in BEZAHLUNG passen.
  */
 if (climate == CLIMATE_TEMPERATE) {
 	/* Eilig */
 	item(FEAT_CARGOS, passagiere, 0) { property { penalty_lowerbound: 0; single_penalty_length: 10; } }
 	item(FEAT_CARGOS, post, 2)       { property { price_factor: 132.78; penalty_lowerbound: 5; single_penalty_length: 10; } }  // + 20 %
-	item(FEAT_CARGOS, vieh, 4)       { property { penalty_lowerbound: 2; single_penalty_length: 10; } }
-	item(FEAT_CARGOS, gueter, 5)     { property { price_factor: 179.30; penalty_lowerbound: 0; single_penalty_length: 5; } }   // + 20 %
+	item(FEAT_CARGOS, vieh, 4)       { property { penalty_lowerbound: 2; single_penalty_length: 10; } graphics { profit: zahlt_vieh; } }
+	item(FEAT_CARGOS, gueter, 5)     { property { price_factor: 179.30; penalty_lowerbound: 0; single_penalty_length: 5; } graphics { profit: zahlt_gueter; } }   // + 20 %
 	/* Massengut */
-	item(FEAT_CARGOS, kohle, 1)      { property { price_factor: 129.48; penalty_lowerbound: 60; single_penalty_length: 255; } } // - 10 %
-	item(FEAT_CARGOS, oel, 3)        { property { penalty_lowerbound: 60; single_penalty_length: 255; } }
-	item(FEAT_CARGOS, getreide, 6)   { property { penalty_lowerbound: 30; single_penalty_length: 255; } }
-	item(FEAT_CARGOS, holz, 7)       { property { penalty_lowerbound: 60; single_penalty_length: 255; } }
-	item(FEAT_CARGOS, eisenerz, 8)   { property { price_factor: 112.06; penalty_lowerbound: 60; single_penalty_length: 255; } } // - 10 %
+	item(FEAT_CARGOS, kohle, 1)      { property { price_factor: 129.48; penalty_lowerbound: 60; single_penalty_length: 255; } graphics { profit: zahlt_massengut; } } // - 10 %
+	item(FEAT_CARGOS, oel, 3)        { property { penalty_lowerbound: 60; single_penalty_length: 255; } graphics { profit: zahlt_massengut; } }
+	item(FEAT_CARGOS, getreide, 6)   { property { penalty_lowerbound: 30; single_penalty_length: 255; } graphics { profit: zahlt_getreide; } }
+	item(FEAT_CARGOS, holz, 7)       { property { penalty_lowerbound: 60; single_penalty_length: 255; } graphics { profit: zahlt_massengut; } }
+	item(FEAT_CARGOS, eisenerz, 8)   { property { price_factor: 112.06; penalty_lowerbound: 60; single_penalty_length: 255; } graphics { profit: zahlt_massengut; } } // - 10 %
+	item(FEAT_CARGOS, stahl, 12)     { property { penalty_lowerbound: 7; single_penalty_length: 255; } graphics { profit: zahlt_stahl; } }
 }

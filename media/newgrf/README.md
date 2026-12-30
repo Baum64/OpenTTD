@@ -25,7 +25,7 @@ Industrial Trackset: Die Versionen 1.0 und 1.3 stehen unter der GPL v3 und passe
 Vor einem Wechsel der Version die Lizenz prüfen.
 
 „Flughafenpreise“ 1.1 ist ein eigenes Paket dieses Projekts (GPL v2), Quelle in `tools/preise/flughafen/`.
-„Transportkosten“ 1.1 ebenso, Quelle in `tools/preise/logistik/`. „Autobahn“ 1.0 ebenso, Quelle in `tools/autobahn/`; ihre Grafik
+„Transportkosten“ 1.2 ebenso, Quelle in `tools/preise/logistik/`. Version 1.1 liegt nur noch für Spielstände aus v0.4 bei. „Autobahn“ 1.0 ebenso, Quelle in `tools/autobahn/`; ihre Grafik
 ist aus OpenGFX2 High Def 0.9 abgeleitet (GPL v2 oder neuer, https://github.com/OpenTTD/OpenGFX2). Alle drei sind nur auf der Karte
 Braunschweig aktiv.
 
