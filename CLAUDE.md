@@ -6,7 +6,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
-  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung.
+  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -99,6 +99,21 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Geprüft am 29.12.2026: Bus und Zug mit Depot in 62 Feldern Abstand (`wartungstest.py`, auch mit 1 Minute Intervall),
   Schiff Glückstadt–Hamburg rund 180 Felder, Entpulken am nächsten Depot auf einer Kopie des Spiels zu zweit.
   Schiffs-, Liefer-, Zug- und Schutztest danach in allen drei Regionen bestanden.
+
+## Lager an Stationen (Stand 30.12.2026, noch in keinem Release)
+Ab Werk sammelten sich Tausende Einheiten an, egal wie klein die Station ist. C++ ist nötig, weil eine NewGRF nur die Bewertung
+beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auch in alten Spielständen.
+- Kapazität je Frachtart (`GetStationCargoCapacity`): 200 + 100 je Stationsfeld, höchstens 32.768. Bohrinseln zählen die Felder des Werks,
+  weil man sie nicht ausbauen kann. Eine volle Station nimmt nichts mehr an, „transportiert“ sinkt.
+- Umgeladene Fracht darf darüber liegen. Vom Überschuss verschwindet alle 2,5 Tage ein Viertel.
+- Schwund im Monat (`GetCargoDecayRate`): Fahrgäste 50 %, Post und Vieh 30 %, Getreide 10 %, Güter 5 %, Wertsachen 0, übrige 1 %.
+  Er zählt als verloren, verschlechtert aber die Bewertung nicht. Anteil statt Alter, sonst bräuchte es ein neues Spielstandformat.
+- Host und Mitspieler brauchen denselben Build, sonst laufen die Spiele auseinander.
+- `lagertest.py` (ein Lkw, eine Haltestelle mit einem Feld): füllt sich bis 300 t und bleibt dort, bestanden.
+- Braunschweig, Erz und Stahl zusammen, Gewinn im Mittel der Jahre 2 bis 4 und über vier Zufallsstartwerte, vorher / jetzt:
+  Lkw Erz 16.100 / 16.500, Stahl 38.200 / 38.600; Zug Erz 18.700 / 19.300, Stahl 46.500 / 49.100. Der Unterschied ist Zufall.
+- Die Tests laufen mit gleichem Build immer genau gleich ab. Zum Vergleichen den Startwert ändern (`_random.state[0]`), nicht wiederholen.
+- Nicht im Spiel getestet: Fahrgäste, Umladen, Mehrspieler.
 
 ## Transportkosten (nur `braunschweig*`, Stand 30.12.2026)
 Ziel: Verhältnisse näher an der Wirklichkeit, ohne echte Gewinnspannen von wenigen Prozent. Kosten aus Betrieb und Kaufpreis je Tonne
