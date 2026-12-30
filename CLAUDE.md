@@ -28,7 +28,7 @@ Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 
 ## Release für Mitspieler
 Ein gepushter Tag `deutschland-v*` startet `.github/workflows/release-deutschland.yml`: Pakete für Linux und Windows
-(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien und OpenGFX2 High Def 0.9 hineinlegen, Release
+(x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien, OpenGFX2 High Def 0.9 und ModernGFX hineinlegen, Release
 anlegen. Die Grafik (389 MB) nie ins Repository aufnehmen: GitHub lehnt Dateien über 100 MB ab.
 Linux hat Vorrang: Das Release erscheint mit dem Linux-Paket, Windows reicht der Ablauf danach nach. Scheitert Windows, bleibt
 das Release mit Linux bestehen.
@@ -49,8 +49,9 @@ git tag deutschland-v0.1 && git push fork deutschland-v0.1
 - Neue Szenarien für Spieler in der Liste `SZENARIEN` im Skript ergänzen.
 
 ## Fest eingebaute NewGRFs
-Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach
-`build/newgrf/`, alle Szenarien enthalten sie.
+Alle Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort. Der Build kopiert sie nach `build/newgrf/`.
+Zwei Listen: `newgrf.cfg` für `braunschweig*` (12 Pakete, moderner Stil, siehe unten), `newgrf_klassisch.cfg` für Deutschland und
+Niedersachsen (die ersten zwölf Pakete der folgenden Aufzählung). `newgrf_einsetzen.py` wählt nach dem Namen der Karte.
 - OpenGFX+: Landscape 1.1.2, Trees 0.8.0, Industries 0.3.5, Stations 1.0, Airports 0.5.0, Trains 0.3.0,
   Road Vehicles 0.4.1, Towns 1.
 - Eigenes 13. Paket „Flughafenpreise“ 1.1 (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8,
@@ -60,7 +61,7 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
   Preise nie in einem veröffentlichten Paket ändern, sondern ein neues anlegen: Alte Spielstände bekämen sonst neue Preise.
 - Reine Preispakete am Ende der Liste setzt `newgrf_einsetzen.py` auch in fertige Industrie-Szenarien ein (Namen angeben).
 - Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
-- `media/newgrf/newgrf.cfg`: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
+- Beide Listen: Reihenfolge, Prüfsummen, Parameter. Für neue Spiele ohne Szenario muss der Abschnitt
   `[newgrf]` in der eigenen `openttd.cfg` stehen, denn der C++-Code kennt keine Vorauswahl.
 - Parameter immer angeben: Aus der `openttd.cfg` übernimmt das Spiel keine Voreinstellungen. Mit leeren Werten fehlen
   alle Züge und Straßenfahrzeuge.
@@ -69,6 +70,20 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Industries verschiebt Frachtnummern (Stahl ist nicht mehr 9). In Skripten das Kürzel (`STEL`) verwenden. Die
   Industrienummern bleiben gleich.
 - Wagen und Lkw sind umrüstbar und fassen ab Werk eine Standardfracht. Beim Kauf auf die Fracht umrüsten.
+
+### Moderner Stil (nur `braunschweig*`, Stand 30.12.2026, noch in keinem Release)
+ModernGFX 0.1.0 (32 Bit, vierfache Auflösung) und U&GUI 2.2 (größere, klarere Symbole), beide GPL v2.
+- Dafür fehlen dort OpenGFX+ Landscape, Trees, Stations, Airports und Towns: Sie sind 8 Bit und überdecken die neue Grafik.
+- ModernGFX ersetzt nur Sprites des Grundspiels. LKW und Züge aus OpenGFX+, Schiffe aus SHARK, Industriebahnhöfe und einige eigene Sprites
+  von OpenGFX+ Industries bleiben 8 Bit. Neue Fahrzeugpakete würden Preise und Kapazität ändern, erst nach Absprache.
+- ModernGFX ist entpackt 131 MB groß und liegt nicht im Repository (GitHub: höchstens 100 MB). Nach einem frischen Klon:
+  `tools/release/moderngfx_laden.sh`. `paket_ergaenzen.sh` legt es ins Release.
+- Stadt und Industrie sind neu gebaut (87 von 87 Städten, 130 Industrien, Hamburg 18.803 Einwohner). Die Städte haben andere Haustypen.
+- Bestanden: Industrie-, Schutz-, Wartungs-, Lager-, Bezahl- und Autobahntest, ctest 105/105. Schiffs-, Liefer- und Zugtest laufen durch.
+  Kohle einzeln (`--nur Kohle`), Gewinn im vierten Jahr mit LKW auf der Autobahn 95.256. Nicht geprüft: Mehrspieler.
+- Fluglinie Braunschweig–Hannover: je Flugzeug im Mittel 1.100 statt 4.500 im Jahr. Das liegt an der zufälligen Stadtform: Neun Importläufe
+  mit denselben Paketen brachten 300 bis 6.800, im Mittel 4.300.
+- Bildschirmfotos per gdb nur mit `SC_ZOOMEDIN`: `SC_VIEWPORT` liest den Bildpuffer, der zwischen zwei Bildern leer ist, und stürzt meist ab.
 
 ## Steuerung
 - `gui.wasd_scrolling` (ab Werk an, nur mit SDL- und Windows-Treiber, siehe `WITH_WASD_SCROLLING`): W, A, S, D bewegen
@@ -180,7 +195,7 @@ Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneb
   `src/road_type.h`, angewendet in `GroundVehicle::PowerChanged()`. Der Luftwiderstand richtet sich nach dem höheren Tempo.
 - Wegsuche (`SlowRoadCost()` in `yapf_road.cpp`): Andere Straßen kosten die Hälfte mehr, sonst nähmen Fahrzeuge immer den kürzeren Weg.
   Ohne `AUTB` im Spiel und bei Suchen mit begrenzter Entfernung (Depots) bleibt alles wie vorher.
-- Grafik: `grafik.py` leitet sie aus den Straßen von OpenGFX2 High Def ab (GPL v2 oder neuer), dunkler, bläulich, durchgehende Linien.
+- Grafik: `grafik.py` leitet sie aus den Straßen von ModernGFX ab (GPL v2), dunkler, bläulich, durchgehende Linien. Tunnelportale bleiben grau.
 - `autobahntest.py`: Preis, Brücke, Tunnel, Umbau, Tempo (Bus 90 statt 60 km/h), Wegwahl, Zwischenspeicher: bestanden.
 
 `liefertest.py braunschweig --nur <Kette>` ohne und mit `--autobahn`, noch mit der alten Bezahlung (1.1), Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken:
