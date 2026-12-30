@@ -3962,12 +3962,80 @@ static void TruncateCargo(const CargoSpec *cs, GoodsEntry *ge, uint amount = UIN
 }
 
 /**
+ * Get the capacity of a station, which applies to each cargo type separately.
+ * It is not cached, so it needs no savegame changes and is the same for all network clients.
+ * @param st The station to get the capacity of.
+ * @return Capacity per cargo type, in cargo units.
+ */
+static uint GetStationCargoCapacity(const Station *st)
+{
+	static const uint BASE_CAPACITY = 200; ///< Capacity independent of the size of the station.
+	static const uint CAPACITY_PER_TILE = 100; ///< Additional capacity for each station tile.
+	static const uint MAX_CAPACITY = 1 << 15; ///< Upper limit for very large stations.
+
+	uint tiles = 0;
+	if (st->industry != nullptr) {
+		/* Players can't extend neutral stations (oil rigs), so use the size of the industry. */
+		tiles = st->industry->location.w * st->industry->location.h;
+	} else {
+		for (TileIndex tile : st->spread) {
+			if (IsTileType(tile, TileType::Station) && GetStationIndex(tile) == st->index) tiles++;
+		}
+	}
+	return std::min(BASE_CAPACITY + tiles * CAPACITY_PER_TILE, MAX_CAPACITY);
+}
+
+/**
+ * Get the share of waiting cargo that perishes with each update of the station rating.
+ * There are 12 updates in a month of 30 days.
+ * @param cs The type of cargo.
+ * @return Share of the cargo, in 1/65536.
+ */
+static uint GetCargoDecayRate(const CargoSpec *cs)
+{
+	static const uint DECAY_50_PERCENT = 3678; ///< Half of the cargo is lost in a month.
+	static const uint DECAY_30_PERCENT = 1919; ///< 30% of the cargo is lost in a month.
+	static const uint DECAY_10_PERCENT = 573; ///< 10% of the cargo is lost in a month.
+	static const uint DECAY_5_PERCENT = 280; ///< 5% of the cargo is lost in a month.
+	static const uint DECAY_1_PERCENT = 55; ///< 1% of the cargo is lost in a month.
+
+	if (cs->classes.Test(CargoClass::Passengers)) return DECAY_50_PERCENT;
+	if (cs->classes.Test(CargoClass::Mail) || cs->label == CT_LIVESTOCK) return DECAY_30_PERCENT;
+	if (cs->label == CT_GRAIN) return DECAY_10_PERCENT;
+	if (cs->label == CT_GOODS) return DECAY_5_PERCENT;
+	if (cs->classes.Test(CargoClass::Armoured)) return 0;
+	return DECAY_1_PERCENT;
+}
+
+/**
+ * Remove the cargo that perished since the last update of the station rating.
+ * Unlike #TruncateCargo this doesn't affect any ratings.
+ * @param cs The type of cargo.
+ * @param ge The goods entry of the station.
+ * @return True iff cargo was removed.
+ */
+static bool DecayCargo(const CargoSpec *cs, GoodsEntry *ge)
+{
+	uint waiting = ge->AvailableCount();
+	if (waiting == 0) return false;
+
+	/* Round randomly, otherwise small amounts would never perish. */
+	uint amount = static_cast<uint>((static_cast<uint64_t>(waiting) * GetCargoDecayRate(cs) + GB(Random(), 0, 16)) >> 16);
+	if (amount == 0) return false;
+
+	ge->GetOrCreateHistory().lost += amount;
+	ge->GetData().cargo.Truncate(amount);
+	return true;
+}
+
+/**
  * Periodic update of a station's rating.
  * @param st The station to update.
  */
 static void UpdateStationRating(Station *st)
 {
 	bool waiting_changed = false;
+	const uint capacity = GetStationCargoCapacity(st);
 
 	byte_inc_sat(&st->time_since_load);
 	byte_inc_sat(&st->time_since_unload);
@@ -4092,18 +4160,13 @@ static void UpdateStationRating(Station *st)
 				}
 			}
 
-			/* At some point we really must cap the cargo. Previously this
-			 * was a strict 4095, but now we'll have a less strict, but
-			 * increasingly aggressive truncation of the amount of cargo. */
-			static const uint WAITING_CARGO_THRESHOLD  = 1 << 12;
-			static const uint WAITING_CARGO_CUT_FACTOR = 1 <<  6;
-			static const uint MAX_WAITING_CARGO        = 1 << 15;
+			/* New cargo is refused when the station is full, but transferred cargo and
+			 * removing parts of the station can exceed the capacity. Remove the excess
+			 * quickly, but not at once. */
+			static const uint EXCESS_CARGO_CUT_FACTOR = 4;
 
-			if (waiting > WAITING_CARGO_THRESHOLD) {
-				uint difference = waiting - WAITING_CARGO_THRESHOLD;
-				waiting -= (difference / WAITING_CARGO_CUT_FACTOR);
-
-				waiting = std::min(waiting, MAX_WAITING_CARGO);
+			if (waiting > capacity) {
+				waiting -= CeilDiv(waiting - capacity, EXCESS_CARGO_CUT_FACTOR);
 				waiting_changed = true;
 			}
 
@@ -4121,6 +4184,8 @@ static void UpdateStationRating(Station *st)
 				ge->max_waiting_cargo = waiting_avg;
 			}
 		}
+
+		if (DecayCargo(cs, ge)) waiting_changed = true;
 	}
 
 	StationID index = st->index;
@@ -4461,6 +4526,12 @@ static uint UpdateStationWaiting(Station *st, CargoType cargo, uint amount, Sour
 	amount >>= 8;
 	/* No new "real" cargo item yet. */
 	if (amount == 0) return 0;
+
+	/* A full station refuses new cargo. */
+	uint capacity = GetStationCargoCapacity(st);
+	uint stored = ge.TotalCount();
+	if (stored >= capacity) return 0;
+	amount = std::min(amount, capacity - stored);
 
 	/* Track amount supplied to the station. */
 	ge.GetOrCreateHistory().supply += amount;
