@@ -47,7 +47,7 @@ def soll(preis, weite, zeit, a, b, neu):
     faktor = max(31, 255 - max(zeit - a, 0) - max(zeit - a - b, 0))
     if not neu:
         return preis * weite * faktor * MENGE / 2 ** 21
-    felder = 3 * weite if weite < 15 else weite + 30 if weite <= 100 else 130 + (weite - 100) * 0.4
+    felder = 2 * weite if weite < 15 else weite + 15 if weite <= 100 else 115 + (weite - 100) * 0.4
     return preis * felder * faktor * MENGE / 2 ** 21
 
 

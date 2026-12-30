@@ -26,7 +26,7 @@ basecost {
 
 /* Bezahlung fuer Waren: Grundbetrag, dann je Feld voll bis 100 Felder, dahinter 40 %. Fahrgaeste, Post und Wertsachen
  * behalten die Formel des Spiels (Menge x Entfernung x Zeitfaktor).
- * FELDER liefert, fuer wie viele Felder bezahlt wird. Der Grundbetrag entspricht 30 Feldern und waechst ueber die ersten
+ * FELDER liefert, fuer wie viele Felder bezahlt wird. Der Grundbetrag entspricht 15 Feldern und waechst ueber die ersten
  * 15 Felder an, sonst lohnte sich eine Haltestelle gleich neben dem Werk am meisten.
  * ZEITFAKTOR ist der des Spiels: 255 abzueglich der Perioden nach a und nach a + b, mindestens 31.
  * extra_callback_info2: Entfernung (Bit 0 bis 15), Menge (16 bis 23), Fahrzeit in Perioden (24 bis 31).
@@ -34,7 +34,7 @@ basecost {
  */
 #define ENTFERNUNG (extra_callback_info2 & 0xFFFF)
 #define ZEIT ((extra_callback_info2 >> 24) & 0xFF)
-#define FELDER (ENTFERNUNG < 15 ? 3 * ENTFERNUNG : (ENTFERNUNG <= 100 ? ENTFERNUNG + 30 : 130 + (ENTFERNUNG - 100) * 2 / 5))
+#define FELDER (ENTFERNUNG < 15 ? 2 * ENTFERNUNG : (ENTFERNUNG <= 100 ? ENTFERNUNG + 15 : 115 + (ENTFERNUNG - 100) * 2 / 5))
 #define ZEITFAKTOR(a, b) max(31, 255 - max(ZEIT - (a), 0) - max(ZEIT - (a) - (b), 0))
 #define BEZAHLUNG(name, a, b) switch (FEAT_CARGOS, SELF, name, (FELDER * ZEITFAKTOR(a, b) + 128) / 256) { return; }
 
