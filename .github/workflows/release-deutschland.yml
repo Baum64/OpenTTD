@@ -74,16 +74,12 @@ jobs:
       # Alles außer 'true' heißt: ohne Installationsprogramm, nur die ZIP-Datei.
       is_tag: 'nein'
 
+  # Linux hat Vorrang: Das Release erscheint, sobald das Linux-Paket fertig ist. Windows kommt danach dazu.
   release:
-    name: Veröffentlichen
+    name: Veröffentlichen (Linux)
     needs:
     - source
     - linux
-    - windows
-
-    # Windows baut auch x86 und arm64. Scheitern nur diese, soll das Release trotzdem erscheinen.
-    # Fehlt das Paket für x64, bricht der Download unten ab.
-    if: ${{ !cancelled() && needs.source.result == 'success' && needs.linux.result == 'success' }}
 
     runs-on: ubuntu-latest
 
@@ -100,20 +96,9 @@ jobs:
         name: openttd-linux-generic
         path: pakete
 
-    - name: Windows-Paket holen
-      uses: actions/download-artifact@v8
-      with:
-        name: openttd-windows-x64
-        path: pakete
-
     - name: Szenarien und Grafik ergänzen
       run: |
-        for PAKET in \
-          "pakete/openttd-${GITHUB_REF_NAME}-linux-generic-amd64.tar.xz" \
-          "pakete/openttd-${GITHUB_REF_NAME}-windows-win64.zip"
-        do
-          tools/release/paket_ergaenzen.sh "${PAKET}" fertig
-        done
+        tools/release/paket_ergaenzen.sh "pakete/openttd-${GITHUB_REF_NAME}-linux-generic-amd64.tar.xz" fertig
         cd fertig
         sha256sum -- * > SHA256SUMS.txt
 
@@ -124,8 +109,8 @@ jobs:
         cat > hinweise.md <<HINWEISE
         Fertige Pakete mit Spiel, Szenarien, NewGRFs und Grafik. Entpacken und \`openttd\` starten.
 
-        - **Windows (64 Bit):** \`openttd-${GITHUB_REF_NAME}-windows-win64.zip\`
         - **Linux (64 Bit):** \`openttd-${GITHUB_REF_NAME}-linux-generic-amd64.tar.xz\`
+        - **Windows (64 Bit):** \`openttd-${GITHUB_REF_NAME}-windows-win64.zip\`, folgt etwas später
 
         Für ein gemeinsames Spiel brauchen alle dasselbe Release, auch der Host.
         Anleitung: [Mehrspieler](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/README.md#mehrspieler)
@@ -138,3 +123,43 @@ jobs:
           --verify-tag \
           --title "Logistikspiel Deutschland ${GITHUB_REF_NAME#deutschland-}" \
           --notes-file hinweise.md
+
+  release-windows:
+    name: Windows nachreichen
+    needs:
+    - release
+    - windows
+
+    # Windows baut auch x86 und arm64. Scheitern nur diese, soll das Paket für x64 trotzdem dazukommen.
+    # Fehlt es, bricht der Download unten ab. Das Release mit dem Linux-Paket bleibt in jedem Fall bestehen.
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Windows-Paket holen
+      uses: actions/download-artifact@v8
+      with:
+        name: openttd-windows-x64
+        path: pakete
+
+    - name: Szenarien und Grafik ergänzen
+      run: |
+        tools/release/paket_ergaenzen.sh "pakete/openttd-${GITHUB_REF_NAME}-windows-win64.zip" fertig
+
+    - name: Zum Release hinzufügen
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release download "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --pattern SHA256SUMS.txt
+        (cd fertig && sha256sum -- *.zip) >> SHA256SUMS.txt
+        gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --json body --jq .body \
+          | sed 's/, folgt etwas später$//' > hinweise.md
+        gh release upload "${GITHUB_REF_NAME}" fertig/*.zip SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --clobber
+        gh release edit "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --notes-file hinweise.md

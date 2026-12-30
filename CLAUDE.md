@@ -30,6 +30,8 @@ Grafik: OpenGFX 8.0 (GPL v2) in `~/.local/share/openttd/baseset/`.
 Ein gepushter Tag `deutschland-v*` startet `.github/workflows/release-deutschland.yml`: Pakete für Linux und Windows
 (x64) bauen, mit `tools/release/paket_ergaenzen.sh` Szenarien und OpenGFX2 High Def 0.9 hineinlegen, Release
 anlegen. Die Grafik (389 MB) nie ins Repository aufnehmen: GitHub lehnt Dateien über 100 MB ab.
+Linux hat Vorrang: Das Release erscheint mit dem Linux-Paket, Windows reicht der Ablauf danach nach. Scheitert Windows, bleibt
+das Release mit Linux bestehen.
 Den Push macht der Nutzer selbst:
 
 ```bash
@@ -38,6 +40,8 @@ git tag deutschland-v0.1 && git push fork deutschland-v0.1
 ```
 
 - Actions müssen im Fork einmalig auf GitHub eingeschaltet sein (Reiter „Actions“).
+- Startet nach dem Push kein Lauf: Auf der Actions-Seite nachsehen. GitHub hielt die Abläufe im Fork am 30.12.2026 wegen der Nutzung
+  an; der Nutzer schaltet sie dort wieder ein, danach den Tag löschen und neu pushen.
 - Der Tag wird zur Versionskennung, höchstens 32 Zeichen, nur ein Tag je Commit. Host und Mitspieler brauchen
   dasselbe Release, ein eigener Build desselben Commits passt nur, wenn der Tag dort lokal vorhanden ist.
 - Releases nicht von Hand auf GitHub veröffentlichen: Das startet den ursprünglichen `release.yml`, der zu den Servern
