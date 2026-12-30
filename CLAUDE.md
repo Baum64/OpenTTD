@@ -458,6 +458,10 @@ Umlade-, Autobahn- und Bezahltest, auch mit dem Szenario aus v0.4. ctest 105/105
 - Netzwerkspiel auf einem Rechner: Server mit Autobahn-Test-KI und zwei Mitspielern, einer steigt mitten im Spiel ein.
   Fünf Minuten (rund 150 Wirtschaftstage) ohne Abweichung. Nicht geprüft: lange Spiele und volle Stationen im Netz.
 
+Vor v0.5.1 (31.12.2026) bestanden, alle drei Karten: Industrie-, Schutz-, Schiffs-, Liefer-, Zug- und Lagertest. Dazu Wartungs- und Flugtest
+(Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz, zweigleisig, uebergang), Umlade-, Autobahn- und Bezahltest, ctest 105/105.
+Ein Netzwerkspiel wurde nicht wiederholt.
+
 ## Auswertung des ersten Spiels zu zweit (29.12.2026)
 Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. Endstand: Firma A 482.939 ohne Kredit,
 20 Straßenfahrzeuge und 7 Flugzeuge; Firma B 175.930 bei 70.000 Kredit, 12 Busse.
