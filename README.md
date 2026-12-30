@@ -21,7 +21,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Autobahn (nur Karte Braunschweig) | keine | eigener Straßentyp zum dreifachen Preis; Busse und LKW fahren dort bis zu 50 % schneller und wählen sie, wenn sie damit eher ankommen |
 | Zuglänge (nur Karte Braunschweig) | bis 7 Felder, überlange Züge laden sehr langsam | bis 10 Felder, auch an kürzeren Bahnhöfen ohne Verzögerung |
 | Fahrgäste und Post (nur Karte Braunschweig) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
-| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | fünfzehn [NewGRF-Pakete](media/newgrf/README.md) (acht OpenGFX+-Pakete, Schiffe, Industriebahnhöfe, Gleise, Depots, Flughafen- und Flugzeugpreise, Transportkosten, Autobahn) sind eingebaut und in den Szenarien aktiv (die beiden Preispakete und die Autobahn nur auf der Karte Braunschweig) |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) je Karte (Braunschweig im modernen Stil mit ModernGFX und U&GUI, dazu eigene Preise und Autobahn; die übrigen Karten mit OpenGFX+) sind eingebaut und in den Szenarien aktiv (die beiden Preispakete und die Autobahn nur auf der Karte Braunschweig) |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
