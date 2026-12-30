@@ -152,6 +152,7 @@ static constexpr HotkeyActionInfo _hotkey_actions[] = {
 	{"", "bus_station", STR_HOTKEY_ACTION_BUS_STATION},
 	{"", "truck_station", STR_HOTKEY_ACTION_TRUCK_STATION},
 	{"", "oneway", STR_HOTKEY_ACTION_ONEWAY},
+	{"", "motorway", STR_HOTKEY_ACTION_MOTORWAY},
 	{"", "prev_roadtype", STR_HOTKEY_ACTION_PREV_ROADTYPE},
 	{"", "next_roadtype", STR_HOTKEY_ACTION_NEXT_ROADTYPE},
 	{"", "first_roadtype", STR_HOTKEY_ACTION_FIRST_ROADTYPE},

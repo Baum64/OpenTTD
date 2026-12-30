@@ -3020,6 +3020,8 @@ STR_ROAD_TOOLBAR_TOOLTIP_BUILD_PASSENGER_TRAM_STATION           :{BLACK}Build pa
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_TRUCK_LOADING_BAY                :{BLACK}Build lorry station. Ctrl+Click to select another station to join. Also press Shift to show cost estimate only
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_CARGO_TRAM_STATION               :{BLACK}Build freight tram station. Ctrl+Click to select another station to join. Also press Shift to show cost estimate only
 STR_ROAD_TOOLBAR_TOOLTIP_TOGGLE_ONE_WAY_ROAD                    :{BLACK}Activate/Deactivate one way roads
+STR_ROAD_TOOLBAR_MOTORWAY                                       :{BLACK}Motorway
+STR_ROAD_TOOLBAR_TOOLTIP_MOTORWAY                               :{BLACK}Build motorway instead of road. Drag it over an existing road, bridge or tunnel to convert it
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_ROAD_BRIDGE                      :{BLACK}Build road bridge. Also press Shift to show cost estimate only
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_TRAMWAY_BRIDGE                   :{BLACK}Build tramway bridge. Also press Shift to show cost estimate only
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_ROAD_TUNNEL                      :{BLACK}Build road tunnel. Also press Shift to show cost estimate only
@@ -3937,6 +3939,7 @@ STR_HOTKEY_ACTION_AUTOROAD                                      :Autoroad
 STR_HOTKEY_ACTION_BUS_STATION                                   :Bus station
 STR_HOTKEY_ACTION_TRUCK_STATION                                 :Lorry station
 STR_HOTKEY_ACTION_ONEWAY                                        :One-way road
+STR_HOTKEY_ACTION_MOTORWAY                                      :Motorway
 STR_HOTKEY_ACTION_PREV_ROADTYPE                                 :Previous road type
 STR_HOTKEY_ACTION_NEXT_ROADTYPE                                 :Next road type
 STR_HOTKEY_ACTION_FIRST_ROADTYPE                                :First road type

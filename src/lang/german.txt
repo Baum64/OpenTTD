@@ -2931,6 +2931,8 @@ STR_ROAD_TOOLBAR_TOOLTIP_BUILD_PASSENGER_TRAM_STATION           :{BLACK}Straßen
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_TRUCK_LOADING_BAY                :{BLACK}Lkw-Ladeplatz bauen. Strg+Klick, um eine andere Station zum Verbinden auszuwählen. Außerdem Umschalt drücken, um nur einen Kostenvoranschlag anzuzeigen
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_CARGO_TRAM_STATION               :{BLACK}Güterstraßenbahnhaltestelle bauen. Strg+Klick, um eine andere Station zum Verbinden auszuwählen. Außerdem Umschalt drücken, um nur einen Kostenvoranschlag anzuzeigen
 STR_ROAD_TOOLBAR_TOOLTIP_TOGGLE_ONE_WAY_ROAD                    :{BLACK}Einbahnstraßenbau ein/aus
+STR_ROAD_TOOLBAR_MOTORWAY                                       :{BLACK}Autobahn
+STR_ROAD_TOOLBAR_TOOLTIP_MOTORWAY                               :{BLACK}Autobahn statt Straße bauen. Einfach über eine vorhandene Straße, Brücke oder einen Tunnel ziehen, um sie umzubauen
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_ROAD_BRIDGE                      :{BLACK}Straßenbrücke bauen. Außerdem Umschalt drücken, um nur einen Kostenvoranschlag anzuzeigen
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_TRAMWAY_BRIDGE                   :{BLACK}Straßenbahnbrücke bauen. Außerdem Umschalt drücken, um nur einen Kostenvoranschlag anzuzeigen
 STR_ROAD_TOOLBAR_TOOLTIP_BUILD_ROAD_TUNNEL                      :{BLACK}Straßentunnel bauen. Außerdem Umschalt drücken, um nur einen Kostenvoranschlag anzuzeigen
@@ -3836,6 +3838,7 @@ STR_HOTKEY_ACTION_AUTOROAD                                      :Autostraße
 STR_HOTKEY_ACTION_BUS_STATION                                   :Bushaltestelle
 STR_HOTKEY_ACTION_TRUCK_STATION                                 :Ladeplatz
 STR_HOTKEY_ACTION_ONEWAY                                        :Einbahnstraße
+STR_HOTKEY_ACTION_MOTORWAY                                      :Autobahn
 STR_HOTKEY_ACTION_PREV_ROADTYPE                                 :Vorheriger Straßentyp
 STR_HOTKEY_ACTION_NEXT_ROADTYPE                                 :Nächster Straßentyp
 STR_HOTKEY_ACTION_FIRST_ROADTYPE                                :Erster Straßentyp

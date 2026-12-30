@@ -444,6 +444,35 @@ struct BuildRoadToolbarWindow : Window {
 		}
 		this->GetWidget<NWidgetCore>(WID_ROT_CONVERT_ROAD)->SetSprite(rti->gui_sprites.convert_road);
 		this->GetWidget<NWidgetCore>(WID_ROT_BUILD_TUNNEL)->SetSprite(rti->gui_sprites.build_tunnel);
+
+		if (NWidgetStacked *sel = this->GetWidget<NWidgetStacked>(WID_ROT_MOTORWAY_SEL); sel != nullptr) {
+			RoadType motorway = GetRoadTypeByLabel(ROADTYPE_LABEL_MOTORWAY, false);
+			sel->SetDisplayedPlane(motorway != INVALID_ROADTYPE && HasRoadTypeAvail(_local_company, motorway) ? 0 : SZSP_NONE);
+		}
+		this->UpdateMotorwayButton();
+	}
+
+	/** Let the motorway button show whether the motorway is selected. */
+	void UpdateMotorwayButton()
+	{
+		if (this->GetWidget<NWidgetCore>(WID_ROT_MOTORWAY) == nullptr) return;
+		this->SetWidgetLoweredState(WID_ROT_MOTORWAY, GetRoadTypeInfo(this->roadtype)->label == ROADTYPE_LABEL_MOTORWAY);
+		this->SetWidgetDirty(WID_ROT_MOTORWAY);
+	}
+
+	/**
+	 * Build with another road type from now on and keep the current tool.
+	 * @param roadtype New road type.
+	 */
+	void SwitchRoadType(RoadType roadtype)
+	{
+		_cur_roadtype = roadtype;
+		this->ModifyRoadType(_cur_roadtype);
+
+		if (_thd.GetCallbackWnd() == this) SetCursor(this->GetCursorForWidget(this->last_started_action), PAL_NONE);
+		for (WindowClass cls : {WindowClass::BuildBusStation, WindowClass::BuildTruckStation, WindowClass::BuildWaypoint, WindowClass::BuildDepot}) {
+			SetWindowDirty(cls, TransportType::Road);
+		}
 	}
 
 	/**
@@ -577,6 +606,15 @@ struct BuildRoadToolbarWindow : Window {
 
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
+		if (widget == WID_ROT_MOTORWAY) {
+			bool enable = !this->IsWidgetLowered(WID_ROT_MOTORWAY);
+			SndClickBeep();
+			this->SwitchRoadType(GetRoadTypeByLabel(enable ? ROADTYPE_LABEL_MOTORWAY : ROADTYPE_LABEL_ROAD, false));
+			/* Without a tool in use the player most likely wants to build right away. */
+			if (enable && _thd.GetCallbackWnd() != this) this->OnClick(pt, WID_ROT_AUTOROAD, 1);
+			return;
+		}
+
 		bool started;
 		_remove_button_clicked = false;
 		_one_way_button_clicked = false;
@@ -643,17 +681,11 @@ struct BuildRoadToolbarWindow : Window {
 			index = (index + step) % _sorted_roadtypes.size();
 		}
 
-		_cur_roadtype = _sorted_roadtypes[index];
+		this->SwitchRoadType(_sorted_roadtypes[index]);
 		if (RoadTypeIsRoad(_cur_roadtype)) {
 			_last_built_roadtype = _cur_roadtype;
 		} else {
 			_last_built_tramtype = _cur_roadtype;
-		}
-		this->ModifyRoadType(_cur_roadtype);
-
-		if (_thd.GetCallbackWnd() == this) SetCursor(this->GetCursorForWidget(this->last_started_action), PAL_NONE);
-		for (WindowClass cls : {WindowClass::BuildBusStation, WindowClass::BuildTruckStation, WindowClass::BuildWaypoint, WindowClass::BuildDepot}) {
-			SetWindowDirty(cls, TransportType::Road);
 		}
 
 		return EventState::Handled;
@@ -733,6 +765,7 @@ struct BuildRoadToolbarWindow : Window {
 		if (_game_mode != GameMode::Editor && (this->IsWidgetLowered(WID_ROT_BUS_STATION) || this->IsWidgetLowered(WID_ROT_TRUCK_STATION))) SetViewportCatchmentStation(nullptr, true);
 
 		this->RaiseButtons();
+		this->UpdateMotorwayButton();
 		this->SetWidgetDisabledState(WID_ROT_REMOVE, true);
 		this->SetWidgetDirty(WID_ROT_REMOVE);
 
@@ -945,6 +978,7 @@ struct BuildRoadToolbarWindow : Window {
 		Hotkey('7', "truck_station", WID_ROT_TRUCK_STATION),
 		Hotkey('8', "oneway", WID_ROT_ONE_WAY),
 		Hotkey('9', "waypoint", WID_ROT_BUILD_WAYPOINT),
+		Hotkey('0', "motorway", WID_ROT_MOTORWAY),
 		Hotkey('B', "bridge", WID_ROT_BUILD_BRIDGE),
 		Hotkey('T', "tunnel", WID_ROT_BUILD_TUNNEL),
 		Hotkey('R', "remove", WID_ROT_REMOVE),
@@ -1011,6 +1045,10 @@ static constexpr std::initializer_list<NWidgetPart> _nested_build_road_widgets =
 						SetFill(0, 1), SetToolbarMinimalSize(1), SetSpriteTip(SPR_IMG_REMOVE, STR_ROAD_TOOLBAR_TOOLTIP_TOGGLE_BUILD_REMOVE_FOR_ROAD),
 		NWidget(WWT_IMGBTN, Colours::DarkGreen, WID_ROT_CONVERT_ROAD),
 						SetFill(0, 1), SetToolbarMinimalSize(1), SetSpriteTip(SPR_IMG_CONVERT_ROAD, STR_ROAD_TOOLBAR_TOOLTIP_CONVERT_ROAD),
+		NWidget(NWID_SELECTION, Colours::Invalid, WID_ROT_MOTORWAY_SEL),
+			NWidget(WWT_TEXTBTN, Colours::DarkGreen, WID_ROT_MOTORWAY),
+						SetFill(0, 1), SetStringTip(STR_ROAD_TOOLBAR_MOTORWAY, STR_ROAD_TOOLBAR_TOOLTIP_MOTORWAY),
+		EndContainer(),
 	EndContainer(),
 };
 
@@ -1880,6 +1918,8 @@ DropDownList GetRoadTypeDropDownList(RoadTramTypes rtts, bool for_replacement, b
 	/* Get largest icon size, to ensure text is aligned on each menu item. */
 	if (!for_replacement) {
 		used_roadtypes.Reset(_roadtypes_hidden_mask);
+		/* The motorway has its own button in the road toolbar. */
+		if (RoadType motorway = GetRoadTypeByLabel(ROADTYPE_LABEL_MOTORWAY, false); motorway != INVALID_ROADTYPE) used_roadtypes.Reset(motorway);
 		for (const auto &rt : _sorted_roadtypes) {
 			if (!used_roadtypes.Test(rt)) continue;
 			const RoadTypeInfo *rti = GetRoadTypeInfo(rt);

@@ -27,6 +27,8 @@ enum RoadToolbarWidgets : WidgetID {
 	WID_ROT_BUILD_TUNNEL,   ///< Build tunnel.
 	WID_ROT_REMOVE,         ///< Remove road.
 	WID_ROT_CONVERT_ROAD,   ///< Convert road.
+	WID_ROT_MOTORWAY,       ///< Switch between road and motorway.
+	WID_ROT_MOTORWAY_SEL,   ///< Hides the motorway button if there is no motorway.
 };
 
 /** Widgets of the #BuildRoadDepotWindow class. */
