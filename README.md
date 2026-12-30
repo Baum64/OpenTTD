@@ -40,10 +40,7 @@ Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/O
 | Niedersachsen und Umland | 1024 × 1024 Felder | rund 350 m je Feld | 128 |
 | Raum Braunschweig mit Hamburg und Hannover | 1024 × 512 Felder | rund 350 m je Feld | 87 |
 
-Alle gibt es mit und ohne Industrie. Die Release-Pakete enthalten sie schon. Nur für einen eigenen Build eine der Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `~/.local/share/openttd/scenario/` (Linux) kopieren und im Spiel unter „Szenario spielen“ laden:
-
-- `deutschland_industrie.scn`, `niedersachsen_industrie.scn` oder `braunschweig_industrie.scn`: mit Industrie
-- `deutschland.scn`, `niedersachsen.scn` oder `braunschweig.scn`: ohne Industrie, nur Städte, Gewässer, Wald und Schutzgebiete
+Die Release-Pakete enthalten alle drei. Im Spiel unter „Szenario spielen“ laden: `deutschland_industrie`, `niedersachsen_industrie` oder `braunschweig_industrie`. Nur für einen eigenen Build die Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `build/scenario/` kopieren.
 
 Die Szenarien brauchen die Pakete aus [media/newgrf/](media/newgrf/). Der Build dieses Branches bringt sie mit; für ein anderes OpenTTD die `.tar`-Dateien nach `~/.local/share/openttd/newgrf/` kopieren.
 

@@ -247,8 +247,11 @@ Für Braunschweig also `szenario_bauen.sh braunschweig 16 20 50 2 10 0`. Mit 0 L
 Werte und lässt Gelände und Städte, wie sie sind. Danach `industrie_bauen.py` und `wald_bauen.py` wiederholen.
 
 Alles liegt in `tools/karte/ausgabe/`. Die Release-Pakete enthalten die Szenarien schon, zusätzlich kopiert stehen sie doppelt in der Liste.
-Nur für einen eigenen Build nach `~/.local/share/openttd/` kopieren: `*.scn` nach
-`scenario/`, `<Region>.png` und `<Region>_staedte.json` nach `scenario/heightmap/`.
+Für einen eigenen Build `*_industrie.scn` nach `build/scenario/` kopieren.
+- Spielbar und im Repository sind nur `<Region>_industrie.scn`. `<Region>.scn` (ohne Industrie) und `<Region>_ohne_staedte.scn` sind Zwischenstufen
+  für die Bauskripte und den Schiffstest. Auf Wunsch des Nutzers nur lokal (`tools/.gitignore`), nie ins Repository, Release oder in Spielordner.
+- Nach einem frischen Klon fehlen sie. Letzter Stand im Git: `git show a35c71cf85:tools/karte/ausgabe/<Name>.scn > tools/karte/ausgabe/<Name>.scn`.
+  Lieber so holen als neu bauen, vor allem `deutschland.scn` (besonders guter Lauf).
 
 ### Neue Region (zum Beispiel Österreich)
 1. Eintrag in `REGIONEN` in `erzeuge_karte.py`: Mitte in EPSG:3035, Kantenlänge, Kartengröße, Städteauswahl.
@@ -372,7 +375,7 @@ Nur für einen eigenen Build nach `~/.local/share/openttd/` kopieren: `*.scn` na
   Wachstumsversuchen aufgibt. Darum wählt `szenario_bauen.sh` den besten von mehreren Läufen.
 - Eng benachbarte Städte werden verschoben, am stärksten Neu-Ulm (9 Felder, rund 4 km).
 - `deutschland.png` allein enthält nur die Täler. Wer Städte selbst importieren will, lädt im Editor
-  `deutschland_ohne_staedte.scn`.
+  `deutschland_ohne_staedte.scn` (nur lokal).
 - Natural Earth enthält nur größere Flüsse und Seen, es fehlt zum Beispiel der Lech. Kanäle fehlen ganz.
 - In Tschechien verbinden die Daten zwei Flussgebiete; Moldau und Sázava liegen dort 3 bis 6 Stufen zu tief.
 - Schleusen und Häfen baut der Spieler. Die Szenarien enthalten keine.

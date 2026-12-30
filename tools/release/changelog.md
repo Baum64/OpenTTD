@@ -8,6 +8,9 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Der Grafikstil ist wieder der alte, näher am Original. Die größeren Symbole der Oberfläche bleiben.
 - Gelände, Städte und Industrie sind wieder wie vor v0.5. Autobahn und neue Bezahlung bleiben.
 
+**Alle Karten**
+- Die Karten ohne Industrie sind nicht mehr dabei. In der Liste steht jede Region nur noch einmal.
+
 **Gut zu wissen**
 - Host und Mitspieler brauchen beide v0.5.1.
 - Für den alten Stil ein neues Spiel beginnen. Spielstände aus v0.5 laden mit einem Hinweis auf eine fehlende NewGRF und sind zuerst pausiert.
