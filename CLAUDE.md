@@ -5,7 +5,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
-- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: WASD-Steuerung,
+- C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
@@ -130,6 +130,27 @@ Jahre, bis Strecke und Fahrzeuge verdient sind (Gewinn der Jahre 2 bis 4, je ein
   Ladestrafe 73.800. Stahl mit zwei Zügen (Bahnsteige 5 Felder): 37.800 bei 5 Feldern, 36.800 bei 10. Lang lohnt sich nur bei großen Mengen.
 - Unterhalt für Strecken ist noch nicht entschieden, nicht ohne Absprache einbauen.
 
+## Autobahn (nur `braunschweig*`, Stand 30.12.2026, noch in keinem Release)
+Eigener Straßentyp `AUTB` aus dem Paket „Autobahn“ (`tools/autobahn/`, bauen mit `bauen.sh`). Alle Fahrzeuge der Straße dürfen darauf.
+Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneben, Städte bauen sie nicht, Bahnübergänge sind erlaubt.
+- Straßen haben im Spiel kein Tempolimit, nur die Fahrzeuge. Der Bonus steht deshalb im C++-Code: `MOTORWAY_SPEED_PERCENT` (150) in
+  `src/road_type.h`, angewendet in `GroundVehicle::PowerChanged()`. Der Luftwiderstand richtet sich nach dem höheren Tempo.
+- Wegsuche (`SlowRoadCost()` in `yapf_road.cpp`): Andere Straßen kosten die Hälfte mehr, sonst nähmen Fahrzeuge immer den kürzeren Weg.
+  Ohne `AUTB` im Spiel und bei Suchen mit begrenzter Entfernung (Depots) bleibt alles wie vorher.
+- Grafik: `grafik.py` leitet sie aus den Straßen von OpenGFX2 High Def ab (GPL v2 oder neuer), dunkler, bläulich, durchgehende Linien.
+- `autobahntest.py`: Preis, Brücke, Tunnel, Umbau, Tempo (Bus 90 statt 60 km/h), Wegwahl, Zwischenspeicher: bestanden.
+
+`liefertest.py braunschweig --nur <Kette>` ohne und mit `--autobahn`, Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken:
+
+| Kette | Straße: LKW, Gewinn | Autobahn: LKW, Gewinn | Umbau der Strecke |
+| --- | --- | --- | --- |
+| Erz, 33 Felder | 5, 8.800 | 5, 8.700 | 17.300 |
+| Stahl, 171 Felder (mit Erz) | 35, 53.000 | 19, 57.700 | 88.900 |
+| Kohle, 343 Felder | 61, 177.800 | 53, 237.300 | 177.400 |
+
+Lohnt sich nur auf langen Strecken. Zum Vergleich der Kohlezug mit 10 Feldern: rund 118.700 bei 178.000 Einsatz, die Autobahn mit
+53 LKW braucht rund 459.000.
+
 ## Karte erzeugen
 Die Python-Umgebung liegt neben dem Repository: `../.venv` (Pakete: `tools/requirements.txt`).
 
@@ -151,6 +172,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
 ../.venv/bin/python tools/karte/wartungstest.py braunschweig       # Wartungsintervall und Fahrt zum entfernten Depot
+../.venv/bin/python tools/karte/autobahntest.py                    # Tempo, Wegwahl und Bau der Autobahn (nur Braunschweig)
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
 ../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, ausweichen, zweigleisig, uebergang,
