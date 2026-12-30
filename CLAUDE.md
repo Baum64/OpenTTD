@@ -56,7 +56,7 @@ Zwölf Pakete liegen in `media/newgrf/`, Herkunft und Lizenz in der README dort.
 - Eigenes 13. Paket „Flughafenpreise“ 1.1 (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8,
   Betriebskosten der Flugzeuge × 4. Bisher nur in den
   Szenarien `braunschweig*` enthalten, die übrigen sind älter.
-- Eigenes 14. Paket „Transportkosten“ 1.1 (`tools/preise/logistik/`), ebenfalls nur in `braunschweig*`, siehe „Transportkosten“.
+- Eigenes 14. Paket „Transportkosten“ 1.2 (`tools/preise/logistik/`), ebenfalls nur in `braunschweig*`, siehe „Transportkosten“.
   Preise nie in einem veröffentlichten Paket ändern, sondern ein neues anlegen: Alte Spielstände bekämen sonst neue Preise.
 - Reine Preispakete am Ende der Liste setzt `newgrf_einsetzen.py` auch in fertige Industrie-Szenarien ein (Namen angeben).
 - Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
@@ -130,6 +130,27 @@ Jahre, bis Strecke und Fahrzeuge verdient sind (Gewinn der Jahre 2 bis 4, je ein
   Ladestrafe 73.800. Stahl mit zwei Zügen (Bahnsteige 5 Felder): 37.800 bei 5 Feldern, 36.800 bei 10. Lang lohnt sich nur bei großen Mengen.
 - Unterhalt für Strecken ist noch nicht entschieden, nicht ohne Absprache einbauen.
 
+### Bezahlung für Waren (Paket 1.2, Stand 30.12.2026, noch in keinem Release)
+Ab Werk wächst die Bezahlung endlos mit der Entfernung. Jetzt: Grundbetrag wie für 30 Felder (über die ersten 15 Felder ansteigend),
+volle Bezahlung bis 100 Felder, dahinter 40 % je Feld. Der Zeitverlust bleibt. Fahrgäste, Post und Wertsachen unverändert.
+- NewGRF-Callback `profit`, kein C++-Code. `tools/preise/bezahltest.py` vergleicht die Beträge im Spiel mit der Formel: bestanden.
+- Paket 1.1 bleibt in `media/newgrf/` liegen: Spielstände aus v0.4 laden es und behalten ihre Preise (`bezahltest.py --alt <Szenario>`).
+
+Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken. „Jahre“: bis Strecke und Fahrzeuge verdient sind.
+
+| Kette | vorher | jetzt | Jahre vorher | Jahre jetzt |
+| --- | --- | --- | --- | --- |
+| Erz, LKW, 33 Felder | 8.800 | 25.900 | 2,9 | 1,0 |
+| Erz, Zug, 22 Felder | 9.500 | 31.400 | 4,8 | 1,5 |
+| Stahl, LKW, 171 Felder | 53.000 | 48.200 | 3,4 | 3,3 |
+| Stahl, Zug, 157 Felder | 57.400 | 54.900 | 2,3 | 2,4 |
+| Kohle, LKW, 343 Felder | 177.800 | 98.400 | 1,8 | 3,1 |
+| Kohle, LKW auf der Autobahn | 237.300 | 141.700 | 1,9 | 3,5 |
+| Kohle, Zug mit 10 Feldern | 118.700 | 75.900 | 1,5 | 2,4 |
+
+- Schiff mit 100 Einheiten Kohle: 171 Felder 10.200 statt 11.000, 512 Felder 18.100 statt 31.500. Kosten 299 und 1.108.
+- Offen, mit dem Nutzer klären: Kurze Erzstrecken sind jetzt am schnellsten verdient. Ein Grundbetrag von 15 Feldern läge dazwischen.
+
 ## Autobahn (nur `braunschweig*`, Stand 30.12.2026, noch in keinem Release)
 Eigener Straßentyp `AUTB` aus dem Paket „Autobahn“ (`tools/autobahn/`, bauen mit `bauen.sh`). Alle Fahrzeuge der Straße dürfen darauf.
 Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneben, Städte bauen sie nicht, Bahnübergänge sind erlaubt.
@@ -140,7 +161,7 @@ Baupreis dreimal Straße (Umbau: Neubau plus Abriss), keine Häuser direkt daneb
 - Grafik: `grafik.py` leitet sie aus den Straßen von OpenGFX2 High Def ab (GPL v2 oder neuer), dunkler, bläulich, durchgehende Linien.
 - `autobahntest.py`: Preis, Brücke, Tunnel, Umbau, Tempo (Bus 90 statt 60 km/h), Wegwahl, Zwischenspeicher: bestanden.
 
-`liefertest.py braunschweig --nur <Kette>` ohne und mit `--autobahn`, Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken:
+`liefertest.py braunschweig --nur <Kette>` ohne und mit `--autobahn`, noch mit der alten Bezahlung (1.1), Gewinn im Mittel der Jahre 2 bis 4, je ein Lauf, Fördermengen schwanken:
 
 | Kette | Straße: LKW, Gewinn | Autobahn: LKW, Gewinn | Umbau der Strecke |
 | --- | --- | --- | --- |
