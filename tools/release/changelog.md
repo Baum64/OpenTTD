@@ -10,6 +10,8 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 
 **Alle Karten**
 - Die Karten ohne Industrie sind nicht mehr dabei. In der Liste steht jede Region nur noch einmal.
+- Die Kaufliste für Fahrzeuge öffnet mit bis zu fünf statt drei Zeilen.
+- Die Oberfläche ist rund ein Viertel kleiner und verdeckt weniger von der Karte. Ändern: Spieloptionen → Größe der Oberfläche.
 
 **Gut zu wissen**
 - Host und Mitspieler brauchen beide v0.5.1.

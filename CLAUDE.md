@@ -6,7 +6,8 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 ## Regeln
 - Antworten und Dokumentation auf Deutsch. C++-Code nach `CODINGSTYLE.md`.
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
-  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen.
+  Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
+  Höhe der Kaufliste, automatische Größe der Oberfläche.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -99,6 +100,12 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
   Transparenz) überschreiben die Funktion, sonst erscheint die falsche Taste.
 - Neuer Tastenbefehl: Namen in `src/table/hotkey_names.h` und beiden Sprachdateien ergänzen, sonst schlägt
   `src/tests/test_hotkeys.cpp` fehl. In `german.txt` heißt der Platzhalter `{STRING}`, auch wo Englisch `{RAW_STRING}` hat.
+
+## Oberfläche
+- Kaufliste (`src/build_vehicle_gui.cpp`): öffnet mit bis zu 5 Zeilen, wenn es so viele Fahrzeuge gibt, sonst mit 3. Kleiner ziehen geht. Eine vom
+  Spieler gespeicherte Standardgröße hat Vorrang.
+- Automatische Größe (`GetAutomaticScale` in `src/gfx.cpp`): Bezug 800 × 600 statt 640 × 480, damit weniger Karte verdeckt ist. Fenster 2048 × 1080:
+  175 statt 225 %. Unter 200 % nimmt das Spiel die kleineren Symbole. Der Regler in den Spieloptionen hat Vorrang.
 
 ## Automatische Wartung
 - Intervall: `GetNewCompanySettings` (`src/settings.cpp`) ersetzt für neue Firmen Werte, die nicht zur Zeiteinheit des
