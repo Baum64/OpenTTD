@@ -1,25 +1,28 @@
 /* Logistikspiel: Kostenverhaeltnisse der Verkehrsmittel naeher an der Wirklichkeit. Bauen: siehe bauen.sh
  * Gehoert zu einem Wertverlust der Fracht von 50 % (economy.cargo_aging_rate).
- * Basispreise sind Zweierpotenzen: 1 = x2, 2 = x4, -1 = x0,5.
+ * Basispreise sind Zweierpotenzen: 1 = x2, 2 = x4, 4 = x16.
  */
 grf {
 	grfid: "LDP\03";
 	name: string(STR_NAME);
 	desc: string(STR_BESCHREIBUNG);
-	version: 3;
-	/* Spielstaende mit 1.1 behalten ihre Preise, deshalb liegt auch das alte Paket weiter in media/newgrf/. */
-	min_compatible_version: 3;
+	version: 4;
+	/* Spielstaende mit 1.1 und 1.2 behalten ihre Preise, deshalb liegen auch die alten Pakete weiter in media/newgrf/. */
+	min_compatible_version: 4;
 }
 
 basecost {
 	/* Ab Werk kostet ein Feld Gleis nur halb so viel wie ein Feld Strasse. */
 	PR_BUILD_RAIL: 2;
-	/* Lkw : Zug : Schiff je Tonne und Feld danach rund 1 : 0,2 : 0,15. Das Vierfache war im Test zu viel. */
+	/* Bei Zuegen und Lkw war das Vierfache im Test zu viel. */
 	PR_RUNNING_TRAIN_STEAM: 1;
 	PR_RUNNING_TRAIN_DIESEL: 1;
 	PR_RUNNING_TRAIN_ELECTRIC: 1;
 	PR_RUNNING_ROADVEH: 1;
-	PR_RUNNING_SHIP: -1;
+	/* Ein Schiff hatte seinen Kaufpreis nach 0,4 Jahren verdient, Lkw und Zuege samt Strecke erst nach 1,9 bis 3,6 Jahren.
+	 * Der Betrieb bleibt deshalb wie ab Werk (in 1.2 die Haelfte). */
+	PR_BUILD_VEHICLE_SHIP: 2;
+	PR_BUILD_STATION_DOCK: 4;
 	/* Ein Flugzeug kostete nur sechsmal so viel wie ein Bus und verdiente das Zehnfache. */
 	PR_BUILD_VEHICLE_AIRCRAFT: 1;
 }

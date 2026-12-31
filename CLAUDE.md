@@ -61,7 +61,7 @@ Niedersachsen (die ersten zwölf Pakete der folgenden Aufzählung). `newgrf_eins
 - Eigenes 13. Paket „Flughafenpreise“ 1.1 (Quelle und Bau: `tools/preise/flughafen/`): Flughafenbau × 8,
   Betriebskosten der Flugzeuge × 4. Bisher nur in den
   Szenarien `braunschweig*` enthalten, die übrigen sind älter.
-- Eigenes 14. Paket „Transportkosten“ 1.2 (`tools/preise/logistik/`), ebenfalls nur in `braunschweig*`, siehe „Transportkosten“.
+- Eigenes 14. Paket „Transportkosten“ 1.3 (`tools/preise/logistik/`), nur in `braunschweig*`, `nordsee*` und `steiermark*`, siehe „Transportkosten“.
   Preise nie in einem veröffentlichten Paket ändern, sondern ein neues anlegen: Alte Spielstände bekämen sonst neue Preise.
 - Reine Preispakete am Ende der Liste setzt `newgrf_einsetzen.py` auch in fertige Industrie-Szenarien ein (Namen angeben).
 - Dazu SHARK 1.0 (Schiffe), Industrial Stations Renewal 1.0.2, Industrial Trackset 1.5, ISR Rail & Road Depots 0.2.
@@ -209,7 +209,7 @@ beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auc
 Ziel: Verhältnisse näher an der Wirklichkeit, ohne echte Gewinnspannen von wenigen Prozent. Kosten aus Betrieb und Kaufpreis je Tonne
 und Feld bei voller Dauerfahrt, Lkw : Zug : Schiff: vorher rund 1 : 0,2 : 0,5, jetzt 1 : 0,2 : 0,15. Echt laut DST-Bericht 1895
 (2008) Lkw : Schiff grob 1 : 0,1 bis 0,2.
-- Paket „Transportkosten“: Gleisbau × 4 (300 je Feld, Straße 142), Betrieb Züge und Straße × 2, Schiffe × 0,5, Güter und Post
+- Paket „Transportkosten“: Gleisbau × 4 (300 je Feld, Straße 142), Betrieb Züge und Straße × 2, Schiffe × 0,5 (bis 1.2, seitdem wie ab Werk), Güter und Post
   + 20 %, Kohle und Eisenerz − 10 %, Flugzeuge kosten das Doppelte (61.523).
 - Eilige Fracht: Bei 25 % Wertverlust kann eine NewGRF höchstens 0,8 % je 10 Tage abziehen, zu wenig. Deshalb 50 % und für Massengut
   60 Perioden (300 Tage) ohne Verlust. Güter verlieren in 100 Tagen rund 14 %, Fahrgäste 11 %, Kohle nichts. Stahl ist unverändert, weil
@@ -234,6 +234,25 @@ Jahre, bis Strecke und Fahrzeuge verdient sind (Gewinn der Jahre 2 bis 4, je ein
 - Kohle mit einem Zug, Bahnsteige 3 Felder, Gewinn im Mittel der Jahre 2 bis 4: 3 Felder langer Zug 50.300, 10 Felder 118.700, mit
   Ladestrafe 73.800. Stahl mit zwei Zügen (Bahnsteige 5 Felder): 37.800 bei 5 Feldern, 36.800 bei 10. Lang lohnt sich nur bei großen Mengen.
 - Unterhalt für Strecken ist noch nicht entschieden, nicht ohne Absprache einbauen.
+
+### Schiffspreise (Paket 1.3, Stand 31.12.2026, noch in keinem Release)
+Auf Wunsch des Nutzers, weil Schiffe zu viel verdienten: Kauf × 4, Hafen × 16 (4.200), Betrieb wie ab Werk (vorher halb so viel). Gilt für alle
+drei Karten mit `newgrf.cfg`. Paket 1.2 bleibt liegen: Spielstände aus v0.5 und v0.6 behalten ihre Preise (mit altem Szenario geprüft).
+`schiffsgewinntest.py`, Kohle, Karte Nordsee, je zwei Startwerte. „Jahre“: bis Schiff und halber Bau (zwei Häfen, Werft) verdient sind.
+Zum Vergleich Lkw und Züge samt Strecke: 1,9 bis 3,9 Jahre.
+
+| Strecke | Schiff | Gewinn vorher | Gewinn jetzt | Jahre vorher | Jahre jetzt |
+| --- | --- | --- | --- | --- | --- |
+| 30 Felder | 110 t | 13.200 bis 14.800 | 12.800 | 0,5 bis 0,6 | 2,7 |
+| 30 Felder | 360 t | 47.700 bis 53.300 | 45.900 bis 48.700 | 0,4 bis 0,5 | 1,8 bis 2,0 |
+| 219 Felder | 110 t | 13.100 | 11.900 | 0,6 | 2,9 |
+| 219 Felder | 360 t | 35.700 | 33.900 | 0,6 | 2,6 |
+| 331 Felder | 110 t | 6.200 | 5.000 | 1,3 | 7,0 |
+| 331 Felder | 360 t | 22.300 | 20.500 | 1,0 | 4,4 |
+
+- Lange Strecken lohnen sich weniger, weil die Schiffe langsam sind und jenseits von 100 Feldern nur 40 % je Feld bezahlt wird.
+- Danach bestanden: Industrietest (drei Karten), Schutztest (Braunschweig, Nordsee), Bohrinsel- und Bezahltest, Schiffstest `braunschweig elbe` und
+  `nordsee weser`. Flug-, Liefertest (Braunschweig) und Zugtest (Steiermark, Kohle) laufen durch.
 
 ### Bezahlung für Waren (Paket 1.2, Stand 30.12.2026, noch in keinem Release)
 Ab Werk wächst die Bezahlung endlos mit der Entfernung. Jetzt: Grundbetrag wie für 15 Felder (über die ersten 15 Felder ansteigend),
@@ -304,6 +323,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
 ../.venv/bin/python tools/karte/bohrinseltest.py                  # Öl von den Bohrinseln zu den Raffinerien (nur Nordsee)
+../.venv/bin/python tools/karte/schiffsgewinntest.py              # Kosten und Gewinn von Kohleschiffen (nur Nordsee)
 ../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
 ../.venv/bin/python tools/karte/wartungstest.py braunschweig       # Wartungsintervall und Fahrt zum entfernten Depot
 ../.venv/bin/python tools/karte/autobahntest.py                    # Tempo, Wegwahl und Bau der Autobahn (nur Braunschweig)

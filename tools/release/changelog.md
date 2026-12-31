@@ -2,6 +2,15 @@
 
 Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-deutschland.yml`).
 
+## v0.7
+
+**Schiffe (Karten Braunschweig, Nordsee, Steiermark, nur in neuen Spielen)**
+- Schiffe kosten viermal so viel, Häfen sechzehnmal, der Betrieb das Doppelte. Bisher war ein Schiff oft schon nach wenigen Minuten bezahlt.
+- Laufende Spiele behalten ihre Preise.
+
+**Oberfläche**
+- Die Kaufliste für Fahrzeuge öffnet mit bis zu sieben statt fünf Zeilen.
+
 ## v0.6
 
 **Neue Karten**

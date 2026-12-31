@@ -3,7 +3,7 @@
 set -euo pipefail
 hier=$(cd "$(dirname "$0")" && pwd)
 wurzel=$(cd "$hier/../../.." && pwd)
-name=4c445003-Transportkosten-1.2
+name=4c445003-Transportkosten-1.3
 arbeit=$(mktemp -d)
 trap 'rm -rf "$arbeit"' EXIT
 mkdir "$arbeit/$name"
@@ -12,5 +12,5 @@ cpp -P -undef -nostdinc "$hier/logistik.nml" "$arbeit/logistik.nml"  # setzt die
 	--lang-dir "$hier/lang" --cache-dir "$arbeit/nml" logistik.nml)
 cp "$wurzel/COPYING.md" "$arbeit/$name/license.txt"
 cp "$hier/logistik.nml" "$arbeit/$name/"
-tar --sort=name --mtime=2026-12-30 --owner=0 --group=0 --numeric-owner -C "$arbeit" -cf "$wurzel/media/newgrf/$name.tar" "$name"
+tar --sort=name --mtime=2026-12-31 --owner=0 --group=0 --numeric-owner -C "$arbeit" -cf "$wurzel/media/newgrf/$name.tar" "$name"
 md5sum "$arbeit/$name/logistik.grf"
