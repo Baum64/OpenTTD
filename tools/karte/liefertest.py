@@ -30,7 +30,13 @@ KETTEN = [
     ("Kohle", "COAL", "Bergwerk Ost", "Kraftwerk Bergkamen"),
 ]
 # Bergkamen liegt nicht auf der Karte.
-KETTEN_REGION = {"braunschweig": [*KETTEN[:2], ("Kohle", "COAL", "Tagebau Schöningen", "Gemeinschaftskraftwerk Hannover")]}
+KETTEN_REGION = {"braunschweig": [*KETTEN[:2], ("Kohle", "COAL", "Tagebau Schöningen", "Gemeinschaftskraftwerk Hannover")],
+                 "nordsee": [("Getreide", "GRAI", "Ostfriesland", "Muehle Wilhelmshaven"), ("Vieh", "LVST", "Oldenburger Münsterland", "Vechta")],
+                 "steiermark": [("Erz", "IORE", "Eisenerz", "Leoben"), ("Kohle", "COAL", "Köflach", "Voitsberg")]}
+
+# Industrienummern je Fracht, siehe TYPEN in industrie_bauen.py
+QUELLTYP = {"GRAI": (9,), "LVST": (9,), "IORE": (18,), "COAL": (0,)}
+ZIELTYP = {"GRAI": (6,), "LVST": (6,), "IORE": (8,), "COAL": (1,)}
 
 LESEN = '''
 import gdb, json
@@ -432,8 +438,18 @@ def karte_lesen(arbeit):
 
 def werke_finden(k, ketten=None):
     """Ordnet die echten Werke der Ketten den Industrien im Spiel zu."""
-    from industrie_bauen import STANDORTE, TYPEN
+    from industrie_bauen import ROHSTOFFE, STANDORTE, TYPEN
     werke = {}
+    # Regionen mit eigener Liste: die Standorte so nehmen, wie industrie_bauen.py sie gesetzt hat.
+    gebaut = karte.CACHE / f"industrie_{karte.NAME}" / "industrie_ergebnis.json"
+    if karte.NAME in ("nordsee", "steiermark"):
+        lage = {(w[1], w[2]): w for w in k.industrien}
+        for name, fracht, von, nach in ketten:
+            for ort, quelle in ((von, True), (nach, False)):
+                x, y = next(e["gebaut"] for e in json.loads(gebaut.read_text(encoding="utf-8"))
+                            if e["name"] == ort and e["gebaut"] and (e["art"] in ROHSTOFFE) == quelle and e["typ"] in (QUELLTYP[fracht] if quelle else ZIELTYP[fracht]))
+                werke[ort] = min(lage.values(), key=lambda w, x=x, y=y: math.dist((x, y), (w[1] + 2, w[2] + 2)))
+        return werke
     for s in json.loads(STANDORTE.read_text(encoding="utf-8")):
         if any(s["name"] in kette[2:] for kette in ketten or KETTEN):
             rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])

@@ -46,8 +46,10 @@ Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/O
 | Deutschland | 2048 × 2048 Felder | rund 440 m je Feld | 150 |
 | Niedersachsen und Umland | 1024 × 1024 Felder | rund 350 m je Feld | 128 |
 | Raum Braunschweig mit Hamburg und Hannover | 1024 × 512 Felder | rund 350 m je Feld | 87 |
-| Nordseeküste mit Hamburg, Bremen und Bremerhaven | 1024 × 512 Felder | rund 350 m je Feld | 65 |
+| Nordseeküste mit Hamburg, Bremen und Bremerhaven | 1024 × 512 Felder | rund 350 m je Feld | 146 |
 | Steiermark mit Graz | 512 × 512 Felder | rund 350 m je Feld | 53 |
+
+Auf den Karten Nordsee und Steiermark sind kleine Orte größer, als es ihrer Einwohnerzahl entspricht. Die Berge der Steiermark sind flacher als in Wirklichkeit, sonst wären viele Gruben auf der Straße nicht erreichbar.
 
 Die Release-Pakete enthalten alle fünf. Im Spiel unter „Szenario spielen“ laden: `deutschland_industrie`, `niedersachsen_industrie`, `braunschweig_industrie`, `nordsee_industrie` oder `steiermark_industrie`. Nur für einen eigenen Build die Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `build/scenario/` kopieren.
 

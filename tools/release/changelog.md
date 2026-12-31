@@ -5,8 +5,8 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 ## v0.6
 
 **Neue Karten**
-- Nordsee: Ostfriesland bis Lübeck mit Hamburg, Bremen und Bremerhaven, dazu zwei Häfen, die Importkohle liefern.
-- Steiermark: Graz und Umgebung, die kleinste Karte.
+- Nordsee: Ostfriesland bis Lübeck mit Hamburg, Bremen und Bremerhaven, dazu viele Dörfer mit Höfen und Mühlen. Fünf Bohrinseln, Häfen für Erz, Holz und Kohle und Werke am Wasser sorgen für Seehandel.
+- Steiermark: Graz und Umgebung, die kleinste Karte, mit Erz, Kohle, Holz und Landwirtschaft.
 - Beide haben denselben Maßstab und dieselben Preise wie Braunschweig. Sie sind noch nicht lange angespielt.
 
 **Industrie**

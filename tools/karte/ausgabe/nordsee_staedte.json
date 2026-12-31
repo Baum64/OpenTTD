@@ -453,5 +453,572 @@
   "city": false,
   "x": 0.6898239,
   "y": 0.4540567
+ },
+ {
+  "name": "Wittmund",
+  "population": 200,
+  "city": false,
+  "x": 0.4138943,
+  "y": 0.2487781
+ },
+ {
+  "name": "Schwanewede",
+  "population": 199,
+  "city": false,
+  "x": 0.6311155,
+  "y": 0.3963832
+ },
+ {
+  "name": "Schenefeld",
+  "population": 199,
+  "city": false,
+  "x": 0.4080235,
+  "y": 0.6251222
+ },
+ {
+  "name": "Mölln",
+  "population": 195,
+  "city": false,
+  "x": 0.3923679,
+  "y": 0.78348
+ },
+ {
+  "name": "Schneverdingen",
+  "population": 190,
+  "city": false,
+  "x": 0.7093933,
+  "y": 0.6202346
+ },
+ {
+  "name": "Uetersen",
+  "population": 189,
+  "city": false,
+  "x": 0.3551859,
+  "y": 0.5967742
+ },
+ {
+  "name": "Bad Segeberg",
+  "population": 185,
+  "city": false,
+  "x": 0.2005871,
+  "y": 0.7140762
+ },
+ {
+  "name": "Bremervörde",
+  "population": 184,
+  "city": false,
+  "x": 0.4804305,
+  "y": 0.4970674
+ },
+ {
+  "name": "Langen",
+  "population": 184,
+  "city": false,
+  "x": 0.3982387,
+  "y": 0.4002933
+ },
+ {
+  "name": "Südbrookmerland",
+  "population": 184,
+  "city": false,
+  "x": 0.4589041,
+  "y": 0.1695992
+ },
+ {
+  "name": "Rhauderfehn",
+  "population": 182,
+  "city": false,
+  "x": 0.6624266,
+  "y": 0.2018573
+ },
+ {
+  "name": "Wurster Nordseeküste",
+  "population": 175,
+  "city": false,
+  "x": 0.2906067,
+  "y": 0.4022483
+ },
+ {
+  "name": "Eutin",
+  "population": 172,
+  "city": false,
+  "x": 0.0753425,
+  "y": 0.7697947
+ },
+ {
+  "name": "Wittenberge",
+  "population": 169,
+  "city": false,
+  "x": 0.7759295,
+  "y": 0.983871
+ },
+ {
+  "name": "Schwarzenbek",
+  "population": 169,
+  "city": false,
+  "x": 0.4686888,
+  "y": 0.7463343
+ },
+ {
+  "name": "Bassum",
+  "population": 166,
+  "city": false,
+  "x": 0.869863,
+  "y": 0.4188661
+ },
+ {
+  "name": "Wardenburg",
+  "population": 166,
+  "city": false,
+  "x": 0.7348337,
+  "y": 0.3211144
+ },
+ {
+  "name": "Bargteheide",
+  "population": 164,
+  "city": false,
+  "x": 0.3297456,
+  "y": 0.7052786
+ },
+ {
+  "name": "Loxstedt",
+  "population": 160,
+  "city": false,
+  "x": 0.4863014,
+  "y": 0.4081134
+ },
+ {
+  "name": "Neustadt in Holstein",
+  "population": 160,
+  "city": false,
+  "x": 0.0949119,
+  "y": 0.8059629
+ },
+ {
+  "name": "Hude",
+  "population": 158,
+  "city": false,
+  "x": 0.7074364,
+  "y": 0.3709677
+ },
+ {
+  "name": "Großenkneten",
+  "population": 155,
+  "city": false,
+  "x": 0.8052838,
+  "y": 0.3338221
+ },
+ {
+  "name": "Ratekau",
+  "population": 155,
+  "city": false,
+  "x": 0.1908023,
+  "y": 0.7913001
+ },
+ {
+  "name": "Garrel",
+  "population": 154,
+  "city": false,
+  "x": 0.797456,
+  "y": 0.2888563
+ },
+ {
+  "name": "Bad Bramstedt",
+  "population": 154,
+  "city": false,
+  "x": 0.2123288,
+  "y": 0.6368524
+ },
+ {
+  "name": "Weener",
+  "population": 152,
+  "city": false,
+  "x": 0.6585127,
+  "y": 0.1656891
+ },
+ {
+  "name": "Munster",
+  "population": 151,
+  "city": false,
+  "x": 0.7876712,
+  "y": 0.6749756
+ },
+ {
+  "name": "Brake",
+  "population": 151,
+  "city": false,
+  "x": 0.5684932,
+  "y": 0.3768328
+ },
+ {
+  "name": "Ratzeburg",
+  "population": 150,
+  "city": false,
+  "x": 0.3454012,
+  "y": 0.7961877
+ },
+ {
+  "name": "Ritterhude",
+  "population": 150,
+  "city": false,
+  "x": 0.6624266,
+  "y": 0.4266862
+ },
+ {
+  "name": "Harsefeld",
+  "population": 150,
+  "city": false,
+  "x": 0.5019569,
+  "y": 0.5654936
+ },
+ {
+  "name": "Langwedel",
+  "population": 150,
+  "city": false,
+  "x": 0.7798434,
+  "y": 0.5029326
+ },
+ {
+  "name": "Jever",
+  "population": 150,
+  "city": false,
+  "x": 0.4138943,
+  "y": 0.271261
+ },
+ {
+  "name": "Schiffdorf",
+  "population": 150,
+  "city": false,
+  "x": 0.4452055,
+  "y": 0.4110459
+ },
+ {
+  "name": "Tostedt",
+  "population": 150,
+  "city": false,
+  "x": 0.6056751,
+  "y": 0.6045943
+ },
+ {
+  "name": "Saterland",
+  "population": 150,
+  "city": false,
+  "x": 0.7172211,
+  "y": 0.2302053
+ },
+ {
+  "name": "Löningen",
+  "population": 150,
+  "city": false,
+  "x": 0.9324853,
+  "y": 0.2360704
+ },
+ {
+  "name": "Hatten",
+  "population": 150,
+  "city": false,
+  "x": 0.7622309,
+  "y": 0.3494624
+ },
+ {
+  "name": "Quakenbrück",
+  "population": 150,
+  "city": false,
+  "x": 0.9716243,
+  "y": 0.273216
+ },
+ {
+  "name": "Wiesmoor",
+  "population": 150,
+  "city": false,
+  "x": 0.5215264,
+  "y": 0.2380254
+ },
+ {
+  "name": "Großefehn",
+  "population": 150,
+  "city": false,
+  "x": 0.5293542,
+  "y": 0.2106549
+ },
+ {
+  "name": "Rosengarten",
+  "population": 150,
+  "city": false,
+  "x": 0.5450098,
+  "y": 0.6388074
+ },
+ {
+  "name": "Barßel",
+  "population": 150,
+  "city": false,
+  "x": 0.6624266,
+  "y": 0.2390029
+ },
+ {
+  "name": "Zeven",
+  "population": 150,
+  "city": false,
+  "x": 0.5958904,
+  "y": 0.5234604
+ },
+ {
+  "name": "Haselünne",
+  "population": 150,
+  "city": false,
+  "x": 0.9716243,
+  "y": 0.1813294
+ },
+ {
+  "name": "Barsbüttel",
+  "population": 150,
+  "city": false,
+  "x": 0.4295499,
+  "y": 0.6886608
+ },
+ {
+  "name": "Beverstedt",
+  "population": 150,
+  "city": false,
+  "x": 0.5097847,
+  "y": 0.4393939
+ },
+ {
+  "name": "Ottersberg",
+  "population": 150,
+  "city": false,
+  "x": 0.7172211,
+  "y": 0.4990225
+ },
+ {
+  "name": "Twistringen",
+  "population": 150,
+  "city": false,
+  "x": 0.9011742,
+  "y": 0.4042033
+ },
+ {
+  "name": "Bergen",
+  "population": 150,
+  "city": false,
+  "x": 0.8992172,
+  "y": 0.6505376
+ },
+ {
+  "name": "Bad Fallingbostel",
+  "population": 150,
+  "city": false,
+  "x": 0.8639922,
+  "y": 0.6006843
+ },
+ {
+  "name": "Scheeßel",
+  "population": 150,
+  "city": false,
+  "x": 0.6761252,
+  "y": 0.5615836
+ },
+ {
+  "name": "Brunsbüttel",
+  "population": 150,
+  "city": false,
+  "x": 0.2240705,
+  "y": 0.5
+ },
+ {
+  "name": "Emstek",
+  "population": 150,
+  "city": false,
+  "x": 0.8855186,
+  "y": 0.3103617
+ },
+ {
+  "name": "Zetel",
+  "population": 150,
+  "city": false,
+  "x": 0.5117417,
+  "y": 0.2829912
+ },
+ {
+  "name": "Ihlow",
+  "population": 150,
+  "city": false,
+  "x": 0.5136986,
+  "y": 0.1832845
+ },
+ {
+  "name": "Apen",
+  "population": 150,
+  "city": false,
+  "x": 0.6330724,
+  "y": 0.2507331
+ },
+ {
+  "name": "Uplengen",
+  "population": 150,
+  "city": false,
+  "x": 0.5802348,
+  "y": 0.240958
+ },
+ {
+  "name": "Ostrhauderfehn",
+  "population": 150,
+  "city": false,
+  "x": 0.6800391,
+  "y": 0.214565
+ },
+ {
+  "name": "Hagenow",
+  "population": 150,
+  "city": false,
+  "x": 0.5097847,
+  "y": 0.8782991
+ },
+ {
+  "name": "Ludwigslust",
+  "population": 150,
+  "city": false,
+  "x": 0.5684932,
+  "y": 0.9359726
+ },
+ {
+  "name": "Lauenburg/Elbe",
+  "population": 150,
+  "city": false,
+  "x": 0.5489237,
+  "y": 0.7609971
+ },
+ {
+  "name": "Scharbeutz",
+  "population": 150,
+  "city": false,
+  "x": 0.1477495,
+  "y": 0.7932551
+ },
+ {
+  "name": "Jork",
+  "population": 150,
+  "city": false,
+  "x": 0.4510763,
+  "y": 0.5987292
+ },
+ {
+  "name": "Krummhörn",
+  "population": 150,
+  "city": false,
+  "x": 0.4921722,
+  "y": 0.1187683
+ },
+ {
+  "name": "Drochtersen",
+  "population": 150,
+  "city": false,
+  "x": 0.3473581,
+  "y": 0.5439883
+ },
+ {
+  "name": "Südheide",
+  "population": 150,
+  "city": false,
+  "x": 0.8855186,
+  "y": 0.6857283
+ },
+ {
+  "name": "Boizenburg/Elbe",
+  "population": 150,
+  "city": false,
+  "x": 0.5489237,
+  "y": 0.7913001
+ },
+ {
+  "name": "Glückstadt",
+  "population": 150,
+  "city": false,
+  "x": 0.2906067,
+  "y": 0.5518084
+ },
+ {
+  "name": "Wittingen",
+  "population": 150,
+  "city": false,
+  "x": 0.9481409,
+  "y": 0.7961877
+ },
+ {
+  "name": "Malente",
+  "population": 150,
+  "city": false,
+  "x": 0.055773,
+  "y": 0.7580645
+ },
+ {
+  "name": "Hagen im Bremischen",
+  "population": 150,
+  "city": false,
+  "x": 0.5547945,
+  "y": 0.4071359
+ },
+ {
+  "name": "Barmstedt",
+  "population": 150,
+  "city": false,
+  "x": 0.2964775,
+  "y": 0.6143695
+ },
+ {
+  "name": "Goldenstedt",
+  "population": 150,
+  "city": false,
+  "x": 0.909002,
+  "y": 0.3602151
+ },
+ {
+  "name": "Werlte",
+  "population": 150,
+  "city": false,
+  "x": 0.8600783,
+  "y": 0.2233627
+ },
+ {
+  "name": "Friedeburg",
+  "population": 150,
+  "city": false,
+  "x": 0.4902153,
+  "y": 0.2575758
+ },
+ {
+  "name": "Kirchlinteln",
+  "population": 150,
+  "city": false,
+  "x": 0.8150685,
+  "y": 0.530303
+ },
+ {
+  "name": "Grevesmühlen",
+  "population": 150,
+  "city": false,
+  "x": 0.241683,
+  "y": 0.8753666
+ },
+ {
+  "name": "Norderney",
+  "population": 150,
+  "city": false,
+  "x": 0.3238748,
+  "y": 0.1344086
+ },
+ {
+  "name": "Borkum",
+  "population": 150,
+  "city": false,
+  "x": 0.390411,
+  "y": 0.0483871
+ },
+ {
+  "name": "Langeoog",
+  "population": 150,
+  "city": false,
+  "x": 0.3023483,
+  "y": 0.1989247
  }
 ]

@@ -1,14 +1,14 @@
 Ausschnitt: EPSG:3035, Rechtswert 4605902 bis 4785902, Hochwert 2601020 bis 2781020
 512 x 512 Felder, 351.6 m je Feld, Landanteil 100.0%
-Gewaesser: 4609 Felder, davon 166 in 1 Seen und 30 mit Gefaelle (alle schleusentauglich); 1661 zur Verbreiterung; 1 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 11 Stufen; 0 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
+Gewaesser: 4617 Felder, davon 166 in 1 Seen und 14 mit Gefaelle (alle schleusentauglich); 1669 zur Verbreiterung; 1 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 5 Stufen; 0 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
 
 53 Staedte, kleinste: Admont
 Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
-  Graz     X= 295 Y= 364  47.071 N 15.439 O  0.03 km  367 m = Stufe 7
-  Leoben   X= 202 Y= 284  47.383 N 15.098 O  0.14 km  534 m = Stufe 10
-  Judenburg X= 275 Y= 194  47.171 N 14.660 O  0.35 km  720 m = Stufe 12
-  Liezen   X= 156 Y=  95  47.566 N 14.232 O  0.76 km  640 m = Stufe 11
-  Hartberg X= 220 Y= 473  47.281 N 15.969 O  0.09 km  362 m = Stufe 8
+  Graz     X= 295 Y= 364  47.071 N 15.439 O  0.03 km  367 m = Stufe 4
+  Leoben   X= 202 Y= 284  47.383 N 15.098 O  0.14 km  534 m = Stufe 5
+  Judenburg X= 275 Y= 194  47.171 N 14.660 O  0.35 km  720 m = Stufe 6
+  Liezen   X= 156 Y=  95  47.566 N 14.232 O  0.76 km  640 m = Stufe 6
+  Hartberg X= 220 Y= 473  47.281 N 15.969 O  0.09 km  362 m = Stufe 4
 Entfernungen (Karte gegen Erdoberflaeche):
   Graz-Leoben: 43.1 km / 43.2 km
   Graz-Liezen: 106.4 km / 106.0 km

@@ -23,7 +23,8 @@ BUILD = karte.ORDNER.parent.parent / "build"
 # Industrienummern des gemaessigten Klimas (src/table/build_industry.h)
 TYPEN = {"kraftwerk": 1, "raffinerie": 4, "autowerk": 6, "stahlwerk": 8,
          "kohlebergwerk": 0, "oelfeld": 11, "erzhafen": 18,
-         "holzwerk": 2, "wald": 3, "bauernhof": 9, "erzgrube": 18, "kohlehafen": 0}
+         "holzwerk": 2, "wald": 3, "bauernhof": 9, "erzgrube": 18, "kohlehafen": 0,
+         "bohrinsel": 5, "holzhafen": 3}
 # Importkohle ueber See: Kohlebergwerke mit doppelter Foerderung dort, wo ein schiffbarer Fluss die Karte verlaesst.
 # Feste Kartenfelder (x, y), denn der Kartenrand ist in jeder Region ein anderer.
 IMPORTHAEFEN = {"braunschweig": {"Elbmuendung": (30, 30), "Aller": (300, 12), "Weser": (542, 18)},
@@ -31,14 +32,18 @@ IMPORTHAEFEN = {"braunschweig": {"Elbmuendung": (30, 30), "Aller": (300, 12), "W
 # Rohstoffe kommen nach den Werken und weichen ihnen aus: Das Spiel verlangt mehr als 14 Felder Abstand
 # zwischen Bergwerk und Kraftwerk, Oelfeld und Raffinerie, Erzmine und Stahlwerk, Wald und Saegewerk,
 # Bauernhof und Fabrik. Neue Arten bekommen die hoechste Stufe, damit die uebrigen Standorte bleiben, wo sie sind.
-ROHSTOFFE = {"kohlebergwerk", "oelfeld", "erzhafen", "wald", "bauernhof", "erzgrube", "kohlehafen"}
+ROHSTOFFE = {"kohlebergwerk", "oelfeld", "erzhafen", "wald", "bauernhof", "erzgrube", "kohlehafen", "bohrinsel", "holzhafen"}
 STUFE = {"kohlebergwerk": 1, "oelfeld": 1, "erzhafen": 1, "holzwerk": 2, "wald": 3, "bauernhof": 3,
-         "erzgrube": 4, "kohlehafen": 8}
+         "erzgrube": 4, "kohlehafen": 8, "bohrinsel": 9, "holzhafen": 9}
+# Mehr Foerderung je Region und Art: Damit laufen kleine Hoefe normal und die grossen doppelt.
+MEHR = {"nordsee": {"bauernhof": 2, "erzhafen": 2}}
 # Waelder und Agrarregionen sind grosse Flaechen, die Koordinate ist nur ihre Mitte.
 UMKREIS = {"wald": 50, "bauernhof": 50}
 # Kleine Zentren (kleine_standorte.py) kommen ganz zuletzt: Werke in Stufe 6, Rohstoffe in Stufe 7. Ihre Koordinate ist
 # die Stadtmitte, deshalb der groessere Umkreis.
 KLEIN_STUFE, KLEIN_UMKREIS = 6, 40
+# Auf der Karte nordsee direkt ans Wasser, damit sich Seehandel lohnt.
+AM_UFER = {"raffinerie", "erzhafen", "kohlehafen", "holzhafen", "stahlwerk"}
 HINWEIS_AB = 8  # Felder Abstand zum echten Standort
 
 
@@ -46,6 +51,27 @@ def stufe(s):
     if s.get("klein"):
         return KLEIN_STUFE + (s["art"] in ROHSTOFFE)
     return s.get("stufe", STUFE.get(s["art"], 0))
+
+
+def ufer_felder():
+    """Startfelder fuer Werke, die hoechstens drei Felder neben Meer oder schiffbaren Fluessen liegen, ohne einzelne Seen."""
+    import schiffstest
+    _, wasser = schiffstest.gelaende_lesen()
+    offen = {(int(x), int(y)) for x, y in zip(*wasser.nonzero())}
+    nah = set()
+    while offen:
+        teil, rand = set(), [offen.pop()]
+        while rand:
+            x, y = rand.pop()
+            teil.add((x, y))
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n in offen:
+                    offen.remove(n)
+                    rand.append(n)
+        if len(teil) > 1500:
+            # Werke sind rund 4 x 4 Felder gross, das Startfeld ist ihre obere Ecke.
+            nah |= {(x - a, y - b) for x, y in teil for a in range(-3, 7) for b in range(-3, 7)}
+    return [f for f in nah if min(f) >= 0 and f[0] < wasser.shape[0] and f[1] < wasser.shape[1] and not wasser[f]]
 
 
 def main():
@@ -73,6 +99,11 @@ def main():
         sys.path.insert(0, str(STANDORTE.parent))
         import standorte_at
         standorte += standorte_at.standorte(json.loads((STANDORTE.parent / "staedte_at.json").read_text(encoding="utf-8")))
+    ufer = ufer_felder() if region == "nordsee" else None
+    if region == "nordsee":
+        sys.path.insert(0, str(STANDORTE.parent))
+        import standorte_nordsee
+        standorte += standorte_nordsee.standorte(json.loads((STANDORTE.parent / "staedte.json").read_text(encoding="utf-8")))
     for s in [] if nachtragen else sorted(standorte, key=stufe):
         rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])
         # Wie bei den Staedten: x ist die Bildzeile, y die Bildspalte.
@@ -82,10 +113,15 @@ def main():
                           "klein": s.get("klein", False),
                           "umkreis": s["umkreis"] if "umkreis" in s else KLEIN_UMKREIS if s.get("klein") else UMKREIS.get(s["art"], 30 if s["art"] in ROHSTOFFE else 20),
                           # Oelquellen koennen im gemaessigten Klima nur schrumpfen, nie wachsen.
-                          "schrumpft": s["art"] != "oelfeld"})
+                          "schrumpft": s["art"] not in ("oelfeld", "bohrinsel"),
+                          "faktor": (0.5 if s.get("klein") else s.get("faktor", 1)) * MEHR.get(region, {}).get(s["art"], 1)})
     liste += [{"name": f"Importhafen {name}", "art": "kohlehafen", "typ": TYPEN["kohlehafen"], "x": x, "y": y, "klein": False,
                "umkreis": 3 if region == "braunschweig" else 30, "schrumpft": False, "faktor": 2}
               for name, (x, y) in IMPORTHAEFEN.get(region, {}).items()]
+    if ufer:
+        for s in liste:
+            if s["art"] in AM_UFER or s["name"].startswith(("Muehle", "Holzhafen")):
+                s["felder"] = sorted((f for f in ufer if math.dist(f, (s["x"] - 2, s["y"] - 2)) < 70), key=lambda f, s=s: math.dist(f, (s["x"] - 2, s["y"] - 2)))
     (arbeit / "industrie.json").write_text(json.dumps(liste, ensure_ascii=False), encoding="utf-8")
 
     # VS Code als Flatpak: das Spiel ist gegen die Bibliotheken des Hostsystems gebaut.

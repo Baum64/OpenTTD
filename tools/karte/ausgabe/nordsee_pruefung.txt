@@ -2,7 +2,7 @@ Ausschnitt: EPSG:3035, Rechtswert 4084524 bis 4444524, Hochwert 3281682 bis 3461
 512 x 1024 Felder, 351.6 m je Feld, Landanteil 79.7%
 Gewaesser: 4290 Felder, davon 1055 in 4 Seen und 7 mit Gefaelle (alle schleusentauglich); 1452 zur Verbreiterung; 4 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 2 Stufen; 1 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
 
-65 Staedte, kleinste: Lilienthal
+146 Staedte, kleinste: Langeoog
 Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
   Hamburg  X= 225 Y= 672  53.549 N 9.999 O  0.42 km  9 m = Stufe 2
   Bremen   X= 373 Y= 445  53.076 N 8.808 O  0.10 km  13 m = Stufe 1

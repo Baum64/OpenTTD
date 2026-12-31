@@ -303,6 +303,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrietest.py niedersachsen     # alle Industrien nach drei Jahren noch da, alle Quellen fördern
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
+../.venv/bin/python tools/karte/bohrinseltest.py                  # Öl von den Bohrinseln zu den Raffinerien (nur Nordsee)
 ../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
 ../.venv/bin/python tools/karte/wartungstest.py braunschweig       # Wartungsintervall und Fahrt zum entfernten Depot
 ../.venv/bin/python tools/karte/autobahntest.py                    # Tempo, Wegwahl und Bau der Autobahn (nur Braunschweig)
@@ -338,14 +339,23 @@ Für einen eigenen Build `*_industrie.scn` nach `build/scenario/` kopieren.
 
 ### Karten `nordsee` und `steiermark` (Stand 31.12.2026)
 Auf Wunsch des Nutzers, Maßstab und Regeln wie Braunschweig (NewGRF-Liste `newgrf.cfg`, `szenario_bauen.sh <Region> 16 20 50 2 10 0`).
-- `nordsee`: 1024 breit × 512 hoch (360 × 180 km, Ostfriesland bis Lübeck), 65 Städte ab 20.000, 82 Industrien mit zwei
-  Kohle-Importhäfen (Wilhelmshaven, Brunsbüttel). Schiffstests `elbe` (Lauenburg–Brunsbüttel 250 Tage) und `weser`
-  (Bremen–Wilhelmshaven 174 Tage) bestanden.
-- `steiermark`: 512 × 512 (180 × 180 km), 53 Orte ab 5.000 (bei Abstand unter 20 Feldern nur der größere), 60 Industrien aus
+- `nordsee`: 1024 breit × 512 hoch (360 × 180 km, Ostfriesland bis Lübeck), 146 Orte ab 10.000 Einwohnern, dazu Norderney, Borkum und
+  Langeoog. 145 Industrien, die zusätzlichen aus `tools/wikidata/standorte_nordsee.py` (von Hand, nicht einzeln belegt).
+- `steiermark`: 512 × 512 (180 × 180 km), 53 Orte ab 5.000 (bei Abstand unter 20 Feldern nur der größere), 66 Industrien aus
   `tools/wikidata/standorte_at.py` (von Hand, nicht einzeln belegt). Städte und Schutzgebiete: `oesterreich_abrufen.py`.
-  Nur zwei Schutzgebiete auf der Karte, dort kein ebener Platz: `schutztest.py` findet nichts zu prüfen und meldet deshalb
-  Fehler. Schiffe nicht getestet.
-- Industrie- und bei `nordsee` Schutztest bestanden. Liefer-, Zug- und Flugtest gibt es für beide nicht. Noch nicht angespielt.
+- Auf Wunsch des Nutzers am selben Tag überarbeitet (Steiermark: größere Städte, mehr Rohstoffe; Nordsee: mehr Seehandel, attraktivere Landwirtschaft):
+  - Einwohner im Spiel weichen von „echte Einwohner / 100“ ab (`im_spiel` in `REGIONEN`): Nordsee mindestens 150, Steiermark 1,2 · E^0,65.
+    Steiermark zusammen 30.803 statt 9.513, Median 418 statt 81.
+  - Steiermark ist flacher (`hoechste_m` 9000): Vorher erreichten nur 19 von 41 Quellen ohne Tunnel ein Werk, jetzt alle.
+  - Nordsee: 5 Bohrinseln (`_ignore_industry_restrictions` nur für sie), Erz-, Holz- und Kohlehäfen. Hafenwerke stehen höchstens rund vier Felder vom Wasser
+    (`AM_UFER` in `industrie_bauen.py`). Höfe, Erz- und viele andere Quellen starten mit doppelter Förderung (`MEHR`, `faktor`).
+  - Den Anleger einer Bohrinsel gibt es erst, wenn sie fertig gebaut ist, rund 3.000 Ticks nach Spielbeginn.
+- Bestanden auf dem Endstand: Industrie-, Liefer-, Zug- und Lagertest auf beiden Karten; `nordsee` dazu Schutztest, Schiffstest `elbe` und `weser` und
+  `bohrinseltest.py` (Öl von allen fünf Inseln, Gewinn je Schiff im Mittel 29.000 bis 62.000 im Jahr).
+- Der Zugtest nutzt dort eigene Ketten (`KETTEN_ZUG`). Eisenerz, Seegraben und Trofaiach (Wald) haben ohne Erdarbeiten keinen Platz für einen Bahnhof.
+- `schutztest.py steiermark` meldet Fehler: Nur zwei Schutzgebiete, dort kein ebener Platz, also nichts zu prüfen.
+- Offen: Der Hof Norden (Nordsee) hat keinen Straßenweg zu einem Werk. An den Raffinerien Lauenburg, Neu Wulmstorf und Ritterhude fand die Test-KI
+  ohne Erdarbeiten keinen Hafenplatz. Flugtest fehlt für beide, in der Steiermark auch der Schiffstest. Noch nicht vom Nutzer angespielt.
 
 ## Importwege (aus dem Quellcode)
 - **Höhenkarte** (`src/heightmap.cpp`): PNG oder BMP, wird auf 8 Bit Graustufen reduziert, höchstens
@@ -536,7 +546,7 @@ Vor v0.5.1 (31.12.2026) bestanden, alle drei Karten: Industrie-, Schutz-, Schiff
 Ein Netzwerkspiel wurde nicht wiederholt.
 
 Vor v0.6 (31.12.2026) bestanden: Industrietest auf allen fünf Karten, Schutztest (ohne Steiermark, siehe dort), Schiffstest auf neun Strecken,
-Liefer-, Zug- und Lagertest auf den drei alten Karten, Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz,
+Liefer-, Zug- und Lagertest auf allen fünf Karten, Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz,
 zweigleisig, uebergang), Umlade-, Autobahn-, Bezahl- und Stufentest, ctest 105/105. Im Schiffstest `braunschweig aller` finden zwei Schiffe
 wie zuvor nicht aus der Werft in Braunschweig, Westrand–Hannover läuft. Ein Netzwerkspiel wurde nicht wiederholt.
 

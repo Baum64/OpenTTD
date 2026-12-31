@@ -66,8 +66,10 @@ def setzen(standorte, breite, hoehe):
     for nummer, s in enumerate(standorte):
         bekannt = set(industrien())
         gefunden = None
+        # Bohrinseln duerfen im Editor nur mit dieser Freigabe weiter als 32 Felder vom Kartenrand stehen.
+        gdb.execute(f"set var _ignore_industry_restrictions = {int(s['art'] == 'bohrinsel')}")
         # Das Startfeld ist die obere Ecke; Industrien sind rund vier Felder gross.
-        for x, y in suchreihenfolge(s["x"] - 2, s["y"] - 2, s["umkreis"]):
+        for x, y in s.get("felder") or suchreihenfolge(s["x"] - 2, s["y"] - 2, s["umkreis"]):
             if not (4 <= x < breite - 8 and 4 <= y < hoehe - 8):
                 continue
             speicher.write_memory(platz + 16, (y * breite + x).to_bytes(4, "little"))
@@ -80,7 +82,7 @@ def setzen(standorte, breite, hoehe):
         if gefunden is not None:
             adresse = int(industrien()[gefunden].dereference()["ctlflags"].address)
             speicher.write_memory(adresse, (dauerhaft if s["schrumpft"] else dauerhaft | stabil).to_bytes(1, "little"))
-            faktor = 0.5 if s["klein"] else s.get("faktor", 1)
+            faktor = s.get("faktor", 1)
             if faktor != 1:
                 foerderung_aendern(industrien()[gefunden].dereference(), speicher, faktor)
             ergebnis.append({**s, "nummer": gefunden, "gebaut": [x + 2, y + 2]})

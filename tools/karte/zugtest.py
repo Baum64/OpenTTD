@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prueft im echten Spiel, ob die Lieferketten mit Zuegen laufen und sich lohnen.
 
-Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig] [--preise] [--nur Kette[,Kette]] [--zuglaenge Felder]
+Aufruf: zugtest.py [niedersachsen|deutschland|braunschweig|nordsee|steiermark] [--preise] [--nur Kette[,Kette]] [--zuglaenge Felder]
 --zuglaenge laesst die Bahnsteige, wie sie sind, die Zuege duerfen laenger sein.
 --preise nimmt das Szenario mit der Preis-Erweiterung aus tools/preise/preise_einsetzen.py.
 
@@ -21,6 +21,9 @@ from liefertest import BAEUME, FREI, RICHTUNGEN, STRASSE
 # Bahnsteiglaenge in Feldern; je Feld passen zwei Wagen.
 BAHNSTEIG = {"Erz": 3, "Stahl": 5, "Kohle": 3}
 # Ein dritter Stahlzug brachte in Niedersachsen keinen hoeheren Gewinn.
+# Regionen, deren Lkw-Ketten sich nicht fuer Zuege eignen: Fracht ohne Zugkette oder kein ebener Platz fuer einen Bahnhof.
+KETTEN_ZUG = {"nordsee": [("Erz", "IORE", "Nordenham", "ArcelorMittal Bremen"), ("Kohle", "COAL", "Importhafen Wilhelmshaven", "Emden")],
+              "steiermark": [("Erz", "IORE", "Trofaiach", "Leoben"), ("Kohle", "COAL", "Eibiswald", "Wildon")]}
 ZUEGE = {"Erz": 1, "Stahl": 2, "Kohle": 1}
 # Seite, auf der BuildSignal das "Feld davor" erwartet: das Bahnsteigfeld. Andersherum blockieren sich drei Zuege.
 SIGNAL = -1
@@ -308,10 +311,12 @@ def main():
                                             region if "--preise" in sys.argv else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = liefertest.karte_lesen(arbeit)
-    ketten = [k for k in liefertest.KETTEN_REGION.get(region, liefertest.KETTEN) if nur is None or k[0] in nur.split(",")]
+    ketten = [k for k in KETTEN_ZUG.get(region) or liefertest.KETTEN_REGION.get(region, liefertest.KETTEN) if nur is None or k[0] in nur.split(",")]
     werke = liefertest.werke_finden(k, ketten)
     print(region)
     tabellen = [kette_planen(k, werke, *kette) for kette in ketten if kette[0] in BAHNSTEIG]
+    if not tabellen:
+        raise SystemExit("Keine Kette fuer Zuege")
     (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nZUGLAENGE <- {zuglaenge or 0};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(liefertest.INFO)
     (ki / "main.nut").write_text(liefertest.HAUPT + ZUG_KI + liefertest.BEOBACHTEN)

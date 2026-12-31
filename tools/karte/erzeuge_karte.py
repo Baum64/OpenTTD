@@ -92,7 +92,11 @@ REGIONEN = {
     "nordsee": {
         "groesse": (512, 1024), "seite_m": 180_000, "mitte_geo": (53.45, 9.15),
         "grenze": (BUNDESLAENDER, "iso_3166_2", "DE-NI"),
-        "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 20_000],
+        # Auch Doerfer ab 10.000 Einwohnern und die Inseln, die in staedte.json fehlen. Im Spiel mindestens 150 Einwohner.
+        "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 10_000] + [
+            {"name": n, "einwohner": e, "breite": b, "laenge": l}
+            for n, e, b, l in (("Norderney", 6_000, 53.707, 7.150), ("Borkum", 5_000, 53.588, 6.690), ("Langeoog", 1_800, 53.747, 7.500))],
+        "ausduennen": True, "im_spiel": lambda e: max(round(e / EINWOHNER_TEILER), 150),
         "kontrolle": ["Hamburg", "Bremen", "Bremerhaven", "Oldenburg", "Lübeck"],
     },
     # Gleicher Massstab, 180 x 180 km um die Steiermark.
@@ -100,6 +104,10 @@ REGIONEN = {
         "groesse": (512, 512), "seite_m": 180_000, "mitte_geo": (47.22, 14.95), "land": "AUT", "ausduennen": True,
         "grenze": (BUNDESLAENDER, "iso_3166_2", "AT-6"), "staedte": "staedte_at.json",
         "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 5_000],
+        # Durch 100 geteilt waeren die Orte zu klein (Mitte 81 Einwohner). Kleine Orte wachsen deshalb staerker als Graz.
+        "im_spiel": lambda e: round(1.2 * e ** 0.65), "grossstadt_ab": 100_000,
+        # Flacher als die uebrigen Karten: Mit der normalen Skala erreichten nur 19 von 41 Rohstoffquellen ohne Tunnel ein Werk.
+        "hoechste_m": 9000,
         "kontrolle": ["Graz", "Leoben", "Liezen", "Hartberg", "Judenburg"],
     },
 }
@@ -219,7 +227,7 @@ def gelaende():
 
 def in_stufen(hoehe, land):
     """Rechnet Meter in Spielstufen um: 0 = Meer, Land immer mindestens 1."""
-    anteil = np.clip(hoehe / HOECHSTE_M, 0, 1) ** EXPONENT
+    anteil = np.clip(hoehe / REGION.get("hoechste_m", HOECHSTE_M), 0, 1) ** EXPONENT
     return np.where(land, 1 + np.floor(anteil * (STUFEN - 1) + 0.5), 0).astype(int)
 
 
@@ -268,8 +276,8 @@ def main():
         # Die Liste ist nach Einwohnern sortiert: Von zwei Orten unter dem Mindestabstand bleibt der groessere.
         if REGION.get("ausduennen") and any(abs(zeile - z) + abs(spalte - sp) < 20 for _, z, sp in punkte):
             continue
-        liste.append({"name": s["name"], "population": round(s["einwohner"] / EINWOHNER_TEILER),
-                      "city": s["einwohner"] >= GROSSSTADT_AB,
+        liste.append({"name": s["name"], "population": REGION.get("im_spiel", lambda e: round(e / EINWOHNER_TEILER))(s["einwohner"]),
+                      "city": s["einwohner"] >= REGION.get("grossstadt_ab", GROSSSTADT_AB),
                       "x": round((zeile + 0.5) / (ZEILEN - 1), 7), "y": round((spalte + 0.5) / (SPALTEN - 1), 7)})
         punkte.append((s["name"], zeile, spalte))
         if not deutschland[zeile, spalte]:
