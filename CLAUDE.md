@@ -8,7 +8,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
-  Einzugsgebiet der Bahnhöfe, Euro als Währung.
+  Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -121,6 +121,22 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 - Geprüft am 29.12.2026: Bus und Zug mit Depot in 62 Feldern Abstand (`wartungstest.py`, auch mit 1 Minute Intervall),
   Schiff Glückstadt–Hamburg rund 180 Felder, Entpulken am nächsten Depot auf einer Kopie des Spiels zu zweit.
   Schiffs-, Liefer-, Zug- und Schutztest danach in allen drei Regionen bestanden.
+
+## Tempo und Leistung der Züge (Stand 31.12.2026)
+Auf Wunsch des Nutzers, damit sich Züge auf langen Strecken mehr lohnen: `TRAIN_SPEED_PERCENT` und `TRAIN_POWER_PERCENT` (je 125) in
+`src/rail_type.h`. Gilt für alle Karten und auch in alten Spielständen. Grenzen von Brücken, Kurven und Gleisarten bleiben.
+Host und Mitspieler brauchen denselben Build. Sollwerte in `regression/regression/result.txt` angepasst, ctest 105/105.
+
+`zugtest.py braunschweig`, Gewinn im Mittel der Jahre 2 bis 8 und über vier Zufallsstartwerte, interne Werte:
+
+| Kette | vorher | jetzt |
+| --- | --- | --- |
+| Erz, 22 Felder | 16.000 | 19.700 |
+| Stahl, 157 Felder | 43.800 | 51.800 |
+| Kohle, 346 Felder, 5 Felder langer Zug | 27.700 | 32.800 |
+| Kohle, 346 Felder, 10 Felder langer Zug | 61.800 | 64.600 |
+
+Der lange Kohlezug gewinnt kaum, vermutlich weil er auf die Förderung wartet (570 t je Zug, rund 1.100 t im Jahr).
 
 ## Einzugsgebiet der Bahnhöfe (Stand 31.12.2026)
 `CA_TRAIN` = 5 statt 4 (`src/station_type.h`), auf Wunsch des Nutzers, weil Bahnhöfe mit Fahrgästen leer blieben. Gilt für alle Karten, auch für

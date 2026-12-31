@@ -210,7 +210,7 @@ protected: // These functions should not be called outside acceleration code.
 			uint16_t power = GetVehicleProperty(this, PROP_TRAIN_POWER, RailVehInfo(this->engine_type)->power);
 			/* Halve power for multiheaded parts */
 			if (this->IsMultiheaded()) power /= 2;
-			return power;
+			return ClampTo<uint16_t>(power * TRAIN_POWER_PERCENT / 100);
 		}
 
 		return 0;
@@ -224,7 +224,7 @@ protected: // These functions should not be called outside acceleration code.
 	{
 		/* For powered wagons the engine defines the type of engine (i.e. railtype) */
 		if (this->flags.Test(VehicleRailFlag::PoweredWagon) && HasPowerOnRail(this->railtypes, GetRailType(this->tile))) {
-			return RailVehInfo(this->gcache.first_engine)->pow_wag_power;
+			return ClampTo<uint16_t>(RailVehInfo(this->gcache.first_engine)->pow_wag_power * TRAIN_POWER_PERCENT / 100);
 		}
 
 		return 0;

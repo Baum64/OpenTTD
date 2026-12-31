@@ -2176,11 +2176,11 @@ ERROR: IsEnd() is invalid as Begin() is never called
     CanRefitCargo():    false
     GetCapacity():      -1
     GetReliability():   75
-    GetMaxSpeed():      64
+    GetMaxSpeed():      80
     GetPrice():         8203
     GetMaxAge():        5490
     GetRunningCost():   820
-    GetPower():         300
+    GetPower():         375
     GetWeight():        47
     GetMaxTractiveEffort(): 136
     GetVehicleType():   0
@@ -2329,11 +2329,11 @@ ERROR: IsEnd() is invalid as Begin() is never called
     CanRefitCargo():    false
     GetCapacity():      -1
     GetReliability():   80
-    GetMaxSpeed():      112
+    GetMaxSpeed():      140
     GetPrice():         15234
     GetMaxAge():        7686
     GetRunningCost():   1968
-    GetPower():         1000
+    GetPower():         1250
     GetWeight():        131
     GetMaxTractiveEffort(): 381
     GetVehicleType():   0
@@ -2349,11 +2349,11 @@ ERROR: IsEnd() is invalid as Begin() is never called
     CanRefitCargo():    false
     GetCapacity():      -1
     GetReliability():   84
-    GetMaxSpeed():      128
+    GetMaxSpeed():      160
     GetPrice():         22265
     GetMaxAge():        7320
     GetRunningCost():   2296
-    GetPower():         1200
+    GetPower():         1500
     GetWeight():        162
     GetMaxTractiveEffort(): 471
     GetVehicleType():   0

@@ -33,6 +33,9 @@ enum RailType : uint8_t {
 	INVALID_RAILTYPE  = 0xFF,       ///< Flag for invalid railtype
 };
 
+static const int TRAIN_SPEED_PERCENT = 125; ///< Maximum speed of trains, in percent of the value of the vehicle set.
+static const int TRAIN_POWER_PERCENT = 125; ///< Power of trains, in percent of the value of the vehicle set.
+
 /** Bitset of \c RailType elements. */
 using RailTypes = EnumBitSet<RailType, uint64_t>;
 

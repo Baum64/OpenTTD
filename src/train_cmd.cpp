@@ -242,6 +242,8 @@ void Train::ConsistChanged(ConsistChangeFlags allowed_changes)
 	}
 
 	/* store consist weight/max speed in cache */
+	/* Without any limit the value stays at its maximum. */
+	if (max_speed != UINT16_MAX) max_speed = ClampTo<uint16_t>(max_speed * TRAIN_SPEED_PERCENT / 100);
 	this->vcache.cached_max_speed = max_speed;
 	this->tcache.cached_tilt = train_can_tilt;
 	this->tcache.cached_curve_speed_mod = min_curve_speed_mod;

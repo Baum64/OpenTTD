@@ -387,7 +387,7 @@ uint Engine::GetDisplayMaxSpeed() const
 {
 	switch (this->type) {
 		case VehicleType::Train:
-			return GetEngineProperty(this->index, PROP_TRAIN_SPEED, this->VehInfo<RailVehicleInfo>().max_speed);
+			return GetEngineProperty(this->index, PROP_TRAIN_SPEED, this->VehInfo<RailVehicleInfo>().max_speed) * TRAIN_SPEED_PERCENT / 100;
 
 		case VehicleType::Road: {
 			uint max_speed = GetEngineProperty(this->index, PROP_ROADVEH_SPEED, 0);
@@ -420,7 +420,7 @@ uint Engine::GetPower() const
 	/* Only trains and road vehicles have 'power'. */
 	switch (this->type) {
 		case VehicleType::Train:
-			return GetEngineProperty(this->index, PROP_TRAIN_POWER, this->VehInfo<RailVehicleInfo>().power);
+			return GetEngineProperty(this->index, PROP_TRAIN_POWER, this->VehInfo<RailVehicleInfo>().power) * TRAIN_POWER_PERCENT / 100;
 		case VehicleType::Road:
 			return GetEngineProperty(this->index, PROP_ROADVEH_POWER, this->VehInfo<RoadVehicleInfo>().power) * 10;
 
