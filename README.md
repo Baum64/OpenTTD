@@ -9,30 +9,33 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 
 | | OpenTTD | Dieses Projekt |
 | --- | --- | --- |
-| Karten | Zufallskarten, eigene Höhenkarten und Szenarien | zusätzlich fertige Szenarien für Deutschland, Niedersachsen und den Raum Braunschweig |
+| Karten | Zufallskarten, eigene Höhenkarten und Szenarien | zusätzlich fertige Szenarien für Deutschland, Niedersachsen, den Raum Braunschweig, die Nordseeküste und die Steiermark |
 | Städte | meist erfundene Namen, zufällige Lage | echte Städte an ihrer echten Position (eng benachbarte leicht verschoben), Einwohnerzahl durch 100 geteilt |
 | Gewässer | zufällige Flüsse | echte Flüsse und Seen; Rhein, Elbe und Weser sind schiffbar, sobald der Spieler Schleusen baut |
 | Industrie | zufällig verteilt | Kraftwerke, Raffinerien, Stahl- und Autowerke, Bergwerke, Ölfelder, Wälder und Agrarregionen nach echten Standorten |
 | Wald | zufällig verteilt | echte Waldflächen nach Satellitendaten mit passenden Nadel- und Laubbäumen, rund 30 % der deutschen Landfläche |
 | Naturschutz | keiner | 16 Nationalparks und 640 Naturschutzgebiete, in denen [Bauen verboten](#naturschutzgebiete) ist |
-| Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr (Karte Braunschweig: 20), die Wirtschaft läuft gleich schnell weiter |
-| Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen (Karte Braunschweig: 50 %, dafür verliert Massengut erst nach etwa 300 Wirtschaftstagen an Wert) |
-| Transportkosten (nur Karte Braunschweig) | Gleise halb so teuer wie Straßen, Betrieb sehr billig | Gleise × 4; Betrieb von Zügen und Straßenfahrzeugen × 2, von Schiffen × 0,5; Güter und Post bringen 20 % mehr, Kohle und Eisenerz 10 % weniger; Waren bringen einen Grundbetrag und ab 100 Feldern nur noch 40 % je Feld; Flugzeuge kosten das Doppelte, Flughäfen das Achtfache |
-| Autobahn (nur Karte Braunschweig) | keine | eigener Straßentyp zum dreifachen Preis; Busse und LKW fahren dort bis zu 50 % schneller und wählen sie, wenn sie damit eher ankommen; Knopf in der Straßenbau-Leiste, lässt sich direkt über vorhandene Straßen ziehen |
-| Zuglänge (nur Karte Braunschweig) | bis 7 Felder, überlange Züge laden sehr langsam | bis 10 Felder, auch an kürzeren Bahnhöfen ohne Verzögerung |
-| Fahrgäste und Post (nur Karte Braunschweig) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
-| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv; auf der Karte Braunschweig dazu größere Symbole (U&GUI), zwei Preispakete und die Autobahn |
+| Kalender | 12 Minuten je Jahr | 60 Minuten je Jahr (Braunschweig, Nordsee, Steiermark: 20), die Wirtschaft läuft gleich schnell weiter |
+| Wertverlust der Fracht | 100 % | 25 %, damit sich lange Strecken lohnen (Braunschweig, Nordsee, Steiermark: 50 %, dafür verliert Massengut erst nach etwa 300 Wirtschaftstagen an Wert) |
+| Transportkosten (nur Karten Braunschweig, Nordsee, Steiermark) | Gleise halb so teuer wie Straßen, Betrieb sehr billig | Gleise × 4; Betrieb von Zügen und Straßenfahrzeugen × 2, von Schiffen × 0,5; Güter und Post bringen 20 % mehr, Kohle und Eisenerz 10 % weniger; Waren bringen einen Grundbetrag und ab 100 Feldern nur noch 40 % je Feld; Flugzeuge kosten das Doppelte, Flughäfen das Achtfache |
+| Autobahn (nur Karten Braunschweig, Nordsee, Steiermark) | keine | eigener Straßentyp zum dreifachen Preis; Busse und LKW fahren dort bis zu 50 % schneller und wählen sie, wenn sie damit eher ankommen; Knopf in der Straßenbau-Leiste, lässt sich direkt über vorhandene Straßen ziehen |
+| Zuglänge (nur Karten Braunschweig, Nordsee, Steiermark) | bis 7 Felder, überlange Züge laden sehr langsam | bis 10 Felder, auch an kürzeren Bahnhöfen ohne Verzögerung |
+| Fahrgäste und Post (nur Karten Braunschweig, Nordsee, Steiermark) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
+| Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv; auf den Karten Braunschweig, Nordsee und Steiermark dazu größere Symbole (U&GUI), zwei Preispakete und die Autobahn |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
 | Kaufliste für Fahrzeuge | öffnet mit 3 Zeilen | öffnet mit bis zu 5 Zeilen, wenn genug Fahrzeuge zur Auswahl stehen |
 | Größe der Oberfläche (automatisch) | bei 1080 Pixeln Höhe 225 % | 175 %, verdeckt weniger von der Karte; in den Spieloptionen einstellbar |
 | Einzugsgebiet der Bahnhöfe | 4 Felder | 5 Felder |
-| Währung | Pfund | Euro, Beträge dreißigmal so groß angezeigt, Spiel rechnet unverändert |
+| Verarbeitende Industrie | verarbeitet beliebig viel sofort | fünf Ausbaustufen von 1.000 bis 16.000 Einheiten je Fracht und Wirtschaftsjahr; Werke wachsen bei guter Auslastung und werden nach zwei schwachen Jahren zurückgebaut; ein volles Lager zahlt nur ein Viertel |
+| Lager an Stationen | unbegrenzt | 200 Einheiten plus 100 je Stationsfeld und Frachtart; wartende Fracht geht nach und nach verloren |
+| Tempo der Züge | wie im Fahrzeugpaket | 25 % höheres Tempo und 25 % mehr Leistung |
+| Währung | Pfund | Euro, Beträge dreißigmal so groß angezeigt, Spiel rechnet unverändert; große Beträge kurz in k€ und Mio. €, Baukosten in den Stationsfenstern |
 | Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 | Wartung | automatisch nur mit Depot in der Nähe; das Intervall kann beim Spielen nach Wanduhr viel zu lang sein | Züge, Straßenfahrzeuge und Schiffe fahren ohne Auftrag zum nächsten Depot, auch wenn es weit weg ist; das Intervall passt bei neuen Firmen zur Zeiteinheit des Spiels |
 
-Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, Euro als Währung, das größere Einzugsgebiet der Bahnhöfe, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
+Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, Euro als Währung, das größere Einzugsgebiet der Bahnhöfe, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, das Lager an Stationen, Tempo und Leistung der Züge, die Ausbaustufen der Industrie, die kurze Anzeige großer Beträge, die Baukosten in den Stationsfenstern, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
 Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und drei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 
@@ -43,8 +46,10 @@ Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/O
 | Deutschland | 2048 × 2048 Felder | rund 440 m je Feld | 150 |
 | Niedersachsen und Umland | 1024 × 1024 Felder | rund 350 m je Feld | 128 |
 | Raum Braunschweig mit Hamburg und Hannover | 1024 × 512 Felder | rund 350 m je Feld | 87 |
+| Nordseeküste mit Hamburg, Bremen und Bremerhaven | 1024 × 512 Felder | rund 350 m je Feld | 65 |
+| Steiermark mit Graz | 512 × 512 Felder | rund 350 m je Feld | 53 |
 
-Die Release-Pakete enthalten alle drei. Im Spiel unter „Szenario spielen“ laden: `deutschland_industrie`, `niedersachsen_industrie` oder `braunschweig_industrie`. Nur für einen eigenen Build die Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `build/scenario/` kopieren.
+Die Release-Pakete enthalten alle fünf. Im Spiel unter „Szenario spielen“ laden: `deutschland_industrie`, `niedersachsen_industrie`, `braunschweig_industrie`, `nordsee_industrie` oder `steiermark_industrie`. Nur für einen eigenen Build die Dateien aus [tools/karte/ausgabe/](tools/karte/ausgabe/) nach `build/scenario/` kopieren.
 
 Die Szenarien brauchen die Pakete aus [media/newgrf/](media/newgrf/). Der Build dieses Branches bringt sie mit; für ein anderes OpenTTD die `.tar`-Dateien nach `~/.local/share/openttd/newgrf/` kopieren.
 

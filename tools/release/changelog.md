@@ -2,6 +2,32 @@
 
 Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-deutschland.yml`).
 
+## v0.6
+
+**Neue Karten**
+- Nordsee: Ostfriesland bis Lübeck mit Hamburg, Bremen und Bremerhaven, dazu zwei Häfen, die Importkohle liefern.
+- Steiermark: Graz und Umgebung, die kleinste Karte.
+- Beide haben denselben Maßstab und dieselben Preise wie Braunschweig. Sie sind noch nicht lange angespielt.
+
+**Industrie**
+- Werke verarbeiten nicht mehr beliebig viel. Es gibt fünf Stufen, von 1.000 bis 16.000 Einheiten je Fracht in 12 Minuten.
+- Lieferst du viel, steigt das Werk auf. Bleibt die Fracht zwei Wirtschaftsjahre (24 Minuten) weitgehend aus, wird es zurückgebaut. Schließen muss deshalb keines.
+- Ist das Lager eines Werks voll, bekommst du nur noch ein Viertel der Bezahlung. Stufe, Lager und Auslastung stehen im Fenster des Werks.
+
+**Züge**
+- Züge fahren 25 % schneller und haben 25 % mehr Leistung. Das lohnt sich vor allem auf längeren Strecken.
+
+**Karte Braunschweig**
+- Drei Kohlebergwerke am Kartenrand, an Elbe, Aller und Weser. Von dort kannst du Kohle mit dem Schiff holen. Nur in neuen Spielen.
+
+**Oberfläche**
+- Große Beträge stehen kurz da, zum Beispiel „12,4 k€“ oder „1,9 Mio. €“.
+- Die Fenster für Bahnhof, Haltestelle, Hafen und Flughafen zeigen die Baukosten.
+
+**Gut zu wissen**
+- Host und Mitspieler brauchen beide v0.6.
+- Spielstände aus älteren Versionen laufen weiter. Industriestufen und schnellere Züge gelten auch dort.
+
 ## v0.5.1
 
 **Karte Braunschweig**

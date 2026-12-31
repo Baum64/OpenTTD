@@ -535,6 +535,11 @@ Vor v0.5.1 (31.12.2026) bestanden, alle drei Karten: Industrie-, Schutz-, Schiff
 (Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz, zweigleisig, uebergang), Umlade-, Autobahn- und Bezahltest, ctest 105/105.
 Ein Netzwerkspiel wurde nicht wiederholt.
 
+Vor v0.6 (31.12.2026) bestanden: Industrietest auf allen fünf Karten, Schutztest (ohne Steiermark, siehe dort), Schiffstest auf neun Strecken,
+Liefer-, Zug- und Lagertest auf den drei alten Karten, Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz,
+zweigleisig, uebergang), Umlade-, Autobahn-, Bezahl- und Stufentest, ctest 105/105. Im Schiffstest `braunschweig aller` finden zwei Schiffe
+wie zuvor nicht aus der Werft in Braunschweig, Westrand–Hannover läuft. Ein Netzwerkspiel wurde nicht wiederholt.
+
 ## Auswertung des ersten Spiels zu zweit (29.12.2026)
 Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. Endstand: Firma A 482.939 ohne Kredit,
 20 Straßenfahrzeuge und 7 Flugzeuge; Firma B 175.930 bei 70.000 Kredit, 12 Busse.
