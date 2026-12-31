@@ -9,7 +9,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
   Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge,
-  Beträge in k€, Baukosten in den Stationsfenstern.
+  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -138,6 +138,36 @@ Host und Mitspieler brauchen denselben Build. Sollwerte in `regression/regressio
 | Kohle, 346 Felder, 10 Felder langer Zug | 61.800 | 64.600 |
 
 Der lange Kohlezug gewinnt kaum, vermutlich weil er auf die Förderung wartet (570 t je Zug, rund 1.100 t im Jahr).
+
+## Ausbaustufen der Industrie (Stand 31.12.2026, noch in keinem Release)
+Auf Wunsch des Nutzers, weil Werke ab Werk beliebig viel Fracht sofort verarbeiten. C++, gilt auf allen Karten und in alten Spielständen,
+Host und Mitspieler brauchen denselben Build. Zahlen in `src/industry.h` (`INDUSTRY_THROUGHPUT_*`).
+- Betroffen (`Industry::HasLimitedThroughput`): alle Werke ohne eigene Förderung, auch Kraftwerke. Nicht: Gruben, Höfe, Banken und Werke
+  aus NewGRFs mit eigener Lagerlogik.
+- Stufe 1 bis 5: 1.000, 2.000, 4.000, 8.000, 16.000 Einheiten je Frachtart und Wirtschaftsjahr. Kleine Werke beginnen auf 1, große auf 2.
+- Aufstieg nach einem Jahr mit mindestens 75 % Auslastung, Rückbau um eine Stufe nach zwei Jahren unter 25 %. Es zählt die am besten
+  gelieferte Fracht. Nie belieferte Werke behalten ihre Stufe, das angebrochene erste Lieferjahr zählt nicht als schwach. Kein Werk schließt.
+- Lager: Bedarf eines halben Jahres, alle 256 Ticks gleichmäßig verarbeitet (`ProcessStockpile`). Ist es voll, nimmt das Werk weiter an, zahlt
+  aber nur 25 % und verarbeitet den Überschuss nicht. Ablehnen ginge nicht, sonst pendeln Fahrzeuge beladen.
+- Gespeichert in `prod_level` (8, 16, 32, 64, 128; das unterste Bit merkt ein schwaches Jahr), das Spielstandformat bleibt gleich.
+- Das Werksfenster zeigt Lager, Stufe und Auslastung, Auf- und Rückbau stehen in den Nachrichten. Ein Wirtschaftsjahr heißt dort „12 Minuten“.
+- Bestanden: `stufentest.py` (Aufstieg, Rückbau, Lagergrenze, aus jeder Tonne Erz wird eine Tonne Stahl, volles Lager zahlt gemessen 24,3 %),
+  Industrietest auf allen fünf Karten, ctest 105/105, ein Spielstand von vor der Änderung läuft zwei Jahre weiter. Nicht geprüft: Mehrspieler.
+
+Braunschweig, Gewinn im Mittel der Jahre 2 bis 8 und über vier Zufallsstartwerte, interne Werte:
+
+| Kette | vorher | jetzt |
+| --- | --- | --- |
+| Erz, LKW | 17.800 | 15.500 |
+| Stahl, LKW | 38.700 | 32.700 |
+| Kohle, LKW | 87.800 | 90.100 |
+| Erz, Zug | 19.700 | 22.600 |
+| Stahl, Zug | 51.800 | 51.900 |
+| Kohle, Zug mit 5 Feldern | 32.800 | 32.800 |
+| Kohle, Zug mit 10 Feldern | 64.600 | 64.600 |
+
+Die Unterschiede sind Zufall: Beim LKW förderte die Grube 13 % weniger, der Gewinn je Tonne blieb fast gleich (Erz 18,4 und 18,4, Stahl 57,5 und 55,5).
+Eine einzelne Grube (rund 900 bis 1.500 t abgeholt) stößt nie an die Grenze eines großen Werks, erst mehrere Quellen auf einem Werk.
 
 ## Einzugsgebiet der Bahnhöfe (Stand 31.12.2026)
 `CA_TRAIN` = 5 statt 4 (`src/station_type.h`), auf Wunsch des Nutzers, weil Bahnhöfe mit Fahrgästen leer blieben. Gilt für alle Karten, auch für
@@ -276,6 +306,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/flugtest.py braunschweig           # Kosten und Gewinn einer Fluglinie; auch: niedersachsen
 ../.venv/bin/python tools/karte/wartungstest.py braunschweig       # Wartungsintervall und Fahrt zum entfernten Depot
 ../.venv/bin/python tools/karte/autobahntest.py                    # Tempo, Wegwahl und Bau der Autobahn (nur Braunschweig)
+../.venv/bin/python tools/karte/stufentest.py stufen                # Ausbaustufen der Industrie; auch: leer, danach voll (Bezahlung)
 ../.venv/bin/python tools/karte/liefertest.py niedersachsen        # auch: deutschland; braucht <Region>_industrie.scn
 ../.venv/bin/python tools/karte/zugtest.py niedersachsen           # dasselbe mit Zügen; auch: deutschland
 ../.venv/bin/python tools/karte/netztest.py niedersachsen netz     # auch: getrennt, ausweichen, zweigleisig, uebergang,
@@ -403,7 +434,7 @@ Auf Wunsch des Nutzers, Maßstab und Regeln wie Braunschweig (NewGRF-Liste `newg
   `tools/wikidata/kleine_standorte.py`, Koordinate des Ortes aus `staedte.json`. Zuordnung von Ort und Branche von Hand,
   nicht einzeln belegt. Deutschland jetzt 608, Niedersachsen 230, Braunschweig 130 Industrien.
   Kleine Quellen starten mit halber Förderung (`halbieren`), entwickeln sich danach nach den normalen Regeln. Kleine Werke
-  verarbeiten so viel wie große, denn das Spiel kennt dort keine Obergrenze. Große Standorte blieben am Platz.
+  beginnen auf Stufe 1, große auf Stufe 2, siehe „Ausbaustufen der Industrie“. Große Standorte blieben am Platz.
 - Reihenfolge beim Bauen (`STUFE` in `industrie_bauen.py`): Neues hinten anfügen, dann bleibt Bestehendes am Platz.
 - Wald: echte Waldflächen aus Satellitendaten (2022) mit passenden Nadel- und Laubbäumen, 30 % junge Bäume. Bäume auf
   29,8 % der deutschen Landfläche (echt rund 32 %). `<Region>_ohne_staedte.scn` bleibt ohne Wald.

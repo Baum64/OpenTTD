@@ -893,7 +893,8 @@ public:
 		}
 
 		const int label_indent = WidgetDimensions::scaled.hsep_normal + this->cargo_icon_size.width;
-		bool stockpiling = ind->callback_mask.Any({IndustryCallbackMask::ProductionCargoArrival, IndustryCallbackMask::Production256Ticks});
+		const bool limited = i->HasLimitedThroughput();
+		bool stockpiling = !limited && ind->callback_mask.Any({IndustryCallbackMask::ProductionCargoArrival, IndustryCallbackMask::Production256Ticks});
 
 		for (const auto &a : i->accepted) {
 			if (!IsValidCargoType(a.cargo)) continue;
@@ -912,8 +913,24 @@ public:
 			if (!stockpiling && suffix.display == CargoSuffixDisplay::AmountAndText) suffix.display = CargoSuffixDisplay::Text;
 			if (!stockpiling && suffix.display == CargoSuffixDisplay::Amount) suffix.display = CargoSuffixDisplay::None;
 
-			DrawString(ir.Indent(label_indent, rtl), this->GetAcceptedCargoString(a, suffix));
+			if (limited) {
+				const uint capacity = i->GetStockpileCapacity();
+				DrawString(ir.Indent(label_indent, rtl), GetString(a.waiting >= capacity ? STR_INDUSTRY_VIEW_STOCKPILE_FULL : STR_INDUSTRY_VIEW_STOCKPILE,
+						CargoSpec::Get(a.cargo)->name, a.cargo, a.waiting, a.cargo, capacity));
+			} else {
+				DrawString(ir.Indent(label_indent, rtl), this->GetAcceptedCargoString(a, suffix));
+			}
 			ir.top += GetCharacterHeight(FontSize::Normal);
+		}
+
+		if (limited) {
+			const bool wallclock = TimerGameEconomy::UsingWallclockUnits();
+			const uint throughput = i->GetYearlyThroughput();
+			ir.top += WidgetDimensions::scaled.vsep_wide;
+			ir.top = DrawStringMultiLine(ir, GetString(wallclock ? STR_INDUSTRY_VIEW_THROUGHPUT_MINUTES : STR_INDUSTRY_VIEW_THROUGHPUT_YEAR,
+					i->GetThroughputLevel(), INDUSTRY_THROUGHPUT_LEVELS, throughput));
+			ir.top = DrawStringMultiLine(ir, GetString(wallclock ? STR_INDUSTRY_VIEW_UTILISATION_MINUTES : STR_INDUSTRY_VIEW_UTILISATION_YEAR,
+					i->GetDeliveredInYear(0) * 100 / std::max(throughput, 1U)));
 		}
 
 		int line_height = this->editable == Editability::Rate ? this->cheat_line_height : GetCharacterHeight(FontSize::Normal);

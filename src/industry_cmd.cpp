@@ -1148,6 +1148,104 @@ static void ChopLumberMillTrees(Industry *i)
 }
 
 /**
+ * Does this industry only process a limited amount of cargo per year?
+ * This applies to all industries which live from delivered cargo alone. Industries of NewGRFs with their own
+ * stockpiling or production logic keep it.
+ * @return True iff the industry has a throughput level.
+ */
+bool Industry::HasLimitedThroughput() const
+{
+	if (!this->IsCargoAccepted()) return false;
+
+	const IndustrySpec *indspec = GetIndustrySpec(this->type);
+	if (indspec->callback_mask.Test(IndustryCallbackMask::Production256Ticks)) return false;
+	if (indspec->callback_mask.Test(IndustryCallbackMask::ProductionCargoArrival) && this->IsCargoProduced()) return false;
+
+	return std::ranges::all_of(indspec->production_rate, [](auto rate) { return rate == 0; });
+}
+
+/**
+ * Get the throughput level of a processing industry.
+ * The level is stored in #prod_level, starting with half of #PRODLEVEL_DEFAULT and doubling with each level.
+ * The lowest bit is set after a weak year, see #UpdateIndustryThroughputLevel.
+ * @return Level from 1 to #INDUSTRY_THROUGHPUT_LEVELS.
+ */
+uint Industry::GetThroughputLevel() const
+{
+	uint level = 1;
+	while (level < INDUSTRY_THROUGHPUT_LEVELS && this->prod_level >= (PRODLEVEL_DEFAULT / 2) << level) level++;
+	return level;
+}
+
+/**
+ * Get the amount a processing industry can process of each cargo within an economy year.
+ * @return Units per economy year.
+ */
+uint Industry::GetYearlyThroughput() const
+{
+	return ScaleByCargoScale(INDUSTRY_THROUGHPUT_BASE << (this->GetThroughputLevel() - 1), false);
+}
+
+/**
+ * Get the amount a processing industry can store of each cargo: the demand of half an economy year.
+ * @return Units of cargo.
+ */
+uint Industry::GetStockpileCapacity() const
+{
+	return std::min<uint>(this->GetYearlyThroughput() / 2, UINT16_MAX);
+}
+
+/**
+ * Get the amount delivered within twelve full economy months, for the cargo which was delivered most.
+ * @param age 0 for the last twelve months, 1 for the twelve months before.
+ * @return Units of cargo.
+ */
+uint Industry::GetDeliveredInYear(uint age) const
+{
+	uint most = 0;
+	for (const auto &a : this->accepted) {
+		if (!IsValidCargoType(a.cargo) || a.history == nullptr) continue;
+		uint sum = 0;
+		for (uint month = 0; month < 12; month++) sum += (*a.history)[LAST_MONTH + age * 12 + month].accepted;
+		most = std::max(most, sum);
+	}
+	return most;
+}
+
+/**
+ * Process the share of the stockpile that is due every #Ticks::INDUSTRY_PRODUCE_TICKS.
+ */
+void Industry::ProcessStockpile()
+{
+	/* An economy year of 360 days has just over 104 production intervals. */
+	static constexpr uint INTERVALS_PER_YEAR = 360 * Ticks::DAY_TICKS / Ticks::INDUSTRY_PRODUCE_TICKS;
+
+	const IndustrySpec *indspec = GetIndustrySpec(this->type);
+	const uint throughput = this->GetYearlyThroughput();
+	const uint interval = this->counter / Ticks::INDUSTRY_PRODUCE_TICKS % INTERVALS_PER_YEAR;
+	const uint share = throughput * (interval + 1) / INTERVALS_PER_YEAR - throughput * interval / INTERVALS_PER_YEAR;
+
+	bool processed = false;
+	for (auto ita = std::begin(this->accepted); ita != std::end(this->accepted); ++ita) {
+		if (ita->waiting == 0 || !IsValidCargoType(ita->cargo)) continue;
+
+		const uint amount = std::min<uint>(ita->waiting, share);
+		if (amount == 0) continue;
+		for (auto itp = std::begin(this->produced); itp != std::end(this->produced); ++itp) {
+			if (!IsValidCargoType(itp->cargo)) continue;
+			/* Amounts are small, so round randomly instead of always losing the fraction. */
+			const uint output = amount * indspec->input_cargo_multiplier[ita - std::begin(this->accepted)][itp - std::begin(this->produced)];
+			const uint fraction = output % 256;
+			itp->waiting = ClampTo<uint16_t>(itp->waiting + output / 256 + (fraction != 0 && RandomRange(256) < fraction ? 1 : 0));
+		}
+		ita->waiting -= amount;
+		processed = true;
+	}
+
+	if (processed) SetWindowDirty(WindowClass::IndustryView, this->index);
+}
+
+/**
  * Helper for ProduceIndustryGoods that scales and produces cargos.
  * @param i The industry
  * @param scale Should we scale production of this cargo directly?
@@ -1198,6 +1296,7 @@ static void ProduceIndustryGoods(Industry *i)
 	if ((i->counter % Ticks::INDUSTRY_PRODUCE_TICKS) == 0) {
 		/* Handle non-callback cargo production. */
 		if (!indsp->callback_mask.Test(IndustryCallbackMask::Production256Ticks)) ProduceIndustryGoodsHelper(i, true);
+		if (i->HasLimitedThroughput()) i->ProcessStockpile();
 
 		IndustryBehaviours indbehav = indsp->behaviour;
 
@@ -2873,6 +2972,56 @@ static void ReportNewsProductionChangeIndustry(Industry *ind, CargoType cargo, i
 	);
 }
 
+/**
+ * Yearly check whether a processing industry grows or shrinks.
+ * A well used industry grows after one year, a badly used one shrinks after two weak years. It never closes.
+ * @param i Processing industry to check, with the history of the previous year already completed.
+ */
+static void UpdateIndustryThroughputLevel(Industry *i)
+{
+	if (_settings_game.economy.type == EconomyType::Frozen || i->ctlflags.Test(IndustryControlFlag::ExternalProdLevel)) return;
+
+	/* Industries which never got anything keep their level. */
+	if (std::ranges::all_of(i->accepted, [](const auto &a) { return a.last_accepted == TimerGameEconomy::Date{}; })) return;
+
+	const uint level = i->GetThroughputLevel();
+	const uint throughput = i->GetYearlyThroughput();
+	const uint delivered = i->GetDeliveredInYear(0);
+	const uint8_t base = (PRODLEVEL_DEFAULT / 2) << (level - 1);
+	const bool weak_before = HasBit(i->prod_level, 0);
+	StringID str;
+
+	if (delivered * 100 >= throughput * INDUSTRY_THROUGHPUT_GROW_PERCENT) {
+		i->prod_level = base;
+		if (level == INDUSTRY_THROUGHPUT_LEVELS || i->ctlflags.Test(IndustryControlFlag::NoProductionIncrease)) return;
+		i->prod_level = base * 2;
+		str = STR_NEWS_INDUSTRY_THROUGHPUT_INCREASE;
+	} else if (delivered * 100 < throughput * INDUSTRY_THROUGHPUT_SHRINK_PERCENT) {
+		/* The year of the first delivery is usually not a full one, so do not count it. */
+		if (delivered > 0 && !weak_before && i->GetDeliveredInYear(1) == 0) return;
+		i->prod_level = base;
+		if (level == 1 || i->ctlflags.Test(IndustryControlFlag::NoProductionDecrease)) return;
+		if (!weak_before) {
+			SetBit(i->prod_level, 0);
+			return;
+		}
+		i->prod_level = base / 2;
+		str = STR_NEWS_INDUSTRY_THROUGHPUT_DECREASE;
+	} else {
+		i->prod_level = base;
+		return;
+	}
+
+	NewsType nt;
+	switch (WhoCanServiceIndustry(i)) {
+		case 0: nt = NewsType::IndustryNobody; break;
+		case 1: nt = NewsType::IndustryOther; break;
+		case 2: nt = NewsType::IndustryCompany; break;
+		default: NOT_REACHED();
+	}
+	AddIndustryNewsItem(GetEncodedString(str, i->index, i->GetThroughputLevel(), i->GetYearlyThroughput()), nt, i->index);
+}
+
 static const uint PERCENT_TRANSPORTED_60 = 153;
 static const uint PERCENT_TRANSPORTED_80 = 204;
 
@@ -2895,6 +3044,7 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 	uint8_t mul = 0;
 	int8_t increment = 0;
 
+	const uint8_t old_prod_level = i->prod_level;
 	bool callback_enabled = indspec->callback_mask.Test(monthly ? IndustryCallbackMask::MonthlyProdChange : IndustryCallbackMask::ProductionChange);
 	if (callback_enabled) {
 		std::array<int32_t, 1> regs100;
@@ -2925,7 +3075,13 @@ static void ChangeIndustryProduction(Industry *i, bool monthly)
 					break;
 			}
 		}
+		if (i->HasLimitedThroughput()) {
+			/* Changes once a year, see UpdateIndustryThroughputLevel(). The callback is only called for its side effects. */
+			i->prod_level = old_prod_level;
+			return;
+		}
 	} else {
+		if (i->HasLimitedThroughput()) return; // Changes once a year, see UpdateIndustryThroughputLevel().
 		if (monthly == original_economy) return;
 		if (!original_economy && _settings_game.economy.type == EconomyType::Frozen) return;
 		if (indspec->life_type == INDUSTRYLIFE_BLACK_HOLE) return;
@@ -3150,6 +3306,7 @@ static const IntervalTimer<TimerGameEconomy> _economy_industries_monthly({TimerG
 			delete i;
 		} else {
 			ChangeIndustryProduction(i, true);
+			if (TimerGameEconomy::month == 0 && i->HasLimitedThroughput()) UpdateIndustryThroughputLevel(i);
 			SetWindowDirty(WindowClass::IndustryView, i->index);
 		}
 	}

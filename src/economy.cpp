@@ -1014,9 +1014,10 @@ static SmallIndustryList _cargo_delivery_destinations;
  * @param num_pieces Amount of cargo delivered
  * @param source The source of the cargo
  * @param company The company delivering the cargo
+ * @param[out] overflow Accepted pieces of cargo which did not fit into the stockpile of any industry and are lost
  * @return actually accepted pieces of cargo
  */
-static uint DeliverGoodsToIndustry(const Station *st, CargoType cargo_type, uint num_pieces, IndustryID source, CompanyID company)
+static uint DeliverGoodsToIndustry(const Station *st, CargoType cargo_type, uint num_pieces, IndustryID source, CompanyID company, uint &overflow)
 {
 	/* Find the nearest industrytile to the station sign inside the catchment area, whose industry accepts the cargo.
 	 * This fails in three cases:
@@ -1026,6 +1027,8 @@ static uint DeliverGoodsToIndustry(const Station *st, CargoType cargo_type, uint
 	 */
 
 	uint accepted = 0;
+	overflow = 0;
+	Industry *full = nullptr; // Nearest industry with a full stockpile.
 
 	for (const auto &i : st->industries_near) {
 		if (num_pieces == 0) break;
@@ -1045,7 +1048,13 @@ static uint DeliverGoodsToIndustry(const Station *st, CargoType cargo_type, uint
 		/* Insert the industry into _cargo_delivery_destinations, if not yet contained */
 		include(_cargo_delivery_destinations, ind);
 
-		uint amount = std::min(num_pieces, 0xFFFFu - it->waiting);
+		uint capacity = 0xFFFFu;
+		if (ind->HasLimitedThroughput()) {
+			capacity = std::max<uint>(ind->GetStockpileCapacity(), it->waiting); // The industry may have shrunk.
+			if (full == nullptr && num_pieces > capacity - it->waiting) full = ind;
+		}
+
+		uint amount = std::min(num_pieces, capacity - it->waiting);
 		it->waiting += amount;
 		it->GetOrCreateHistory()[THIS_MONTH].accepted += amount;
 		it->last_accepted = TimerGameEconomy::date;
@@ -1054,6 +1063,18 @@ static uint DeliverGoodsToIndustry(const Station *st, CargoType cargo_type, uint
 
 		/* Update the cargo monitor. */
 		AddCargoDelivery(cargo_type, company, amount, {source, SourceType::Industry}, st, ind->index);
+	}
+
+	/* All stockpiles are full. Take the rest anyway, otherwise vehicles would travel back and forth with it.
+	 * If the town takes the cargo as well, it gets the rest. */
+	if (num_pieces > 0 && full != nullptr && !st->always_accepted.Test(cargo_type)) {
+		auto it = full->GetCargoAccepted(cargo_type);
+		uint16_t &history = it->GetOrCreateHistory()[THIS_MONTH].accepted;
+		history = ClampTo<uint16_t>(history + num_pieces);
+		it->last_accepted = TimerGameEconomy::date;
+		AddCargoDelivery(cargo_type, company, num_pieces, {source, SourceType::Industry}, st, full->index);
+		overflow = num_pieces;
+		accepted += num_pieces;
 	}
 
 	return accepted;
@@ -1078,7 +1099,8 @@ static Money DeliverGoods(int num_pieces, CargoType cargo_type, StationID dest, 
 	Station *st = Station::Get(dest);
 
 	/* Give the goods to the industry. */
-	uint accepted_ind = DeliverGoodsToIndustry(st, cargo_type, num_pieces, src.type == SourceType::Industry ? src.ToIndustryID() : IndustryID::Invalid(), company->index);
+	uint overflow;
+	uint accepted_ind = DeliverGoodsToIndustry(st, cargo_type, num_pieces, src.type == SourceType::Industry ? src.ToIndustryID() : IndustryID::Invalid(), company->index, overflow);
 
 	/* If this cargo type is always accepted, accept all */
 	uint accepted_total = st->always_accepted.Test(cargo_type) ? num_pieces : accepted_ind;
@@ -1102,6 +1124,11 @@ static Money DeliverGoods(int num_pieces, CargoType cargo_type, StationID dest, 
 
 	/* Determine profit */
 	Money profit = GetTransportedGoodsIncome(accepted_total, distance, periods_in_transit, cargo_type);
+	if (overflow > 0) {
+		/* Industries with a full stockpile pay only a fraction. */
+		const Money overflow_profit = profit * overflow / accepted_total;
+		profit -= overflow_profit - overflow_profit / INDUSTRY_OVERFLOW_PAYMENT_DIVISOR;
+	}
 
 	/* Update the cargo monitor. Only count the amount not accepted by an industry, as DeliverGoodsToIndustry will
 	 * have updated the cargo monitor for that already. */
@@ -1132,7 +1159,17 @@ static void TriggerIndustryProduction(Industry *i)
 
 	i->was_cargo_delivered = true;
 
-	if (cbm.Test(IndustryCallbackMask::ProductionCargoArrival) || cbm.Test(IndustryCallbackMask::Production256Ticks)) {
+	if (i->HasLimitedThroughput()) {
+		/* The cargo stays in the stockpile, Industry::ProcessStockpile() uses it up over time. */
+		if (cbm.Test(IndustryCallbackMask::ProductionCargoArrival)) {
+			/* The callback has nothing to produce, but may be needed for the graphics. */
+			std::vector<uint16_t> waiting;
+			for (const auto &a : i->accepted) waiting.push_back(a.waiting);
+			IndustryProductionCallback(i, 0);
+			for (size_t n = 0; n < waiting.size(); n++) i->accepted[n].waiting = waiting[n];
+		}
+		SetWindowDirty(WindowClass::IndustryView, i->index);
+	} else if (cbm.Test(IndustryCallbackMask::ProductionCargoArrival) || cbm.Test(IndustryCallbackMask::Production256Ticks)) {
 		if (cbm.Test(IndustryCallbackMask::ProductionCargoArrival)) {
 			IndustryProductionCallback(i, 0);
 		} else {

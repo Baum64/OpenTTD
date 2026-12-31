@@ -377,17 +377,19 @@ def ordner_anlegen(name, szenario, ki_name, preise=None):
     return arbeit, ki
 
 
-def spiel_starten(arbeit, ticks, pannen=0, viel_geld=False, meldungen="script=4", werte=()):
+def spiel_starten(arbeit, ticks, pannen=0, viel_geld=False, meldungen="script=4", werte=(), skript=None):
     """Startet das Spiel ohne Fenster und zeigt die Meldungen der Test-KI, bis sie fertig ist.
 
     werte: weitere Zuweisungen im Spiel, zum Beispiel "_cheats.station_rating.value = true".
+    skript: gdb-Skript, das vor dem Weiterlaufen geladen wird.
     """
     # Beide Werte setzen: Die Einstellung allein wirkt erst bei der naechsten Preisberechnung.
     kredit = ["-ex", "set var _settings_game.difficulty.max_loan = 500000000",
               "-ex", "set var _economy.max_loan.m_value = 500000000"] if viel_geld else []
     befehl = ["gdb", "-q", "-batch", "-ex", "set debuginfod enabled off", "-ex", "break StateGameLoop if (int)_game_mode == 1",
               "-ex", "run", *kredit, *(t for w in werte for t in ("-ex", f"set var {w}")),
-              "-ex", f"set var _settings_game.difficulty.vehicle_breakdowns = {pannen}", "-ex", "disable 1", "-ex", "continue",
+              "-ex", f"set var _settings_game.difficulty.vehicle_breakdowns = {pannen}", "-ex", "disable 1",
+              *(["-ex", f"source {skript}"] if skript else []), "-ex", "continue",
               "--args", "./openttd", "-c", str(arbeit / "openttd.cfg"), "-v", f"null:ticks={ticks}", "-s", "null", "-m", "null",
               "-b", "null", "-d", meldungen, "-g", str(arbeit / "karte.scn")]
     if pathlib.Path("/.flatpak-info").exists():

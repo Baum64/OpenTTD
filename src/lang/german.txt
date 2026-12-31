@@ -895,6 +895,8 @@ STR_NEWS_INDUSTRY_PRODUCTION_INCREASE_SMOOTH                    :{BIG_FONT}{BLAC
 STR_NEWS_INDUSTRY_PRODUCTION_DECREASE_GENERAL                   :{BIG_FONT}{BLACK}Produktion bei {INDUSTRY} sinkt um 50%
 STR_NEWS_INDUSTRY_PRODUCTION_DECREASE_FARM                      :{BIG_FONT}{BLACK}Insektenplage bei {INDUSTRY} verursacht Schaden!{}Produktion sinkt um 50%
 STR_NEWS_INDUSTRY_PRODUCTION_DECREASE_SMOOTH                    :{BIG_FONT}{BLACK}{STRING}produktion von {INDUSTRY} verringert sich um {COMMA}%!
+STR_NEWS_INDUSTRY_THROUGHPUT_INCREASE                           :{BIG_FONT}{BLACK}{INDUSTRY} wird auf Stufe {COMMA} ausgebaut und verarbeitet jetzt {COMMA} Einheiten je Fracht!
+STR_NEWS_INDUSTRY_THROUGHPUT_DECREASE                           :{BIG_FONT}{BLACK}{INDUSTRY} wird mangels Lieferungen auf Stufe {COMMA} zurückgebaut!
 
 ###length VEHICLE_TYPES
 STR_NEWS_TRAIN_IS_WAITING                                       :{WHITE}{VEHICLE} wartet im Depot
@@ -4316,6 +4318,12 @@ STR_INDUSTRY_VIEW_ACCEPT_CARGO_SUFFIX                           :{YELLOW}{0:STRI
 STR_INDUSTRY_VIEW_ACCEPT_CARGO_AMOUNT_SUFFIX                    :{YELLOW}{0:STRING}{BLACK}: {1:CARGO_SHORT} warten{3:STRING}
 STR_INDUSTRY_VIEW_ACCEPT_CARGO_NOSUFFIX                         :{YELLOW}{0:STRING}
 STR_INDUSTRY_VIEW_ACCEPT_CARGO_AMOUNT_NOSUFFIX                  :{YELLOW}{0:STRING}{BLACK}: {1:CARGO_SHORT} warten
+STR_INDUSTRY_VIEW_STOCKPILE                                     :{YELLOW}{STRING}{BLACK}: {CARGO_SHORT} von {CARGO_SHORT} auf Lager
+STR_INDUSTRY_VIEW_STOCKPILE_FULL                                :{YELLOW}{STRING}{BLACK}: {CARGO_SHORT}, {RED}voll, zahlt nur 25 %
+STR_INDUSTRY_VIEW_THROUGHPUT_YEAR                               :{BLACK}Stufe {YELLOW}{COMMA}{BLACK} von {COMMA}: verarbeitet {YELLOW}{COMMA}{BLACK} Einheiten je Fracht im Jahr
+STR_INDUSTRY_VIEW_THROUGHPUT_MINUTES                            :{BLACK}Stufe {YELLOW}{COMMA}{BLACK} von {COMMA}: verarbeitet {YELLOW}{COMMA}{BLACK} Einheiten je Fracht in 12 Minuten
+STR_INDUSTRY_VIEW_UTILISATION_YEAR                              :{BLACK}Auslastung der letzten 12 Monate: {YELLOW}{COMMA} %
+STR_INDUSTRY_VIEW_UTILISATION_MINUTES                           :{BLACK}Auslastung der letzten 12 Minuten: {YELLOW}{COMMA} %
 
 STR_CONFIG_GAME_PRODUCTION                                      :{WHITE}Produktion ändern (Vielfache von 8, maximal 2040)
 STR_CONFIG_GAME_PRODUCTION_LEVEL                                :{WHITE}Produktionsrate ändern (prozentual, bis zu 800%)

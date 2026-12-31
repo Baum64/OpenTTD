@@ -58,6 +58,12 @@ enum class IndustryControlFlag : uint8_t {
 /** Bitset of \c IndustryControlFlag elements. */
 using IndustryControlFlags = EnumBitSet<IndustryControlFlag, uint8_t, IndustryControlFlag::End>;
 
+static constexpr uint INDUSTRY_THROUGHPUT_LEVELS = 5; ///< Number of throughput levels of a processing industry.
+static constexpr uint INDUSTRY_THROUGHPUT_BASE = 1000; ///< Units of each cargo processed per economy year at level 1, doubles with each level.
+static constexpr uint INDUSTRY_THROUGHPUT_GROW_PERCENT = 75; ///< Utilisation in a year from which on a processing industry grows.
+static constexpr uint INDUSTRY_THROUGHPUT_SHRINK_PERCENT = 25; ///< Utilisation below which a year counts as weak; two weak years shrink the industry.
+static constexpr uint INDUSTRY_OVERFLOW_PAYMENT_DIVISOR = 4; ///< Cargo delivered to a full stockpile earns only this fraction of the normal payment.
+
 /**
  * Defines the internal data of a functional industry.
  */
@@ -141,6 +147,13 @@ struct Industry : IndustryPool::PoolItem<&_industry_pool> {
 	~Industry();
 
 	void RecomputeProductionMultipliers();
+
+	bool HasLimitedThroughput() const;
+	uint GetThroughputLevel() const;
+	uint GetYearlyThroughput() const;
+	uint GetStockpileCapacity() const;
+	uint GetDeliveredInYear(uint age) const;
+	void ProcessStockpile();
 
 	/**
 	 * Check if a given tile belongs to this industry.
