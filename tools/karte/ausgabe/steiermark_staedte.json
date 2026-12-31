@@ -1,0 +1,373 @@
+[
+ {
+  "name": "Graz",
+  "population": 3070,
+  "city": true,
+  "x": 0.5782779,
+  "y": 0.7133072
+ },
+ {
+  "name": "Klagenfurt am Wörthersee",
+  "population": 1057,
+  "city": false,
+  "x": 0.8913894,
+  "y": 0.2475538
+ },
+ {
+  "name": "Villach",
+  "population": 657,
+  "city": false,
+  "x": 0.9011742,
+  "y": 0.0499022
+ },
+ {
+  "name": "Wolfsberg",
+  "population": 250,
+  "city": false,
+  "x": 0.7367906,
+  "y": 0.4706458
+ },
+ {
+  "name": "Leoben",
+  "population": 245,
+  "city": false,
+  "x": 0.3962818,
+  "y": 0.5567515
+ },
+ {
+  "name": "Kapfenberg",
+  "population": 218,
+  "city": false,
+  "x": 0.3551859,
+  "y": 0.6350294
+ },
+ {
+  "name": "Ternitz",
+  "population": 146,
+  "city": false,
+  "x": 0.1614481,
+  "y": 0.9324853
+ },
+ {
+  "name": "Feldkirchen in Kärnten",
+  "population": 145,
+  "city": false,
+  "x": 0.8287671,
+  "y": 0.1555773
+ },
+ {
+  "name": "Leibnitz",
+  "population": 135,
+  "city": false,
+  "x": 0.7524462,
+  "y": 0.7700587
+ },
+ {
+  "name": "Feldbach",
+  "population": 135,
+  "city": false,
+  "x": 0.6350294,
+  "y": 0.909002
+ },
+ {
+  "name": "Gratwein-Straßengel",
+  "population": 130,
+  "city": false,
+  "x": 0.5567515,
+  "y": 0.6682975
+ },
+ {
+  "name": "Knittelfeld",
+  "population": 128,
+  "city": false,
+  "x": 0.5078278,
+  "y": 0.4510763
+ },
+ {
+  "name": "Weiz",
+  "population": 122,
+  "city": false,
+  "x": 0.4804305,
+  "y": 0.7857143
+ },
+ {
+  "name": "St. Veit an der Glan",
+  "population": 122,
+  "city": false,
+  "x": 0.797456,
+  "y": 0.2690802
+ },
+ {
+  "name": "Deutschlandsberg",
+  "population": 118,
+  "city": false,
+  "x": 0.7426614,
+  "y": 0.6291585
+ },
+ {
+  "name": "Gleisdorf",
+  "population": 115,
+  "city": false,
+  "x": 0.5489237,
+  "y": 0.8248532
+ },
+ {
+  "name": "Seiersberg-Pirka",
+  "population": 112,
+  "city": false,
+  "x": 0.6174168,
+  "y": 0.6996086
+ },
+ {
+  "name": "Waidhofen an der Ybbs",
+  "population": 111,
+  "city": false,
+  "x": 0.0499022,
+  "y": 0.3982387
+ },
+ {
+  "name": "Trofaiach",
+  "population": 110,
+  "city": false,
+  "x": 0.3727984,
+  "y": 0.5156556
+ },
+ {
+  "name": "Völkermarkt",
+  "population": 108,
+  "city": false,
+  "x": 0.8542074,
+  "y": 0.388454
+ },
+ {
+  "name": "Sankt Andrä",
+  "population": 98,
+  "city": false,
+  "x": 0.7837573,
+  "y": 0.462818
+ },
+ {
+  "name": "Judenburg",
+  "population": 96,
+  "city": false,
+  "x": 0.5391389,
+  "y": 0.3806262
+ },
+ {
+  "name": "Köflach",
+  "population": 96,
+  "city": false,
+  "x": 0.5939335,
+  "y": 0.5665362
+ },
+ {
+  "name": "Finkenstein am Faaker See",
+  "population": 90,
+  "city": false,
+  "x": 0.9344423,
+  "y": 0.0675147
+ },
+ {
+  "name": "Velden am Wörther See",
+  "population": 90,
+  "city": false,
+  "x": 0.8992172,
+  "y": 0.1379648
+ },
+ {
+  "name": "Stainz",
+  "population": 89,
+  "city": false,
+  "x": 0.6937378,
+  "y": 0.646771
+ },
+ {
+  "name": "Kindberg",
+  "population": 81,
+  "city": false,
+  "x": 0.3101761,
+  "y": 0.6976517
+ },
+ {
+  "name": "Liezen",
+  "population": 81,
+  "city": false,
+  "x": 0.3062622,
+  "y": 0.1868885
+ },
+ {
+  "name": "Mürzzuschlag",
+  "population": 76,
+  "city": false,
+  "x": 0.239726,
+  "y": 0.7876712
+ },
+ {
+  "name": "Ferlach",
+  "population": 75,
+  "city": false,
+  "x": 0.946184,
+  "y": 0.2514677
+ },
+ {
+  "name": "Vorchdorf",
+  "population": 75,
+  "city": false,
+  "x": 0.0420744,
+  "y": 0.0440313
+ },
+ {
+  "name": "Fehring",
+  "population": 71,
+  "city": false,
+  "x": 0.6428571,
+  "y": 0.9598826
+ },
+ {
+  "name": "Hitzendorf",
+  "population": 71,
+  "city": false,
+  "x": 0.6056751,
+  "y": 0.6565558
+ },
+ {
+  "name": "Zeltweg",
+  "population": 71,
+  "city": false,
+  "x": 0.5254403,
+  "y": 0.4178082
+ },
+ {
+  "name": "Kalsdorf bei Graz",
+  "population": 70,
+  "city": false,
+  "x": 0.6409002,
+  "y": 0.7367906
+ },
+ {
+  "name": "Hartberg",
+  "population": 67,
+  "city": false,
+  "x": 0.4315068,
+  "y": 0.9266145
+ },
+ {
+  "name": "Frohnleiten",
+  "population": 67,
+  "city": false,
+  "x": 0.4589041,
+  "y": 0.6565558
+ },
+ {
+  "name": "Eggersdorf bei Graz",
+  "population": 66,
+  "city": false,
+  "x": 0.5410959,
+  "y": 0.7778865
+ },
+ {
+  "name": "Sankt Barbara im Mürztal",
+  "population": 65,
+  "city": false,
+  "x": 0.2632094,
+  "y": 0.7133072
+ },
+ {
+  "name": "Eibiswald",
+  "population": 65,
+  "city": false,
+  "x": 0.8209393,
+  "y": 0.648728
+ },
+ {
+  "name": "Gnas",
+  "population": 60,
+  "city": false,
+  "x": 0.6878669,
+  "y": 0.8855186
+ },
+ {
+  "name": "Pöllau",
+  "population": 60,
+  "city": false,
+  "x": 0.4236791,
+  "y": 0.869863
+ },
+ {
+  "name": "Eberndorf",
+  "population": 59,
+  "city": false,
+  "x": 0.8972603,
+  "y": 0.3962818
+ },
+ {
+  "name": "Micheldorf in Oberösterreich",
+  "population": 59,
+  "city": false,
+  "x": 0.1164384,
+  "y": 0.1360078
+ },
+ {
+  "name": "Gloggnitz",
+  "population": 58,
+  "city": false,
+  "x": 0.1888454,
+  "y": 0.8953033
+ },
+ {
+  "name": "Wernberg",
+  "population": 55,
+  "city": false,
+  "x": 0.8953033,
+  "y": 0.0949119
+ },
+ {
+  "name": "Hart bei Graz",
+  "population": 54,
+  "city": false,
+  "x": 0.5919765,
+  "y": 0.7485323
+ },
+ {
+  "name": "Wildon",
+  "population": 54,
+  "city": false,
+  "x": 0.6898239,
+  "y": 0.7524462
+ },
+ {
+  "name": "Krieglach",
+  "population": 53,
+  "city": false,
+  "x": 0.2827789,
+  "y": 0.7426614
+ },
+ {
+  "name": "Sankt Ruprecht an der Raab",
+  "population": 53,
+  "city": false,
+  "x": 0.5195695,
+  "y": 0.8033268
+ },
+ {
+  "name": "Pettenbach",
+  "population": 53,
+  "city": false,
+  "x": 0.0675147,
+  "y": 0.0831703
+ },
+ {
+  "name": "Lieboch",
+  "population": 51,
+  "city": false,
+  "x": 0.6409002,
+  "y": 0.6741683
+ },
+ {
+  "name": "Admont",
+  "population": 50,
+  "city": false,
+  "x": 0.2964775,
+  "y": 0.2827789
+ }
+]

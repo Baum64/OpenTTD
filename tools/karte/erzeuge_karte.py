@@ -54,7 +54,10 @@ KRS = "EPSG:3035"
 STADTMITTEN = {"Hamburg": (53.550, 9.993), "Berlin": (52.520, 13.405), "Köln": (50.938, 6.957),
                "München": (48.137, 11.575), "Dresden": (51.050, 13.739), "Hannover": (52.374, 9.738),
                "Braunschweig": (52.264, 10.527), "Magdeburg": (52.131, 11.640),
-               "Bremen": (53.076, 8.807), "Osnabrück": (52.279, 8.047), "Göttingen": (51.534, 9.935)}
+               "Bremen": (53.076, 8.807),
+               "Bremerhaven": (53.540, 8.581), "Oldenburg": (53.144, 8.214), "Lübeck": (53.866, 10.685),
+               "Graz": (47.071, 15.439), "Leoben": (47.382, 15.097), "Liezen": (47.567, 14.242),
+               "Hartberg": (47.281, 15.970), "Judenburg": (47.168, 14.661), "Osnabrück": (52.279, 8.047), "Göttingen": (51.534, 9.935)}
 
 # Neue Regionen (etwa Oesterreich) brauchen nur einen weiteren Eintrag.
 #   groesse  Felder von Nord nach Sued und von West nach Ost, zugleich Pixel der Hoehenkarte (Zweierpotenzen bis 4096)
@@ -85,6 +88,20 @@ REGIONEN = {
         "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 20_000 and s["name"] != "Seelze"],
         "kontrolle": ["Braunschweig", "Hannover", "Hamburg", "Magdeburg", "Göttingen"],
     },
+    # Massstab wie Braunschweig: 180 km hoch, 360 km breit, Kueste von Ostfriesland bis Luebeck.
+    "nordsee": {
+        "groesse": (512, 1024), "seite_m": 180_000, "mitte_geo": (53.45, 9.15),
+        "grenze": (BUNDESLAENDER, "iso_3166_2", "DE-NI"),
+        "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 20_000],
+        "kontrolle": ["Hamburg", "Bremen", "Bremerhaven", "Oldenburg", "Lübeck"],
+    },
+    # Gleicher Massstab, 180 x 180 km um die Steiermark.
+    "steiermark": {
+        "groesse": (512, 512), "seite_m": 180_000, "mitte_geo": (47.22, 14.95), "land": "AUT", "ausduennen": True,
+        "grenze": (BUNDESLAENDER, "iso_3166_2", "AT-6"), "staedte": "staedte_at.json",
+        "auswahl": lambda alle: [s for s in alle if s["einwohner"] >= 5_000],
+        "kontrolle": ["Graz", "Leoben", "Liezen", "Hartberg", "Judenburg"],
+    },
 }
 
 
@@ -96,6 +113,9 @@ def region_setzen(name):
     HOEHE_M = REGION["seite_m"]
     FELD_M = HOEHE_M / ZEILEN
     BREITE_M = FELD_M * SPALTEN
+    if "mitte_geo" in REGION:
+        breite, laenge = REGION["mitte_geo"]
+        REGION["mitte"] = Transformer.from_crs("EPSG:4326", KRS, always_xy=True).transform(laenge, breite)
     LINKS, OBEN = REGION["mitte"][0] - BREITE_M / 2, REGION["mitte"][1] + HOEHE_M / 2
     TRANSFORM = Affine(FELD_M, 0, LINKS, 0, -FELD_M, OBEN)
 
@@ -221,7 +241,7 @@ def main():
     land = maske(polygone(LAND))
     grenze = polygone(*REGION["grenze"])
     gebiet = maske(grenze)
-    deutschland = maske(polygone(LAENDER, "ADM0_A3", "DEU"))
+    deutschland = maske(polygone(LAENDER, "ADM0_A3", REGION.get("land", "DEU")))
     kontrolle = {n: STADTMITTEN[n] for n in REGION["kontrolle"]}
     hoehe = gelaende()
     stufen = in_stufen(hoehe, land)
@@ -239,17 +259,21 @@ def main():
     # Staedte. Im Spiel ist x die Bildzeile und y die Bildspalte (Drehung im Uhrzeigersinn).
     # TranslateCoordinates() rechnet x * MaxX() und schneidet ab; MaxX() ist ZEILEN - 1, MaxY() ist SPALTEN - 1.
     liste, punkte = [], []
-    for s in REGION["auswahl"](json.loads(STAEDTE.read_text(encoding="utf-8"))):
+    staedte = STAEDTE.with_name(REGION["staedte"]) if "staedte" in REGION else STAEDTE
+    for s in REGION["auswahl"](json.loads(staedte.read_text(encoding="utf-8"))):
         rechts, hoch = NACH_KARTE.transform(s["laenge"], s["breite"])
         spalte, zeile = int((rechts - LINKS) / FELD_M), int((OBEN - hoch) / FELD_M)
         if not auf_karte(zeile, spalte):
             continue  # Stadt eines Nachbarlandes ausserhalb des Ausschnitts
+        # Die Liste ist nach Einwohnern sortiert: Von zwei Orten unter dem Mindestabstand bleibt der groessere.
+        if REGION.get("ausduennen") and any(abs(zeile - z) + abs(spalte - sp) < 20 for _, z, sp in punkte):
+            continue
         liste.append({"name": s["name"], "population": round(s["einwohner"] / EINWOHNER_TEILER),
                       "city": s["einwohner"] >= GROSSSTADT_AB,
                       "x": round((zeile + 0.5) / (ZEILEN - 1), 7), "y": round((spalte + 0.5) / (SPALTEN - 1), 7)})
         punkte.append((s["name"], zeile, spalte))
         if not deutschland[zeile, spalte]:
-            bericht.append(f"HINWEIS {s['name']}: Feld liegt laut Natural Earth nicht auf deutschem Land")
+            bericht.append(f"HINWEIS {s['name']}: Feld liegt laut Natural Earth nicht auf dem Land der Region")
     (AUSGABE / f"{NAME}_staedte.json").write_text(
         json.dumps(liste, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

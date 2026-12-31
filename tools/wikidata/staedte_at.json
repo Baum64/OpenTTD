@@ -1,0 +1,5348 @@
+[
+ {
+  "wikidata": "Q1741",
+  "gemeindeschluessel": "90001",
+  "name": "Wien",
+  "einwohner": 2028289,
+  "stand": "2025-01-01",
+  "breite": 48.208333333,
+  "laenge": 16.3725
+ },
+ {
+  "wikidata": "Q13298",
+  "gemeindeschluessel": "60101",
+  "name": "Graz",
+  "einwohner": 306971,
+  "stand": "2026-01-01",
+  "breite": 47.070833333,
+  "laenge": 15.438611111
+ },
+ {
+  "wikidata": "Q258333",
+  "gemeindeschluessel": "92201",
+  "name": "Donaustadt",
+  "einwohner": 220794,
+  "stand": "2024-01-01",
+  "breite": 48.2181,
+  "laenge": 16.4831
+ },
+ {
+  "wikidata": "Q697548",
+  "gemeindeschluessel": "91001",
+  "name": "Favoriten",
+  "einwohner": 220324,
+  "stand": "2024-01-01",
+  "breite": 48.1578,
+  "laenge": 16.3592
+ },
+ {
+  "wikidata": "Q41329",
+  "gemeindeschluessel": "40101",
+  "name": "Linz",
+  "einwohner": 214272,
+  "stand": "2026-01-01",
+  "breite": 48.305833333,
+  "laenge": 14.286388888
+ },
+ {
+  "wikidata": "Q264645",
+  "gemeindeschluessel": "92101",
+  "name": "Floridsdorf",
+  "einwohner": 186233,
+  "stand": "2024-01-01",
+  "breite": 48.283333,
+  "laenge": 16.412222
+ },
+ {
+  "wikidata": "Q34713",
+  "gemeindeschluessel": "50101",
+  "name": "Salzburg",
+  "einwohner": 157834,
+  "stand": "2026-01-01",
+  "breite": 47.8,
+  "laenge": 13.045
+ },
+ {
+  "wikidata": "Q1735",
+  "gemeindeschluessel": "70101",
+  "name": "Innsbruck",
+  "einwohner": 132499,
+  "stand": "2025-01-01",
+  "breite": 47.268333333,
+  "laenge": 11.393333333
+ },
+ {
+  "wikidata": "Q278900",
+  "gemeindeschluessel": "92301",
+  "name": "Liesing",
+  "einwohner": 121303,
+  "stand": "2024-01-01",
+  "breite": 48.137777777,
+  "laenge": 16.284444444
+ },
+ {
+  "wikidata": "Q279028",
+  "gemeindeschluessel": "91101",
+  "name": "Simmering",
+  "einwohner": 110559,
+  "stand": "2024-01-01",
+  "breite": 48.17,
+  "laenge": 16.45
+ },
+ {
+  "wikidata": "Q259120",
+  "gemeindeschluessel": "90201",
+  "name": "Leopoldstadt",
+  "einwohner": 110100,
+  "stand": "2024-01-01",
+  "breite": 48.210277777,
+  "laenge": 16.412222222
+ },
+ {
+  "wikidata": "Q41753",
+  "gemeindeschluessel": "20101",
+  "name": "Klagenfurt am Wörthersee",
+  "einwohner": 105734,
+  "stand": "2026-01-01",
+  "breite": 46.616666666,
+  "laenge": 14.3
+ },
+ {
+  "wikidata": "Q265945",
+  "gemeindeschluessel": "91601",
+  "name": "Ottakring",
+  "einwohner": 102770,
+  "stand": "2024-01-01",
+  "breite": 48.2125,
+  "laenge": 16.3106
+ },
+ {
+  "wikidata": "Q697557",
+  "gemeindeschluessel": "91201",
+  "name": "Meidling",
+  "einwohner": 101714,
+  "stand": "2024-01-01",
+  "breite": 48.161666666,
+  "laenge": 16.321666666
+ },
+ {
+  "wikidata": "Q519552",
+  "gemeindeschluessel": "90301",
+  "name": "Landstraße",
+  "einwohner": 98398,
+  "stand": "2024-01-01",
+  "breite": 48.196388888,
+  "laenge": 16.395833333
+ },
+ {
+  "wikidata": "Q690335",
+  "gemeindeschluessel": "91401",
+  "name": "Penzing",
+  "einwohner": 98161,
+  "stand": "2024-01-01",
+  "breite": 48.1989,
+  "laenge": 16.3111
+ },
+ {
+  "wikidata": "Q265655",
+  "gemeindeschluessel": "92001",
+  "name": "Brigittenau",
+  "einwohner": 86930,
+  "stand": "2024-01-01",
+  "breite": 48.236667,
+  "laenge": 16.369444
+ },
+ {
+  "wikidata": "Q653289",
+  "gemeindeschluessel": "91501",
+  "name": "Rudolfsheim-Fünfhaus",
+  "einwohner": 76381,
+  "stand": "2024-01-01",
+  "breite": 48.200833333,
+  "laenge": 16.32
+ },
+ {
+  "wikidata": "Q267360",
+  "gemeindeschluessel": "91901",
+  "name": "Döbling",
+  "einwohner": 75400,
+  "stand": "2024-01-01",
+  "breite": 48.2664,
+  "laenge": 16.3228
+ },
+ {
+  "wikidata": "Q178582",
+  "gemeindeschluessel": "40301",
+  "name": "Wels",
+  "einwohner": 65764,
+  "stand": "2026-01-01",
+  "breite": 48.15,
+  "laenge": 14.016666666
+ },
+ {
+  "wikidata": "Q483522",
+  "gemeindeschluessel": "20201",
+  "name": "Villach",
+  "einwohner": 65749,
+  "stand": "2025-01-01",
+  "breite": 46.616666666,
+  "laenge": 13.833333333
+ },
+ {
+  "wikidata": "Q82500",
+  "gemeindeschluessel": "30201",
+  "name": "St. Pölten",
+  "einwohner": 60112,
+  "stand": "2026-01-01",
+  "breite": 48.2,
+  "laenge": 15.616666666
+ },
+ {
+  "wikidata": "Q262808",
+  "gemeindeschluessel": "91701",
+  "name": "Hernals",
+  "einwohner": 56671,
+  "stand": "2024-01-01",
+  "breite": 48.2325,
+  "laenge": 16.2794
+ },
+ {
+  "wikidata": "Q636910",
+  "gemeindeschluessel": "91301",
+  "name": "Hietzing",
+  "einwohner": 55505,
+  "stand": "2024-01-01",
+  "breite": 48.181388888,
+  "laenge": 16.258055555
+ },
+ {
+  "wikidata": "Q252731",
+  "gemeindeschluessel": "90501",
+  "name": "Margareten",
+  "einwohner": 54400,
+  "stand": "2024-01-01",
+  "breite": 48.1872,
+  "laenge": 16.3531
+ },
+ {
+  "wikidata": "Q690417",
+  "gemeindeschluessel": "91801",
+  "name": "Währing",
+  "einwohner": 51395,
+  "stand": "2024-01-01",
+  "breite": 48.2331,
+  "laenge": 16.3147
+ },
+ {
+  "wikidata": "Q131612",
+  "gemeindeschluessel": "30401",
+  "name": "Wiener Neustadt",
+  "einwohner": 50025,
+  "stand": "2026-01-01",
+  "breite": 47.816666666,
+  "laenge": 16.25
+ },
+ {
+  "wikidata": "Q171219",
+  "gemeindeschluessel": "80301",
+  "name": "Dornbirn",
+  "einwohner": 49278,
+  "stand": "2018-01-01",
+  "breite": 47.416666666,
+  "laenge": 9.75
+ },
+ {
+  "wikidata": "Q257780",
+  "gemeindeschluessel": "90901",
+  "name": "Alsergrund",
+  "einwohner": 41631,
+  "stand": "2024-01-01",
+  "breite": 48.225277777,
+  "laenge": 16.356944444
+ },
+ {
+  "wikidata": "Q260320",
+  "gemeindeschluessel": "40201",
+  "name": "Steyr",
+  "einwohner": 37898,
+  "stand": "2026-01-01",
+  "breite": 48.05,
+  "laenge": 14.416666666
+ },
+ {
+  "wikidata": "Q183104",
+  "gemeindeschluessel": "80404",
+  "name": "Feldkirch",
+  "einwohner": 36643,
+  "stand": "2026-01-01",
+  "breite": 47.238055555,
+  "laenge": 9.598333333
+ },
+ {
+  "wikidata": "Q268001",
+  "gemeindeschluessel": "90401",
+  "name": "Wieden",
+  "einwohner": 33155,
+  "stand": "2024-01-01",
+  "breite": 48.19201,
+  "laenge": 16.3713
+ },
+ {
+  "wikidata": "Q664835",
+  "gemeindeschluessel": "90701",
+  "name": "Neubau",
+  "einwohner": 31513,
+  "stand": "2024-01-01",
+  "breite": 48.2025,
+  "laenge": 16.348055555
+ },
+ {
+  "wikidata": "Q654812",
+  "gemeindeschluessel": "90601",
+  "name": "Mariahilf",
+  "einwohner": 31386,
+  "stand": "2024-01-01",
+  "breite": 48.195277777,
+  "laenge": 16.349722222
+ },
+ {
+  "wikidata": "Q1737",
+  "gemeindeschluessel": "80207",
+  "name": "Bregenz",
+  "einwohner": 29476,
+  "stand": "2025-01-01",
+  "breite": 47.505,
+  "laenge": 9.749166666
+ },
+ {
+  "wikidata": "Q487958",
+  "gemeindeschluessel": "41012",
+  "name": "Leonding",
+  "einwohner": 29161,
+  "stand": "2026-01-01",
+  "breite": 48.279166666,
+  "laenge": 14.252777777
+ },
+ {
+  "wikidata": "Q487522",
+  "gemeindeschluessel": "32144",
+  "name": "Klosterneuburg",
+  "einwohner": 28153,
+  "stand": "2026-01-01",
+  "breite": 48.304166666,
+  "laenge": 16.316666666
+ },
+ {
+  "wikidata": "Q486450",
+  "gemeindeschluessel": "30604",
+  "name": "Baden bei Wien",
+  "einwohner": 26097,
+  "stand": "2026-01-01",
+  "breite": 48.0075,
+  "laenge": 16.234444444
+ },
+ {
+  "wikidata": "Q131266",
+  "gemeindeschluessel": "30101",
+  "name": "Krems",
+  "einwohner": 25473,
+  "stand": "2025-01-01",
+  "breite": 48.416666666,
+  "laenge": 15.616666666
+ },
+ {
+  "wikidata": "Q260176",
+  "gemeindeschluessel": "41021",
+  "name": "Traun",
+  "einwohner": 25436,
+  "stand": "2026-01-01",
+  "breite": 48.221666666,
+  "laenge": 14.239722222
+ },
+ {
+  "wikidata": "Q487527",
+  "gemeindeschluessel": "20923",
+  "name": "Wolfsberg",
+  "einwohner": 25011,
+  "stand": "2026-01-01",
+  "breite": 46.841944444,
+  "laenge": 14.840833333
+ },
+ {
+  "wikidata": "Q488315",
+  "gemeindeschluessel": "80303",
+  "name": "Lustenau",
+  "einwohner": 24603,
+  "stand": "2025-01-01",
+  "breite": 47.4271,
+  "laenge": 9.67114
+ },
+ {
+  "wikidata": "Q256778",
+  "gemeindeschluessel": "90801",
+  "name": "Josefstadt",
+  "einwohner": 24499,
+  "stand": "2024-01-01",
+  "breite": 48.2108,
+  "laenge": 16.3481
+ },
+ {
+  "wikidata": "Q485294",
+  "gemeindeschluessel": "61108",
+  "name": "Leoben",
+  "einwohner": 24455,
+  "stand": "2026-01-01",
+  "breite": 47.381666666,
+  "laenge": 15.097222222
+ },
+ {
+  "wikidata": "Q251231",
+  "gemeindeschluessel": "30502",
+  "name": "Amstetten",
+  "einwohner": 24008,
+  "stand": "2025-01-01",
+  "breite": 48.116666666,
+  "laenge": 14.866666666
+ },
+ {
+  "wikidata": "Q623049",
+  "gemeindeschluessel": "62140",
+  "name": "Kapfenberg",
+  "einwohner": 21796,
+  "stand": "2026-01-01",
+  "breite": 47.439444444,
+  "laenge": 15.289444444
+ },
+ {
+  "wikidata": "Q255684",
+  "gemeindeschluessel": "50205",
+  "name": "Hallein",
+  "einwohner": 21607,
+  "stand": "2026-01-01",
+  "breite": 47.681111111,
+  "laenge": 13.092777777
+ },
+ {
+  "wikidata": "Q277965",
+  "gemeindeschluessel": "31717",
+  "name": "Mödling",
+  "einwohner": 20662,
+  "stand": "2025-01-01",
+  "breite": 48.085555555,
+  "laenge": 16.283055555
+ },
+ {
+  "wikidata": "Q486341",
+  "gemeindeschluessel": "70513",
+  "name": "Kufstein",
+  "einwohner": 19126,
+  "stand": "2023-01-01",
+  "breite": 47.583333333,
+  "laenge": 12.166666666
+ },
+ {
+  "wikidata": "Q659950",
+  "gemeindeschluessel": "30639",
+  "name": "Traiskirchen",
+  "einwohner": 18958,
+  "stand": "2026-01-01",
+  "breite": 48.018888888,
+  "laenge": 16.292222222
+ },
+ {
+  "wikidata": "Q257130",
+  "gemeindeschluessel": "41002",
+  "name": "Ansfelden",
+  "einwohner": 18251,
+  "stand": "2024-01-01",
+  "breite": 48.208333333,
+  "laenge": 14.288888888
+ },
+ {
+  "wikidata": "Q489972",
+  "gemeindeschluessel": "30740",
+  "name": "Schwechat",
+  "einwohner": 18026,
+  "stand": "2018-01-01",
+  "breite": 48.141111111,
+  "laenge": 16.478611111
+ },
+ {
+  "wikidata": "Q131128",
+  "gemeindeschluessel": "40404",
+  "name": "Braunau am Inn",
+  "einwohner": 17534,
+  "stand": "2026-01-01",
+  "breite": 48.258333333,
+  "laenge": 13.033333333
+ },
+ {
+  "wikidata": "Q183228",
+  "gemeindeschluessel": "50619",
+  "name": "Saalfelden am Steinernen Meer",
+  "einwohner": 17360,
+  "stand": "2026-01-01",
+  "breite": 47.426944444,
+  "laenge": 12.848333333
+ },
+ {
+  "wikidata": "Q494283",
+  "gemeindeschluessel": "31230",
+  "name": "Stockerau",
+  "einwohner": 17210,
+  "stand": "2025-01-01",
+  "breite": 48.385833333,
+  "laenge": 16.210833333
+ },
+ {
+  "wikidata": "Q698591",
+  "gemeindeschluessel": "80302",
+  "name": "Hohenems",
+  "einwohner": 16946,
+  "stand": "2023-01-01",
+  "breite": 47.366666666,
+  "laenge": 9.666666666
+ },
+ {
+  "wikidata": "Q489810",
+  "gemeindeschluessel": "32135",
+  "name": "Tulln an der Donau",
+  "einwohner": 16758,
+  "stand": "2026-01-01",
+  "breite": 48.333333333,
+  "laenge": 16.05
+ },
+ {
+  "wikidata": "Q267329",
+  "gemeindeschluessel": "90101",
+  "name": "Innere Stadt",
+  "einwohner": 16538,
+  "stand": "2024-01-01",
+  "breite": 48.209722222,
+  "laenge": 16.37
+ },
+ {
+  "wikidata": "Q126321",
+  "gemeindeschluessel": "10101",
+  "name": "Eisenstadt",
+  "einwohner": 16396,
+  "stand": "2026-01-01",
+  "breite": 47.845649,
+  "laenge": 16.52327
+ },
+ {
+  "wikidata": "Q660015",
+  "gemeindeschluessel": "70357",
+  "name": "Telfs",
+  "einwohner": 16046,
+  "stand": "2020-01-01",
+  "breite": 47.306944444,
+  "laenge": 11.072222222
+ },
+ {
+  "wikidata": "Q259893",
+  "gemeindeschluessel": "62139",
+  "name": "Bruck an der Mur",
+  "einwohner": 15735,
+  "stand": "2025-01-01",
+  "breite": 47.410555555,
+  "laenge": 15.268611111
+ },
+ {
+  "wikidata": "Q487500",
+  "gemeindeschluessel": "20635",
+  "name": "Spittal an der Drau",
+  "einwohner": 15341,
+  "stand": "2025-01-01",
+  "breite": 46.791666666,
+  "laenge": 13.495833333
+ },
+ {
+  "wikidata": "Q494504",
+  "gemeindeschluessel": "80103",
+  "name": "Bludenz",
+  "einwohner": 15102,
+  "stand": "2025-01-01",
+  "breite": 47.153333333,
+  "laenge": 9.821944444
+ },
+ {
+  "wikidata": "Q671367",
+  "gemeindeschluessel": "31719",
+  "name": "Perchtoldsdorf",
+  "einwohner": 15047,
+  "stand": "2018-01-01",
+  "breite": 48.116666666,
+  "laenge": 16.266666666
+ },
+ {
+  "wikidata": "Q325436",
+  "gemeindeschluessel": "41812",
+  "name": "Marchtrenk",
+  "einwohner": 14942,
+  "stand": "2026-01-01",
+  "breite": 48.191666666,
+  "laenge": 14.110555555
+ },
+ {
+  "wikidata": "Q302745",
+  "gemeindeschluessel": "70354",
+  "name": "Hall in Tirol",
+  "einwohner": 14771,
+  "stand": "2023-12-31",
+  "breite": 47.283333333,
+  "laenge": 11.5
+ },
+ {
+  "wikidata": "Q659984",
+  "gemeindeschluessel": "31839",
+  "name": "Ternitz",
+  "einwohner": 14637,
+  "stand": "2026-01-01",
+  "breite": 47.716666666,
+  "laenge": 16.033333333
+ },
+ {
+  "wikidata": "Q507533",
+  "gemeindeschluessel": "21002",
+  "name": "Feldkirchen in Kärnten",
+  "einwohner": 14543,
+  "stand": "2025-01-01",
+  "breite": 46.723611111,
+  "laenge": 14.091944444
+ },
+ {
+  "wikidata": "Q583485",
+  "gemeindeschluessel": "70926",
+  "name": "Schwaz",
+  "einwohner": 14480,
+  "stand": "2025-01-01",
+  "breite": 47.345388888,
+  "laenge": 11.708080555
+ },
+ {
+  "wikidata": "Q253639",
+  "gemeindeschluessel": "70531",
+  "name": "Wörgl",
+  "einwohner": 14412,
+  "stand": "2025-01-01",
+  "breite": 47.483055555,
+  "laenge": 12.066388888
+ },
+ {
+  "wikidata": "Q871414",
+  "gemeindeschluessel": "50338",
+  "name": "Wals-Siezenheim",
+  "einwohner": 14374,
+  "stand": "2024-01-01",
+  "breite": 47.766666666,
+  "laenge": 12.966666666
+ },
+ {
+  "wikidata": "Q250984",
+  "gemeindeschluessel": "40703",
+  "name": "Bad Ischl",
+  "einwohner": 14137,
+  "stand": "2026-01-01",
+  "breite": 47.71153,
+  "laenge": 13.62393
+ },
+ {
+  "wikidata": "Q659841",
+  "gemeindeschluessel": "31213",
+  "name": "Korneuburg",
+  "einwohner": 13805,
+  "stand": "2025-01-01",
+  "breite": 48.345277777,
+  "laenge": 16.333055555
+ },
+ {
+  "wikidata": "Q699612",
+  "gemeindeschluessel": "80215",
+  "name": "Hard",
+  "einwohner": 13639,
+  "stand": "2025-01-01",
+  "breite": 47.489166666,
+  "laenge": 9.69
+ },
+ {
+  "wikidata": "Q659860",
+  "gemeindeschluessel": "61053",
+  "name": "Leibnitz",
+  "einwohner": 13517,
+  "stand": "2025-01-01",
+  "breite": 46.783055555,
+  "laenge": 15.545
+ },
+ {
+  "wikidata": "Q672717",
+  "gemeindeschluessel": "62379",
+  "name": "Feldbach",
+  "einwohner": 13515,
+  "stand": "2024-01-01",
+  "breite": 46.955,
+  "laenge": 15.888333333
+ },
+ {
+  "wikidata": "Q430449",
+  "gemeindeschluessel": "40705",
+  "name": "Gmunden",
+  "einwohner": 13231,
+  "stand": "2025-01-01",
+  "breite": 47.918055555,
+  "laenge": 13.799444444
+ },
+ {
+  "wikidata": "Q18624710",
+  "gemeindeschluessel": "60664",
+  "name": "Gratwein-Straßengel",
+  "einwohner": 13002,
+  "stand": "2018-01-01",
+  "breite": 47.112777777,
+  "laenge": 15.334444444
+ },
+ {
+  "wikidata": "Q251325",
+  "gemeindeschluessel": "41746",
+  "name": "Vöcklabruck",
+  "einwohner": 12985,
+  "stand": "2026-01-01",
+  "breite": 48.008611111,
+  "laenge": 13.655833333
+ },
+ {
+  "wikidata": "Q265948",
+  "gemeindeschluessel": "31818",
+  "name": "Neunkirchen",
+  "einwohner": 12984,
+  "stand": "2026-01-01",
+  "breite": 47.726944444,
+  "laenge": 16.081666666
+ },
+ {
+  "wikidata": "Q267791",
+  "gemeindeschluessel": "41225",
+  "name": "Ried im Innkreis",
+  "einwohner": 12965,
+  "stand": "2026-01-01",
+  "breite": 48.21,
+  "laenge": 13.489444444
+ },
+ {
+  "wikidata": "Q494621",
+  "gemeindeschluessel": "62041",
+  "name": "Knittelfeld",
+  "einwohner": 12792,
+  "stand": "2026-01-01",
+  "breite": 47.215,
+  "laenge": 14.829444444
+ },
+ {
+  "wikidata": "Q798800",
+  "gemeindeschluessel": "30603",
+  "name": "Bad Vöslau",
+  "einwohner": 12589,
+  "stand": "2026-01-01",
+  "breite": 47.966944444,
+  "laenge": 16.214444444
+ },
+ {
+  "wikidata": "Q624352",
+  "gemeindeschluessel": "31022",
+  "name": "Hollabrunn",
+  "einwohner": 12573,
+  "stand": "2026-01-01",
+  "breite": 48.566666666,
+  "laenge": 16.083333333
+ },
+ {
+  "wikidata": "Q698573",
+  "gemeindeschluessel": "80408",
+  "name": "Götzis",
+  "einwohner": 12405,
+  "stand": "2025-01-01",
+  "breite": 47.334166666,
+  "laenge": 9.645277777
+ },
+ {
+  "wikidata": "Q259579",
+  "gemeindeschluessel": "30817",
+  "name": "Gänserndorf",
+  "einwohner": 12348,
+  "stand": "2026-01-01",
+  "breite": 48.340555555,
+  "laenge": 16.7175
+ },
+ {
+  "wikidata": "Q667057",
+  "gemeindeschluessel": "30856",
+  "name": "Strasshof an der Nordbahn",
+  "einwohner": 12324,
+  "stand": "2026-01-01",
+  "breite": 48.319444444,
+  "laenge": 16.6475
+ },
+ {
+  "wikidata": "Q875641",
+  "gemeindeschluessel": "61766",
+  "name": "Weiz",
+  "einwohner": 12212,
+  "stand": "2026-01-01",
+  "breite": 47.218888888,
+  "laenge": 15.625277777
+ },
+ {
+  "wikidata": "Q260089",
+  "gemeindeschluessel": "41005",
+  "name": "Enns",
+  "einwohner": 12191,
+  "stand": "2026-01-01",
+  "breite": 48.216666666,
+  "laenge": 14.475
+ },
+ {
+  "wikidata": "Q494604",
+  "gemeindeschluessel": "20527",
+  "name": "St. Veit an der Glan",
+  "einwohner": 12178,
+  "stand": "2026-01-01",
+  "breite": 46.766666666,
+  "laenge": 14.360277777
+ },
+ {
+  "wikidata": "Q664293",
+  "gemeindeschluessel": "31235",
+  "name": "Gerasdorf bei Wien",
+  "einwohner": 12158,
+  "stand": "2025-01-01",
+  "breite": 48.295,
+  "laenge": 16.4675
+ },
+ {
+  "wikidata": "Q871383",
+  "gemeindeschluessel": "80414",
+  "name": "Rankweil",
+  "einwohner": 12157,
+  "stand": "2025-01-01",
+  "breite": 47.266666666,
+  "laenge": 9.65
+ },
+ {
+  "wikidata": "Q871555",
+  "gemeindeschluessel": "30821",
+  "name": "Groß-Enzersdorf",
+  "einwohner": 12156,
+  "stand": "2026-01-01",
+  "breite": 48.2,
+  "laenge": 16.55
+ },
+ {
+  "wikidata": "Q336250",
+  "gemeindeschluessel": "70716",
+  "name": "Lienz",
+  "einwohner": 12107,
+  "stand": "2025-01-01",
+  "breite": 46.829722222,
+  "laenge": 12.769722222
+ },
+ {
+  "wikidata": "Q646396",
+  "gemeindeschluessel": "30607",
+  "name": "Ebreichsdorf",
+  "einwohner": 12017,
+  "stand": "2026-01-01",
+  "breite": 47.961111111,
+  "laenge": 16.404722222
+ },
+ {
+  "wikidata": "Q660428",
+  "gemeindeschluessel": "31633",
+  "name": "Mistelbach",
+  "einwohner": 11976,
+  "stand": "2026-01-01",
+  "breite": 48.566666666,
+  "laenge": 16.566666666
+ },
+ {
+  "wikidata": "Q871405",
+  "gemeindeschluessel": "31704",
+  "name": "Brunn am Gebirge",
+  "einwohner": 11864,
+  "stand": "2018-01-01",
+  "breite": 48.106944444,
+  "laenge": 16.284166666
+ },
+ {
+  "wikidata": "Q573106",
+  "gemeindeschluessel": "60344",
+  "name": "Deutschlandsberg",
+  "einwohner": 11757,
+  "stand": "2025-01-01",
+  "breite": 46.816111111,
+  "laenge": 15.215
+ },
+ {
+  "wikidata": "Q280588",
+  "gemeindeschluessel": "50339",
+  "name": "Seekirchen am Wallersee",
+  "einwohner": 11722,
+  "stand": "2026-01-01",
+  "breite": 47.9,
+  "laenge": 13.133333333
+ },
+ {
+  "wikidata": "Q251022",
+  "gemeindeschluessel": "50418",
+  "name": "St. Johann im Pongau",
+  "einwohner": 11593,
+  "stand": "2026-01-01",
+  "breite": 47.35,
+  "laenge": 13.2
+ },
+ {
+  "wikidata": "Q643600",
+  "gemeindeschluessel": "61760",
+  "name": "Gleisdorf",
+  "einwohner": 11533,
+  "stand": "2025-01-01",
+  "breite": 47.103888888,
+  "laenge": 15.708333333
+ },
+ {
+  "wikidata": "Q18630671",
+  "gemeindeschluessel": "60669",
+  "name": "Seiersberg-Pirka",
+  "einwohner": 11187,
+  "stand": "2018-01-01",
+  "breite": 47.01,
+  "laenge": 15.398888888
+ },
+ {
+  "wikidata": "Q254107",
+  "gemeindeschluessel": "70203",
+  "name": "Imst",
+  "einwohner": 11183,
+  "stand": "2025-01-01",
+  "breite": 47.239444444,
+  "laenge": 10.738055555
+ },
+ {
+  "wikidata": "Q427385",
+  "gemeindeschluessel": "30301",
+  "name": "Waidhofen an der Ybbs",
+  "einwohner": 11053,
+  "stand": "2026-01-01",
+  "breite": 47.95964,
+  "laenge": 14.77453
+ },
+ {
+  "wikidata": "Q675834",
+  "gemeindeschluessel": "61120",
+  "name": "Trofaiach",
+  "einwohner": 10960,
+  "stand": "2026-01-01",
+  "breite": 47.426111111,
+  "laenge": 15.006666666
+ },
+ {
+  "wikidata": "Q164488",
+  "gemeindeschluessel": "20817",
+  "name": "Völkermarkt",
+  "einwohner": 10823,
+  "stand": "2025-10-31",
+  "breite": 46.662222222,
+  "laenge": 14.634444444
+ },
+ {
+  "wikidata": "Q254165",
+  "gemeindeschluessel": "50404",
+  "name": "Bischofshofen",
+  "einwohner": 10804,
+  "stand": "2026-01-01",
+  "breite": 47.417222222,
+  "laenge": 13.219444444
+ },
+ {
+  "wikidata": "Q244506",
+  "gemeindeschluessel": "32530",
+  "name": "Zwettl-Niederösterreich",
+  "einwohner": 10710,
+  "stand": "2026-01-01",
+  "breite": 48.603333333,
+  "laenge": 15.168888888
+ },
+ {
+  "wikidata": "Q699781",
+  "gemeindeschluessel": "80224",
+  "name": "Lauterach",
+  "einwohner": 10568,
+  "stand": "2025-01-01",
+  "breite": 47.477222222,
+  "laenge": 9.731388888
+ },
+ {
+  "wikidata": "Q187572",
+  "gemeindeschluessel": "50628",
+  "name": "Zell am See",
+  "einwohner": 10227,
+  "stand": "2025-01-01",
+  "breite": 47.323333333,
+  "laenge": 12.798055555
+ },
+ {
+  "wikidata": "Q590620",
+  "gemeindeschluessel": "31952",
+  "name": "Purkersdorf",
+  "einwohner": 9931,
+  "stand": "2026-01-01",
+  "breite": 48.209166666,
+  "laenge": 16.179166666
+ },
+ {
+  "wikidata": "Q514179",
+  "gemeindeschluessel": "20913",
+  "name": "Sankt Andrä",
+  "einwohner": 9836,
+  "stand": "2026-01-01",
+  "breite": 46.766666666,
+  "laenge": 14.816666666
+ },
+ {
+  "wikidata": "Q443039",
+  "gemeindeschluessel": "40701",
+  "name": "Altmünster",
+  "einwohner": 9793,
+  "stand": "2018-01-01",
+  "breite": 47.9,
+  "laenge": 13.766666666
+ },
+ {
+  "wikidata": "Q699599",
+  "gemeindeschluessel": "70416",
+  "name": "St. Johann in Tirol",
+  "einwohner": 9750,
+  "stand": "2022-01-01",
+  "breite": 47.5225,
+  "laenge": 12.425555555
+ },
+ {
+  "wikidata": "Q261705",
+  "gemeindeschluessel": "40711",
+  "name": "Laakirchen",
+  "einwohner": 9726,
+  "stand": "2026-01-01",
+  "breite": 47.982777777,
+  "laenge": 13.824166666
+ },
+ {
+  "wikidata": "Q263107",
+  "gemeindeschluessel": "62040",
+  "name": "Judenburg",
+  "einwohner": 9607,
+  "stand": "2025-01-01",
+  "breite": 47.1725,
+  "laenge": 14.660277777
+ },
+ {
+  "wikidata": "Q550434",
+  "gemeindeschluessel": "61631",
+  "name": "Köflach",
+  "einwohner": 9557,
+  "stand": "2026-01-01",
+  "breite": 47.063888888,
+  "laenge": 15.088888888
+ },
+ {
+  "wikidata": "Q260186",
+  "gemeindeschluessel": "41116",
+  "name": "Perg",
+  "einwohner": 9519,
+  "stand": "2026-01-01",
+  "breite": 48.250277777,
+  "laenge": 14.633611111
+ },
+ {
+  "wikidata": "Q660453",
+  "gemeindeschluessel": "61625",
+  "name": "Voitsberg",
+  "einwohner": 9517,
+  "stand": "2026-01-01",
+  "breite": 47.048333333,
+  "laenge": 15.150277777
+ },
+ {
+  "wikidata": "Q666602",
+  "gemeindeschluessel": "31725",
+  "name": "Wiener Neudorf",
+  "einwohner": 9433,
+  "stand": "2019-01-01",
+  "breite": 48.085555555,
+  "laenge": 16.313055555
+ },
+ {
+  "wikidata": "Q660921",
+  "gemeindeschluessel": "30808",
+  "name": "Deutsch-Wagram",
+  "einwohner": 9389,
+  "stand": "2026-01-01",
+  "breite": 48.299444444,
+  "laenge": 16.564444444
+ },
+ {
+  "wikidata": "Q166009",
+  "gemeindeschluessel": "41516",
+  "name": "Sierning",
+  "einwohner": 9371,
+  "stand": "2018-01-01",
+  "breite": 48.044722222,
+  "laenge": 14.31
+ },
+ {
+  "wikidata": "Q261216",
+  "gemeindeschluessel": "41703",
+  "name": "Attnang-Puchheim",
+  "einwohner": 9360,
+  "stand": "2026-01-01",
+  "breite": 48.016666666,
+  "laenge": 13.716666666
+ },
+ {
+  "wikidata": "Q668078",
+  "gemeindeschluessel": "70346",
+  "name": "Rum",
+  "einwohner": 9337,
+  "stand": "2022-01-01",
+  "breite": 47.287222222,
+  "laenge": 11.458055555
+ },
+ {
+  "wikidata": "Q661451",
+  "gemeindeschluessel": "30531",
+  "name": "St. Valentin",
+  "einwohner": 9327,
+  "stand": "2024-01-01",
+  "breite": 48.174722222,
+  "laenge": 14.533333333
+ },
+ {
+  "wikidata": "Q661877",
+  "gemeindeschluessel": "31710",
+  "name": "Guntramsdorf",
+  "einwohner": 9179,
+  "stand": "2018-01-01",
+  "breite": 48.048333333,
+  "laenge": 16.315
+ },
+ {
+  "wikidata": "Q662080",
+  "gemeindeschluessel": "20711",
+  "name": "Finkenstein am Faaker See",
+  "einwohner": 9003,
+  "stand": "2018-01-01",
+  "breite": 46.562777777,
+  "laenge": 13.870555555
+ },
+ {
+  "wikidata": "Q660687",
+  "gemeindeschluessel": "20725",
+  "name": "Velden am Wörther See",
+  "einwohner": 8954,
+  "stand": "2018-01-01",
+  "breite": 46.6125,
+  "laenge": 14.041944444
+ },
+ {
+  "wikidata": "Q697083",
+  "gemeindeschluessel": "80240",
+  "name": "Wolfurt",
+  "einwohner": 8954,
+  "stand": "2025-01-01",
+  "breite": 47.473055555,
+  "laenge": 9.753888888
+ },
+ {
+  "wikidata": "Q661329",
+  "gemeindeschluessel": "30704",
+  "name": "Bruck an der Leitha",
+  "einwohner": 8895,
+  "stand": "2026-01-01",
+  "breite": 48.0255,
+  "laenge": 16.778972222
+ },
+ {
+  "wikidata": "Q685128",
+  "gemeindeschluessel": "60350",
+  "name": "Stainz",
+  "einwohner": 8877,
+  "stand": "2026-01-01",
+  "breite": 46.894166666,
+  "laenge": 15.263888888
+ },
+ {
+  "wikidata": "Q253760",
+  "gemeindeschluessel": "10713",
+  "name": "Neusiedl am See",
+  "einwohner": 8867,
+  "stand": "2026-01-01",
+  "breite": 47.948611111,
+  "laenge": 16.843055555
+ },
+ {
+  "wikidata": "Q670009",
+  "gemeindeschluessel": "31716",
+  "name": "Maria Enzersdorf",
+  "einwohner": 8829,
+  "stand": "2018-01-01",
+  "breite": 48.100833,
+  "laenge": 16.284444
+ },
+ {
+  "wikidata": "Q666615",
+  "gemeindeschluessel": "30605",
+  "name": "Berndorf",
+  "einwohner": 8815,
+  "stand": "2026-01-01",
+  "breite": 47.942777777,
+  "laenge": 16.103611111
+ },
+ {
+  "wikidata": "Q515199",
+  "gemeindeschluessel": "41605",
+  "name": "Engerwitzdorf",
+  "einwohner": 8790,
+  "stand": "2018-01-01",
+  "breite": 48.339722222,
+  "laenge": 14.425555555
+ },
+ {
+  "wikidata": "Q700307",
+  "gemeindeschluessel": "31926",
+  "name": "Neulengbach",
+  "einwohner": 8633,
+  "stand": "2026-01-01",
+  "breite": 48.200278,
+  "laenge": 15.909722
+ },
+ {
+  "wikidata": "Q700680",
+  "gemeindeschluessel": "80217",
+  "name": "Höchst",
+  "einwohner": 8591,
+  "stand": "2026-01-01",
+  "breite": 47.459166666,
+  "laenge": 9.64
+ },
+ {
+  "wikidata": "Q661272",
+  "gemeindeschluessel": "62280",
+  "name": "Fürstenfeld",
+  "einwohner": 8549,
+  "stand": "2018-01-01",
+  "breite": 47.05,
+  "laenge": 16.083333333
+ },
+ {
+  "wikidata": "Q264665",
+  "gemeindeschluessel": "70411",
+  "name": "Kitzbühel",
+  "einwohner": 8281,
+  "stand": "2025-01-01",
+  "breite": 47.446388888,
+  "laenge": 12.391944444
+ },
+ {
+  "wikidata": "Q143140",
+  "gemeindeschluessel": "40601",
+  "name": "Freistadt",
+  "einwohner": 8244,
+  "stand": "2026-01-01",
+  "breite": 48.511666666,
+  "laenge": 14.506111111
+ },
+ {
+  "wikidata": "Q675616",
+  "gemeindeschluessel": "31214",
+  "name": "Langenzersdorf",
+  "einwohner": 8194,
+  "stand": "2025-01-01",
+  "breite": 48.306944444,
+  "laenge": 16.355277777
+ },
+ {
+  "wikidata": "Q695227",
+  "gemeindeschluessel": "62141",
+  "name": "Kindberg",
+  "einwohner": 8149,
+  "stand": "2025-01-01",
+  "breite": 47.504444444,
+  "laenge": 15.448888888
+ },
+ {
+  "wikidata": "Q698520",
+  "gemeindeschluessel": "61259",
+  "name": "Liezen",
+  "einwohner": 8147,
+  "stand": "2025-01-01",
+  "breite": 47.566666666,
+  "laenge": 14.233333333
+ },
+ {
+  "wikidata": "Q671259",
+  "gemeindeschluessel": "10917",
+  "name": "Oberwart",
+  "einwohner": 8130,
+  "stand": "2026-01-01",
+  "breite": 47.287777777,
+  "laenge": 16.203055555
+ },
+ {
+  "wikidata": "Q206000",
+  "gemeindeschluessel": "70369",
+  "name": "Zirl",
+  "einwohner": 8110,
+  "stand": "2020-01-01",
+  "breite": 47.273333333,
+  "laenge": 11.241388888
+ },
+ {
+  "wikidata": "Q660935",
+  "gemeindeschluessel": "70367",
+  "name": "Wattens",
+  "einwohner": 8010,
+  "stand": "2020-01-01",
+  "breite": 47.291388888,
+  "laenge": 11.5925
+ },
+ {
+  "wikidata": "Q673183",
+  "gemeindeschluessel": "31912",
+  "name": "Herzogenburg",
+  "einwohner": 7990,
+  "stand": "2025-01-01",
+  "breite": 48.283333333,
+  "laenge": 15.683333333
+ },
+ {
+  "wikidata": "Q522963",
+  "gemeindeschluessel": "60613",
+  "name": "Gratkorn",
+  "einwohner": 7892,
+  "stand": "2018-01-01",
+  "breite": 47.135555555,
+  "laenge": 15.339166666
+ },
+ {
+  "wikidata": "Q672587",
+  "gemeindeschluessel": "32142",
+  "name": "St. Andrä-Wördern",
+  "einwohner": 7870,
+  "stand": "2018-01-01",
+  "breite": 48.327777777,
+  "laenge": 16.209444444
+ },
+ {
+  "wikidata": "Q284179",
+  "gemeindeschluessel": "20402",
+  "name": "Ebenthal in Kärnten",
+  "einwohner": 7851,
+  "stand": "2018-01-01",
+  "breite": 46.609444444,
+  "laenge": 14.355555555
+ },
+ {
+  "wikidata": "Q661502",
+  "gemeindeschluessel": "40421",
+  "name": "Mattighofen",
+  "einwohner": 7763,
+  "stand": "2026-01-01",
+  "breite": 48.106666666,
+  "laenge": 13.149444444
+ },
+ {
+  "wikidata": "Q660183",
+  "gemeindeschluessel": "70614",
+  "name": "Landeck",
+  "einwohner": 7711,
+  "stand": "2025-01-01",
+  "breite": 47.133333333,
+  "laenge": 10.566666666
+ },
+ {
+  "wikidata": "Q672143",
+  "gemeindeschluessel": "62007",
+  "name": "Fohnsdorf",
+  "einwohner": 7693,
+  "stand": "2018-01-01",
+  "breite": 47.208333333,
+  "laenge": 14.679444444
+ },
+ {
+  "wikidata": "Q492868",
+  "gemeindeschluessel": "62143",
+  "name": "Mürzzuschlag",
+  "einwohner": 7648,
+  "stand": "2026-01-01",
+  "breite": 47.6075,
+  "laenge": 15.673055555
+ },
+ {
+  "wikidata": "Q699616",
+  "gemeindeschluessel": "40704",
+  "name": "Ebensee am Traunsee",
+  "einwohner": 7597,
+  "stand": "2021-01-01",
+  "breite": 47.81224,
+  "laenge": 13.77315
+ },
+ {
+  "wikidata": "Q700397",
+  "gemeindeschluessel": "31655",
+  "name": "Wolkersdorf im Weinviertel",
+  "einwohner": 7575,
+  "stand": "2026-01-01",
+  "breite": 48.366666666,
+  "laenge": 16.516666666
+ },
+ {
+  "wikidata": "Q666577",
+  "gemeindeschluessel": "31951",
+  "name": "Pressbaum",
+  "einwohner": 7559,
+  "stand": "2018-01-01",
+  "breite": 48.183333333,
+  "laenge": 16.0825
+ },
+ {
+  "wikidata": "Q250832",
+  "gemeindeschluessel": "10606",
+  "name": "Mattersburg",
+  "einwohner": 7554,
+  "stand": "2025-01-01",
+  "breite": 47.738055555,
+  "laenge": 16.396944444
+ },
+ {
+  "wikidata": "Q664316",
+  "gemeindeschluessel": "41017",
+  "name": "Pasching",
+  "einwohner": 7552,
+  "stand": "2018-01-01",
+  "breite": 48.258888888,
+  "laenge": 14.202777777
+ },
+ {
+  "wikidata": "Q610514",
+  "gemeindeschluessel": "20405",
+  "name": "Ferlach",
+  "einwohner": 7537,
+  "stand": "2026-01-01",
+  "breite": 46.526944444,
+  "laenge": 14.301944444
+ },
+ {
+  "wikidata": "Q676241",
+  "gemeindeschluessel": "32131",
+  "name": "Sieghartskirchen",
+  "einwohner": 7528,
+  "stand": "2018-01-01",
+  "breite": 48.253888888,
+  "laenge": 16.0125
+ },
+ {
+  "wikidata": "Q661811",
+  "gemeindeschluessel": "40720",
+  "name": "Vorchdorf",
+  "einwohner": 7475,
+  "stand": "2018-01-01",
+  "breite": 48.004166666,
+  "laenge": 13.924166666
+ },
+ {
+  "wikidata": "Q672511",
+  "gemeindeschluessel": "31322",
+  "name": "Langenlois",
+  "einwohner": 7470,
+  "stand": "2026-01-01",
+  "breite": 48.466666666,
+  "laenge": 15.683333333
+ },
+ {
+  "wikidata": "Q252674",
+  "gemeindeschluessel": "40702",
+  "name": "Bad Goisern am Hallstättersee",
+  "einwohner": 7450,
+  "stand": "2018-01-01",
+  "breite": 47.641666666,
+  "laenge": 13.616666666
+ },
+ {
+  "wikidata": "Q259019",
+  "gemeindeschluessel": "50335",
+  "name": "Straßwalchen",
+  "einwohner": 7420,
+  "stand": "2018-01-01",
+  "breite": 47.98,
+  "laenge": 13.254722222
+ },
+ {
+  "wikidata": "Q681531",
+  "gemeindeschluessel": "30618",
+  "name": "Kottingbrunn",
+  "einwohner": 7417,
+  "stand": "2018-01-01",
+  "breite": 47.951944444,
+  "laenge": 16.229166666
+ },
+ {
+  "wikidata": "Q673406",
+  "gemeindeschluessel": "30732",
+  "name": "Himberg",
+  "einwohner": 7375,
+  "stand": "2018-01-01",
+  "breite": 48.066666666,
+  "laenge": 16.433333333
+ },
+ {
+  "wikidata": "Q331772",
+  "gemeindeschluessel": "70301",
+  "name": "Absam",
+  "einwohner": 7319,
+  "stand": "2021-01-01",
+  "breite": 47.29646,
+  "laenge": 11.51487
+ },
+ {
+  "wikidata": "Q487513",
+  "gemeindeschluessel": "70828",
+  "name": "Reutte",
+  "einwohner": 7308,
+  "stand": "2025-01-01",
+  "breite": 47.483333333,
+  "laenge": 10.716666666
+ },
+ {
+  "wikidata": "Q255581",
+  "gemeindeschluessel": "50207",
+  "name": "Kuchl",
+  "einwohner": 7274,
+  "stand": "2018-01-01",
+  "breite": 47.627777777,
+  "laenge": 13.147222222
+ },
+ {
+  "wikidata": "Q257324",
+  "gemeindeschluessel": "50314",
+  "name": "Grödig",
+  "einwohner": 7262,
+  "stand": "2018-01-01",
+  "breite": 47.739449,
+  "laenge": 13.036098
+ },
+ {
+  "wikidata": "Q280304",
+  "gemeindeschluessel": "41731",
+  "name": "Regau",
+  "einwohner": 7205,
+  "stand": "2026-01-01",
+  "breite": 47.991944444,
+  "laenge": 13.688055555
+ },
+ {
+  "wikidata": "Q433697",
+  "gemeindeschluessel": "80401",
+  "name": "Altach",
+  "einwohner": 7198,
+  "stand": "2025-01-01",
+  "breite": 47.35,
+  "laenge": 9.65
+ },
+ {
+  "wikidata": "Q668227",
+  "gemeindeschluessel": "70917",
+  "name": "Jenbach",
+  "einwohner": 7175,
+  "stand": "2021-01-01",
+  "breite": 47.393333333,
+  "laenge": 11.776666666
+ },
+ {
+  "wikidata": "Q665198",
+  "gemeindeschluessel": "62378",
+  "name": "Fehring",
+  "einwohner": 7146,
+  "stand": "2025-01-01",
+  "breite": 46.936388888,
+  "laenge": 16.010555555
+ },
+ {
+  "wikidata": "Q696264",
+  "gemeindeschluessel": "60665",
+  "name": "Hitzendorf",
+  "einwohner": 7134,
+  "stand": "2018-01-01",
+  "breite": 47.035277777,
+  "laenge": 15.300833333
+ },
+ {
+  "wikidata": "Q660716",
+  "gemeindeschluessel": "20702",
+  "name": "Arnoldstein",
+  "einwohner": 7096,
+  "stand": "2018-01-01",
+  "breite": 46.548718,
+  "laenge": 13.7071246
+ },
+ {
+  "wikidata": "Q189268",
+  "gemeindeschluessel": "62038",
+  "name": "Zeltweg",
+  "einwohner": 7055,
+  "stand": "2026-01-01",
+  "breite": 47.190555555,
+  "laenge": 14.751111111
+ },
+ {
+  "wikidata": "Q752107",
+  "gemeindeschluessel": "30710",
+  "name": "Hainburg an der Donau",
+  "einwohner": 7055,
+  "stand": "2026-01-01",
+  "breite": 48.147777777,
+  "laenge": 16.941944444
+ },
+ {
+  "wikidata": "Q661912",
+  "gemeindeschluessel": "30626",
+  "name": "Pottendorf",
+  "einwohner": 7049,
+  "stand": "2018-01-01",
+  "breite": 47.906388888,
+  "laenge": 16.390833333
+ },
+ {
+  "wikidata": "Q661694",
+  "gemeindeschluessel": "31723",
+  "name": "Vösendorf",
+  "einwohner": 6990,
+  "stand": "2018-01-01",
+  "breite": 48.116666666,
+  "laenge": 16.333333333
+ },
+ {
+  "wikidata": "Q700550",
+  "gemeindeschluessel": "60624",
+  "name": "Kalsdorf bei Graz",
+  "einwohner": 6954,
+  "stand": "2018-01-01",
+  "breite": 46.966111111,
+  "laenge": 15.481666666
+ },
+ {
+  "wikidata": "Q278250",
+  "gemeindeschluessel": "70364",
+  "name": "Völs",
+  "einwohner": 6938,
+  "stand": "2020-01-01",
+  "breite": 47.25,
+  "laenge": 11.333333333
+ },
+ {
+  "wikidata": "Q257523",
+  "gemeindeschluessel": "50310",
+  "name": "Eugendorf",
+  "einwohner": 6937,
+  "stand": "2018-01-01",
+  "breite": 47.866944444,
+  "laenge": 13.124166666
+ },
+ {
+  "wikidata": "Q672649",
+  "gemeindeschluessel": "20305",
+  "name": "Hermagor-Pressegger See",
+  "einwohner": 6930,
+  "stand": "2026-01-01",
+  "breite": 46.627222222,
+  "laenge": 13.367222222
+ },
+ {
+  "wikidata": "Q671445",
+  "gemeindeschluessel": "50402",
+  "name": "Bad Hofgastein",
+  "einwohner": 6914,
+  "stand": "2018-01-01",
+  "breite": 47.171111111,
+  "laenge": 13.107222222
+ },
+ {
+  "wikidata": "Q261132",
+  "gemeindeschluessel": "80218",
+  "name": "Hörbranz",
+  "einwohner": 6731,
+  "stand": "2025-01-01",
+  "breite": 47.555277777,
+  "laenge": 9.752777777
+ },
+ {
+  "wikidata": "Q368598",
+  "gemeindeschluessel": "62219",
+  "name": "Hartberg",
+  "einwohner": 6713,
+  "stand": "2024-01-01",
+  "breite": 47.280555555,
+  "laenge": 15.97
+ },
+ {
+  "wikidata": "Q683068",
+  "gemeindeschluessel": "41506",
+  "name": "Garsten",
+  "einwohner": 6711,
+  "stand": "2018-01-01",
+  "breite": 48.021666666,
+  "laenge": 14.408888888
+ },
+ {
+  "wikidata": "Q671233",
+  "gemeindeschluessel": "41607",
+  "name": "Gallneukirchen",
+  "einwohner": 6708,
+  "stand": "2026-01-01",
+  "breite": 48.353055555,
+  "laenge": 14.415833333
+ },
+ {
+  "wikidata": "Q668055",
+  "gemeindeschluessel": "80226",
+  "name": "Lochau",
+  "einwohner": 6696,
+  "stand": "2025-01-01",
+  "breite": 47.53,
+  "laenge": 9.751666666
+ },
+ {
+  "wikidata": "Q661519",
+  "gemeindeschluessel": "60663",
+  "name": "Frohnleiten",
+  "einwohner": 6681,
+  "stand": "2026-01-01",
+  "breite": 47.270277777,
+  "laenge": 15.324444444
+ },
+ {
+  "wikidata": "Q698577",
+  "gemeindeschluessel": "80405",
+  "name": "Frastanz",
+  "einwohner": 6670,
+  "stand": "2025-01-01",
+  "breite": 47.22,
+  "laenge": 9.62
+ },
+ {
+  "wikidata": "Q260687",
+  "gemeindeschluessel": "50324",
+  "name": "Neumarkt am Wallersee",
+  "einwohner": 6657,
+  "stand": "2025-01-01",
+  "breite": 47.945277777,
+  "laenge": 13.224722222
+ },
+ {
+  "wikidata": "Q665268",
+  "gemeindeschluessel": "31947",
+  "name": "Wilhelmsburg",
+  "einwohner": 6624,
+  "stand": "2026-01-01",
+  "breite": 48.110833333,
+  "laenge": 15.61
+ },
+ {
+  "wikidata": "Q672464",
+  "gemeindeschluessel": "60608",
+  "name": "Feldkirchen bei Graz",
+  "einwohner": 6622,
+  "stand": "2018-01-01",
+  "breite": 47.0125,
+  "laenge": 15.4425
+ },
+ {
+  "wikidata": "Q687622",
+  "gemeindeschluessel": "60661",
+  "name": "Eggersdorf bei Graz",
+  "einwohner": 6620,
+  "stand": "2018-01-01",
+  "breite": 47.122777777,
+  "laenge": 15.599166666
+ },
+ {
+  "wikidata": "Q254221",
+  "gemeindeschluessel": "61265",
+  "name": "Schladming",
+  "einwohner": 6616,
+  "stand": "2026-01-01",
+  "breite": 47.394166666,
+  "laenge": 13.689166666
+ },
+ {
+  "wikidata": "Q679166",
+  "gemeindeschluessel": "41003",
+  "name": "Asten",
+  "einwohner": 6613,
+  "stand": "2018-01-01",
+  "breite": 48.216666666,
+  "laenge": 14.416666666
+ },
+ {
+  "wikidata": "Q580868",
+  "gemeindeschluessel": "40907",
+  "name": "Kremsmünster",
+  "einwohner": 6585,
+  "stand": "2018-01-01",
+  "breite": 48.055,
+  "laenge": 14.130833333
+ },
+ {
+  "wikidata": "Q305159",
+  "gemeindeschluessel": "31943",
+  "name": "Traismauer",
+  "einwohner": 6529,
+  "stand": "2026-01-01",
+  "breite": 48.333333333,
+  "laenge": 15.733055555
+ },
+ {
+  "wikidata": "Q646969",
+  "gemeindeschluessel": "80116",
+  "name": "Nenzing",
+  "einwohner": 6528,
+  "stand": "2025-01-01",
+  "breite": 47.166666666,
+  "laenge": 9.683333333
+ },
+ {
+  "wikidata": "Q18630463",
+  "gemeindeschluessel": "62145",
+  "name": "Sankt Barbara im Mürztal",
+  "einwohner": 6517,
+  "stand": "2022-01-01",
+  "breite": 47.579444444,
+  "laenge": 15.492777777
+ },
+ {
+  "wikidata": "Q659918",
+  "gemeindeschluessel": "31109",
+  "name": "Horn",
+  "einwohner": 6489,
+  "stand": "2026-01-01",
+  "breite": 48.665277777,
+  "laenge": 15.655833333
+ },
+ {
+  "wikidata": "Q674721",
+  "gemeindeschluessel": "60345",
+  "name": "Eibiswald",
+  "einwohner": 6485,
+  "stand": "2018-01-01",
+  "breite": 46.686666666,
+  "laenge": 15.247222222
+ },
+ {
+  "wikidata": "Q18632185",
+  "gemeindeschluessel": "60670",
+  "name": "Premstätten",
+  "einwohner": 6451,
+  "stand": "2021-01-01",
+  "breite": 46.964722222,
+  "laenge": 15.404166666
+ },
+ {
+  "wikidata": "Q660576",
+  "gemeindeschluessel": "20634",
+  "name": "Seeboden am Millstätter See",
+  "einwohner": 6418,
+  "stand": "2018-01-01",
+  "breite": 46.818888888,
+  "laenge": 13.518333333
+ },
+ {
+  "wikidata": "Q686368",
+  "gemeindeschluessel": "41014",
+  "name": "Neuhofen an der Krems",
+  "einwohner": 6269,
+  "stand": "2018-01-01",
+  "breite": 48.133611111,
+  "laenge": 14.233333333
+ },
+ {
+  "wikidata": "Q661283",
+  "gemeindeschluessel": "31629",
+  "name": "Laa an der Thaya",
+  "einwohner": 6206,
+  "stand": "2026-01-01",
+  "breite": 48.716666666,
+  "laenge": 16.383333333
+ },
+ {
+  "wikidata": "Q640587",
+  "gemeindeschluessel": "41013",
+  "name": "St. Florian",
+  "einwohner": 6176,
+  "stand": "2018-01-01",
+  "breite": 48.208888888,
+  "laenge": 14.379444444
+ },
+ {
+  "wikidata": "Q255524",
+  "gemeindeschluessel": "50326",
+  "name": "Oberndorf bei Salzburg",
+  "einwohner": 6124,
+  "stand": "2026-01-01",
+  "breite": 47.941666666,
+  "laenge": 12.941666666
+ },
+ {
+  "wikidata": "Q384648",
+  "gemeindeschluessel": "70304",
+  "name": "Axams",
+  "einwohner": 6111,
+  "stand": "2021-01-01",
+  "breite": 47.230277777,
+  "laenge": 11.279166666
+ },
+ {
+  "wikidata": "Q675816",
+  "gemeindeschluessel": "41007",
+  "name": "Hörsching",
+  "einwohner": 6062,
+  "stand": "2018-01-01",
+  "breite": 48.226666666,
+  "laenge": 14.179444444
+ },
+ {
+  "wikidata": "Q693133",
+  "gemeindeschluessel": "62380",
+  "name": "Gnas",
+  "einwohner": 6046,
+  "stand": "2018-01-01",
+  "breite": 46.874869444,
+  "laenge": 15.826311111
+ },
+ {
+  "wikidata": "Q688534",
+  "gemeindeschluessel": "41808",
+  "name": "Gunskirchen",
+  "einwohner": 6037,
+  "stand": "2018-01-01",
+  "breite": 48.134444444,
+  "laenge": 13.943055555
+ },
+ {
+  "wikidata": "Q673333",
+  "gemeindeschluessel": "62275",
+  "name": "Pöllau",
+  "einwohner": 6014,
+  "stand": "2019-01-01",
+  "breite": 47.301944444,
+  "laenge": 15.833888888
+ },
+ {
+  "wikidata": "Q647082",
+  "gemeindeschluessel": "40501",
+  "name": "Alkoven",
+  "einwohner": 5961,
+  "stand": "2018-01-01",
+  "breite": 48.287222222,
+  "laenge": 14.106944444
+ },
+ {
+  "wikidata": "Q542915",
+  "gemeindeschluessel": "41743",
+  "name": "Timelkam",
+  "einwohner": 5939,
+  "stand": "2026-01-01",
+  "breite": 48.001388888,
+  "laenge": 13.6125
+ },
+ {
+  "wikidata": "Q688579",
+  "gemeindeschluessel": "50337",
+  "name": "Thalgau",
+  "einwohner": 5931,
+  "stand": "2018-01-01",
+  "breite": 47.84126,
+  "laenge": 13.25366
+ },
+ {
+  "wikidata": "Q871451",
+  "gemeindeschluessel": "41022",
+  "name": "Wilhering",
+  "einwohner": 5911,
+  "stand": "2018-01-01",
+  "breite": 48.322777777,
+  "laenge": 14.191666666
+ },
+ {
+  "wikidata": "Q259086",
+  "gemeindeschluessel": "41503",
+  "name": "Bad Hall",
+  "einwohner": 5899,
+  "stand": "2026-01-01",
+  "breite": 48.034444444,
+  "laenge": 14.209722222
+ },
+ {
+  "wikidata": "Q257428",
+  "gemeindeschluessel": "10918",
+  "name": "Pinkafeld",
+  "einwohner": 5881,
+  "stand": "2026-01-01",
+  "breite": 47.371666666,
+  "laenge": 16.121944444
+ },
+ {
+  "wikidata": "Q263647",
+  "gemeindeschluessel": "70511",
+  "name": "Kirchbichl",
+  "einwohner": 5871,
+  "stand": "2021-01-01",
+  "breite": 47.511111,
+  "laenge": 12.086389
+ },
+ {
+  "wikidata": "Q662378",
+  "gemeindeschluessel": "20803",
+  "name": "Eberndorf",
+  "einwohner": 5862,
+  "stand": "2018-01-01",
+  "breite": 46.591388888,
+  "laenge": 14.643611111
+ },
+ {
+  "wikidata": "Q693460",
+  "gemeindeschluessel": "61045",
+  "name": "Wagna",
+  "einwohner": 5859,
+  "stand": "2018-01-01",
+  "breite": 46.768055555,
+  "laenge": 15.558333333
+ },
+ {
+  "wikidata": "Q661415",
+  "gemeindeschluessel": "40908",
+  "name": "Micheldorf in Oberösterreich",
+  "einwohner": 5854,
+  "stand": "2018-01-01",
+  "breite": 47.878055555,
+  "laenge": 14.133333333
+ },
+ {
+  "wikidata": "Q662190",
+  "gemeindeschluessel": "31703",
+  "name": "Breitenfurt bei Wien",
+  "einwohner": 5853,
+  "stand": "2018-01-01",
+  "breite": 48.133333333,
+  "laenge": 16.15
+ },
+ {
+  "wikidata": "Q255534",
+  "gemeindeschluessel": "30514",
+  "name": "Haag",
+  "einwohner": 5851,
+  "stand": "2025-01-01",
+  "breite": 48.112222222,
+  "laenge": 14.565555555
+ },
+ {
+  "wikidata": "Q334510",
+  "gemeindeschluessel": "50201",
+  "name": "Abtenau",
+  "einwohner": 5842,
+  "stand": "2018-01-01",
+  "breite": 47.533333333,
+  "laenge": 13.35
+ },
+ {
+  "wikidata": "Q679328",
+  "gemeindeschluessel": "31810",
+  "name": "Gloggnitz",
+  "einwohner": 5824,
+  "stand": "2026-01-01",
+  "breite": 47.675833333,
+  "laenge": 15.938333333
+ },
+ {
+  "wikidata": "Q660468",
+  "gemeindeschluessel": "20720",
+  "name": "Paternion",
+  "einwohner": 5819,
+  "stand": "2018-01-01",
+  "breite": 46.712222222,
+  "laenge": 13.637777777
+ },
+ {
+  "wikidata": "Q672629",
+  "gemeindeschluessel": "61626",
+  "name": "Bärnbach",
+  "einwohner": 5811,
+  "stand": "2026-01-01",
+  "breite": 47.070555555,
+  "laenge": 15.124722222
+ },
+ {
+  "wikidata": "Q489806",
+  "gemeindeschluessel": "31524",
+  "name": "Melk",
+  "einwohner": 5725,
+  "stand": "2025-01-01",
+  "breite": 48.22673,
+  "laenge": 15.33049
+ },
+ {
+  "wikidata": "Q876227",
+  "gemeindeschluessel": "41739",
+  "name": "Seewalchen am Attersee",
+  "einwohner": 5725,
+  "stand": "2026-01-01",
+  "breite": 47.950277777,
+  "laenge": 13.583611111
+ },
+ {
+  "wikidata": "Q257244",
+  "gemeindeschluessel": "50613",
+  "name": "Mittersill",
+  "einwohner": 5720,
+  "stand": "2026-01-01",
+  "breite": 47.266666666,
+  "laenge": 12.466666666
+ },
+ {
+  "wikidata": "Q669681",
+  "gemeindeschluessel": "50510",
+  "name": "Tamsweg",
+  "einwohner": 5717,
+  "stand": "2018-01-01",
+  "breite": 47.116666666,
+  "laenge": 13.8
+ },
+ {
+  "wikidata": "Q263781",
+  "gemeindeschluessel": "70508",
+  "name": "Ebbs",
+  "einwohner": 5716,
+  "stand": "2021-01-01",
+  "breite": 47.63,
+  "laenge": 12.214722
+ },
+ {
+  "wikidata": "Q594276",
+  "gemeindeschluessel": "30730",
+  "name": "Fischamend",
+  "einwohner": 5714,
+  "stand": "2023-01-01",
+  "breite": 48.115555555,
+  "laenge": 16.612777777
+ },
+ {
+  "wikidata": "Q278447",
+  "gemeindeschluessel": "31549",
+  "name": "Ybbs an der Donau",
+  "einwohner": 5711,
+  "stand": "2026-01-01",
+  "breite": 48.166666666,
+  "laenge": 15.066666666
+ },
+ {
+  "wikidata": "Q700132",
+  "gemeindeschluessel": "20630",
+  "name": "Radenthein",
+  "einwohner": 5686,
+  "stand": "2026-01-01",
+  "breite": 46.8,
+  "laenge": 13.7
+ },
+ {
+  "wikidata": "Q668674",
+  "gemeindeschluessel": "40614",
+  "name": "Pregarten",
+  "einwohner": 5668,
+  "stand": "2026-01-01",
+  "breite": 48.355555555,
+  "laenge": 14.530555555
+ },
+ {
+  "wikidata": "Q675939",
+  "gemeindeschluessel": "70406",
+  "name": "Hopfgarten im Brixental",
+  "einwohner": 5650,
+  "stand": "2021-01-01",
+  "breite": 47.45,
+  "laenge": 12.166666666
+ },
+ {
+  "wikidata": "Q661260",
+  "gemeindeschluessel": "31644",
+  "name": "Poysdorf",
+  "einwohner": 5616,
+  "stand": "2026-01-01",
+  "breite": 48.666666666,
+  "laenge": 16.633333333
+ },
+ {
+  "wikidata": "Q255012",
+  "gemeindeschluessel": "41422",
+  "name": "Schärding",
+  "einwohner": 5613,
+  "stand": "2026-01-01",
+  "breite": 48.456944444,
+  "laenge": 13.431666666
+ },
+ {
+  "wikidata": "Q677506",
+  "gemeindeschluessel": "41823",
+  "name": "Thalheim bei Wels",
+  "einwohner": 5559,
+  "stand": "2025-01-01",
+  "breite": 48.151388888,
+  "laenge": 14.038333333
+ },
+ {
+  "wikidata": "Q664548",
+  "gemeindeschluessel": "20727",
+  "name": "Wernberg",
+  "einwohner": 5547,
+  "stand": "2018-01-01",
+  "breite": 46.623055555,
+  "laenge": 13.939444444
+ },
+ {
+  "wikidata": "Q206085",
+  "gemeindeschluessel": "30863",
+  "name": "Zistersdorf",
+  "einwohner": 5456,
+  "stand": "2024-01-01",
+  "breite": 48.516666666,
+  "laenge": 16.75
+ },
+ {
+  "wikidata": "Q252161",
+  "gemeindeschluessel": "50309",
+  "name": "Elsbethen",
+  "einwohner": 5424,
+  "stand": "2018-01-01",
+  "breite": 47.763611111,
+  "laenge": 13.081666666
+ },
+ {
+  "wikidata": "Q689675",
+  "gemeindeschluessel": "60617",
+  "name": "Hart bei Graz",
+  "einwohner": 5414,
+  "stand": "2022-01-01",
+  "breite": 47.045,
+  "laenge": 15.52
+ },
+ {
+  "wikidata": "Q261125",
+  "gemeindeschluessel": "50303",
+  "name": "Bergheim",
+  "einwohner": 5388,
+  "stand": "2018-01-01",
+  "breite": 47.840277777,
+  "laenge": 13.022222222
+ },
+ {
+  "wikidata": "Q674516",
+  "gemeindeschluessel": "61059",
+  "name": "Wildon",
+  "einwohner": 5367,
+  "stand": "2018-01-01",
+  "breite": 46.886944444,
+  "laenge": 15.514166666
+ },
+ {
+  "wikidata": "Q675709",
+  "gemeindeschluessel": "41124",
+  "name": "Schwertberg",
+  "einwohner": 5365,
+  "stand": "2018-01-01",
+  "breite": 48.271666666,
+  "laenge": 14.583333333
+ },
+ {
+  "wikidata": "Q692598",
+  "gemeindeschluessel": "41820",
+  "name": "Stadl-Paura",
+  "einwohner": 5364,
+  "stand": "2026-01-01",
+  "breite": 48.083888888,
+  "laenge": 13.863888888
+ },
+ {
+  "wikidata": "Q250189",
+  "gemeindeschluessel": "41606",
+  "name": "Feldkirchen an der Donau",
+  "einwohner": 5361,
+  "stand": "2018-01-01",
+  "breite": 48.345555555,
+  "laenge": 14.050277777
+ },
+ {
+  "wikidata": "Q665366",
+  "gemeindeschluessel": "32008",
+  "name": "Purgstall an der Erlauf",
+  "einwohner": 5359,
+  "stand": "2025-01-01",
+  "breite": 48.0575,
+  "laenge": 15.137777777
+ },
+ {
+  "wikidata": "Q660886",
+  "gemeindeschluessel": "10717",
+  "name": "Parndorf",
+  "einwohner": 5326,
+  "stand": "2023-01-01",
+  "breite": 47.994444,
+  "laenge": 16.858333
+ },
+ {
+  "wikidata": "Q693550",
+  "gemeindeschluessel": "62375",
+  "name": "Bad Gleichenberg",
+  "einwohner": 5314,
+  "stand": "2018-01-01",
+  "breite": 46.8702,
+  "laenge": 15.9027
+ },
+ {
+  "wikidata": "Q668631",
+  "gemeindeschluessel": "62047",
+  "name": "Spielberg",
+  "einwohner": 5309,
+  "stand": "2026-01-01",
+  "breite": 47.216666666,
+  "laenge": 14.783333333
+ },
+ {
+  "wikidata": "Q670019",
+  "gemeindeschluessel": "41713",
+  "name": "Lenzing an der Ager",
+  "einwohner": 5306,
+  "stand": "2026-01-01",
+  "breite": 47.976111111,
+  "laenge": 13.595555555
+ },
+ {
+  "wikidata": "Q671402",
+  "gemeindeschluessel": "62115",
+  "name": "Krieglach",
+  "einwohner": 5305,
+  "stand": "2018-01-01",
+  "breite": 47.545555555,
+  "laenge": 15.559444444
+ },
+ {
+  "wikidata": "Q167602",
+  "gemeindeschluessel": "61765",
+  "name": "Sankt Ruprecht an der Raab",
+  "einwohner": 5300,
+  "stand": "2018-01-01",
+  "breite": 47.153888888,
+  "laenge": 15.662222222
+ },
+ {
+  "wikidata": "Q202007",
+  "gemeindeschluessel": "70936",
+  "name": "Vomp",
+  "einwohner": 5283,
+  "stand": "2021-01-01",
+  "breite": 47.342222222,
+  "laenge": 11.683333333
+ },
+ {
+  "wikidata": "Q667020",
+  "gemeindeschluessel": "40912",
+  "name": "Pettenbach",
+  "einwohner": 5272,
+  "stand": "2018-01-01",
+  "breite": 47.961666666,
+  "laenge": 14.016666666
+ },
+ {
+  "wikidata": "Q162982",
+  "gemeindeschluessel": "31216",
+  "name": "Leobendorf",
+  "einwohner": 5265,
+  "stand": "2025-01-01",
+  "breite": 48.3775,
+  "laenge": 16.319444444
+ },
+ {
+  "wikidata": "Q665755",
+  "gemeindeschluessel": "70409",
+  "name": "Kirchberg in Tirol",
+  "einwohner": 5258,
+  "stand": "2021-01-01",
+  "breite": 47.45,
+  "laenge": 12.316666666
+ },
+ {
+  "wikidata": "Q660060",
+  "gemeindeschluessel": "32220",
+  "name": "Waidhofen an der Thaya",
+  "einwohner": 5223,
+  "stand": "2026-01-01",
+  "breite": 48.816666666,
+  "laenge": 15.283333333
+ },
+ {
+  "wikidata": "Q669162",
+  "gemeindeschluessel": "40713",
+  "name": "Ohlsdorf",
+  "einwohner": 5209,
+  "stand": "2018-01-01",
+  "breite": 47.961388888,
+  "laenge": 13.792777777
+ },
+ {
+  "wikidata": "Q661484",
+  "gemeindeschluessel": "30935",
+  "name": "Schrems",
+  "einwohner": 5193,
+  "stand": "2026-01-01",
+  "breite": 48.783333333,
+  "laenge": 15.066666666
+ },
+ {
+  "wikidata": "Q256996",
+  "gemeindeschluessel": "40808",
+  "name": "Grieskirchen",
+  "einwohner": 5182,
+  "stand": "2024-01-01",
+  "breite": 48.235,
+  "laenge": 13.831944444
+ },
+ {
+  "wikidata": "Q673805",
+  "gemeindeschluessel": "30530",
+  "name": "St. Peter in der Au",
+  "einwohner": 5176,
+  "stand": "2022-01-01",
+  "breite": 48.045,
+  "laenge": 14.624722222
+ },
+ {
+  "wikidata": "Q492434",
+  "gemeindeschluessel": "41402",
+  "name": "Andorf",
+  "einwohner": 5174,
+  "stand": "2018-01-01",
+  "breite": 48.366666666,
+  "laenge": 13.566666666
+ },
+ {
+  "wikidata": "Q673008",
+  "gemeindeschluessel": "41747",
+  "name": "Vöcklamarkt",
+  "einwohner": 5171,
+  "stand": "2026-01-01",
+  "breite": 48.003055555,
+  "laenge": 13.485277777
+ },
+ {
+  "wikidata": "Q671293",
+  "gemeindeschluessel": "30908",
+  "name": "Gmünd",
+  "einwohner": 5139,
+  "stand": "2026-01-01",
+  "breite": 48.766666666,
+  "laenge": 14.983333333
+ },
+ {
+  "wikidata": "Q19848342",
+  "gemeindeschluessel": "41344",
+  "name": "Rohrbach-Berg",
+  "einwohner": 5134,
+  "stand": "2018-01-01",
+  "breite": 48.573333333,
+  "laenge": 13.991666666
+ },
+ {
+  "wikidata": "Q679153",
+  "gemeindeschluessel": "41609",
+  "name": "Gramastetten",
+  "einwohner": 5102,
+  "stand": "2018-01-01",
+  "breite": 48.381111111,
+  "laenge": 14.19
+ },
+ {
+  "wikidata": "Q509098",
+  "gemeindeschluessel": "60629",
+  "name": "Lieboch",
+  "einwohner": 5096,
+  "stand": "2018-01-01",
+  "breite": 46.974166666,
+  "laenge": 15.3375
+ },
+ {
+  "wikidata": "Q682753",
+  "gemeindeschluessel": "31903",
+  "name": "Böheimkirchen",
+  "einwohner": 5087,
+  "stand": "2018-01-01",
+  "breite": 48.197777777,
+  "laenge": 15.762222222
+ },
+ {
+  "wikidata": "Q259258",
+  "gemeindeschluessel": "30735",
+  "name": "Leopoldsdorf",
+  "einwohner": 5078,
+  "stand": "2018-01-01",
+  "breite": 48.116667,
+  "laenge": 16.4
+ },
+ {
+  "wikidata": "Q692976",
+  "gemeindeschluessel": "80228",
+  "name": "Mittelberg",
+  "einwohner": 5077,
+  "stand": "2025-01-01",
+  "breite": 47.322777777,
+  "laenge": 10.155555555
+ },
+ {
+  "wikidata": "Q440718",
+  "gemeindeschluessel": "40401",
+  "name": "Altheim",
+  "einwohner": 5074,
+  "stand": "2026-01-01",
+  "breite": 48.25,
+  "laenge": 13.233333333
+ },
+ {
+  "wikidata": "Q260950",
+  "gemeindeschluessel": "50417",
+  "name": "Radstadt",
+  "einwohner": 5065,
+  "stand": "2026-01-01",
+  "breite": 47.383333333,
+  "laenge": 13.466666666
+ },
+ {
+  "wikidata": "Q291211",
+  "gemeindeschluessel": "32327",
+  "name": "Sollenau",
+  "einwohner": 5038,
+  "stand": "2018-01-01",
+  "breite": 47.9,
+  "laenge": 16.25
+ },
+ {
+  "wikidata": "Q688620",
+  "gemeindeschluessel": "40905",
+  "name": "Kirchdorf an der Krems",
+  "einwohner": 5027,
+  "stand": "2026-01-01",
+  "breite": 47.905,
+  "laenge": 14.121944
+ },
+ {
+  "wikidata": "Q644301",
+  "gemeindeschluessel": "10607",
+  "name": "Neudörfl",
+  "einwohner": 5015,
+  "stand": "2025-01-01",
+  "breite": 47.797777777,
+  "laenge": 16.296666666
+ },
+ {
+  "wikidata": "Q662757",
+  "gemeindeschluessel": "41624",
+  "name": "Steyregg",
+  "einwohner": 5012,
+  "stand": "2026-01-01",
+  "breite": 48.283611111,
+  "laenge": 14.366666666
+ },
+ {
+  "wikidata": "Q359324",
+  "gemeindeschluessel": "61253",
+  "name": "Admont",
+  "einwohner": 5010,
+  "stand": "2018-01-01",
+  "breite": 47.573055555,
+  "laenge": 14.461111111
+ },
+ {
+  "wikidata": "Q251065",
+  "gemeindeschluessel": "61207",
+  "name": "Bad Aussee",
+  "einwohner": 4998,
+  "stand": "2026-01-01",
+  "breite": 47.61,
+  "laenge": 13.782777777
+ },
+ {
+  "wikidata": "Q542740",
+  "gemeindeschluessel": "61757",
+  "name": "Birkfeld",
+  "einwohner": 4992,
+  "stand": "2018-01-01",
+  "breite": 47.354722222,
+  "laenge": 15.695
+ },
+ {
+  "wikidata": "Q441016",
+  "gemeindeschluessel": "20501",
+  "name": "Althofen",
+  "einwohner": 4976,
+  "stand": "2026-01-01",
+  "breite": 46.866666666,
+  "laenge": 14.466666666
+ },
+ {
+  "wikidata": "Q668720",
+  "gemeindeschluessel": "41709",
+  "name": "Frankenburg am Hausruck",
+  "einwohner": 4973,
+  "stand": "2026-01-01",
+  "breite": 48.068333333,
+  "laenge": 13.491944444
+ },
+ {
+  "wikidata": "Q261045",
+  "gemeindeschluessel": "70512",
+  "name": "Kramsach",
+  "einwohner": 4971,
+  "stand": "2021-01-01",
+  "breite": 47.444722222,
+  "laenge": 11.881388888
+ },
+ {
+  "wikidata": "Q665086",
+  "gemeindeschluessel": "31949",
+  "name": "Gablitz",
+  "einwohner": 4968,
+  "stand": "2018-01-01",
+  "breite": 48.225833333,
+  "laenge": 16.146666666
+ },
+ {
+  "wikidata": "Q18629419",
+  "gemeindeschluessel": "61439",
+  "name": "Neumarkt in der Steiermark",
+  "einwohner": 4963,
+  "stand": "2018-01-01",
+  "breite": 47.070833333,
+  "laenge": 14.422777777
+ },
+ {
+  "wikidata": "Q672441",
+  "gemeindeschluessel": "61255",
+  "name": "Bad Mitterndorf",
+  "einwohner": 4962,
+  "stand": "2018-01-01",
+  "breite": 47.555277777,
+  "laenge": 13.933055555
+ },
+ {
+  "wikidata": "Q700907",
+  "gemeindeschluessel": "80117",
+  "name": "Nüziders",
+  "einwohner": 4957,
+  "stand": "2025-01-01",
+  "breite": 47.166666666,
+  "laenge": 9.8
+ },
+ {
+  "wikidata": "Q540301",
+  "gemeindeschluessel": "80410",
+  "name": "Koblach",
+  "einwohner": 4956,
+  "stand": "2025-01-01",
+  "breite": 47.333333333,
+  "laenge": 9.6
+ },
+ {
+  "wikidata": "Q264311",
+  "gemeindeschluessel": "50317",
+  "name": "Henndorf am Wallersee",
+  "einwohner": 4947,
+  "stand": "2018-01-01",
+  "breite": 47.89632,
+  "laenge": 13.19505
+ },
+ {
+  "wikidata": "Q680468",
+  "gemeindeschluessel": "41734",
+  "name": "St. Georgen im Attergau",
+  "einwohner": 4941,
+  "stand": "2026-01-01",
+  "breite": 47.933333333,
+  "laenge": 13.492222222
+ },
+ {
+  "wikidata": "Q658855",
+  "gemeindeschluessel": "41111",
+  "name": "Mauthausen",
+  "einwohner": 4936,
+  "stand": "2018-01-01",
+  "breite": 48.241944444,
+  "laenge": 14.516944444
+ },
+ {
+  "wikidata": "Q679422",
+  "gemeindeschluessel": "62386",
+  "name": "Riegersburg",
+  "einwohner": 4922,
+  "stand": "2018-01-01",
+  "breite": 47.0,
+  "laenge": 15.933333333
+ },
+ {
+  "wikidata": "Q695339",
+  "gemeindeschluessel": "30620",
+  "name": "Leobersdorf",
+  "einwohner": 4915,
+  "stand": "2018-01-01",
+  "breite": 47.928611111,
+  "laenge": 16.216666666
+ },
+ {
+  "wikidata": "Q264819",
+  "gemeindeschluessel": "41738",
+  "name": "Schwanenstadt",
+  "einwohner": 4906,
+  "stand": "2026-01-01",
+  "breite": 48.055277777,
+  "laenge": 13.775833333
+ },
+ {
+  "wikidata": "Q701183",
+  "gemeindeschluessel": "50305",
+  "name": "Bürmoos",
+  "einwohner": 4899,
+  "stand": "2018-01-01",
+  "breite": 47.983333333,
+  "laenge": 12.933333333
+ },
+ {
+  "wikidata": "Q675678",
+  "gemeindeschluessel": "61263",
+  "name": "Rottenmann",
+  "einwohner": 4896,
+  "stand": "2026-01-01",
+  "breite": 47.526666666,
+  "laenge": 14.355833333
+ },
+ {
+  "wikidata": "Q662813",
+  "gemeindeschluessel": "31201",
+  "name": "Bisamberg",
+  "einwohner": 4875,
+  "stand": "2025-01-01",
+  "breite": 48.331388888,
+  "laenge": 16.361388888
+ },
+ {
+  "wikidata": "Q18624088",
+  "gemeindeschluessel": "60662",
+  "name": "Fernitz-Mellach",
+  "einwohner": 4870,
+  "stand": "2020-01-01",
+  "breite": 46.974166666,
+  "laenge": 15.498333333
+ },
+ {
+  "wikidata": "Q688278",
+  "gemeindeschluessel": "62048",
+  "name": "Weißkirchen in Steiermark",
+  "einwohner": 4853,
+  "stand": "2018-01-01",
+  "breite": 47.153888888,
+  "laenge": 14.738611111
+ },
+ {
+  "wikidata": "Q690920",
+  "gemeindeschluessel": "61061",
+  "name": "Straß in Steiermark",
+  "einwohner": 4852,
+  "stand": "2018-01-01",
+  "breite": 46.727222222,
+  "laenge": 15.624444444
+ },
+ {
+  "wikidata": "Q661734",
+  "gemeindeschluessel": "32016",
+  "name": "Wieselburg",
+  "einwohner": 4850,
+  "stand": "2025-01-01",
+  "breite": 48.133333333,
+  "laenge": 15.138888888
+ },
+ {
+  "wikidata": "Q871601",
+  "gemeindeschluessel": "20505",
+  "name": "Friesach",
+  "einwohner": 4830,
+  "stand": "2026-01-01",
+  "breite": 46.9525,
+  "laenge": 14.409722222
+ },
+ {
+  "wikidata": "Q668095",
+  "gemeindeschluessel": "40719",
+  "name": "Scharnstein",
+  "einwohner": 4819,
+  "stand": "2018-01-01",
+  "breite": 47.900277777,
+  "laenge": 13.960833333
+ },
+ {
+  "wikidata": "Q526569",
+  "gemeindeschluessel": "70334",
+  "name": "Neustift im Stubaital",
+  "einwohner": 4817,
+  "stand": "2021-01-01",
+  "breite": 47.110277777,
+  "laenge": 11.305833333
+ },
+ {
+  "wikidata": "Q701171",
+  "gemeindeschluessel": "50327",
+  "name": "Obertrum am See",
+  "einwohner": 4808,
+  "stand": "2018-01-01",
+  "breite": 47.931,
+  "laenge": 13.04849
+ },
+ {
+  "wikidata": "Q674201",
+  "gemeindeschluessel": "32305",
+  "name": "Eggendorf",
+  "einwohner": 4794,
+  "stand": "2018-01-01",
+  "breite": 47.858285,
+  "laenge": 16.322213
+ },
+ {
+  "wikidata": "Q524538",
+  "gemeindeschluessel": "70208",
+  "name": "Längenfeld",
+  "einwohner": 4780,
+  "stand": "2021-01-01",
+  "breite": 47.066666666,
+  "laenge": 10.966666666
+ },
+ {
+  "wikidata": "Q696161",
+  "gemeindeschluessel": "70202",
+  "name": "Haiming",
+  "einwohner": 4770,
+  "stand": "2021-01-01",
+  "breite": 47.253333333,
+  "laenge": 10.881388888
+ },
+ {
+  "wikidata": "Q678926",
+  "gemeindeschluessel": "41020",
+  "name": "St. Marien",
+  "einwohner": 4769,
+  "stand": "2018-01-01",
+  "breite": 48.146388888,
+  "laenge": 14.275555555
+ },
+ {
+  "wikidata": "Q279572",
+  "gemeindeschluessel": "70514",
+  "name": "Kundl",
+  "einwohner": 4762,
+  "stand": "2021-01-01",
+  "breite": 47.4698361,
+  "laenge": 11.984854
+ },
+ {
+  "wikidata": "Q669204",
+  "gemeindeschluessel": "40418",
+  "name": "Lengau",
+  "einwohner": 4738,
+  "stand": "2018-01-01",
+  "breite": 48.005,
+  "laenge": 13.217777777
+ },
+ {
+  "wikidata": "Q669945",
+  "gemeindeschluessel": "62278",
+  "name": "Vorau",
+  "einwohner": 4731,
+  "stand": "2018-01-01",
+  "breite": 47.405555555,
+  "laenge": 15.888055555
+ },
+ {
+  "wikidata": "Q683160",
+  "gemeindeschluessel": "41617",
+  "name": "Ottensheim",
+  "einwohner": 4721,
+  "stand": "2018-01-01",
+  "breite": 48.333333333,
+  "laenge": 14.176944444
+ },
+ {
+  "wikidata": "Q672243",
+  "gemeindeschluessel": "50602",
+  "name": "Bruck an der Großglocknerstraße",
+  "einwohner": 4699,
+  "stand": "2018-01-01",
+  "breite": 47.266666666,
+  "laenge": 12.816666666
+ },
+ {
+  "wikidata": "Q700662",
+  "gemeindeschluessel": "50209",
+  "name": "Puch bei Hallein",
+  "einwohner": 4675,
+  "stand": "2018-01-01",
+  "breite": 47.716666666,
+  "laenge": 13.094444444
+ },
+ {
+  "wikidata": "Q261697",
+  "gemeindeschluessel": "70717",
+  "name": "Matrei in Osttirol",
+  "einwohner": 4633,
+  "stand": "2021-01-01",
+  "breite": 47.000555555,
+  "laenge": 12.541111111
+ },
+ {
+  "wikidata": "Q666775",
+  "gemeindeschluessel": "30623",
+  "name": "Oberwaltersdorf",
+  "einwohner": 4618,
+  "stand": "2018-01-01",
+  "breite": 47.976944444,
+  "laenge": 16.325277777
+ },
+ {
+  "wikidata": "Q677467",
+  "gemeindeschluessel": "31905",
+  "name": "Eichgraben",
+  "einwohner": 4614,
+  "stand": "2018-01-01",
+  "breite": 48.172777777,
+  "laenge": 15.983333333
+ },
+ {
+  "wikidata": "Q690154",
+  "gemeindeschluessel": "60653",
+  "name": "Vasoldsberg",
+  "einwohner": 4572,
+  "stand": "2018-01-01",
+  "breite": 47.013333333,
+  "laenge": 15.556388888
+ },
+ {
+  "wikidata": "Q691274",
+  "gemeindeschluessel": "60349",
+  "name": "Bad Schwanberg",
+  "einwohner": 4566,
+  "stand": "2018-01-01",
+  "breite": 46.756944444,
+  "laenge": 15.2
+ },
+ {
+  "wikidata": "Q436729",
+  "gemeindeschluessel": "41602",
+  "name": "Altenberg bei Linz",
+  "einwohner": 4553,
+  "stand": "2018-01-01",
+  "breite": 48.373055555,
+  "laenge": 14.350277777
+ },
+ {
+  "wikidata": "Q124987",
+  "gemeindeschluessel": "70329",
+  "name": "Mils",
+  "einwohner": 4549,
+  "stand": "2021-01-01",
+  "breite": 47.286388888,
+  "laenge": 11.526666666
+ },
+ {
+  "wikidata": "Q665490",
+  "gemeindeschluessel": "31929",
+  "name": "Ober-Grafendorf",
+  "einwohner": 4544,
+  "stand": "2018-01-01",
+  "breite": 48.150833333,
+  "laenge": 15.544166666
+ },
+ {
+  "wikidata": "Q669803",
+  "gemeindeschluessel": "70310",
+  "name": "Fulpmes",
+  "einwohner": 4495,
+  "stand": "2021-01-01",
+  "breite": 47.153333333,
+  "laenge": 11.349166666
+ },
+ {
+  "wikidata": "Q699789",
+  "gemeindeschluessel": "62382",
+  "name": "Kirchberg an der Raab",
+  "einwohner": 4488,
+  "stand": "2018-01-01",
+  "breite": 46.987222222,
+  "laenge": 15.763611111
+ },
+ {
+  "wikidata": "Q254012",
+  "gemeindeschluessel": "40835",
+  "name": "Peuerbach",
+  "einwohner": 4483,
+  "stand": "2018-01-01",
+  "breite": 48.345555555,
+  "laenge": 13.774166666
+ },
+ {
+  "wikidata": "Q662412",
+  "gemeindeschluessel": "20421",
+  "name": "Moosburg",
+  "einwohner": 4482,
+  "stand": "2018-01-01",
+  "breite": 46.657777777,
+  "laenge": 14.173611111
+ },
+ {
+  "wikidata": "Q673495",
+  "gemeindeschluessel": "32337",
+  "name": "Wöllersdorf-Steinabrückl",
+  "einwohner": 4473,
+  "stand": "2018-01-01",
+  "breite": 47.866666666,
+  "laenge": 16.166666666
+ },
+ {
+  "wikidata": "Q665534",
+  "gemeindeschluessel": "70412",
+  "name": "Kössen",
+  "einwohner": 4456,
+  "stand": "2021-01-01",
+  "breite": 47.668611111,
+  "laenge": 12.404444444
+ },
+ {
+  "wikidata": "Q661948",
+  "gemeindeschluessel": "20724",
+  "name": "Treffen am Ossiacher See",
+  "einwohner": 4455,
+  "stand": "2018-01-01",
+  "breite": 46.668333333,
+  "laenge": 13.855555555
+ },
+ {
+  "wikidata": "Q675590",
+  "gemeindeschluessel": "70365",
+  "name": "Volders",
+  "einwohner": 4451,
+  "stand": "2020-01-01",
+  "breite": 47.2875,
+  "laenge": 11.565277777
+ },
+ {
+  "wikidata": "Q695254",
+  "gemeindeschluessel": "41618",
+  "name": "Puchenau",
+  "einwohner": 4445,
+  "stand": "2018-01-01",
+  "breite": 48.310833333,
+  "laenge": 14.241388888
+ },
+ {
+  "wikidata": "Q672707",
+  "gemeindeschluessel": "60351",
+  "name": "Wies",
+  "einwohner": 4438,
+  "stand": "2018-01-01",
+  "breite": 46.720277777,
+  "laenge": 15.271944444
+ },
+ {
+  "wikidata": "Q255175",
+  "gemeindeschluessel": "40503",
+  "name": "Eferding",
+  "einwohner": 4435,
+  "stand": "2026-01-01",
+  "breite": 48.308333333,
+  "laenge": 14.020277777
+ },
+ {
+  "wikidata": "Q663179",
+  "gemeindeschluessel": "41603",
+  "name": "Bad Leonfelden",
+  "einwohner": 4433,
+  "stand": "2024-01-01",
+  "breite": 48.525277777,
+  "laenge": 14.293333333
+ },
+ {
+  "wikidata": "Q18630013",
+  "gemeindeschluessel": "60667",
+  "name": "Raaba-Grambach",
+  "einwohner": 4420,
+  "stand": "2018-01-01",
+  "breite": 47.027778,
+  "laenge": 15.496667
+ },
+ {
+  "wikidata": "Q663079",
+  "gemeindeschluessel": "32508",
+  "name": "Groß Gerungs",
+  "einwohner": 4410,
+  "stand": "2026-01-01",
+  "breite": 48.574166666,
+  "laenge": 14.957777777
+ },
+ {
+  "wikidata": "Q688822",
+  "gemeindeschluessel": "70403",
+  "name": "Fieberbrunn",
+  "einwohner": 4407,
+  "stand": "2021-01-01",
+  "breite": 47.466388888,
+  "laenge": 12.55
+ },
+ {
+  "wikidata": "Q692865",
+  "gemeindeschluessel": "20813",
+  "name": "Sankt Kanzian am Klopeiner See",
+  "einwohner": 4403,
+  "stand": "2018-01-01",
+  "breite": 46.614444444,
+  "laenge": 14.575833333
+ },
+ {
+  "wikidata": "Q678534",
+  "gemeindeschluessel": "41118",
+  "name": "Ried in der Riedmark",
+  "einwohner": 4394,
+  "stand": "2025-01-01",
+  "breite": 48.271111111,
+  "laenge": 14.545555555
+ },
+ {
+  "wikidata": "Q387186",
+  "gemeindeschluessel": "50208",
+  "name": "Oberalm",
+  "einwohner": 4325,
+  "stand": "2018-01-01",
+  "breite": 47.7,
+  "laenge": 13.1
+ },
+ {
+  "wikidata": "Q606713",
+  "gemeindeschluessel": "70530",
+  "name": "Wildschönau",
+  "einwohner": 4314,
+  "stand": "2021-01-01",
+  "breite": 47.45,
+  "laenge": 12.05
+ },
+ {
+  "wikidata": "Q513647",
+  "gemeindeschluessel": "60659",
+  "name": "Deutschfeistritz",
+  "einwohner": 4311,
+  "stand": "2018-01-01",
+  "breite": 47.198611111,
+  "laenge": 15.336111111
+ },
+ {
+  "wikidata": "Q665256",
+  "gemeindeschluessel": "32307",
+  "name": "Felixdorf",
+  "einwohner": 4292,
+  "stand": "2018-01-01",
+  "breite": 47.883333333,
+  "laenge": 16.233333333
+ },
+ {
+  "wikidata": "Q527800",
+  "gemeindeschluessel": "50204",
+  "name": "Golling an der Salzach",
+  "einwohner": 4271,
+  "stand": "2018-01-01",
+  "breite": 47.6,
+  "laenge": 13.166666666
+ },
+ {
+  "wikidata": "Q674097",
+  "gemeindeschluessel": "30716",
+  "name": "Mannersdorf am Leithagebirge",
+  "einwohner": 4267,
+  "stand": "2026-01-01",
+  "breite": 47.966666666,
+  "laenge": 16.6
+ },
+ {
+  "wikidata": "Q695259",
+  "gemeindeschluessel": "41522",
+  "name": "Weyer",
+  "einwohner": 4258,
+  "stand": "2018-01-01",
+  "breite": 47.850277777,
+  "laenge": 14.658611111
+ },
+ {
+  "wikidata": "Q140180",
+  "gemeindeschluessel": "31037",
+  "name": "Retz",
+  "einwohner": 4253,
+  "stand": "2024-01-01",
+  "breite": 48.75692,
+  "laenge": 15.95133
+ },
+ {
+  "wikidata": "Q698558",
+  "gemeindeschluessel": "80412",
+  "name": "Mäder",
+  "einwohner": 4249,
+  "stand": "2025-01-01",
+  "breite": 47.35,
+  "laenge": 9.616666666
+ },
+ {
+  "wikidata": "Q573803",
+  "gemeindeschluessel": "61763",
+  "name": "Passail",
+  "einwohner": 4245,
+  "stand": "2019-01-01",
+  "breite": 47.281666666,
+  "laenge": 15.513611111
+ },
+ {
+  "wikidata": "Q662392",
+  "gemeindeschluessel": "20722",
+  "name": "Sankt Jakob im Rosental",
+  "einwohner": 4245,
+  "stand": "2018-01-01",
+  "breite": 46.547777777,
+  "laenge": 14.057222222
+ },
+ {
+  "wikidata": "Q681667",
+  "gemeindeschluessel": "70909",
+  "name": "Fügen",
+  "einwohner": 4227,
+  "stand": "2021-01-01",
+  "breite": 47.348611,
+  "laenge": 11.85
+ },
+ {
+  "wikidata": "Q691331",
+  "gemeindeschluessel": "61748",
+  "name": "Sinabelkirchen",
+  "einwohner": 4223,
+  "stand": "2018-01-01",
+  "breite": 47.103611111,
+  "laenge": 15.828055555
+ },
+ {
+  "wikidata": "Q683270",
+  "gemeindeschluessel": "40624",
+  "name": "Wartberg ob der Aist",
+  "einwohner": 4222,
+  "stand": "2018-01-01",
+  "breite": 48.347222222,
+  "laenge": 14.508333333
+ },
+ {
+  "wikidata": "Q681373",
+  "gemeindeschluessel": "41601",
+  "name": "Alberndorf in der Riedmark",
+  "einwohner": 4219,
+  "stand": "2023-01-01",
+  "breite": 48.406666666,
+  "laenge": 14.416944444
+ },
+ {
+  "wikidata": "Q255811",
+  "gemeindeschluessel": "50401",
+  "name": "Altenmarkt im Pongau",
+  "einwohner": 4218,
+  "stand": "2018-01-01",
+  "breite": 47.366666666,
+  "laenge": 13.416666666
+ },
+ {
+  "wikidata": "Q876218",
+  "gemeindeschluessel": "41742",
+  "name": "Tiefgraben",
+  "einwohner": 4208,
+  "stand": "2026-01-01",
+  "breite": 47.858611111,
+  "laenge": 13.362777777
+ },
+ {
+  "wikidata": "Q660781",
+  "gemeindeschluessel": "20901",
+  "name": "Bad St. Leonhard im Lavanttal",
+  "einwohner": 4202,
+  "stand": "2026-01-01",
+  "breite": 46.9625,
+  "laenge": 14.794722222
+ },
+ {
+  "wikidata": "Q280450",
+  "gemeindeschluessel": "32013",
+  "name": "Scheibbs",
+  "einwohner": 4198,
+  "stand": "2025-01-01",
+  "breite": 48.0,
+  "laenge": 15.166666666
+ },
+ {
+  "wikidata": "Q259188",
+  "gemeindeschluessel": "50420",
+  "name": "St. Veit im Pongau",
+  "einwohner": 4197,
+  "stand": "2025-01-01",
+  "breite": 47.330555555,
+  "laenge": 13.155555555
+ },
+ {
+  "wikidata": "Q252446",
+  "gemeindeschluessel": "50301",
+  "name": "Anif",
+  "einwohner": 4195,
+  "stand": "2018-01-01",
+  "breite": 47.75,
+  "laenge": 13.066666666
+ },
+ {
+  "wikidata": "Q264843",
+  "gemeindeschluessel": "50316",
+  "name": "Hallwang",
+  "einwohner": 4189,
+  "stand": "2018-01-01",
+  "breite": 47.85,
+  "laenge": 13.066666666
+ },
+ {
+  "wikidata": "Q516740",
+  "gemeindeschluessel": "30608",
+  "name": "Enzesfeld-Lindabrunn",
+  "einwohner": 4174,
+  "stand": "2018-01-01",
+  "breite": 47.917777777,
+  "laenge": 16.185277777
+ },
+ {
+  "wikidata": "Q700169",
+  "gemeindeschluessel": "40802",
+  "name": "Bad Schallerbach",
+  "einwohner": 4169,
+  "stand": "2018-01-01",
+  "breite": 48.228888888,
+  "laenge": 13.925277777
+ },
+ {
+  "wikidata": "Q660491",
+  "gemeindeschluessel": "10504",
+  "name": "Jennersdorf",
+  "einwohner": 4159,
+  "stand": "2025-01-01",
+  "breite": 46.937777777,
+  "laenge": 16.14
+ },
+ {
+  "wikidata": "Q877044",
+  "gemeindeschluessel": "70515",
+  "name": "Langkampfen",
+  "einwohner": 4159,
+  "stand": "2021-01-01",
+  "breite": 47.551944444,
+  "laenge": 12.103888888
+ },
+ {
+  "wikidata": "Q666739",
+  "gemeindeschluessel": "60346",
+  "name": "Groß Sankt Florian",
+  "einwohner": 4150,
+  "stand": "2018-01-01",
+  "breite": 46.824444444,
+  "laenge": 15.318611111
+ },
+ {
+  "wikidata": "Q676607",
+  "gemeindeschluessel": "31207",
+  "name": "Harmannsdorf",
+  "einwohner": 4142,
+  "stand": "2025-01-01",
+  "breite": 48.391666666,
+  "laenge": 16.371111111
+ },
+ {
+  "wikidata": "Q667639",
+  "gemeindeschluessel": "70312",
+  "name": "Götzens",
+  "einwohner": 4138,
+  "stand": "2021-01-01",
+  "breite": 47.236111111,
+  "laenge": 11.311388888
+ },
+ {
+  "wikidata": "Q18626044",
+  "gemeindeschluessel": "61257",
+  "name": "Irdning-Donnersbachtal",
+  "einwohner": 4137,
+  "stand": "2019-01-01",
+  "breite": 47.464722222,
+  "laenge": 14.126111111
+ },
+ {
+  "wikidata": "Q127604",
+  "gemeindeschluessel": "41120",
+  "name": "St. Georgen an der Gusen",
+  "einwohner": 4119,
+  "stand": "2018-01-01",
+  "breite": 48.271666666,
+  "laenge": 14.448333333
+ },
+ {
+  "wikidata": "Q664682",
+  "gemeindeschluessel": "40506",
+  "name": "Hartkirchen",
+  "einwohner": 4099,
+  "stand": "2018-01-01",
+  "breite": 48.363888888,
+  "laenge": 14.002777777
+ },
+ {
+  "wikidata": "Q537922",
+  "gemeindeschluessel": "61756",
+  "name": "Anger",
+  "einwohner": 4098,
+  "stand": "2018-01-01",
+  "breite": 47.273611111,
+  "laenge": 15.69
+ },
+ {
+  "wikidata": "Q677293",
+  "gemeindeschluessel": "41626",
+  "name": "Walding",
+  "einwohner": 4095,
+  "stand": "2018-01-01",
+  "breite": 48.350277777,
+  "laenge": 14.162222222
+ },
+ {
+  "wikidata": "Q18631446",
+  "gemeindeschluessel": "61633",
+  "name": "Söding-Sankt Johann",
+  "einwohner": 4091,
+  "stand": "2018-01-01",
+  "breite": 47.0,
+  "laenge": 15.289722222
+ },
+ {
+  "wikidata": "Q701030",
+  "gemeindeschluessel": "80213",
+  "name": "Fußach",
+  "einwohner": 4080,
+  "stand": "2025-01-01",
+  "breite": 47.478333333,
+  "laenge": 9.663888888
+ },
+ {
+  "wikidata": "Q689142",
+  "gemeindeschluessel": "61746",
+  "name": "St. Margarethen an der Raab",
+  "einwohner": 4074,
+  "stand": "2018-01-01",
+  "breite": 47.05,
+  "laenge": 15.75
+ },
+ {
+  "wikidata": "Q611218",
+  "gemeindeschluessel": "41722",
+  "name": "Ottnang am Hausruck",
+  "einwohner": 4072,
+  "stand": "2026-01-01",
+  "breite": 48.095555555,
+  "laenge": 13.661388888
+ },
+ {
+  "wikidata": "Q17591686",
+  "gemeindeschluessel": "61060",
+  "name": "Sankt Veit in der Südsteiermark",
+  "einwohner": 4062,
+  "stand": "2018-01-01",
+  "breite": 46.747777777,
+  "laenge": 15.626666666
+ },
+ {
+  "wikidata": "Q694309",
+  "gemeindeschluessel": "70358",
+  "name": "Thaur",
+  "einwohner": 4058,
+  "stand": "2020-01-01",
+  "breite": 47.295,
+  "laenge": 11.471944444
+ },
+ {
+  "wikidata": "Q677951",
+  "gemeindeschluessel": "41110",
+  "name": "Luftenberg an der Donau",
+  "einwohner": 4057,
+  "stand": "2018-01-01",
+  "breite": 48.275555555,
+  "laenge": 14.429166666
+ },
+ {
+  "wikidata": "Q876277",
+  "gemeindeschluessel": "41804",
+  "name": "Buchkirchen",
+  "einwohner": 4038,
+  "stand": "2018-01-01",
+  "breite": 48.223888888,
+  "laenge": 14.02
+ },
+ {
+  "wikidata": "Q255149",
+  "gemeindeschluessel": "50322",
+  "name": "Lamprechtshausen",
+  "einwohner": 4037,
+  "stand": "2018-01-01",
+  "breite": 47.966666666,
+  "laenge": 12.933333333
+ },
+ {
+  "wikidata": "Q664735",
+  "gemeindeschluessel": "31712",
+  "name": "Hinterbrühl",
+  "einwohner": 4029,
+  "stand": "2018-01-01",
+  "breite": 48.083333333,
+  "laenge": 16.233333333
+ },
+ {
+  "wikidata": "Q665558",
+  "gemeindeschluessel": "70410",
+  "name": "Kirchdorf in Tirol",
+  "einwohner": 4024,
+  "stand": "2021-01-01",
+  "breite": 47.558333333,
+  "laenge": 12.4475
+ },
+ {
+  "wikidata": "Q871356",
+  "gemeindeschluessel": "20801",
+  "name": "Bleiburg",
+  "einwohner": 4015,
+  "stand": "2026-01-01",
+  "breite": 46.59,
+  "laenge": 14.798888888
+ },
+ {
+  "wikidata": "Q603733",
+  "gemeindeschluessel": "80122",
+  "name": "Schruns",
+  "einwohner": 4000,
+  "stand": "2025-01-01",
+  "breite": 47.080277777,
+  "laenge": 9.919166666
+ },
+ {
+  "wikidata": "Q667585",
+  "gemeindeschluessel": "70319",
+  "name": "Inzing",
+  "einwohner": 3990,
+  "stand": "2021-01-01",
+  "breite": 47.272222222,
+  "laenge": 11.2
+ },
+ {
+  "wikidata": "Q674882",
+  "gemeindeschluessel": "31226",
+  "name": "Sierndorf",
+  "einwohner": 3985,
+  "stand": "2025-01-01",
+  "breite": 48.428611111,
+  "laenge": 16.1675
+ },
+ {
+  "wikidata": "Q667765",
+  "gemeindeschluessel": "32316",
+  "name": "Lanzenkirchen",
+  "einwohner": 3983,
+  "stand": "2018-01-01",
+  "breite": 47.747222222,
+  "laenge": 16.247222222
+ },
+ {
+  "wikidata": "Q243860",
+  "gemeindeschluessel": "32141",
+  "name": "Zwentendorf an der Donau",
+  "einwohner": 3982,
+  "stand": "2018-01-01",
+  "breite": 48.3425,
+  "laenge": 15.913888888
+ },
+ {
+  "wikidata": "Q696992",
+  "gemeindeschluessel": "60611",
+  "name": "Gössendorf",
+  "einwohner": 3981,
+  "stand": "2018-01-01",
+  "breite": 46.995833333,
+  "laenge": 15.487777777
+ },
+ {
+  "wikidata": "Q254835",
+  "gemeindeschluessel": "50403",
+  "name": "Bad Gastein",
+  "einwohner": 3980,
+  "stand": "2018-01-01",
+  "breite": 47.114722222,
+  "laenge": 13.135555555
+ },
+ {
+  "wikidata": "Q255350",
+  "gemeindeschluessel": "31533",
+  "name": "Pöchlarn",
+  "einwohner": 3969,
+  "stand": "2025-01-01",
+  "breite": 48.2,
+  "laenge": 15.2
+ },
+ {
+  "wikidata": "Q690041",
+  "gemeindeschluessel": "60652",
+  "name": "Unterpremstätten",
+  "einwohner": 3964,
+  "stand": "",
+  "breite": 46.964722222,
+  "laenge": 15.404166666
+ },
+ {
+  "wikidata": "Q664631",
+  "gemeindeschluessel": "62264",
+  "name": "Bad Waltersdorf",
+  "einwohner": 3948,
+  "stand": "2024-01-01",
+  "breite": 47.169444444,
+  "laenge": 16.009166666
+ },
+ {
+  "wikidata": "Q666556",
+  "gemeindeschluessel": "31612",
+  "name": "Gaweinstal",
+  "einwohner": 3947,
+  "stand": "2018-01-01",
+  "breite": 48.478055555,
+  "laenge": 16.589166666
+ },
+ {
+  "wikidata": "Q682864",
+  "gemeindeschluessel": "62389",
+  "name": "Sankt Stefan im Rosental",
+  "einwohner": 3947,
+  "stand": "2018-01-01",
+  "breite": 46.902344444,
+  "laenge": 15.711780555
+ },
+ {
+  "wikidata": "Q557973",
+  "gemeindeschluessel": "50601",
+  "name": "Bramberg am Wildkogel",
+  "einwohner": 3936,
+  "stand": "2018-01-01",
+  "breite": 47.272777777,
+  "laenge": 12.348055555
+ },
+ {
+  "wikidata": "Q264430",
+  "gemeindeschluessel": "50330",
+  "name": "St. Gilgen",
+  "einwohner": 3915,
+  "stand": "2018-01-01",
+  "breite": 47.766666666,
+  "laenge": 13.366666666
+ },
+ {
+  "wikidata": "Q668214",
+  "gemeindeschluessel": "70920",
+  "name": "Mayrhofen",
+  "einwohner": 3907,
+  "stand": "2021-01-01",
+  "breite": 47.166666666,
+  "laenge": 11.866666666
+ },
+ {
+  "wikidata": "Q674130",
+  "gemeindeschluessel": "30729",
+  "name": "Ebergassing",
+  "einwohner": 3904,
+  "stand": "2018-01-01",
+  "breite": 48.045833333,
+  "laenge": 16.516111111
+ },
+ {
+  "wikidata": "Q680592",
+  "gemeindeschluessel": "41019",
+  "name": "Pucking",
+  "einwohner": 3904,
+  "stand": "2018-01-01",
+  "breite": 48.189166666,
+  "laenge": 14.183611111
+ },
+ {
+  "wikidata": "Q337827",
+  "gemeindeschluessel": "31709",
+  "name": "Gumpoldskirchen",
+  "einwohner": 3899,
+  "stand": "2018-01-01",
+  "breite": 48.044166666,
+  "laenge": 16.280277777
+ },
+ {
+  "wikidata": "Q669103",
+  "gemeindeschluessel": "40441",
+  "name": "Schalchen",
+  "einwohner": 3877,
+  "stand": "2018-01-01",
+  "breite": 48.118888888,
+  "laenge": 13.156944444
+ },
+ {
+  "wikidata": "Q669680",
+  "gemeindeschluessel": "31520",
+  "name": "Loosdorf",
+  "einwohner": 3872,
+  "stand": "2025-01-01",
+  "breite": 48.200555555,
+  "laenge": 15.401111111
+ },
+ {
+  "wikidata": "Q695639",
+  "gemeindeschluessel": "62116",
+  "name": "Langenwang",
+  "einwohner": 3868,
+  "stand": "2018-01-01",
+  "breite": 47.5675,
+  "laenge": 15.619166666
+ },
+ {
+  "wikidata": "Q666065",
+  "gemeindeschluessel": "41710",
+  "name": "Frankenmarkt",
+  "einwohner": 3855,
+  "stand": "2026-01-01",
+  "breite": 47.983611111,
+  "laenge": 13.423333333
+ },
+ {
+  "wikidata": "Q701709",
+  "gemeindeschluessel": "80235",
+  "name": "Schwarzach",
+  "einwohner": 3854,
+  "stand": "2025-01-01",
+  "breite": 47.444722222,
+  "laenge": 9.763055555
+ },
+ {
+  "wikidata": "Q185274",
+  "gemeindeschluessel": "40714",
+  "name": "Pinsdorf",
+  "einwohner": 3849,
+  "stand": "2018-01-01",
+  "breite": 47.930277777,
+  "laenge": 13.766944444
+ },
+ {
+  "wikidata": "Q675229",
+  "gemeindeschluessel": "31412",
+  "name": "St. Veit an der Gölsen",
+  "einwohner": 3848,
+  "stand": "2025-01-01",
+  "breite": 48.033333333,
+  "laenge": 15.666666666
+ },
+ {
+  "wikidata": "Q871624",
+  "gemeindeschluessel": "31311",
+  "name": "Gföhl",
+  "einwohner": 3848,
+  "stand": "2025-01-01",
+  "breite": 48.516666666,
+  "laenge": 15.483333333
+ },
+ {
+  "wikidata": "Q691586",
+  "gemeindeschluessel": "31208",
+  "name": "Hausleiten",
+  "einwohner": 3843,
+  "stand": "2025-01-01",
+  "breite": 48.394722222,
+  "laenge": 16.104166666
+ },
+ {
+  "wikidata": "Q697859",
+  "gemeindeschluessel": "60626",
+  "name": "Kumberg",
+  "einwohner": 3843,
+  "stand": "2018-01-01",
+  "breite": 47.159444444,
+  "laenge": 15.534166666
+ },
+ {
+  "wikidata": "Q700457",
+  "gemeindeschluessel": "50411",
+  "name": "Großarl",
+  "einwohner": 3843,
+  "stand": "2025-01-01",
+  "breite": 47.216666666,
+  "laenge": 13.183333333
+ },
+ {
+  "wikidata": "Q668663",
+  "gemeindeschluessel": "40902",
+  "name": "Grünburg",
+  "einwohner": 3840,
+  "stand": "2018-01-01",
+  "breite": 47.970555555,
+  "laenge": 14.262222222
+ },
+ {
+  "wikidata": "Q670770",
+  "gemeindeschluessel": "10707",
+  "name": "Gols",
+  "einwohner": 3835,
+  "stand": "2018-01-01",
+  "breite": 47.897777777,
+  "laenge": 16.908888888
+ },
+ {
+  "wikidata": "Q702126",
+  "gemeindeschluessel": "20418",
+  "name": "Maria Saal",
+  "einwohner": 3835,
+  "stand": "2018-01-01",
+  "breite": 46.680833333,
+  "laenge": 14.348611111
+ },
+ {
+  "wikidata": "Q681584",
+  "gemeindeschluessel": "70209",
+  "name": "Mieming",
+  "einwohner": 3828,
+  "stand": "2021-01-01",
+  "breite": 47.3,
+  "laenge": 10.983333333
+ },
+ {
+  "wikidata": "Q696095",
+  "gemeindeschluessel": "62042",
+  "name": "Obdach",
+  "einwohner": 3810,
+  "stand": "2018-01-01",
+  "breite": 47.066666666,
+  "laenge": 14.7
+ },
+ {
+  "wikidata": "Q679395",
+  "gemeindeschluessel": "30504",
+  "name": "Aschbach-Markt",
+  "einwohner": 3796,
+  "stand": "2025-01-01",
+  "breite": 48.066666666,
+  "laenge": 14.75
+ },
+ {
+  "wikidata": "Q701185",
+  "gemeindeschluessel": "50616",
+  "name": "Piesendorf",
+  "einwohner": 3790,
+  "stand": "2018-01-01",
+  "breite": 47.266666666,
+  "laenge": 12.716666666
+ },
+ {
+  "wikidata": "Q183358",
+  "gemeindeschluessel": "80211",
+  "name": "Egg",
+  "einwohner": 3774,
+  "stand": "2025-01-01",
+  "breite": 47.431944444,
+  "laenge": 9.895555555
+ },
+ {
+  "wikidata": "Q692707",
+  "gemeindeschluessel": "21009",
+  "name": "Steindorf am Ossiacher See",
+  "einwohner": 3771,
+  "stand": "2018-01-01",
+  "breite": 46.698333333,
+  "laenge": 14.006111111
+ },
+ {
+  "wikidata": "Q693639",
+  "gemeindeschluessel": "41332",
+  "name": "St. Martin im Mühlkreis",
+  "einwohner": 3757,
+  "stand": "2018-01-01",
+  "breite": 48.416666666,
+  "laenge": 14.039166666
+ },
+ {
+  "wikidata": "Q671275",
+  "gemeindeschluessel": "31403",
+  "name": "Hainfeld",
+  "einwohner": 3754,
+  "stand": "2026-01-01",
+  "breite": 48.033333333,
+  "laenge": 15.766666666
+ },
+ {
+  "wikidata": "Q302589",
+  "gemeindeschluessel": "62271",
+  "name": "Ilz",
+  "einwohner": 3736,
+  "stand": "2018-01-01",
+  "breite": 47.086666666,
+  "laenge": 15.926111111
+ },
+ {
+  "wikidata": "Q265268",
+  "gemeindeschluessel": "50302",
+  "name": "Anthering",
+  "einwohner": 3734,
+  "stand": "2018-01-01",
+  "breite": 47.866666666,
+  "laenge": 13.016666666
+ },
+ {
+  "wikidata": "Q665230",
+  "gemeindeschluessel": "41715",
+  "name": "Mondsee",
+  "einwohner": 3734,
+  "stand": "2018-01-01",
+  "breite": 47.856666666,
+  "laenge": 13.351666666
+ },
+ {
+  "wikidata": "Q681309",
+  "gemeindeschluessel": "40831",
+  "name": "Waizenkirchen",
+  "einwohner": 3729,
+  "stand": "2018-01-01",
+  "breite": 48.330277777,
+  "laenge": 13.858333333
+ },
+ {
+  "wikidata": "Q18628524",
+  "gemeindeschluessel": "61054",
+  "name": "Leutschach an der Weinstraße",
+  "einwohner": 3723,
+  "stand": "2018-01-01",
+  "breite": 46.666944444,
+  "laenge": 15.467777777
+ },
+ {
+  "wikidata": "Q255913",
+  "gemeindeschluessel": "70526",
+  "name": "Söll",
+  "einwohner": 3722,
+  "stand": "2021-01-01",
+  "breite": 47.503611111,
+  "laenge": 12.191944444
+ },
+ {
+  "wikidata": "Q673952",
+  "gemeindeschluessel": "30515",
+  "name": "Haidershofen",
+  "einwohner": 3721,
+  "stand": "2025-01-01",
+  "breite": 48.076666666,
+  "laenge": 14.459722222
+ },
+ {
+  "wikidata": "Q661800",
+  "gemeindeschluessel": "30916",
+  "name": "Heidenreichstein",
+  "einwohner": 3713,
+  "stand": "2026-01-01",
+  "breite": 48.866666666,
+  "laenge": 15.116666666
+ },
+ {
+  "wikidata": "Q18629893",
+  "gemeindeschluessel": "61764",
+  "name": "Pischelsdorf am Kulm",
+  "einwohner": 3712,
+  "stand": "2018-01-01",
+  "breite": 47.173888888,
+  "laenge": 15.806666666
+ },
+ {
+  "wikidata": "Q700935",
+  "gemeindeschluessel": "80115",
+  "name": "Ludesch",
+  "einwohner": 3696,
+  "stand": "2025-01-01",
+  "breite": 47.194444444,
+  "laenge": 9.781666666
+ },
+ {
+  "wikidata": "Q668650",
+  "gemeindeschluessel": "41114",
+  "name": "Naarn im Machlande",
+  "einwohner": 3690,
+  "stand": "2018-01-01",
+  "breite": 48.226666666,
+  "laenge": 14.608888888
+ },
+ {
+  "wikidata": "Q672265",
+  "gemeindeschluessel": "60668",
+  "name": "Sankt Marein bei Graz",
+  "einwohner": 3675,
+  "stand": "2018-01-01",
+  "breite": 47.015555555,
+  "laenge": 15.6875
+ },
+ {
+  "wikidata": "Q674246",
+  "gemeindeschluessel": "32114",
+  "name": "Kirchberg am Wagram",
+  "einwohner": 3670,
+  "stand": "2018-01-01",
+  "breite": 48.430277777,
+  "laenge": 15.898055555
+ },
+ {
+  "wikidata": "Q682929",
+  "gemeindeschluessel": "70420",
+  "name": "Westendorf",
+  "einwohner": 3664,
+  "stand": "2021-01-01",
+  "breite": 47.4,
+  "laenge": 12.2
+ },
+ {
+  "wikidata": "Q688709",
+  "gemeindeschluessel": "30533",
+  "name": "Sonntagberg",
+  "einwohner": 3661,
+  "stand": "2025-01-01",
+  "breite": 47.99609,
+  "laenge": 14.7619
+ },
+ {
+  "wikidata": "Q700542",
+  "gemeindeschluessel": "31950",
+  "name": "Mauerbach",
+  "einwohner": 3661,
+  "stand": "2018-01-01",
+  "breite": 48.241666666,
+  "laenge": 16.176388888
+ },
+ {
+  "wikidata": "Q684847",
+  "gemeindeschluessel": "40909",
+  "name": "Molln",
+  "einwohner": 3653,
+  "stand": "2018-01-01",
+  "breite": 47.883611111,
+  "laenge": 14.258888888
+ },
+ {
+  "wikidata": "Q664135",
+  "gemeindeschluessel": "20523",
+  "name": "St. Georgen am Längsee",
+  "einwohner": 3648,
+  "stand": "2018-01-01",
+  "breite": 46.78,
+  "laenge": 14.431944444
+ },
+ {
+  "wikidata": "Q697506",
+  "gemeindeschluessel": "70355",
+  "name": "Steinach am Brenner",
+  "einwohner": 3646,
+  "stand": "2020-01-01",
+  "breite": 47.083333333,
+  "laenge": 11.466666666
+ },
+ {
+  "wikidata": "Q667278",
+  "gemeindeschluessel": "50336",
+  "name": "Strobl",
+  "einwohner": 3645,
+  "stand": "2018-01-01",
+  "breite": 47.71914,
+  "laenge": 13.48283
+ },
+ {
+  "wikidata": "Q871491",
+  "gemeindeschluessel": "30641",
+  "name": "Trumau",
+  "einwohner": 3640,
+  "stand": "2018-01-01",
+  "breite": 47.995277777,
+  "laenge": 16.344166666
+ },
+ {
+  "wikidata": "Q691262",
+  "gemeindeschluessel": "60614",
+  "name": "Gratwein",
+  "einwohner": 3635,
+  "stand": "",
+  "breite": 47.129444444,
+  "laenge": 15.317777777
+ },
+ {
+  "wikidata": "Q259859",
+  "gemeindeschluessel": "10309",
+  "name": "Neufeld an der Leitha",
+  "einwohner": 3633,
+  "stand": "2026-01-01",
+  "breite": 47.867777777,
+  "laenge": 16.376666666
+ },
+ {
+  "wikidata": "Q680628",
+  "gemeindeschluessel": "10711",
+  "name": "Kittsee",
+  "einwohner": 3630,
+  "stand": "2023-01-01",
+  "breite": 48.066666666,
+  "laenge": 17.066666666
+ },
+ {
+  "wikidata": "Q687943",
+  "gemeindeschluessel": "62128",
+  "name": "Sankt Lorenzen im Mürztal",
+  "einwohner": 3626,
+  "stand": "2018-01-01",
+  "breite": 47.48,
+  "laenge": 15.370833333
+ },
+ {
+  "wikidata": "Q638449",
+  "gemeindeschluessel": "30503",
+  "name": "Ardagger",
+  "einwohner": 3604,
+  "stand": "2025-01-01",
+  "breite": 48.166666666,
+  "laenge": 14.816666666
+ },
+ {
+  "wikidata": "Q167011",
+  "gemeindeschluessel": "62390",
+  "name": "Straden",
+  "einwohner": 3601,
+  "stand": "2018-01-01",
+  "breite": 46.805833333,
+  "laenge": 15.871111111
+ },
+ {
+  "wikidata": "Q700432",
+  "gemeindeschluessel": "50611",
+  "name": "Maishofen",
+  "einwohner": 3601,
+  "stand": "2018-01-01",
+  "breite": 47.35,
+  "laenge": 12.8
+ },
+ {
+  "wikidata": "Q664768",
+  "gemeindeschluessel": "20534",
+  "name": "Frauenstein",
+  "einwohner": 3597,
+  "stand": "2018-01-01",
+  "breite": 46.813611111,
+  "laenge": 14.3675
+ },
+ {
+  "wikidata": "Q683188",
+  "gemeindeschluessel": "40413",
+  "name": "Helpfau-Uttendorf",
+  "einwohner": 3573,
+  "stand": "2018-01-01",
+  "breite": 48.155555555,
+  "laenge": 13.118055555
+ },
+ {
+  "wikidata": "Q689361",
+  "gemeindeschluessel": "60348",
+  "name": "Sankt Stefan ob Stainz",
+  "einwohner": 3571,
+  "stand": "2018-01-01",
+  "breite": 46.928611111,
+  "laenge": 15.258888888
+ },
+ {
+  "wikidata": "Q678970",
+  "gemeindeschluessel": "40806",
+  "name": "Gaspoltshofen",
+  "einwohner": 3566,
+  "stand": "2018-01-01",
+  "breite": 48.144444444,
+  "laenge": 13.736388888
+ },
+ {
+  "wikidata": "Q700444",
+  "gemeindeschluessel": "70505",
+  "name": "Breitenbach am Inn",
+  "einwohner": 3563,
+  "stand": "2025-01-01",
+  "breite": 47.478888888,
+  "laenge": 11.973333333
+ },
+ {
+  "wikidata": "Q568871",
+  "gemeindeschluessel": "50319",
+  "name": "Hof bei Salzburg",
+  "einwohner": 3562,
+  "stand": "2018-01-01",
+  "breite": 47.816666666,
+  "laenge": 13.216666666
+ },
+ {
+  "wikidata": "Q266015",
+  "gemeindeschluessel": "50202",
+  "name": "Adnet",
+  "einwohner": 3557,
+  "stand": "2018-01-01",
+  "breite": 47.6965919,
+  "laenge": 13.13037873
+ },
+ {
+  "wikidata": "Q674282",
+  "gemeindeschluessel": "31934",
+  "name": "Pyhra",
+  "einwohner": 3553,
+  "stand": "2018-01-01",
+  "breite": 48.15,
+  "laenge": 15.683333333
+ },
+ {
+  "wikidata": "Q667715",
+  "gemeindeschluessel": "30625",
+  "name": "Pfaffstätten",
+  "einwohner": 3551,
+  "stand": "2018-01-01",
+  "breite": 48.016666666,
+  "laenge": 16.266111111
+ },
+ {
+  "wikidata": "Q18620502",
+  "gemeindeschluessel": "60660",
+  "name": "Dobl-Zwaring",
+  "einwohner": 3537,
+  "stand": "2018-01-01",
+  "breite": 46.946666666,
+  "laenge": 15.376388888
+ },
+ {
+  "wikidata": "Q174400",
+  "gemeindeschluessel": "31106",
+  "name": "Gars am Kamp",
+  "einwohner": 3534,
+  "stand": "2018-01-01",
+  "breite": 48.599166666,
+  "laenge": 15.663333333
+ },
+ {
+  "wikidata": "Q662731",
+  "gemeindeschluessel": "10905",
+  "name": "Großpetersdorf",
+  "einwohner": 3531,
+  "stand": "2018-01-01",
+  "breite": 47.238611111,
+  "laenge": 16.318611111
+ },
+ {
+  "wikidata": "Q538297",
+  "gemeindeschluessel": "30803",
+  "name": "Angern an der March",
+  "einwohner": 3526,
+  "stand": "2025-01-01",
+  "breite": 48.383333333,
+  "laenge": 16.833333333
+ },
+ {
+  "wikidata": "Q678823",
+  "gemeindeschluessel": "41737",
+  "name": "Schörfling am Attersee",
+  "einwohner": 3526,
+  "stand": "2026-01-01",
+  "breite": 47.947222222,
+  "laenge": 13.600555555
+ },
+ {
+  "wikidata": "Q279823",
+  "gemeindeschluessel": "10405",
+  "name": "Güssing",
+  "einwohner": 3520,
+  "stand": "2025-01-01",
+  "breite": 47.059166666,
+  "laenge": 16.323055555
+ },
+ {
+  "wikidata": "Q876375",
+  "gemeindeschluessel": "50509",
+  "name": "St. Michael im Lungau",
+  "einwohner": 3520,
+  "stand": "2018-01-01",
+  "breite": 47.1,
+  "laenge": 13.633333333
+ },
+ {
+  "wikidata": "Q253179",
+  "gemeindeschluessel": "50421",
+  "name": "Schwarzach im Pongau",
+  "einwohner": 3515,
+  "stand": "2018-01-01",
+  "breite": 47.322222222,
+  "laenge": 13.15
+ },
+ {
+  "wikidata": "Q662440",
+  "gemeindeschluessel": "20415",
+  "name": "Krumpendorf am Wörthersee",
+  "einwohner": 3497,
+  "stand": "2018-01-01",
+  "breite": 46.625555555,
+  "laenge": 14.211388888
+ },
+ {
+  "wikidata": "Q676663",
+  "gemeindeschluessel": "32104",
+  "name": "Atzenbrugg",
+  "einwohner": 3493,
+  "stand": "2025-01-01",
+  "breite": 48.291111111,
+  "laenge": 15.906111111
+ },
+ {
+  "wikidata": "Q674116",
+  "gemeindeschluessel": "32330",
+  "name": "Theresienfeld",
+  "einwohner": 3485,
+  "stand": "2018-01-01",
+  "breite": 47.860635,
+  "laenge": 16.247782
+ },
+ {
+  "wikidata": "Q661774",
+  "gemeindeschluessel": "31105",
+  "name": "Eggenburg",
+  "einwohner": 3477,
+  "stand": "2026-01-01",
+  "breite": 48.643055555,
+  "laenge": 15.818611111
+ },
+ {
+  "wikidata": "Q696363",
+  "gemeindeschluessel": "50321",
+  "name": "Koppl",
+  "einwohner": 3472,
+  "stand": "2018-01-01",
+  "breite": 47.808055555,
+  "laenge": 13.155555555
+ },
+ {
+  "wikidata": "Q163474",
+  "gemeindeschluessel": "62383",
+  "name": "Mureck",
+  "einwohner": 3470,
+  "stand": "2026-01-01",
+  "breite": 46.708611111,
+  "laenge": 15.772777777
+ },
+ {
+  "wikidata": "Q696964",
+  "gemeindeschluessel": "20808",
+  "name": "Griffen",
+  "einwohner": 3466,
+  "stand": "2018-01-01",
+  "breite": 46.704444444,
+  "laenge": 14.732777777
+ },
+ {
+  "wikidata": "Q660035",
+  "gemeindeschluessel": "70351",
+  "name": "Seefeld in Tirol",
+  "einwohner": 3462,
+  "stand": "2020-01-01",
+  "breite": 47.329444444,
+  "laenge": 11.189166666
+ },
+ {
+  "wikidata": "Q673374",
+  "gemeindeschluessel": "30731",
+  "name": "Gramatneusiedl",
+  "einwohner": 3461,
+  "stand": "2018-01-01",
+  "breite": 48.021944444,
+  "laenge": 16.4925
+ },
+ {
+  "wikidata": "Q668044",
+  "gemeindeschluessel": "20620",
+  "name": "Millstatt am See",
+  "einwohner": 3460,
+  "stand": "2018-01-01",
+  "breite": 46.804166666,
+  "laenge": 13.580555555
+ },
+ {
+  "wikidata": "Q145997",
+  "gemeindeschluessel": "70630",
+  "name": "Zams",
+  "einwohner": 3459,
+  "stand": "2021-01-01",
+  "breite": 47.157777777,
+  "laenge": 10.589444444
+ },
+ {
+  "wikidata": "Q686524",
+  "gemeindeschluessel": "70517",
+  "name": "Münster",
+  "einwohner": 3459,
+  "stand": "2021-01-01",
+  "breite": 47.421111111,
+  "laenge": 11.833888888
+ },
+ {
+  "wikidata": "Q696259",
+  "gemeindeschluessel": "60318",
+  "name": "Lannach",
+  "einwohner": 3459,
+  "stand": "2018-01-01",
+  "breite": 46.943333333,
+  "laenge": 15.333055555
+ },
+ {
+  "wikidata": "Q662478",
+  "gemeindeschluessel": "20442",
+  "name": "Magdalensberg",
+  "einwohner": 3455,
+  "stand": "2018-01-01",
+  "breite": 46.701111111,
+  "laenge": 14.431111111
+ },
+ {
+  "wikidata": "Q682965",
+  "gemeindeschluessel": "31413",
+  "name": "Traisen",
+  "einwohner": 3453,
+  "stand": "2018-01-01",
+  "breite": 48.043888888,
+  "laenge": 15.608888888
+ },
+ {
+  "wikidata": "Q700948",
+  "gemeindeschluessel": "80106",
+  "name": "Bürs",
+  "einwohner": 3447,
+  "stand": "2025-01-01",
+  "breite": 47.133333333,
+  "laenge": 9.8
+ },
+ {
+  "wikidata": "Q199201",
+  "gemeindeschluessel": "31053",
+  "name": "Ziersdorf",
+  "einwohner": 3446,
+  "stand": "2018-01-01",
+  "breite": 48.533333333,
+  "laenge": 15.933333333
+ },
+ {
+  "wikidata": "Q661666",
+  "gemeindeschluessel": "30543",
+  "name": "Ybbsitz",
+  "einwohner": 3445,
+  "stand": "2018-01-01",
+  "breite": 47.948333333,
+  "laenge": 14.893888888
+ },
+ {
+  "wikidata": "Q264201",
+  "gemeindeschluessel": "62142",
+  "name": "Mariazell",
+  "einwohner": 3444,
+  "stand": "2026-01-01",
+  "breite": 47.773055555,
+  "laenge": 15.316388888
+ },
+ {
+  "wikidata": "Q674028",
+  "gemeindeschluessel": "30506",
+  "name": "Behamberg",
+  "einwohner": 3444,
+  "stand": "2025-01-01",
+  "breite": 48.035,
+  "laenge": 14.4971
+ },
+ {
+  "wikidata": "Q671253",
+  "gemeindeschluessel": "32301",
+  "name": "Bad Fischau-Brunn",
+  "einwohner": 3440,
+  "stand": "2018-01-01",
+  "breite": 47.833333333,
+  "laenge": 16.166666666
+ },
+ {
+  "wikidata": "Q686750",
+  "gemeindeschluessel": "41811",
+  "name": "Lambach",
+  "einwohner": 3435,
+  "stand": "2018-01-01",
+  "breite": 48.094444444,
+  "laenge": 13.8775
+ },
+ {
+  "wikidata": "Q678423",
+  "gemeindeschluessel": "41824",
+  "name": "Weißkirchen an der Traun",
+  "einwohner": 3430,
+  "stand": "2018-01-01",
+  "breite": 48.164722222,
+  "laenge": 14.128333333
+ },
+ {
+  "wikidata": "Q245081",
+  "gemeindeschluessel": "80424",
+  "name": "Zwischenwasser",
+  "einwohner": 3419,
+  "stand": "2025-01-01",
+  "breite": 47.279166666,
+  "laenge": 9.665555555
+ },
+ {
+  "wikidata": "Q676129",
+  "gemeindeschluessel": "70719",
+  "name": "Nußdorf-Debant",
+  "einwohner": 3403,
+  "stand": "2021-01-01",
+  "breite": 46.831666666,
+  "laenge": 12.814722222
+ },
+ {
+  "wikidata": "Q474607",
+  "gemeindeschluessel": "41701",
+  "name": "Ampflwang im Hausruckwald",
+  "einwohner": 3398,
+  "stand": "2026-01-01",
+  "breite": 48.092777777,
+  "laenge": 13.566666666
+ },
+ {
+  "wikidata": "Q674444",
+  "gemeindeschluessel": "32017",
+  "name": "Wieselburg-Land",
+  "einwohner": 3391,
+  "stand": "2025-01-01",
+  "breite": 48.125833333,
+  "laenge": 15.126666666
+ },
+ {
+  "wikidata": "Q680424",
+  "gemeindeschluessel": "41011",
+  "name": "Kronstorf",
+  "einwohner": 3389,
+  "stand": "2018-01-01",
+  "breite": 48.142777777,
+  "laenge": 14.466666666
+ },
+ {
+  "wikidata": "Q681894",
+  "gemeindeschluessel": "70223",
+  "name": "Umhausen",
+  "einwohner": 3379,
+  "stand": "2021-01-01",
+  "breite": 47.116666666,
+  "laenge": 10.916666666
+ },
+ {
+  "wikidata": "Q669995",
+  "gemeindeschluessel": "31327",
+  "name": "Mautern an der Donau",
+  "einwohner": 3375,
+  "stand": "2025-01-01",
+  "breite": 48.393611,
+  "laenge": 15.5775
+ },
+ {
+  "wikidata": "Q671466",
+  "gemeindeschluessel": "41517",
+  "name": "Ternberg",
+  "einwohner": 3367,
+  "stand": "2018-01-01",
+  "breite": 47.946388888,
+  "laenge": 14.3575
+ },
+ {
+  "wikidata": "Q640190",
+  "gemeindeschluessel": "30532",
+  "name": "Seitenstetten",
+  "einwohner": 3355,
+  "stand": "2025-01-01",
+  "breite": 48.035,
+  "laenge": 14.654166666
+ },
+ {
+  "wikidata": "Q688726",
+  "gemeindeschluessel": "61247",
+  "name": "Trieben",
+  "einwohner": 3352,
+  "stand": "2026-01-01",
+  "breite": 47.486388888,
+  "laenge": 14.485555555
+ },
+ {
+  "wikidata": "Q691906",
+  "gemeindeschluessel": "70907",
+  "name": "Eben am Achensee",
+  "einwohner": 3352,
+  "stand": "2021-01-01",
+  "breite": 47.422777777,
+  "laenge": 11.751944444
+ },
+ {
+  "wikidata": "Q684966",
+  "gemeindeschluessel": "41204",
+  "name": "Eberschwang",
+  "einwohner": 3351,
+  "stand": "2018-01-01",
+  "breite": 48.156944444,
+  "laenge": 13.560277777
+ },
+ {
+  "wikidata": "Q669901",
+  "gemeindeschluessel": "31521",
+  "name": "Mank",
+  "einwohner": 3346,
+  "stand": "2025-01-01",
+  "breite": 48.110833333,
+  "laenge": 15.341111111
+ },
+ {
+  "wikidata": "Q667212",
+  "gemeindeschluessel": "20307",
+  "name": "Kötschach-Mauthen",
+  "einwohner": 3340,
+  "stand": "2023-01-01",
+  "breite": 46.666666666,
+  "laenge": 13.0
+ },
+ {
+  "wikidata": "Q665702",
+  "gemeindeschluessel": "80201",
+  "name": "Alberschwende",
+  "einwohner": 3338,
+  "stand": "2025-01-01",
+  "breite": 47.450555555,
+  "laenge": 9.831388888
+ },
+ {
+  "wikidata": "Q605054",
+  "gemeindeschluessel": "61438",
+  "name": "Murau",
+  "einwohner": 3337,
+  "stand": "2026-01-01",
+  "breite": 47.111944444,
+  "laenge": 14.173055555
+ },
+ {
+  "wikidata": "Q729377",
+  "gemeindeschluessel": "80407",
+  "name": "Göfis",
+  "einwohner": 3332,
+  "stand": "2025-01-01",
+  "breite": 47.233055555,
+  "laenge": 9.633055555
+ },
+ {
+  "wikidata": "Q664662",
+  "gemeindeschluessel": "20515",
+  "name": "Liebenfels",
+  "einwohner": 3329,
+  "stand": "2018-01-01",
+  "breite": 46.738055555,
+  "laenge": 14.286944444
+ },
+ {
+  "wikidata": "Q687706",
+  "gemeindeschluessel": "60645",
+  "name": "Semriach",
+  "einwohner": 3323,
+  "stand": "2018-01-01",
+  "breite": 47.2175,
+  "laenge": 15.403333333
+ },
+ {
+  "wikidata": "Q654014",
+  "gemeindeschluessel": "31203",
+  "name": "Ernstbrunn",
+  "einwohner": 3316,
+  "stand": "2025-01-01",
+  "breite": 48.526111111,
+  "laenge": 16.361388888
+ },
+ {
+  "wikidata": "Q692880",
+  "gemeindeschluessel": "20918",
+  "name": "Sankt Paul im Lavanttal",
+  "einwohner": 3303,
+  "stand": "2018-01-01",
+  "breite": 46.702222222,
+  "laenge": 14.868611111
+ },
+ {
+  "wikidata": "Q697066",
+  "gemeindeschluessel": "30508",
+  "name": "Ennsdorf",
+  "einwohner": 3303,
+  "stand": "2025-01-01",
+  "breite": 48.2125,
+  "laenge": 14.489166666
+ },
+ {
+  "wikidata": "Q252982",
+  "gemeindeschluessel": "10816",
+  "name": "Oberpullendorf",
+  "einwohner": 3298,
+  "stand": "2026-01-01",
+  "breite": 47.5,
+  "laenge": 16.516666666
+ },
+ {
+  "wikidata": "Q684926",
+  "gemeindeschluessel": "40428",
+  "name": "Ostermiething",
+  "einwohner": 3296,
+  "stand": "2018-01-01",
+  "breite": 48.047222222,
+  "laenge": 12.830555555
+ },
+ {
+  "wikidata": "Q695447",
+  "gemeindeschluessel": "60619",
+  "name": "Hausmannstätten",
+  "einwohner": 3288,
+  "stand": "2018-01-01",
+  "breite": 46.990833333,
+  "laenge": 15.508611111
+ },
+ {
+  "wikidata": "Q876246",
+  "gemeindeschluessel": "61043",
+  "name": "Tillmitsch",
+  "einwohner": 3284,
+  "stand": "2018-01-01",
+  "breite": 46.811388888,
+  "laenge": 15.513333333
+ },
+ {
+  "wikidata": "Q284596",
+  "gemeindeschluessel": "61101",
+  "name": "Eisenerz",
+  "einwohner": 3280,
+  "stand": "2026-01-01",
+  "breite": 47.55,
+  "laenge": 14.883333333
+ },
+ {
+  "wikidata": "Q665008",
+  "gemeindeschluessel": "31713",
+  "name": "Kaltenleutgeben",
+  "einwohner": 3276,
+  "stand": "2018-01-01",
+  "breite": 48.115277777,
+  "laenge": 16.198611111
+ },
+ {
+  "wikidata": "Q696327",
+  "gemeindeschluessel": "61612",
+  "name": "Ligist",
+  "einwohner": 3275,
+  "stand": "2018-01-01",
+  "breite": 46.993888888,
+  "laenge": 15.210555555
+ },
+ {
+  "wikidata": "Q661789",
+  "gemeindeschluessel": "32304",
+  "name": "Ebenfurth",
+  "einwohner": 3270,
+  "stand": "2026-01-01",
+  "breite": 47.875833333,
+  "laenge": 16.373611111
+ },
+ {
+  "wikidata": "Q442408",
+  "gemeindeschluessel": "31901",
+  "name": "Altlengbach",
+  "einwohner": 3265,
+  "stand": "2025-01-01",
+  "breite": 48.15,
+  "laenge": 15.916666666
+ },
+ {
+  "wikidata": "Q18628169",
+  "gemeindeschluessel": "62381",
+  "name": "Kirchbach-Zerlach",
+  "einwohner": 3264,
+  "stand": "2018-01-01",
+  "breite": 46.933333333,
+  "laenge": 15.666666666
+ },
+ {
+  "wikidata": "Q203841",
+  "gemeindeschluessel": "50609",
+  "name": "Leogang",
+  "einwohner": 3263,
+  "stand": "2018-01-01",
+  "breite": 47.416666666,
+  "laenge": 12.75
+ },
+ {
+  "wikidata": "Q877052",
+  "gemeindeschluessel": "50323",
+  "name": "Mattsee",
+  "einwohner": 3263,
+  "stand": "2018-01-01",
+  "breite": 47.969722222,
+  "laenge": 13.103611111
+ },
+ {
+  "wikidata": "Q663065",
+  "gemeindeschluessel": "32313",
+  "name": "Katzelsdorf",
+  "einwohner": 3257,
+  "stand": "2018-01-01",
+  "breite": 47.778888888,
+  "laenge": 16.273611111
+ },
+ {
+  "wikidata": "Q672576",
+  "gemeindeschluessel": "61050",
+  "name": "Gamlitz",
+  "einwohner": 3248,
+  "stand": "2018-01-01",
+  "breite": 46.720277777,
+  "laenge": 15.553333333
+ },
+ {
+  "wikidata": "Q696285",
+  "gemeindeschluessel": "62123",
+  "name": "Oberaich",
+  "einwohner": 3243,
+  "stand": "",
+  "breite": 47.4,
+  "laenge": 15.216666666
+ },
+ {
+  "wikidata": "Q671323",
+  "gemeindeschluessel": "40414",
+  "name": "Hochburg-Ach",
+  "einwohner": 3236,
+  "stand": "2018-01-01",
+  "breite": 48.130555555,
+  "laenge": 12.877777777
+ },
+ {
+  "wikidata": "Q616833",
+  "gemeindeschluessel": "31918",
+  "name": "Kirchberg an der Pielach",
+  "einwohner": 3225,
+  "stand": "2018-01-01",
+  "breite": 48.016666666,
+  "laenge": 15.433333333
+ },
+ {
+  "wikidata": "Q698465",
+  "gemeindeschluessel": "62376",
+  "name": "Bad Radkersburg",
+  "einwohner": 3220,
+  "stand": "2025-01-01",
+  "breite": 46.689722222,
+  "laenge": 15.988611111
+ },
+ {
+  "wikidata": "Q662512",
+  "gemeindeschluessel": "10304",
+  "name": "Hornstein",
+  "einwohner": 3217,
+  "stand": "2022-01-01",
+  "breite": 47.880833333,
+  "laenge": 16.445555555
+ },
+ {
+  "wikidata": "Q404241",
+  "gemeindeschluessel": "41343",
+  "name": "Aigen-Schlägl",
+  "einwohner": 3212,
+  "stand": "2018-01-01",
+  "breite": 48.64666667,
+  "laenge": 13.9725
+ },
+ {
+  "wikidata": "Q684587",
+  "gemeindeschluessel": "41504",
+  "name": "Dietach",
+  "einwohner": 3212,
+  "stand": "2018-01-01",
+  "breite": 48.091944444,
+  "laenge": 14.416111111
+ },
+ {
+  "wikidata": "Q663474",
+  "gemeindeschluessel": "10315",
+  "name": "Siegendorf",
+  "einwohner": 3203,
+  "stand": "2022-01-01",
+  "breite": 47.782222222,
+  "laenge": 16.540555555
+ },
+ {
+  "wikidata": "Q681351",
+  "gemeindeschluessel": "41615",
+  "name": "Oberneukirchen",
+  "einwohner": 3202,
+  "stand": "2018-01-01",
+  "breite": 48.464722222,
+  "laenge": 14.227222222
+ },
+ {
+  "wikidata": "Q664423",
+  "gemeindeschluessel": "20425",
+  "name": "Poggersdorf",
+  "einwohner": 3193,
+  "stand": "2018-01-01",
+  "breite": 46.65,
+  "laenge": 14.45
+ },
+ {
+  "wikidata": "Q674215",
+  "gemeindeschluessel": "32110",
+  "name": "Großweikersdorf",
+  "einwohner": 3180,
+  "stand": "2018-01-01",
+  "breite": 48.4725,
+  "laenge": 15.98
+ },
+ {
+  "wikidata": "Q265886",
+  "gemeindeschluessel": "50423",
+  "name": "Wagrain",
+  "einwohner": 3177,
+  "stand": "2025-01-01",
+  "breite": 47.333333333,
+  "laenge": 13.3
+ },
+ {
+  "wikidata": "Q660671",
+  "gemeindeschluessel": "50606",
+  "name": "Kaprun",
+  "einwohner": 3177,
+  "stand": "2018-01-01",
+  "breite": 47.2725,
+  "laenge": 12.759444444
+ },
+ {
+  "wikidata": "Q682237",
+  "gemeindeschluessel": "41521",
+  "name": "Wolfern",
+  "einwohner": 3173,
+  "stand": "2018-01-01",
+  "breite": 48.083333333,
+  "laenge": 14.374722222
+ },
+ {
+  "wikidata": "Q670688",
+  "gemeindeschluessel": "30706",
+  "name": "Enzersdorf an der Fischa",
+  "einwohner": 3163,
+  "stand": "2018-01-01",
+  "breite": 48.079444444,
+  "laenge": 16.606666666
+ },
+ {
+  "wikidata": "Q683227",
+  "gemeindeschluessel": "40612",
+  "name": "Neumarkt im Mühlkreis",
+  "einwohner": 3163,
+  "stand": "2018-01-01",
+  "breite": 48.427777777,
+  "laenge": 14.483333333
+ },
+ {
+  "wikidata": "Q677389",
+  "gemeindeschluessel": "41810",
+  "name": "Krenglbach",
+  "einwohner": 3158,
+  "stand": "2018-01-01",
+  "breite": 48.203888888,
+  "laenge": 13.956944444
+ },
+ {
+  "wikidata": "Q41945",
+  "gemeindeschluessel": "10801",
+  "name": "Deutschkreutz",
+  "einwohner": 3151,
+  "stand": "2026-01-01",
+  "breite": 47.601666666,
+  "laenge": 16.628055555
+ },
+ {
+  "wikidata": "Q670240",
+  "gemeindeschluessel": "41418",
+  "name": "St. Florian am Inn",
+  "einwohner": 3150,
+  "stand": "2018-01-01",
+  "breite": 48.440556,
+  "laenge": 13.441111
+ },
+ {
+  "wikidata": "Q673002",
+  "gemeindeschluessel": "62233",
+  "name": "Pinggau",
+  "einwohner": 3150,
+  "stand": "2018-01-01",
+  "breite": 47.443888888,
+  "laenge": 16.064166666
+ },
+ {
+  "wikidata": "Q681920",
+  "gemeindeschluessel": "70201",
+  "name": "Arzl im Pitztal",
+  "einwohner": 3140,
+  "stand": "2021-01-01",
+  "breite": 47.208333333,
+  "laenge": 10.7625
+ },
+ {
+  "wikidata": "Q674455",
+  "gemeindeschluessel": "32107",
+  "name": "Grafenwörth",
+  "einwohner": 3132,
+  "stand": "2018-01-01",
+  "breite": 48.406666666,
+  "laenge": 15.778611111
+ },
+ {
+  "wikidata": "Q652753",
+  "gemeindeschluessel": "62384",
+  "name": "Paldau",
+  "einwohner": 3130,
+  "stand": "2018-01-01",
+  "breite": 46.940652777,
+  "laenge": 15.792847222
+ },
+ {
+  "wikidata": "Q679127",
+  "gemeindeschluessel": "41711",
+  "name": "Gampern",
+  "einwohner": 3124,
+  "stand": "2026-01-01",
+  "breite": 47.989166666,
+  "laenge": 13.550555555
+ },
+ {
+  "wikidata": "Q690144",
+  "gemeindeschluessel": "61624",
+  "name": "Stallhofen",
+  "einwohner": 3118,
+  "stand": "2018-01-01",
+  "breite": 47.05,
+  "laenge": 15.216666666
+ },
+ {
+  "wikidata": "Q673427",
+  "gemeindeschluessel": "32319",
+  "name": "Markt Piesting",
+  "einwohner": 3114,
+  "stand": "2025-01-01",
+  "breite": 47.872777777,
+  "laenge": 16.128888888
+ },
+ {
+  "wikidata": "Q674174",
+  "gemeindeschluessel": "32120",
+  "name": "Michelhausen",
+  "einwohner": 3113,
+  "stand": "2018-01-01",
+  "breite": 48.289722222,
+  "laenge": 15.9375
+ },
+ {
+  "wikidata": "Q269175",
+  "gemeindeschluessel": "50311",
+  "name": "Faistenau",
+  "einwohner": 3103,
+  "stand": "2018-01-01",
+  "breite": 47.766666666,
+  "laenge": 13.216666666
+ },
+ {
+  "wikidata": "Q670602",
+  "gemeindeschluessel": "10609",
+  "name": "Pöttsching",
+  "einwohner": 3096,
+  "stand": "2023-01-01",
+  "breite": 47.806666666,
+  "laenge": 16.369444444
+ },
+ {
+  "wikidata": "Q665521",
+  "gemeindeschluessel": "70604",
+  "name": "Fließ",
+  "einwohner": 3094,
+  "stand": "2021-01-01",
+  "breite": 47.12,
+  "laenge": 10.6275
+ },
+ {
+  "wikidata": "Q876354",
+  "gemeindeschluessel": "40827",
+  "name": "Schlüßlberg",
+  "einwohner": 3091,
+  "stand": "2018-01-01",
+  "breite": 48.219444444,
+  "laenge": 13.8725
+ },
+ {
+  "wikidata": "Q673869",
+  "gemeindeschluessel": "30520",
+  "name": "Neuhofen an der Ybbs",
+  "einwohner": 3086,
+  "stand": "2025-01-01",
+  "breite": 48.056666666,
+  "laenge": 14.855277777
+ },
+ {
+  "wikidata": "Q677247",
+  "gemeindeschluessel": "41106",
+  "name": "Katsdorf",
+  "einwohner": 3086,
+  "stand": "2018-01-01",
+  "breite": 48.316944444,
+  "laenge": 14.474166666
+ },
+ {
+  "wikidata": "Q257159",
+  "gemeindeschluessel": "40437",
+  "name": "St. Pantaleon",
+  "einwohner": 3085,
+  "stand": "2018-01-01",
+  "breite": 48.007222222,
+  "laenge": 12.895555555
+ },
+ {
+  "wikidata": "Q691705",
+  "gemeindeschluessel": "32306",
+  "name": "Bad Erlach",
+  "einwohner": 3084,
+  "stand": "2018-01-01",
+  "breite": 47.7275,
+  "laenge": 16.216111111
+ },
+ {
+  "wikidata": "Q682588",
+  "gemeindeschluessel": "40608",
+  "name": "Königswiesen",
+  "einwohner": 3083,
+  "stand": "2022-01-01",
+  "breite": 48.407777777,
+  "laenge": 14.841388888
+ },
+ {
+  "wikidata": "Q616805",
+  "gemeindeschluessel": "70337",
+  "name": "Oberperfuss",
+  "einwohner": 3082,
+  "stand": "2021-01-01",
+  "breite": 47.244861111,
+  "laenge": 11.248638888
+ },
+ {
+  "wikidata": "Q673052",
+  "gemeindeschluessel": "62268",
+  "name": "Grafendorf bei Hartberg",
+  "einwohner": 3082,
+  "stand": "2018-01-01",
+  "breite": 47.340277777,
+  "laenge": 15.990833333
+ },
+ {
+  "wikidata": "Q683108",
+  "gemeindeschluessel": "40620",
+  "name": "Tragwein",
+  "einwohner": 3082,
+  "stand": "2018-01-01",
+  "breite": 48.330555555,
+  "laenge": 14.622222222
+ },
+ {
+  "wikidata": "Q698625",
+  "gemeindeschluessel": "80409",
+  "name": "Klaus",
+  "einwohner": 3073,
+  "stand": "2025-01-01",
+  "breite": 47.308611111,
+  "laenge": 9.646666666
+ },
+ {
+  "wikidata": "Q696385",
+  "gemeindeschluessel": "60435",
+  "name": "Mühldorf bei Feldbach",
+  "einwohner": 3069,
+  "stand": "2016-01-01",
+  "breite": 46.933333333,
+  "laenge": 15.9
+ },
+ {
+  "wikidata": "Q665801",
+  "gemeindeschluessel": "31308",
+  "name": "Grafenegg",
+  "einwohner": 3061,
+  "stand": "2018-01-01",
+  "breite": 48.43,
+  "laenge": 15.7475
+ },
+ {
+  "wikidata": "Q696235",
+  "gemeindeschluessel": "61113",
+  "name": "Sankt Michael in Obersteiermark",
+  "einwohner": 3060,
+  "stand": "2018-01-01",
+  "breite": 47.338611111,
+  "laenge": 15.018333333
+ },
+ {
+  "wikidata": "Q691181",
+  "gemeindeschluessel": "60347",
+  "name": "Sankt Martin im Sulmtal",
+  "einwohner": 3059,
+  "stand": "2018-01-01",
+  "breite": 46.75,
+  "laenge": 15.3
+ },
+ {
+  "wikidata": "Q675263",
+  "gemeindeschluessel": "31921",
+  "name": "Maria Anzbach",
+  "einwohner": 3055,
+  "stand": "2018-01-01",
+  "breite": 48.183333333,
+  "laenge": 15.933333333
+ },
+ {
+  "wikidata": "Q252197",
+  "gemeindeschluessel": "70506",
+  "name": "Brixlegg",
+  "einwohner": 3044,
+  "stand": "2022-01-01",
+  "breite": 47.429166666,
+  "laenge": 11.8775
+ },
+ {
+  "wikidata": "Q687060",
+  "gemeindeschluessel": "50617",
+  "name": "Rauris",
+  "einwohner": 3044,
+  "stand": "2018-01-01",
+  "breite": 47.229166666,
+  "laenge": 12.994444444
+ },
+ {
+  "wikidata": "Q667857",
+  "gemeindeschluessel": "40832",
+  "name": "Wallern an der Trattnach",
+  "einwohner": 3039,
+  "stand": "2018-01-01",
+  "breite": 48.231666666,
+  "laenge": 13.948611111
+ },
+ {
+  "wikidata": "Q255361",
+  "gemeindeschluessel": "50424",
+  "name": "Werfen",
+  "einwohner": 3027,
+  "stand": "2018-01-01",
+  "breite": 47.475,
+  "laenge": 13.188888888
+ },
+ {
+  "wikidata": "Q660740",
+  "gemeindeschluessel": "10703",
+  "name": "Bruckneudorf",
+  "einwohner": 3026,
+  "stand": "2018-01-01",
+  "breite": 48.016666666,
+  "laenge": 16.766666666
+ },
+ {
+  "wikidata": "Q304184",
+  "gemeindeschluessel": "32006",
+  "name": "Oberndorf an der Melk",
+  "einwohner": 3015,
+  "stand": "2025-01-01",
+  "breite": 48.063888888,
+  "laenge": 15.218611111
+ },
+ {
+  "wikidata": "Q681574",
+  "gemeindeschluessel": "70320",
+  "name": "Kematen in Tirol",
+  "einwohner": 3014,
+  "stand": "2021-01-01",
+  "breite": 47.254166666,
+  "laenge": 11.272222222
+ },
+ {
+  "wikidata": "Q700597",
+  "gemeindeschluessel": "61213",
+  "name": "Gröbming",
+  "einwohner": 3013,
+  "stand": "2018-01-01",
+  "breite": 47.445555555,
+  "laenge": 13.901111111
+ },
+ {
+  "wikidata": "Q692051",
+  "gemeindeschluessel": "70503",
+  "name": "Bad Häring",
+  "einwohner": 3008,
+  "stand": "2025-01-01",
+  "breite": 47.5125,
+  "laenge": 12.123611111
+ },
+ {
+  "wikidata": "Q664542",
+  "gemeindeschluessel": "20414",
+  "name": "Köttmannsdorf",
+  "einwohner": 3004,
+  "stand": "2018-01-01",
+  "breite": 46.561388888,
+  "laenge": 14.233888888
+ },
+ {
+  "wikidata": "Q682218",
+  "gemeindeschluessel": "41203",
+  "name": "Aurolzmünster",
+  "einwohner": 3000,
+  "stand": "2018-01-01",
+  "breite": 48.248333333,
+  "laenge": 13.456666666
+ }
+]

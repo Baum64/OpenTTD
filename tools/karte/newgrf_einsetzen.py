@@ -29,7 +29,7 @@ KOPF = "[network]\nparticipate_survey = no\n"
 
 def liste_lesen(name):
     """NewGRF-Liste fuer eine Region oder ein Szenario."""
-    datei = "newgrf.cfg" if name.startswith("braunschweig") else "newgrf_klassisch.cfg"
+    datei = "newgrf.cfg" if name.startswith(("braunschweig", "nordsee", "steiermark")) else "newgrf_klassisch.cfg"
     return (LISTEN / datei).read_text(encoding="utf-8")
 
 

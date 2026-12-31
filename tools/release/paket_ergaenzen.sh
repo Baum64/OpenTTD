@@ -14,7 +14,7 @@ fi
 
 OPENGFX2_URL="https://github.com/OpenTTD/OpenGFX2/releases/download/0.9/OpenGFX2_HighDef-20261202-main-ge51dbe9556.tar"
 OPENGFX2_SHA256="3615a542fa22799c90d6740f2340737274c05c84e5ec7a7227424b192670ee87"
-SZENARIEN=(deutschland_industrie niedersachsen_industrie braunschweig_industrie)
+SZENARIEN=(deutschland_industrie niedersachsen_industrie braunschweig_industrie nordsee_industrie steiermark_industrie)
 
 wurzel=$(cd "$(dirname "$0")/../.." && pwd)
 paket=$(realpath "$1")

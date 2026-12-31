@@ -305,6 +305,17 @@ Für einen eigenen Build `*_industrie.scn` nach `build/scenario/` kopieren.
    Gemeindekennziffer (P964), die Abfrage muss dafür erweitert werden.
 3. Höhenkacheln und Kontrollstädte für das neue Gebiet ergänzen, Strecken in `schiffstest.py` eintragen.
 
+### Karten `nordsee` und `steiermark` (Stand 31.12.2026)
+Auf Wunsch des Nutzers, Maßstab und Regeln wie Braunschweig (NewGRF-Liste `newgrf.cfg`, `szenario_bauen.sh <Region> 16 20 50 2 10 0`).
+- `nordsee`: 1024 breit × 512 hoch (360 × 180 km, Ostfriesland bis Lübeck), 65 Städte ab 20.000, 82 Industrien mit zwei
+  Kohle-Importhäfen (Wilhelmshaven, Brunsbüttel). Schiffstests `elbe` (Lauenburg–Brunsbüttel 250 Tage) und `weser`
+  (Bremen–Wilhelmshaven 174 Tage) bestanden.
+- `steiermark`: 512 × 512 (180 × 180 km), 53 Orte ab 5.000 (bei Abstand unter 20 Feldern nur der größere), 60 Industrien aus
+  `tools/wikidata/standorte_at.py` (von Hand, nicht einzeln belegt). Städte und Schutzgebiete: `oesterreich_abrufen.py`.
+  Nur zwei Schutzgebiete auf der Karte, dort kein ebener Platz: `schutztest.py` findet nichts zu prüfen und meldet deshalb
+  Fehler. Schiffe nicht getestet.
+- Industrie- und bei `nordsee` Schutztest bestanden. Liefer-, Zug- und Flugtest gibt es für beide nicht. Noch nicht angespielt.
+
 ## Importwege (aus dem Quellcode)
 - **Höhenkarte** (`src/heightmap.cpp`): PNG oder BMP, wird auf 8 Bit Graustufen reduziert, höchstens
   8192 Pixel je Seite. 0 = Meer, sonst Stufe `1 + (grau - 1) * heightmap_height / 255`. Nachbarfelder

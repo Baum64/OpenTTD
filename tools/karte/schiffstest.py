@@ -35,6 +35,8 @@ STRECKEN = {
                                  "Bremen": (53.07, 8.80), "Bremerhaven": (53.55, 8.56)},
     ("braunschweig", "elbe"): {"Hitzacker": (53.15, 11.05), "Lauenburg": (53.37, 10.55), "Hamburg": (53.54, 9.98),
                               "Glueckstadt": (53.78, 9.41)},
+    ("nordsee", "elbe"): {"Lauenburg": (53.37, 10.55), "Hamburg": (53.54, 9.98), "Brunsbuettel": (53.89, 9.14)},
+    ("nordsee", "weser"): {"Bremen": (53.07, 8.80), "Bremerhaven": (53.55, 8.56), "Wilhelmshaven": (53.55, 8.16)},
     # Vom westlichen Kartenrand (Richtung Bremen) zu den Kraftwerken.
     ("braunschweig", "aller"): {"Braunschweig": (52.37, 10.46), "Hannover": (52.40, 9.62), "Westrand": (52.925, 9.231)},
     ("braunschweig", "weser"): {"Westrand": (52.154, 9.275), "HannMuenden": (51.42, 9.65), "Kassel": (51.33, 9.50)},

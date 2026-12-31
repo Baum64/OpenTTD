@@ -1,0 +1,25 @@
+Ausschnitt: EPSG:3035, Rechtswert 4084524 bis 4444524, Hochwert 3281682 bis 3461682
+512 x 1024 Felder, 351.6 m je Feld, Landanteil 79.7%
+Gewaesser: 4290 Felder, davon 1055 in 4 Seen und 7 mit Gefaelle (alle schleusentauglich); 1452 zur Verbreiterung; 4 Gewaesser ohne Abfluss; 1 Rechendurchgaenge; groesste Gelaendeaenderung 2 Stufen; 1 Muendungen zum Meer geoeffnet, 0 Senken geschlossen
+
+65 Staedte, kleinste: Lilienthal
+Kontrollstaedte (Feld im Spiel, Abweichung zur bekannten Stadtmitte, Gelaende):
+  Hamburg  X= 225 Y= 672  53.549 N 9.999 O  0.42 km  9 m = Stufe 2
+  Bremen   X= 373 Y= 445  53.076 N 8.808 O  0.10 km  13 m = Stufe 1
+  Lübeck   X= 123 Y= 801  53.870 N 10.689 O  0.47 km  13 m = Stufe 2
+  Oldenburg X= 349 Y= 332  53.144 N 8.213 O  0.09 km  7 m = Stufe 1
+  Bremerhaven X= 222 Y= 405  53.551 N 8.583 O  1.18 km  3 m = Stufe 1
+Entfernungen (Karte gegen Erdoberflaeche):
+  Hamburg-Bremen: 95.3 km / 95.0 km
+  Hamburg-Bremerhaven: 93.9 km / 93.6 km
+  Hamburg-Oldenburg: 127.2 km / 126.8 km
+  Hamburg-Lübeck: 57.8 km / 57.7 km
+  Bremen-Bremerhaven: 54.9 km / 53.8 km
+  Bremen-Oldenburg: 40.6 km / 40.4 km
+  Bremen-Lübeck: 152.9 km / 152.6 km
+  Bremerhaven-Oldenburg: 51.5 km / 50.4 km
+  Bremerhaven-Lübeck: 143.5 km / 143.6 km
+  Oldenburg-Lübeck: 183.0 km / 182.6 km
+Hoechster Punkt der Region: 150 m bei 53.164 N 9.941 O
+Stadtpaare unter dem Mindestabstand von 20 Feldern: keine
+ERGEBNIS: alle Kontrollen bestanden

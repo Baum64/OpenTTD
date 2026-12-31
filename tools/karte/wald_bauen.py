@@ -108,7 +108,9 @@ def schutzgebiete():
     """Liefert die geschuetzten Felder und die Schilder (Text, Zeile, Spalte)."""
     geschuetzt = np.zeros((karte.ZEILEN, karte.SPALTEN), dtype=bool)
     schilder, anzahl = [], 0
-    for g in json.loads(GEBIETE.read_text(encoding="utf-8")):
+    gebiete = [g for datei in (GEBIETE, GEBIETE.with_name("schutzgebiete_at.json"))
+               for g in json.loads(datei.read_text(encoding="utf-8"))]
+    for g in gebiete:
         rechts, hoch = karte.NACH_KARTE.transform(g["laenge"], g["breite"])
         z, s = (karte.OBEN - hoch) / karte.FELD_M, (rechts - karte.LINKS) / karte.FELD_M
         if not karte.auf_karte(z, s):
@@ -225,8 +227,8 @@ def main():
     wald = bedeckung()
     geschuetzt, schilder, anzahl = schutzgebiete()
     plan = pflanzplan(wald, geschuetzt)
-    deutschland = karte.maske(karte.polygone(karte.LAENDER, "ADM0_A3", "DEU"))
-    print(f"Geplant: {(plan[0] == BAUM)[deutschland].mean():.1%} der deutschen Landflaeche mit Baeumen (echter Waldanteil rund 32 %), "
+    deutschland = karte.maske(karte.polygone(karte.LAENDER, "ADM0_A3", karte.REGION.get("land", "DEU")))
+    print(f"Geplant: {(plan[0] == BAUM)[deutschland].mean():.1%} der Landflaeche mit Baeumen, "
           f"{anzahl} Schutzgebiete auf {geschuetzt[deutschland].mean():.1%} der Flaeche")
     with concurrent.futures.ThreadPoolExecutor(2) as gleichzeitig:
         for zeile in gleichzeitig.map(lambda n: einsetzen(n, plan, schilder), (region, f"{region}_industrie")):

@@ -103,7 +103,7 @@ def abstand_km(a, b):
     return 2 * 6371 * math.asin(math.sqrt(h))
 
 
-def auswerten(daten, heute):
+def auswerten(daten, heute, mindestens=MINDESTENS, rahmen=(47.2, 55.1, 5.8, 15.1)):
     """Fasst die Zeilen je Stadt zusammen; liefert (staedte, meldungen)."""
     gruppen = {}
     for zeile in daten["results"]["bindings"]:
@@ -144,10 +144,10 @@ def auswerten(daten, heute):
         if aeltere and not 0.85 <= ew / max(aeltere)[2] <= 1.15:
             meldungen.append(f"PRUEFEN {kennung}: Sprung von {max(aeltere)[2]} ({max(aeltere)[0]}) auf {ew} ({stand})")
         _, laenge, breite = min(g["koord"])
-        if not (5.8 <= laenge <= 15.1 and 47.2 <= breite <= 55.1):
-            meldungen.append(f"AUSGELASSEN {kennung}: Koordinate {breite}, {laenge} liegt nicht in Deutschland")
+        if not (rahmen[2] <= laenge <= rahmen[3] and rahmen[0] <= breite <= rahmen[1]):
+            meldungen.append(f"AUSGELASSEN {kennung}: Koordinate {breite}, {laenge} liegt nicht im Land")
             continue
-        if ew < MINDESTENS:
+        if ew < mindestens:
             continue
         staedte.append({"wikidata": qid, "gemeindeschluessel": daten["schluessel"][qid], "name": g["name"], "einwohner": ew, "stand": stand,
                         "breite": breite, "laenge": laenge})

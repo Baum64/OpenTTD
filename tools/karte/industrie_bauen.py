@@ -26,7 +26,8 @@ TYPEN = {"kraftwerk": 1, "raffinerie": 4, "autowerk": 6, "stahlwerk": 8,
          "holzwerk": 2, "wald": 3, "bauernhof": 9, "erzgrube": 18, "kohlehafen": 0}
 # Importkohle ueber See: Kohlebergwerke mit doppelter Foerderung dort, wo ein schiffbarer Fluss die Karte verlaesst.
 # Feste Kartenfelder (x, y), denn der Kartenrand ist in jeder Region ein anderer.
-IMPORTHAEFEN = {"braunschweig": {"Elbmuendung": (30, 30), "Aller": (300, 12), "Weser": (542, 18)}}
+IMPORTHAEFEN = {"braunschweig": {"Elbmuendung": (30, 30), "Aller": (300, 12), "Weser": (542, 18)},
+                "nordsee": {"Wilhelmshaven": (221, 323), "Brunsbuettel": (110, 508)}}
 # Rohstoffe kommen nach den Werken und weichen ihnen aus: Das Spiel verlangt mehr als 14 Felder Abstand
 # zwischen Bergwerk und Kraftwerk, Oelfeld und Raffinerie, Erzmine und Stahlwerk, Wald und Saegewerk,
 # Bauernhof und Fabrik. Neue Arten bekommen die hoechste Stufe, damit die uebrigen Standorte bleiben, wo sie sind.
@@ -67,18 +68,23 @@ def main():
     (arbeit / "openttd.cfg").write_text("", encoding="utf-8")
 
     liste = []
-    for s in [] if nachtragen else sorted(json.loads(STANDORTE.read_text(encoding="utf-8")), key=stufe):
+    standorte = json.loads(STANDORTE.read_text(encoding="utf-8"))
+    if karte.REGION.get("land") == "AUT":
+        sys.path.insert(0, str(STANDORTE.parent))
+        import standorte_at
+        standorte += standorte_at.standorte(json.loads((STANDORTE.parent / "staedte_at.json").read_text(encoding="utf-8")))
+    for s in [] if nachtragen else sorted(standorte, key=stufe):
         rechts, hoch = karte.NACH_KARTE.transform(s["laenge"], s["breite"])
         # Wie bei den Staedten: x ist die Bildzeile, y die Bildspalte.
         x, y = int((karte.OBEN - hoch) / karte.FELD_M), int((rechts - karte.LINKS) / karte.FELD_M)
         if karte.auf_karte(x, y):
             liste.append({"name": s["name"], "art": s["art"], "typ": TYPEN[s["art"]], "x": x, "y": y,
                           "klein": s.get("klein", False),
-                          "umkreis": KLEIN_UMKREIS if s.get("klein") else UMKREIS.get(s["art"], 30 if s["art"] in ROHSTOFFE else 20),
+                          "umkreis": s["umkreis"] if "umkreis" in s else KLEIN_UMKREIS if s.get("klein") else UMKREIS.get(s["art"], 30 if s["art"] in ROHSTOFFE else 20),
                           # Oelquellen koennen im gemaessigten Klima nur schrumpfen, nie wachsen.
                           "schrumpft": s["art"] != "oelfeld"})
     liste += [{"name": f"Importhafen {name}", "art": "kohlehafen", "typ": TYPEN["kohlehafen"], "x": x, "y": y, "klein": False,
-               "umkreis": 3, "schrumpft": False, "faktor": 2}
+               "umkreis": 3 if region == "braunschweig" else 30, "schrumpft": False, "faktor": 2}
               for name, (x, y) in IMPORTHAEFEN.get(region, {}).items()]
     (arbeit / "industrie.json").write_text(json.dumps(liste, ensure_ascii=False), encoding="utf-8")
 

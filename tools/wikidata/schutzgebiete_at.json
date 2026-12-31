@@ -1,0 +1,74 @@
+[
+ {
+  "wikidata": "Q696014",
+  "name": "Nationalpark Hohe Tauern",
+  "art": "nationalpark",
+  "breite": 47.13556,
+  "laenge": 12.32529,
+  "flaeche_km2": 1856.0
+ },
+ {
+  "wikidata": "Q123614565",
+  "name": "Nationalpark Hohe Tauern Kernzonen Land Salzburg",
+  "art": "nationalpark",
+  "breite": 47.1465,
+  "laenge": 12.738,
+  "flaeche_km2": 506.03
+ },
+ {
+  "wikidata": "Q123614608",
+  "name": "Nationalpark Hohe Tauern Außenzonen Land Salzburg",
+  "art": "nationalpark",
+  "breite": 47.1807,
+  "laenge": 12.9113,
+  "flaeche_km2": 267.62
+ },
+ {
+  "wikidata": "Q686047",
+  "name": "Nationalpark Kalkalpen",
+  "art": "nationalpark",
+  "breite": 47.79,
+  "laenge": 14.37361,
+  "flaeche_km2": 208.33
+ },
+ {
+  "wikidata": "Q700204",
+  "name": "Salzburger Lungau und Kärntner Nockberge",
+  "art": "nationalpark",
+  "breite": 46.9692,
+  "laenge": 13.7256,
+  "flaeche_km2": 183.0
+ },
+ {
+  "wikidata": "Q643017",
+  "name": "Nationalpark Neusiedler See-Seewinkel",
+  "art": "nationalpark",
+  "breite": 47.72,
+  "laenge": 16.76444,
+  "flaeche_km2": 97.0
+ },
+ {
+  "wikidata": "Q369655",
+  "name": "Nationalpark Gesäuse",
+  "art": "nationalpark",
+  "breite": 47.5922,
+  "laenge": 14.6489,
+  "flaeche_km2": 96.67
+ },
+ {
+  "wikidata": "Q474886",
+  "name": "Nationalpark Donau-Auen",
+  "art": "nationalpark",
+  "breite": 48.1833,
+  "laenge": 16.7167,
+  "flaeche_km2": 70.6
+ },
+ {
+  "wikidata": "Q612901",
+  "name": "Nationalpark Thayatal",
+  "art": "nationalpark",
+  "breite": 48.8522,
+  "laenge": 15.8633,
+  "flaeche_km2": 13.26
+ }
+]
