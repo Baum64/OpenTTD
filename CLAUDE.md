@@ -149,7 +149,7 @@ Standard ist Euro, ein interner Betrag erscheint als das Dreißigfache (`src/cur
 - Die Währung aus Szenario oder Spielstand wird nach dem Laden durch die eigene ersetzt (`src/saveload/afterload.cpp`). Wer in seiner
   `openttd.cfg` noch `currency = GBP` hat, stellt einmal um: Spieleinstellungen → Währung.
 - Euro ist schon vor dem Jahr 2000 wählbar.
-- Ab 10.000 stehen Beträge in Tausendern („12,4 k€“, „1.940 k€“), bei allen Währungen (`FormatGenericCurrency` in `src/strings.cpp`).
+- Ab 10.000 stehen Beträge in Tausendern („12,4 k€“, „831 k€“), ab einer Million mit einer Nachkommastelle („1,9 Mio. €“), bei allen Währungen (`FormatGenericCurrency` in `src/strings.cpp`).
   Das Euro-Zeichen steht hinter der Zahl.
 - Die Fenster für Bahnhof, Haltestelle, Hafen und Flughafen zeigen „Baukosten: ab …“, ohne Abriss und Erdarbeiten. Beim Bahnhof
   nur mit fester Größe, nicht beim Aufziehen. Noch nicht am Bildschirm geprüft (31.12.2026).

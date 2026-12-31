@@ -586,7 +586,7 @@ static void FormatTinyOrISODate(StringBuilder &builder, TimerGameCalendar::Date 
 	FormatString(builder, GetStringPtr(str), tmp_params);
 }
 
-static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *spec, Money number, bool compact)
+static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *spec, Money number, [[maybe_unused]] bool compact)
 {
 	/* We are going to make number absolute for printing, so
 	 * keep this piece of data as we need it later on */
@@ -606,34 +606,29 @@ static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *sp
 	if (spec->symbol_pos.Test(CurrencySymbolPosition::Prefix)) builder += spec->prefix;
 
 	StringID number_str = STR_NULL;
+	bool thousands = false;
+	int tenth = -1; ///< Digit after the decimal separator, or -1 for none.
 
-	/* From ten thousand on show thousands, with one decimal below a hundred thousand. */
-	static const int64_t THOUSANDS_FROM = 10'000;
-	bool thousands = number >= THOUSANDS_FROM && (!compact || number < 1'000'000'000 - 500);
-	int tenth = 0;
-	if (thousands) {
+	/* From ten thousand on show thousands, from a million on millions or billions, both with one decimal. */
+	auto to_tenths = [&number, &tenth](int64_t unit) {
+		Money tenths = (number + unit / 20) / (unit / 10);
+		tenth = static_cast<int>(tenths.base() % 10);
+		number = tenths / 10;
+	};
+	if (number >= 999'950'000) {
+		to_tenths(1'000'000'000);
+		number_str = STR_CURRENCY_SHORT_GIGA;
+	} else if (number >= 999'500) {
+		to_tenths(1'000'000);
+		number_str = STR_CURRENCY_SHORT_MEGA;
+	} else if (number >= 10'000) {
+		thousands = true;
+		/* Above a hundred thousand the decimal no longer says much. */
 		if (number < 100'000 - 50) {
-			Money tenths = (number + 50) / 100;
-			tenth = static_cast<int>(tenths.base() % 10);
-			number = tenths / 10;
+			to_tenths(1'000);
+			if (tenth == 0) tenth = -1;
 		} else {
 			number = (number + 500) / 1'000;
-		}
-	}
-
-	/* For huge numbers, compact the number. */
-	if (compact && !thousands) {
-		/* Take care of the thousand rounding. Having 1 000 000 k
-		 * and 1 000 M is inconsistent, so always use 1 000 M. */
-		if (number >= Money(1'000'000'000'000'000) - 500'000'000) {
-			number = (number + Money(500'000'000'000)) / Money(1'000'000'000'000);
-			number_str = STR_CURRENCY_SHORT_TERA;
-		} else if (number >= Money(1'000'000'000'000) - 500'000) {
-			number = (number + 500'000'000) / 1'000'000'000;
-			number_str = STR_CURRENCY_SHORT_GIGA;
-		} else if (number >= 1'000'000'000 - 500) {
-			number = (number + 500'000) / 1'000'000;
-			number_str = STR_CURRENCY_SHORT_MEGA;
 		}
 	}
 
@@ -641,12 +636,12 @@ static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *sp
 	if (separator.empty()) separator = GetCurrency().separator;
 	if (separator.empty()) separator = _langpack.langpack->digit_group_separator_currency;
 	FormatNumber(builder, number.base(), separator);
-	if (number_str != STR_NULL) {
-		FormatString(builder, GetStringPtr(number_str), {});
-	}
-	if (tenth != 0) {
+	if (tenth >= 0) {
 		builder += GetDecimalSeparator();
 		builder.PutChar('0' + tenth);
+	}
+	if (number_str != STR_NULL) {
+		FormatString(builder, GetStringPtr(number_str), {});
 	}
 
 	/* Add suffix part, following symbol_pos specification. */
