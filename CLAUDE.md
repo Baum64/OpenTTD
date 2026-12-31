@@ -104,7 +104,7 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
   `src/tests/test_hotkeys.cpp` fehl. In `german.txt` heißt der Platzhalter `{STRING}`, auch wo Englisch `{RAW_STRING}` hat.
 
 ## Oberfläche
-- Kaufliste (`src/build_vehicle_gui.cpp`): öffnet mit bis zu 5 Zeilen, wenn es so viele Fahrzeuge gibt, sonst mit 3. Kleiner ziehen geht. Eine vom
+- Kaufliste (`src/build_vehicle_gui.cpp`): öffnet mit bis zu 7 Zeilen, wenn es so viele Fahrzeuge gibt, sonst mit 3. Kleiner ziehen geht. Eine vom
   Spieler gespeicherte Standardgröße hat Vorrang.
 - Automatische Größe (`GetAutomaticScale` in `src/gfx.cpp`): Bezug 800 × 600 statt 640 × 480, damit weniger Karte verdeckt ist. Fenster 2048 × 1080:
   175 statt 225 %. Unter 200 % nimmt das Spiel die kleineren Symbole. Der Regler in den Spieloptionen hat Vorrang.

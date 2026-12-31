@@ -1235,7 +1235,7 @@ struct BuildVehicleWindow : Window {
 	GUIBadgeClasses badge_classes{};
 
 	static constexpr int MIN_LIST_ROWS = 3; ///< Smallest number of rows in the engine list.
-	static constexpr int DEFAULT_LIST_ROWS = 5; ///< Number of rows when opening the window, if there are enough engines.
+	static constexpr int DEFAULT_LIST_ROWS = 7; ///< Number of rows when opening the window, if there are enough engines.
 	static constexpr int BADGE_COLUMNS = 3; ///< Number of columns available for badges (0 = left of image, 1 = between image and name, 2 = after name)
 
 	StringFilter string_filter{}; ///< Filter for vehicle name
