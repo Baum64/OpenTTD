@@ -450,6 +450,14 @@ public:
 				r.top += GetCharacterHeight(FontSize::Normal) + WidgetDimensions::scaled.vsep_normal;
 			}
 
+			/* Without clearing the land, which depends on the place. */
+			Money build_cost = 0;
+			for (AirportTileTableIterator iter{as->layouts[_selected_airport_layout].tiles, TileXY(1, 1), false}; *iter != INVALID_TILE; ++iter) {
+				build_cost += _price[Price::BuildStationAirport];
+			}
+			DrawString(r, GetString(STR_STATION_BUILD_COST, build_cost));
+			r.top += GetCharacterHeight(FontSize::Normal) + WidgetDimensions::scaled.vsep_normal;
+
 			/* strings such as 'Size' and 'Coverage Area' */
 			r.top = DrawBadgeNameList(r, as->badges, GrfSpecFeature::Airports) + WidgetDimensions::scaled.vsep_normal;
 			r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, false) + WidgetDimensions::scaled.vsep_normal;

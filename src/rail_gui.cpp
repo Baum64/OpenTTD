@@ -1225,6 +1225,14 @@ public:
 		const int bottom = r.bottom;
 		r.bottom = INT_MAX; // Allow overflow as we want to know the required height.
 		if (statspec != nullptr) r.top = DrawBadgeNameList(r, statspec->badges, GrfSpecFeature::Stations);
+		/* Without clearing the land, which depends on the place. */
+		int tracks = _settings_client.gui.station_numtracks;
+		int length = _settings_client.gui.station_platlength;
+		Money build_cost = tracks * length * (_price[Price::BuildStationRail] + RailBuildCost(_cur_railtype)) + length * _price[Price::BuildStationRailLength];
+		if (!_settings_client.gui.station_dragdrop) {
+			DrawString(r, GetString(STR_STATION_BUILD_COST, build_cost));
+			r.top += GetCharacterHeight(FontSize::Normal) + WidgetDimensions::scaled.vsep_normal;
+		}
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, false) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, true);
 		/* Resize background if the window is too small.

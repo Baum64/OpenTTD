@@ -10,6 +10,8 @@
 #include "stdafx.h"
 #include "terraform_gui.h"
 #include "window_gui.h"
+#include "strings_func.h"
+#include "economy_func.h"
 #include "station_gui.h"
 #include "command_func.h"
 #include "water.h"
@@ -448,6 +450,8 @@ public:
 		Rect r = this->GetWidget<NWidgetBase>(WID_BDSW_ACCEPTANCE)->GetCurrentRect();
 		const int bottom = r.bottom;
 		r.bottom = INT_MAX; // Allow overflow as we want to know the required height.
+		DrawString(r, GetString(STR_STATION_BUILD_COST, _price[Price::BuildStationDock]));
+		r.top += GetCharacterHeight(FontSize::Normal) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, false) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, true);
 		/* Resize background if the window is too small.

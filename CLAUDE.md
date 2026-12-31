@@ -8,7 +8,8 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
 - C++-Code vorerst nicht ändern. Falls nötig, vorher begründen. Bisherige Ausnahmen: Tempo auf der Autobahn, WASD-Steuerung,
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
-  Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge.
+  Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge,
+  Beträge in k€, Baukosten in den Stationsfenstern.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -148,6 +149,10 @@ Standard ist Euro, ein interner Betrag erscheint als das Dreißigfache (`src/cur
 - Die Währung aus Szenario oder Spielstand wird nach dem Laden durch die eigene ersetzt (`src/saveload/afterload.cpp`). Wer in seiner
   `openttd.cfg` noch `currency = GBP` hat, stellt einmal um: Spieleinstellungen → Währung.
 - Euro ist schon vor dem Jahr 2000 wählbar.
+- Ab 10.000 stehen Beträge in Tausendern („12,4 k€“, „1.940 k€“), bei allen Währungen (`FormatGenericCurrency` in `src/strings.cpp`).
+  Das Euro-Zeichen steht hinter der Zahl.
+- Die Fenster für Bahnhof, Haltestelle, Hafen und Flughafen zeigen „Baukosten: ab …“, ohne Abriss und Erdarbeiten. Beim Bahnhof
+  nur mit fester Größe, nicht beim Aufziehen. Noch nicht am Bildschirm geprüft (31.12.2026).
 - Alle Geldbeträge in dieser Datei sind interne Werte (Anzeige mit ursprünglich Faktor 1 in Pfund). In Euro im Spiel: mal 30.
 
 ## Lager an Stationen (Stand 30.12.2026, noch in keinem Release)

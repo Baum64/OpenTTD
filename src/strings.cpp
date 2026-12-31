@@ -607,8 +607,22 @@ static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *sp
 
 	StringID number_str = STR_NULL;
 
+	/* From ten thousand on show thousands, with one decimal below a hundred thousand. */
+	static const int64_t THOUSANDS_FROM = 10'000;
+	bool thousands = number >= THOUSANDS_FROM && (!compact || number < 1'000'000'000 - 500);
+	int tenth = 0;
+	if (thousands) {
+		if (number < 100'000 - 50) {
+			Money tenths = (number + 50) / 100;
+			tenth = static_cast<int>(tenths.base() % 10);
+			number = tenths / 10;
+		} else {
+			number = (number + 500) / 1'000;
+		}
+	}
+
 	/* For huge numbers, compact the number. */
-	if (compact) {
+	if (compact && !thousands) {
 		/* Take care of the thousand rounding. Having 1 000 000 k
 		 * and 1 000 M is inconsistent, so always use 1 000 M. */
 		if (number >= Money(1'000'000'000'000'000) - 500'000'000) {
@@ -620,9 +634,6 @@ static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *sp
 		} else if (number >= 1'000'000'000 - 500) {
 			number = (number + 500'000) / 1'000'000;
 			number_str = STR_CURRENCY_SHORT_MEGA;
-		} else if (number >= 1'000'000) {
-			number = (number + 500) / 1'000;
-			number_str = STR_CURRENCY_SHORT_KILO;
 		}
 	}
 
@@ -633,9 +644,22 @@ static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *sp
 	if (number_str != STR_NULL) {
 		FormatString(builder, GetStringPtr(number_str), {});
 	}
+	if (tenth != 0) {
+		builder += GetDecimalSeparator();
+		builder.PutChar('0' + tenth);
+	}
 
 	/* Add suffix part, following symbol_pos specification. */
-	if (spec->symbol_pos.Test(CurrencySymbolPosition::Suffix)) builder += spec->suffix;
+	std::string_view suffix = spec->symbol_pos.Test(CurrencySymbolPosition::Suffix) ? std::string_view{spec->suffix} : std::string_view{};
+	if (thousands) {
+		/* The "k" belongs to the currency: "12 k€" rather than "12k €". */
+		if (suffix.starts_with(NBSP)) {
+			builder += NBSP;
+			suffix.remove_prefix(std::string_view{NBSP}.size());
+		}
+		builder.PutChar('k');
+	}
+	builder += suffix;
 
 	if (negative) {
 		builder.PutUtf8(SCC_POP_COLOUR);

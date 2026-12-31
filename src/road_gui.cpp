@@ -1516,6 +1516,9 @@ public:
 		const int bottom = r.bottom;
 		r.bottom = INT_MAX; // Allow overflow as we want to know the required height.
 		if (spec != nullptr) r.top = DrawBadgeNameList(r, spec->badges, GrfSpecFeature::RoadStops);
+		Price category = (this->window_class == WindowClass::BuildBusStation) ? Price::BuildStationBus : Price::BuildStationTruck;
+		DrawString(r, GetString(STR_STATION_BUILD_COST_PER_STOP, spec != nullptr ? spec->GetBuildCost(category) : _price[category]));
+		r.top += GetCharacterHeight(FontSize::Normal) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, sct, rad, false) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, sct, rad, true);
 		/* Resize background if the window is too small.
