@@ -387,6 +387,16 @@ Für einen eigenen Build `*_industrie.scn` nach `build/scenario/` kopieren.
 - `industrietest.py` über drei Wirtschaftsjahre (30.12.2026): alle Standorte da (608, 230, 130), alle Quellen fördern.
   Drei Lieferketten sind mit Lkw und mit Zügen getestet, siehe „Lieferkettentest“ und „Zugtest“.
 
+### Kohle-Importterminals (nur `braunschweig`, Stand 31.12.2026)
+Auf Wunsch des Nutzers, weil Kohle fehlte: drei Kohlebergwerke mit doppelter Förderung dort, wo ein Fluss den Kartenrand erreicht
+(`IMPORTHAEFEN` in `industrie_bauen.py`, Felder x/y): Elbmündung 30/30, Aller 300/12, Weser 542/18. Nachgetragen mit
+`industrie_bauen.py braunschweig --nur-importhaefen`, alles andere im Szenario blieb. Industrie- und Schutztest bestanden.
+- Schiffstest `aller` und `weser` (neu): Weser Westrand–Hann. Münden rund 280 Tage, Aller Westrand–Hannover rund 200, Hannover–Braunschweig
+  rund 300 Tage.
+- Aller und Oker sind ein Feld breit: Häfen und Werften gehören in ein Kanalbecken daneben, sonst sperren sie den Fluss. Die
+  Test-KI gräbt es selbst. Aus manchen Werften im Stichkanal fanden ihre Schiffe nicht hinaus.
+- Niedersachsen und Deutschland haben noch keine Importterminals.
+
 ## Datenquellen
 | Daten | Quelle | Lizenz |
 | --- | --- | --- |

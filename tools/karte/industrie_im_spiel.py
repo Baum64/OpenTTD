@@ -39,14 +39,14 @@ def suchreihenfolge(x, y, umkreis):
     return ((x + a, y + b) for _, a, b in felder)
 
 
-def halbieren(werk, speicher):
-    """Halbe Foerderung fuer kleine Quellen. Werke ohne eigene Foerderung haben die Rate 0, dort aendert sich nichts."""
+def foerderung_aendern(werk, speicher, faktor):
+    """Halbe Foerderung fuer kleine Quellen, mehr fuer Importhaefen. Werke ohne eigene Foerderung haben die Rate 0."""
     stufe = werk["prod_level"]
-    speicher.write_memory(int(stufe.address), bytes([int(stufe) // 2]))
+    speicher.write_memory(int(stufe.address), bytes([int(int(stufe) * faktor)]))
     waren = werk["produced"]["_M_impl"]
     for n in range(int(waren["_M_finish"] - waren["_M_start"])):
         rate = waren["_M_start"][n]["rate"]
-        speicher.write_memory(int(rate.address), bytes([(int(rate) + 1) // 2]))
+        speicher.write_memory(int(rate.address), bytes([min(255, int(int(rate) * faktor + 0.5))]))
 
 
 def setzen(standorte, breite, hoehe):
@@ -80,8 +80,9 @@ def setzen(standorte, breite, hoehe):
         if gefunden is not None:
             adresse = int(industrien()[gefunden].dereference()["ctlflags"].address)
             speicher.write_memory(adresse, (dauerhaft if s["schrumpft"] else dauerhaft | stabil).to_bytes(1, "little"))
-            if s["klein"]:
-                halbieren(industrien()[gefunden].dereference(), speicher)
+            faktor = 0.5 if s["klein"] else s.get("faktor", 1)
+            if faktor != 1:
+                foerderung_aendern(industrien()[gefunden].dereference(), speicher, faktor)
             ergebnis.append({**s, "nummer": gefunden, "gebaut": [x + 2, y + 2]})
         else:
             ergebnis.append({**s, "nummer": None, "gebaut": None})

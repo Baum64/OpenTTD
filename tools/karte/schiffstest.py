@@ -35,6 +35,9 @@ STRECKEN = {
                                  "Bremen": (53.07, 8.80), "Bremerhaven": (53.55, 8.56)},
     ("braunschweig", "elbe"): {"Hitzacker": (53.15, 11.05), "Lauenburg": (53.37, 10.55), "Hamburg": (53.54, 9.98),
                               "Glueckstadt": (53.78, 9.41)},
+    # Vom westlichen Kartenrand (Richtung Bremen) zu den Kraftwerken.
+    ("braunschweig", "aller"): {"Braunschweig": (52.37, 10.46), "Hannover": (52.40, 9.62), "Westrand": (52.925, 9.231)},
+    ("braunschweig", "weser"): {"Westrand": (52.154, 9.275), "HannMuenden": (51.42, 9.65), "Kassel": (51.33, 9.50)},
 }
 
 # Ecken auf der Landseite (Hangwerte des Spiels: W 1, S 2, O 4, N 8).
@@ -76,6 +79,10 @@ function Schiffstest::Start()
 	foreach (ort in ORTE) {
 		local gebaut = null, fehler = "kein Uferplatz";
 		foreach (f in ort.haefen) {
+			// Schmaler Fluss: erst ein Kanalbecken daneben, damit der Hafen ihn nicht sperrt.
+			if (f.len() > 3 && !AIMarine.IsCanalTile(this.Feld([f[3], f[4]])) && !AIMarine.BuildCanal(this.Feld([f[3], f[4]]))) {
+				fehler = AIError.GetLastErrorString(); continue;
+			}
 			// Ebenes Ufer: wie ein Spieler zuerst die Landseite anheben.
 			if (f[2] != 0 && !AITile.RaiseTile(this.Feld(f), f[2])) { fehler = AIError.GetLastErrorString(); continue; }
 			if (AIMarine.BuildDock(this.Feld(f), AIStation.STATION_NEW)) { gebaut = f; break; }
@@ -103,6 +110,10 @@ function Schiffstest::Start()
 		if (haefen[a] == null || haefen[b] == null) { this.Melde("fahrt " + name + " ohne Hafen"); continue; }
 		if (!(a in depots)) {
 			foreach (d in ORTE[a].depots) {
+				if (d.len() > 4) {      // Depot in einem eigenen Stichkanal
+					foreach (k in [[d[0], d[1]], [d[2], d[3]]])
+						if (!AIMarine.IsCanalTile(this.Feld(k))) AIMarine.BuildCanal(this.Feld(k));
+				}
 				if (AIMarine.BuildWaterDepot(this.Feld(d), this.Feld([d[2], d[3]]))) {
 					depots[a] <- this.Feld(d);
 					this.Melde("depot " + ORTE[a].name + " " + d[0] + " " + d[1] + " " + d[2] + " " + d[3]);
@@ -309,8 +320,27 @@ def daten_schreiben(ziel, orte):
                 if wasser[n] and bergauf(stufen, n) == (0, 0) and abs(f[0] - p[0]) + abs(f[1] - p[1]) > 4 \
                         and len(depots) < 60 and durchfahrt_frei(stelle[f], f, n):
                     depots.append((*f, *n))
+        if not haefen:      # Nur ein Feld breit: Becken neben dem Fluss graben, Hafen dahinter.
+            for w in nah:
+                for dz, ds in gewaesser.RICHTUNGEN:
+                    becken, land = (w[0] + dz, w[1] + ds), (w[0] + 2 * dz, w[1] + 2 * ds)
+                    if bergauf(stufen, w) != (0, 0) or wasser[becken] or bergauf(stufen, becken) != (0, 0) or wasser[land]:
+                        continue
+                    hang = bergauf(stufen, land)
+                    if hang in ((0, 0), (dz, ds)):
+                        haefen[land] = (0 if hang != (0, 0) else ANHEBEN[dz, ds], *becken)
+        else:
+            haefen = {h: (hebung,) for h, hebung in haefen.items()}
+        if not depots:      # Ebenso das Depot: Stichkanal quer zum Fluss.
+            for w in nah:
+                for dz, ds in gewaesser.RICHTUNGEN:
+                    k1, k2 = (w[0] + dz, w[1] + ds), (w[0] + 2 * dz, w[1] + 2 * ds)
+                    if bergauf(stufen, w) == (0, 0) and all(not wasser[k] and bergauf(stufen, k) == (0, 0) for k in (k1, k2)) \
+                            and abs(w[0] - p[0]) + abs(w[1] - p[1]) > 4:
+                        depots.append((*k1, *k2, 1))
+            depots = depots[:200]
         # Natuerliche Haenge bevorzugen, solange sie nicht mehr als 15 Felder weiter weg liegen.
-        plaetze = sorted(([*h, hebung] for h, hebung in haefen.items()),
+        plaetze = sorted(([*h, *rest] for h, rest in haefen.items()),
                          key=lambda h: abs(h[0] - p[0]) + abs(h[1] - p[1]) + 15 * (h[2] != 0))
         natur = sum(h[2] == 0 for h in plaetze)
         print(f"  {name}: Feld {p}, {natur} moegliche Hafenplaetze ohne Erdarbeiten, "
