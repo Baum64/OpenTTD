@@ -25,6 +25,8 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Jahreszeiten | keine | Laub, Wiesen und Felder ändern sich mit dem Kalender, im Winter liegt dünner Schnee; nur Grafik, abschaltbar |
 | Städte versorgen | Wachstum nach Zahl der Stationen | Karte Braunschweig: fünf Stufen je Stadt, mit Passagieren, Post und Gütern wächst sie schneller; das Stadtfenster zeigt, was fehlt |
 | Lieferverträge | gelegentliche Subventionen | Karte Braunschweig: ein kleiner Vertrag je Firma mit Prämien, ohne Strafen; zu finden in der Chronik |
+| Großprojekte | keine | Karte Braunschweig: Mittellandkanal und Autobahn A2 in Etappen, allein oder gemeinsam, mit Prämien und dauerhaftem Wachstum |
+| Pulkbildung | nur über Entpulken im Depot | Knopf „Abstand“ je Linie in der Linienübersicht |
 | Linienübersicht | nur Listen einzelner Fahrzeuge | Fenster mit Gewinn, Auslastung und Hinweisen je Linie (Strg+L), Fahrzeuge mit einem Klick dazukaufen |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |

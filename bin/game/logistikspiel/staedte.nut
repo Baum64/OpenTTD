@@ -10,13 +10,15 @@ ZUM_HALTEN <- 75;      ///< So viel Prozent des Bedarfs reichen, um eine Stufe z
 SCHWACHE_MONATE <- 12; ///< Nach so vielen Monaten darunter fällt die Stadt eine Stufe.
 
 class Staedte {
+	projekte = null; ///< Siehe projekte.nut.
 	daten = null;   ///< Stadt -> { stufe, monate, schwach, rest }, nur Städte, die schon einmal etwas bekommen haben.
 	monat = -1;     ///< Zuletzt gezählter Monat.
 	gezeigt = null; ///< Stadt -> zuletzt gesetzter Text. Wird nicht gespeichert.
 	gueter = -1;    ///< Nummer der Fracht Güter.
 
-	constructor()
+	constructor(projekte)
 	{
+		this.projekte = projekte;
 		this.daten = {};
 		this.gezeigt = {};
 	}
@@ -106,7 +108,7 @@ function Staedte::StadtPruefen(stadt, monat)
 	}
 
 	/* Bruchteile von Häusern sammeln, in 1/1200. */
-	s.rest += GSTown.GetHouseCount(stadt) * HAEUSER_JE_JAHR[s.stufe - 1];
+	s.rest += GSTown.GetHouseCount(stadt) * (HAEUSER_JE_JAHR[s.stufe - 1] + this.projekte.DauerhaftMehr(stadt));
 	local haeuser = s.rest / 1200;
 	s.rest = s.rest % 1200;
 	if (haeuser > 0) GSTown.ExpandTown(stadt, haeuser);

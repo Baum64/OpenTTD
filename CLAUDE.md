@@ -145,8 +145,9 @@ Knopf „Abstand“ in der Linienübersicht, Etappe C des Konzepts. Der Kern ste
   zweigleisig rund 31 statt 23 Fahrten je Linie und Jahr (je ein Lauf), sonst kein klarer Unterschied.
 - Nicht geprüft: Schiffe mit Abstand, Deutschlandkarte, Bedienung mit der Maus.
 
-## Spielskript: Städte versorgen und Lieferverträge (nur `braunschweig`, Stand 01.01.2027, ab v0.7)
-`bin/game/logistikspiel/` (Squirrel, kein C++), Etappe B des Konzepts. Ein Spiel kann nur ein Skript haben, deshalb steckt beides in einem: `staedte.nut` und `main.nut`.
+## Spielskript: Städte versorgen, Lieferverträge und Großprojekte (nur `braunschweig`, Stand 01.01.2027, ab v0.7)
+`bin/game/logistikspiel/` (Squirrel, kein C++), Etappe B des Konzepts. Ein Spiel kann nur ein Skript haben, deshalb steckt alles in einem: `staedte.nut`, `main.nut` und
+`projekte.nut` (Großprojekte, Etappe C).
 
 ### Städte versorgen
 - Fünf Stufen je Stadt. Es zählt, was alle Firmen in zwölf Monaten (12 Minuten) dorthin brachten, in Prozent der Einwohner (`BEDARF`):
@@ -179,6 +180,18 @@ Sollen auf Wunsch des Nutzers nur eine kleine Rolle spielen: ein Vertrag zur Zei
 - Die Förderung des ersten Monats ist erst nach dem zweiten abrufbar, deshalb kommen die ersten Angebote nach rund zwei Minuten.
 - `liefervertragstest.py` (auch `nordsee`, `steiermark`): Zahlungen, Ende, Speichern und Laden, bestanden auf allen drei Karten. Mit der ersten Fassung (drei Verträge)
   zusätzlich geprüft: Mitspieler tauscht im Netzwerk ein Angebot und kündigt, Werk schließt, Firma geht pleite. Nicht geprüft: Bedienung mit der Maus.
+
+### Großprojekte (noch in keinem Release)
+Freiwillig, eines zur Zeit, Seite „Großprojekte“ in der Chronik. Mehrere Firmen können mitmachen und teilen sich die Prämie. Tabelle `PROJEKTE` in `projekte.nut`.
+- Mittellandkanal: Hannover–Peine, Peine–Braunschweig, Braunschweig–Wolfsburg, dann 2.000 t Fracht per Schiff in die vier Städte. A2: Hannover–Braunschweig, Braunschweig–Magdeburg.
+- Eine Etappe zählt, wenn ein Fahrzeug der Teilnehmer wirklich von Stadt zu Stadt gefahren ist (Stationen bis 20 Felder um die Mitte), bei der A2 zu mindestens 80 % auf
+  Autobahn. Hannover–Braunschweig geht schon über Aller und Oker, Peine und Wolfsburg brauchen neue Kanäle.
+- Prämien rund ein Drittel der geschätzten Baukosten (billigster Weg auf der Karte, ohne Brücken und Erdarbeiten im Detail): Kanal 140.000, 125.000, 234.000, Prämien
+  45.000, 40.000, 75.000, am Ende 100.000. A2: 73.000 und 106.000, Prämien 25.000 und 50.000. Dazu 200 Punkte Ansehen je Etappe und Stadt.
+- Bleibend: Die Städte eines fertigen Projekts bekommen 3 % mehr Häuser im Jahr. Aussteigen ist jederzeit möglich, erreichte Etappen bleiben und zahlen nicht doppelt.
+- Skript-Version 2. Spielstände mit Version 1 (v0.7) laden und bekommen die Projekte dazu, die A2 nur mit Straßentyp `AUTB`.
+- `projekttest.py autobahn|strasse|schiff` mit einem Testprojekt: Autobahn zählt, normale Straße nicht, Schiffsstrecke, Fracht, Zahlung, Ansehen, Speichern und Laden, bestanden.
+- Nicht geprüft: die echten Strecken bis zum Ende gebaut, und wie sich die Kosten im Spiel anfühlen. Nordsee (Seehafen) und Steiermark (Erzbahn) fehlen, dort läuft kein Skript.
 
 ### Technik
 - Das Szenario speichert nur den Namen des Skripts. Nach jedem Neubau (`industrie_bauen.py`, `wald_bauen.py`) als Letztes `skript_einsetzen.py braunschweig_industrie`.
@@ -418,6 +431,7 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
 ../.venv/bin/python tools/karte/skript_einsetzen.py braunschweig_industrie   # Spielskript, nur Braunschweig, nach wald_bauen.py
 ../.venv/bin/python tools/karte/liefervertragstest.py             # Zahlungen, Speichern und Laden der Lieferverträge
+../.venv/bin/python tools/karte/projekttest.py autobahn           # Großprojekte; auch: strasse, schiff
 ../.venv/bin/python tools/karte/staedtetest.py                    # Stufen und Wachstum der Städte; --ohne zum Vergleich
 ../.venv/bin/python tools/karte/industrietest.py niedersachsen     # alle Industrien nach drei Jahren noch da, alle Quellen fördern
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland

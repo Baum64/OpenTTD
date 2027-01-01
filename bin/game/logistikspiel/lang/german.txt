@@ -40,3 +40,28 @@ STR_STADT_HALTEN_3   :Versorgung: Stufe {NUM} von 5, sinkt in {NUM} Minute{P "" 
 STR_STADT_HOECHSTE   :Versorgung: Stufe {NUM} von 5, die höchste
 STR_NEWS_STADT_AUF   :{TOWN} ist gut versorgt und wächst schneller: Stufe {NUM} von 5
 STR_NEWS_STADT_AB    :{TOWN} bekommt zu wenig und fällt auf Stufe {NUM} von 5
+STR_TITEL_PROJEKTE   :Großprojekte
+STR_PROJEKTE         :Für volle Konten: große Bauvorhaben in Etappen, freiwillig und ohne Zeitdruck. Es läuft immer nur eines, und mehrere Firmen können gemeinsam mitmachen. Eine Etappe ist geschafft, sobald ein Fahrzeug der Teilnehmer die Strecke wirklich gefahren ist, egal in welcher Richtung und wer sie gebaut hat. Stationen zählen bis {NUM} Felder um die Stadtmitte. Die Prämie wird geteilt, dazu steigt das Ansehen in den Städten. Ist ein Projekt fertig, wachsen seine Städte dauerhaft schneller.
+STR_PROJEKT_KEINES   :Gerade läuft kein Großprojekt.
+STR_PROJEKT_LAEUFT_1 :Es läuft: {STRING}. Dabei ist {COMPANY}.
+STR_PROJEKT_LAEUFT_2 :Es läuft: {STRING}. Dabei sind {COMPANY} und {COMPANY}.
+STR_PROJEKT_LAEUFT_MEHR :Es läuft: {STRING}. Dabei sind {NUM} Firmen.
+STR_PROJEKT_KANAL    :Mittellandkanal
+STR_PROJEKT_KANAL_TEXT :{STRING}: Peine und Wolfsburg bekommen Anschluss an das Wasser. Flüsse dürfen Teil der Strecke sein. Gebaut wird mit Kanälen und Schleusen aus der Hafen-Leiste.
+STR_PROJEKT_A2       :Autobahn A2
+STR_PROJEKT_A2_TEXT  :{STRING}: durchgehend Autobahn von Hannover bis Magdeburg. Mindestens {NUM} % der Strecke zwischen den Städten müssen Autobahn sein.
+STR_KNOPF_MITMACHEN  :Mitmachen: {STRING}
+STR_KNOPF_AUSSTEIGEN :Aussteigen (erreichte Etappen bleiben)
+STR_ETAPPE_FERTIG    :geschafft
+STR_ETAPPE_LAEUFT    :läuft
+STR_ETAPPE_OFFEN     :offen
+STR_ETAPPE_SCHIFF    :{NUM}. Etappe ({STRING}): Ein Schiff fährt zwischen {TOWN} und {TOWN}. Prämie: {CURRENCY_LONG}
+STR_ETAPPE_AUTOBAHN  :{NUM}. Etappe ({STRING}): Ein Bus oder LKW fährt über die Autobahn zwischen {TOWN} und {TOWN}. Prämie: {CURRENCY_LONG}
+STR_ETAPPE_FRACHT    :{NUM}. Etappe ({STRING}): Schiffe laden in den vier Städten Fracht aus, {COMMA} von {COMMA} t. Passagiere und Post zählen nicht. Prämie: {CURRENCY_LONG}
+STR_ZIEL_PROJEKT     :Großprojekt: {STRING}
+STR_FORTSCHRITT_PROJEKT :{NUM} von {NUM} Etappen
+STR_FRAGE_PROJEKT_FERTIG :Dieses Großprojekt ist schon fertig.
+STR_FRAGE_PROJEKT_ANDERES :Es läuft schon ein anderes Großprojekt. Erst wenn alle Teilnehmer aussteigen oder es fertig ist, kann ein neues beginnen.
+STR_FRAGE_PROJEKT_DABEI :Du machst bei diesem Großprojekt schon mit.
+STR_NEWS_PROJEKT     :{STRING}: Etappe {NUM} von {NUM} geschafft! Prämie: {CURRENCY_LONG}
+STR_NEWS_PROJEKT_ENDE :{STRING} ist fertig! Prämie: {CURRENCY_LONG}. Die Städte daran wachsen ab jetzt schneller.

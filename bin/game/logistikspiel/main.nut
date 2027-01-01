@@ -1,11 +1,12 @@
 /*
- * Spielskript für das Logistikspiel. Zwei Teile: Städte versorgen (staedte.nut) und Lieferverträge (diese Datei).
+ * Spielskript für das Logistikspiel. Drei Teile: Städte versorgen (staedte.nut), Großprojekte (projekte.nut) und Lieferverträge (diese Datei).
  *
  * Lieferverträge sind ein Zubrot: Werke bieten jeder Firma zwei zur Wahl an, einer läuft zur Zeit. Angenommen wird in der Chronik.
  * Es gibt nur Prämien, keine Strafen. Die Zeit läuft erst ab der ersten Lieferung.
  */
 
 require("staedte.nut");
+require("projekte.nut");
 
 JAHR <- 360;            ///< Tage eines Wirtschaftsjahres mit Wanduhr, im Spiel 12 Minuten.
 LAUFZEIT <- 3;          ///< Jahre je Vertrag.
@@ -25,6 +26,7 @@ enum Art { NAH, WEIT }
 
 class Logistikspiel extends GSController {
 	staedte = null; ///< Siehe staedte.nut.
+	projekte = null; ///< Siehe projekte.nut.
 	firmen = null;  ///< Firma -> { angebote, vertraege }
 	seiten = null;  ///< Firma -> Seiten in der Chronik, siehe SeitenAnlegen. Nach dem Laden neu aufgebaut.
 	geprueft = 0;   ///< Tag, an dem zuletzt Lieferungen gezählt wurden.
@@ -32,13 +34,20 @@ class Logistikspiel extends GSController {
 
 	constructor()
 	{
-		this.staedte = Staedte();
+		this.projekte = Projekte();
+		this.staedte = Staedte(this.projekte);
 		this.firmen = {};
 		this.seiten = {};
 	}
 
-	function Save() { return { firmen = this.firmen, staedte = this.staedte.Save() }; }
-	function Load(version, daten) { this.firmen = daten.firmen; this.staedte.Load(daten.staedte); }
+	function Save() { return { firmen = this.firmen, staedte = this.staedte.Save(), projekte = this.projekte.Save() }; }
+
+	function Load(version, daten)
+	{
+		this.firmen = daten.firmen;
+		this.staedte.Load(daten.staedte);
+		if (version >= 2) this.projekte.Load(daten.projekte); // Version 1 (v0.7) kannte noch keine Großprojekte.
+	}
 
 	function Start();
 	function Ereignisse();
@@ -89,8 +98,11 @@ function Logistikspiel::Start()
 		GSStoryPage.NewElement(seite, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_STAEDTE_STUFE_2 + stufe, b[0], b[1], b[2]));
 	}
 
+	this.projekte.Vorbereiten();
+
 	while (true) {
 		this.Ereignisse();
+		this.projekte.Beobachten();
 		local heute = GSDate.GetCurrentDate();
 		if (heute >= this.geprueft + PRUEFEN) {
 			this.geprueft = heute;
@@ -117,12 +129,14 @@ function Logistikspiel::Ereignisse()
 				local firma = GSEventCompanyBankrupt.Convert(e).GetCompanyID();
 				if (firma in this.firmen) delete this.firmen[firma];
 				if (firma in this.seiten) delete this.seiten[firma];
+				this.projekte.Aussteigen(firma);
 				break;
 			}
 			case GSEvent.ET_COMPANY_MERGER: {
 				local firma = GSEventCompanyMerger.Convert(e).GetOldCompanyID();
 				if (firma in this.firmen) delete this.firmen[firma];
 				if (firma in this.seiten) delete this.seiten[firma];
+				this.projekte.Aussteigen(firma);
 				break;
 			}
 			case GSEvent.ET_INDUSTRY_CLOSE: {
@@ -142,6 +156,10 @@ function Logistikspiel::Ereignisse()
 			case GSEvent.ET_STORYPAGE_BUTTON_CLICK: {
 				local klick = GSEventStoryPageButtonClick.Convert(e);
 				local firma = klick.GetCompanyID();
+				if (klick.GetElementID() in this.projekte.knoepfe) {
+					this.projekte.Klick(firma, this.projekte.knoepfe[klick.GetElementID()]);
+					break;
+				}
 				if (!(firma in this.seiten) || !(klick.GetElementID() in this.seiten[firma].knoepfe)) break;
 				local knopf = this.seiten[firma].knoepfe[klick.GetElementID()];
 				switch (knopf[0]) {

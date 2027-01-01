@@ -39,3 +39,28 @@ STR_STADT_HALTEN_3   :Supply: level {NUM} of 5, drops in {NUM} minute{P "" s}{}T
 STR_STADT_HOECHSTE   :Supply: level {NUM} of 5, the highest
 STR_NEWS_STADT_AUF   :{TOWN} is well supplied and grows faster: level {NUM} of 5
 STR_NEWS_STADT_AB    :{TOWN} gets too little and drops to level {NUM} of 5
+STR_TITEL_PROJEKTE   :Major projects
+STR_PROJEKTE         :For full accounts: large construction projects in stages, voluntary and without time limit. Only one runs at a time, and several companies can take part together. A stage is done as soon as a vehicle of the participants has really travelled the route, no matter in which direction and who built it. Stations count within {NUM} tiles of the town centre. The bonus is shared, and the rating in the towns improves. Once a project is finished, its towns grow faster for good.
+STR_PROJEKT_KEINES   :No major project is running.
+STR_PROJEKT_LAEUFT_1 :Running: {STRING}. Taking part: {COMPANY}.
+STR_PROJEKT_LAEUFT_2 :Running: {STRING}. Taking part: {COMPANY} and {COMPANY}.
+STR_PROJEKT_LAEUFT_MEHR :Running: {STRING}. Taking part: {NUM} companies.
+STR_PROJEKT_KANAL    :Mittelland Canal
+STR_PROJEKT_KANAL_TEXT :{STRING}: Peine and Wolfsburg get connected to the water. Rivers may be part of the route. Build it with canals and locks from the waterways toolbar.
+STR_PROJEKT_A2       :Motorway A2
+STR_PROJEKT_A2_TEXT  :{STRING}: a continuous motorway from Hannover to Magdeburg. At least {NUM} % of the route between the towns must be motorway.
+STR_KNOPF_MITMACHEN  :Take part: {STRING}
+STR_KNOPF_AUSSTEIGEN :Leave (finished stages are kept)
+STR_ETAPPE_FERTIG    :done
+STR_ETAPPE_LAEUFT    :running
+STR_ETAPPE_OFFEN     :open
+STR_ETAPPE_SCHIFF    :Stage {NUM} ({STRING}): a ship travels between {TOWN} and {TOWN}. Bonus: {CURRENCY_LONG}
+STR_ETAPPE_AUTOBAHN  :Stage {NUM} ({STRING}): a bus or lorry travels on the motorway between {TOWN} and {TOWN}. Bonus: {CURRENCY_LONG}
+STR_ETAPPE_FRACHT    :Stage {NUM} ({STRING}): ships unload freight in the four towns, {COMMA} of {COMMA} t. Passengers and mail don't count. Bonus: {CURRENCY_LONG}
+STR_ZIEL_PROJEKT     :Major project: {STRING}
+STR_FORTSCHRITT_PROJEKT :{NUM} of {NUM} stages
+STR_FRAGE_PROJEKT_FERTIG :This major project is already finished.
+STR_FRAGE_PROJEKT_ANDERES :Another major project is already running. A new one can start once it is finished or everyone has left it.
+STR_FRAGE_PROJEKT_DABEI :You already take part in this major project.
+STR_NEWS_PROJEKT     :{STRING}: stage {NUM} of {NUM} done! Bonus: {CURRENCY_LONG}
+STR_NEWS_PROJEKT_ENDE :{STRING} is finished! Bonus: {CURRENCY_LONG}. The towns along it grow faster from now on.

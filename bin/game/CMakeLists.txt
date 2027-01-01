@@ -16,6 +16,7 @@ set(GS_COMPAT_SOURCE_FILES
 	${CMAKE_CURRENT_SOURCE_DIR}/compat_16.nut
 	${CMAKE_CURRENT_SOURCE_DIR}/logistikspiel/info.nut
 	${CMAKE_CURRENT_SOURCE_DIR}/logistikspiel/main.nut
+	${CMAKE_CURRENT_SOURCE_DIR}/logistikspiel/projekte.nut
 	${CMAKE_CURRENT_SOURCE_DIR}/logistikspiel/staedte.nut
 	${CMAKE_CURRENT_SOURCE_DIR}/logistikspiel/lang/english.txt
 	${CMAKE_CURRENT_SOURCE_DIR}/logistikspiel/lang/german.txt

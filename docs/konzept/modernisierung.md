@@ -1,6 +1,6 @@
 # Konzept: Das Spiel weiter modernisieren
 
-Stand 01.01.2027. **Etappe A ist eingebaut** (Jahreszeiten und Linienübersicht, siehe `CLAUDE.md`), **Etappe B ebenso**, für die Karte Braunschweig (Lieferverträge, Städte versorgen). Alles andere ist ein Vorschlag.
+Stand 01.01.2027. **Etappe A ist eingebaut** (Jahreszeiten und Linienübersicht, siehe `CLAUDE.md`), **Etappe B ebenso**, für die Karte Braunschweig (Lieferverträge, Städte versorgen), und **Etappe C**: Lagerhalle, automatischer Abstand (alle Karten) und Großprojekte (Braunschweig). Alles andere ist ein Vorschlag.
 
 ## Kurzfassung
 
@@ -90,7 +90,7 @@ Werke bieten Verträge an, du wählst aus:
 
 Die Skript-Schnittstelle des Spiels kann Lieferungen je Werk und Firma zählen, Fragen stellen, Ziele anzeigen und Geld gutschreiben. Zu prüfen ist, ob sich das Skript fest in unsere Szenarien einbauen lässt und ob es in laufende Spielstände nachrüstbar ist. Ich rechne vorerst nur mit neuen Spielen.
 
-### 2.2 Regionale Großprojekte (Aufwand: mittel, ohne C++)
+### 2.2 Regionale Großprojekte (eingebaut für Braunschweig, ohne C++)
 
 Für volle Konten, in mehreren Etappen, zu zweit auch gemeinsam. Vorbilder gibt es in jeder Region:
 

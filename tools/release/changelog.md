@@ -12,6 +12,10 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Neuer Knopf „Abstand“ in der Linienübersicht (Strg+L): Fährt ein Fahrzeug zu dicht hinter dem vorigen, wartet es kurz, statt im Pulk hinterherzufahren. In Tests verdienten die meisten Buslinien damit deutlich mehr.
 - Linien, die auf volle Ladung warten, brauchen ihn nicht. Müssten andere Fahrzeuge warten, geht die freie Strecke vor.
 
+**Großprojekte (Karte Braunschweig, auch in Spielen aus v0.7)**
+- Neue Seite in der Chronik: Baut in Etappen den Mittellandkanal oder die Autobahn A2, freiwillig und ohne Zeitdruck. Mehrere Firmen können mitmachen und teilen sich die Prämie.
+- Jede Etappe bringt Geld und Ansehen. Ist ein Projekt fertig, wachsen seine Städte dauerhaft schneller.
+
 **Weniger Schwund**
 - Erz, Kohle, Stahl und andere haltbare Fracht geht nicht mehr verloren, nur weil eine Station schlecht bewertet ist. Es bleibt bei etwa 1 % im Monat (Getreide 10 %, Güter 5 %).
 

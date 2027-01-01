@@ -128,8 +128,8 @@ def main():
         probleme.append(f"Zahlungen nach dem Laden {nach_laden} statt {soll[2:]}")
     if "Angebote fehlen" in erster + zweiter:
         probleme.append("Angebote stehen nicht in der Chronik")
-    if set(re.findall(r"@Seiten (\d+)", erster + zweiter)) != {"3"}:
-        probleme.append("Nicht genau drei Seiten in der Chronik")
+    if set(re.findall(r"@Seiten (\d+)", erster + zweiter)) != {"4" if region == "braunschweig" else "3"}:  # Grossprojekte gibt es nur dort.
+        probleme.append("Falsche Zahl von Seiten in der Chronik")
     if "@Geladen: Jahr 1, erfuellt 1" not in zweiter:
         probleme.append("Vertrag nicht geladen")
     print("\n".join(probleme) if probleme else "bestanden")
