@@ -23,6 +23,7 @@
 #include "strings_func.h"
 #include "vehicle_func.h"
 #include "sound_func.h"
+#include "season.h"
 #include "tunnelbridge.h"
 #include "cheat_type.h"
 #include "effectvehicle_func.h"
@@ -1747,6 +1748,7 @@ static void DrawRoadBits(TileInfo *ti)
 	}
 
 	/* Draw extra details. */
+	AutoRestoreBackup upright_backup(_season_upright_sprites, roadside == Roadside::Trees ? SeasonSprite::Leaves : SeasonSprite::None);
 	for (const DrawRoadTileStruct *drts = _road_display_table[to_underlying(roadside)][(road | tram).base()]; drts->image != 0; drts++) {
 		DrawRoadDetail(drts->image, ti, drts->subcoord_x, drts->subcoord_y, 0x10, is_transparent);
 	}

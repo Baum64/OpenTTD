@@ -74,6 +74,7 @@
 #include "vehicle_gui.h"
 #include "blitter/factory.hpp"
 #include "spritecache.h"
+#include "season.h"
 #include "strings_func.h"
 #include "zoom_func.h"
 #include "vehicle_func.h"
@@ -556,6 +557,8 @@ static void AddChildSpriteToFoundation(SpriteID image, PaletteID pal, const SubS
  */
 void DrawGroundSpriteAt(SpriteID image, PaletteID pal, int32_t x, int32_t y, int z, const SubSprite *sub, int extra_offs_x, int extra_offs_y)
 {
+	MarkSeasonalSprite(image & SPRITE_MASK, SeasonSprite::Ground);
+
 	/* Switch to first foundation part, if no foundation was drawn */
 	if (_vd.foundation_part == FoundationPart::None) _vd.foundation_part = FoundationPart::Normal;
 
@@ -667,6 +670,7 @@ void AddSortableSpriteToDraw(SpriteID image, PaletteID pal, int x, int y, int z,
 	int32_t left, right, top, bottom;
 
 	assert((image & SPRITE_MASK) < MAX_SPRITES);
+	if (_season_upright_sprites != SeasonSprite::None) MarkSeasonalSprite(image & SPRITE_MASK, _season_upright_sprites);
 
 	/* Move to bounding box. */
 	x += bounds.origin.x;

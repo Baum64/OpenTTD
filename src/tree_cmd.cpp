@@ -20,6 +20,7 @@
 #include "clear_func.h"
 #include "company_func.h"
 #include "sound_func.h"
+#include "season.h"
 #include "water.h"
 #include "company_base.h"
 #include "core/geometry_type.hpp"
@@ -688,7 +689,7 @@ static void DrawTile_Trees(TileInfo *ti)
 		SpriteID sprite = s[0].sprite + to_underlying(i == trees - 1 ? GetTreeGrowth(ti->tile) : TreeGrowthStage::Grown);
 		PaletteID pal = s[0].pal;
 
-		te[i].sprite = sprite;
+		te[i].sprite = GetSeasonalTreeSprite(sprite, ti->tile.base() * 4 + i, GetCurrentSeasonLook());
 		te[i].pal    = pal;
 		te[i].x = d->x;
 		te[i].y = d->y;

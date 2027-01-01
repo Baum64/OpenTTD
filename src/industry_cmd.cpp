@@ -34,6 +34,7 @@
 #include "window_func.h"
 #include "vehicle_func.h"
 #include "sound_func.h"
+#include "season.h"
 #include "animated_tile_func.h"
 #include "effectvehicle_func.h"
 #include "effectvehicle_base.h"
@@ -330,12 +331,23 @@ static IndustryDrawTileProc * const _industry_draw_tile_procs[5] = {
 	IndustryDrawCoalPlantSparks,
 };
 
+/**
+ * Does an industry consist of trees?
+ * @param spec The specification of the industry.
+ * @return \c true iff it is a forest.
+ */
+static bool IsForestIndustry(const IndustrySpec *spec)
+{
+	return spec->life_type.Test(IndustryLifeType::Organic) && IsValidCargoType(spec->produced_cargo[0]) && CargoSpec::Get(spec->produced_cargo[0])->label == CT_WOOD;
+}
+
 /** @copydoc DrawTileProc */
 static void DrawTile_Industry(TileInfo *ti)
 {
 	IndustryGfx gfx = GetIndustryGfx(ti->tile);
 	Industry *ind = Industry::GetByTile(ti->tile);
 	const IndustryTileSpec *indts = GetIndustryTileSpec(gfx);
+	AutoRestoreBackup upright_backup(_season_upright_sprites, IsForestIndustry(GetIndustrySpec(ind->type)) ? SeasonSprite::Conifers : SeasonSprite::None);
 
 	/* Retrieve pointer to the draw industry tile struct */
 	if (gfx >= NEW_INDUSTRYTILEOFFSET) {

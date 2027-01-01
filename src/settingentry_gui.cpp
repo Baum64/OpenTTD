@@ -638,6 +638,7 @@ SettingsContainer &GetSettingsTree()
 				/* We might need to emulate a right mouse button on mac */
 				viewports->Add(new SettingEntry("gui.right_mouse_btn_emulation"));
 #endif
+				viewports->Add(new SettingEntry("gui.seasons"));
 				viewports->Add(new SettingEntry("gui.population_in_label"));
 				viewports->Add(new SettingEntry("gui.liveries"));
 				viewports->Add(new SettingEntry("construction.train_signal_side"));

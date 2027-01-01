@@ -12,6 +12,7 @@
 
 #include "core/math_func.hpp"
 #include "gfx_type.h"
+#include "season.h"
 #include "spritecache_type.h"
 #include "spriteloader/sprite_file_type.hpp"
 
@@ -27,6 +28,7 @@ struct SpriteCache {
 	uint32_t id = 0;
 	uint32_t lru = 0;
 	SpriteType type = SpriteType::Invalid; ///< In some cases a single sprite is misused by two NewGRFs. Once as real sprite and once as recolour sprite. If the recolour sprite gets into the cache it might be drawn as real sprite which causes enormous trouble.
+	SeasonSprite season = SeasonSprite::None; ///< How the sprite changes with the seasons, known as soon as it was drawn once.
 	bool warned = false; ///< True iff the user has been warned about incorrect use of this sprite
 	SpriteCacheCtrlFlags control_flags{}; ///< Control flags, see SpriteCacheCtrlFlags
 

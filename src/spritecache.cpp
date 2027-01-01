@@ -18,6 +18,7 @@
 #include "video/video_driver.hpp"
 #include "spritecache.h"
 #include "spritecache_internal.h"
+#include "season.h"
 
 #include "table/sprites.h"
 #include "table/palette_convert.h"
@@ -518,6 +519,8 @@ static void *ReadSprite(const SpriteCache *sc, SpriteID id, SpriteType sprite_ty
 		return s;
 	}
 
+	if (sprite_type == SpriteType::Normal && encoder->Is32BppSupported()) ApplySeasonToSprite(sprite, sprite_avail, id, sc->season, GetCurrentSeasonLook());
+
 	if (!ResizeSprites(sprite, sprite_avail, encoder)) {
 		if (id == SPR_IMG_QUERY) UserError("Okay... something went horribly wrong. I couldn't resize the fallback sprite. What should I do?");
 		return (void*)GetRawSprite(SPR_IMG_QUERY, SpriteType::Normal, &allocator, encoder);
@@ -671,6 +674,7 @@ bool LoadNextSprite(SpriteID load_index, SpriteFile &file, uint file_sprite_id)
 	sc->lru = 0;
 	sc->id = file_sprite_id;
 	sc->type = type;
+	sc->season = SeasonSprite::None;
 	sc->warned = false;
 	sc->control_flags = control_flags;
 
@@ -688,6 +692,7 @@ void DupSprite(SpriteID old_spr, SpriteID new_spr)
 	scnew->ClearSpriteData();
 	scnew->id = scold->id;
 	scnew->type = scold->type;
+	scnew->season = SeasonSprite::None;
 	scnew->warned = false;
 	scnew->control_flags = scold->control_flags;
 }
@@ -927,6 +932,32 @@ void GfxClearFontSpriteCache()
 	for (SpriteCache &sc : _spritecache) {
 		if (sc.type == SpriteType::Font && sc.ptr != nullptr) sc.ClearSpriteData();
 	}
+}
+
+/**
+ * Remove all encoded sprites which change with the seasons from the sprite cache
+ * without discarding sprite location information.
+ */
+void GfxClearSeasonalSpriteCache()
+{
+	for (SpriteID id = 0; id < _spritecache.size(); id++) {
+		SpriteCache &sc = _spritecache[id];
+		if (sc.ptr != nullptr && (sc.season != SeasonSprite::None || IsSeasonalTreeSprite(id))) sc.ClearSpriteData();
+	}
+}
+
+/**
+ * Remember that a sprite changes with the seasons. It is read again if it was already in use without that.
+ * @param sprite The sprite, without any modifiers.
+ * @param type How the sprite changes.
+ */
+void MarkSeasonalSprite(SpriteID sprite, SeasonSprite type)
+{
+	if (!SpriteExists(sprite)) return;
+	SpriteCache *sc = GetSpriteCache(sprite);
+	if (sc->season != SeasonSprite::None || sc->type != SpriteType::Normal) return;
+	sc->season = type;
+	if (sc->ptr != nullptr && GetCurrentSeasonLook() != SeasonLook{}) sc->ClearSpriteData();
 }
 
 /* static */ SpriteCollMap<ReusableBuffer<SpriteLoader::CommonPixel>> SpriteLoader::Sprite::buffer;

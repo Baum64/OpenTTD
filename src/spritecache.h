@@ -11,6 +11,7 @@
 #define SPRITECACHE_H
 
 #include "gfx_type.h"
+#include "season.h"
 #include "spritecache_type.h"
 #include "spriteloader/spriteloader.hpp"
 
@@ -50,6 +51,8 @@ inline const uint8_t *GetNonSprite(SpriteID sprite, SpriteType type)
 void GfxInitSpriteMem();
 void GfxClearSpriteCache();
 void GfxClearFontSpriteCache();
+void GfxClearSeasonalSpriteCache();
+void MarkSeasonalSprite(SpriteID sprite, SeasonSprite type);
 void IncreaseSpriteLRU();
 
 SpriteFile &OpenCachedSpriteFile(const std::string &filename, Subdirectory subdir, bool palette_remap);

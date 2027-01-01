@@ -25,6 +25,7 @@
 #include "strings_func.h"
 #include "settings_type.h"
 #include "settings_func.h"
+#include "season.h"
 #include "ini_type.h"
 #include "newgrf_debug.h"
 #include "hotkeys.h"
@@ -3279,6 +3280,7 @@ void UpdateWindows()
 	 * But still empty the invalidation queues above. */
 	if (_network_dedicated) return;
 
+	UpdateSeason();
 	DrawDirtyBlocks();
 
 	for (Window *w : Window::Iterate()) {

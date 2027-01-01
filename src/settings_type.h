@@ -237,6 +237,7 @@ struct GUISettings {
 	uint8_t linkgraph_colours; ///< linkgraph overlay colours
 	ViewportScrollMode scroll_mode; ///< viewport scroll mode
 	bool smooth_scroll; ///< smooth scroll viewports
+	bool seasons; ///< change the look of the landscape with the seasons
 	bool wasd_scrolling; ///< scroll the main viewport with W, A, S and D, in addition to the arrow keys
 	bool measure_tooltip; ///< show a permanent tooltip when dragging tools
 	uint8_t liveries; ///< options for displaying company liveries, 0=none, 1=self, 2=all

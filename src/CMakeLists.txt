@@ -415,6 +415,8 @@ add_files(
     screenshot.h
     screenshot_type.h
     screenshot_pcx.cpp
+    season.cpp
+    season.h
     settingentry_gui.cpp
     settingentry_gui.h
     settings.cpp
