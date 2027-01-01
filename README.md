@@ -22,10 +22,12 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Zuglänge (nur Karten Braunschweig, Nordsee, Steiermark) | bis 7 Felder, überlange Züge laden sehr langsam | bis 10 Felder, auch an kürzeren Bahnhöfen ohne Verzögerung |
 | Fahrgäste und Post (nur Karten Braunschweig, Nordsee, Steiermark) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
 | Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv; auf den Karten Braunschweig, Nordsee und Steiermark dazu größere Symbole (U&GUI), zwei Preispakete und die Autobahn |
+| Jahreszeiten | keine | Laub, Wiesen und Felder ändern sich mit dem Kalender, im Winter liegt dünner Schnee; nur Grafik, abschaltbar |
+| Linienübersicht | nur Listen einzelner Fahrzeuge | Fenster mit Gewinn, Auslastung und Hinweisen je Linie (Strg+L), Fahrzeuge mit einem Klick dazukaufen |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
 | Tastenbelegung | nur über die Datei `hotkeys.cfg` | einige Tasten ab Werk anders, damit W, A, S und D frei sind; dazu ein Fenster im Spiel (Einstellungsmenü → „Tastenbelegung“), zeigt auch Doppelbelegungen |
-| Kaufliste für Fahrzeuge | öffnet mit 3 Zeilen | öffnet mit bis zu 5 Zeilen, wenn genug Fahrzeuge zur Auswahl stehen |
+| Kaufliste für Fahrzeuge | öffnet mit 3 Zeilen | öffnet mit bis zu 7 Zeilen, wenn genug Fahrzeuge zur Auswahl stehen |
 | Größe der Oberfläche (automatisch) | bei 1080 Pixeln Höhe 225 % | 175 %, verdeckt weniger von der Karte; in den Spieloptionen einstellbar |
 | Einzugsgebiet der Bahnhöfe | 4 Felder | 5 Felder |
 | Verarbeitende Industrie | verarbeitet beliebig viel sofort | fünf Ausbaustufen von 1.000 bis 16.000 Einheiten je Fracht und Wirtschaftsjahr; Werke wachsen bei guter Auslastung und werden nach zwei schwachen Jahren zurückgebaut; ein volles Lager zahlt nur ein Viertel |
@@ -35,7 +37,7 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Hilfetexte | ohne Tasten | nennen die aktuell belegten Tasten der Schaltfläche |
 | Wartung | automatisch nur mit Depot in der Nähe; das Intervall kann beim Spielen nach Wanduhr viel zu lang sein | Züge, Straßenfahrzeuge und Schiffe fahren ohne Auftrag zum nächsten Depot, auch wenn es weit weg ist; das Intervall passt bei neuen Firmen zur Zeiteinheit des Spiels |
 
-Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, Euro als Währung, das größere Einzugsgebiet der Bahnhöfe, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, das Lager an Stationen, Tempo und Leistung der Züge, die Ausbaustufen der Industrie, die kurze Anzeige großer Beträge, die Baukosten in den Stationsfenstern, die Höhe der Kaufliste und die automatische Größe der Oberfläche neu oder geändert.**
+Kalender, Wertverlust, Zuglänge und Ziele der Fahrgäste sind Einstellungen in den Szenarien. **Am C++-Code sind nur die WASD-Steuerung mit den Ersatztasten, das Fenster für die Tastenbelegung, die Tasten in den Hilfetexten, das Bauverbot in Naturschutzgebieten, die automatische Wartung, Euro als Währung, das größere Einzugsgebiet der Bahnhöfe, das höhere Tempo auf der Autobahn, ihr Bau direkt über Straßen samt Knopf in der Straßenbau-Leiste, das Lager an Stationen, Tempo und Leistung der Züge, die Ausbaustufen der Industrie, die kurze Anzeige großer Beträge, die Baukosten in den Stationsfenstern, die Höhe der Kaufliste, die automatische Größe der Oberfläche, die Jahreszeiten und die Linienübersicht neu oder geändert.**
 Neu sind die Szenarien und Werkzeuge in [tools/](tools/), die Pakete in [media/newgrf/](media/newgrf/) und die Projektdokumentation in [CLAUDE.md](CLAUDE.md). Geändert sind außerdem [german.txt](src/lang/german.txt) und drei CMake-Dateien, die die Pakete in den Build übernehmen.
 Alle Unterschiede zeigt der [Vergleich der Branches](https://github.com/Baum64/OpenTTD/compare/master...deutschland-karte).
 

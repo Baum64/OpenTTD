@@ -9,7 +9,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
   Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge,
-  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie.
+  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie, Jahreszeiten, Linienübersicht.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -108,6 +108,26 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
   Spieler gespeicherte Standardgröße hat Vorrang.
 - Automatische Größe (`GetAutomaticScale` in `src/gfx.cpp`): Bezug 800 × 600 statt 640 × 480, damit weniger Karte verdeckt ist. Fenster 2048 × 1080:
   175 statt 225 %. Unter 200 % nimmt das Spiel die kleineren Symbole. Der Regler in den Spieloptionen hat Vorrang.
+
+## Linienübersicht (Stand 01.01.2027, noch in keinem Release)
+`src/line_gui.cpp`, Strg+L oder Menü der Finanzen. Auf Wunsch des Nutzers, erster Teil des Konzepts in `docs/konzept/modernisierung.md`.
+- Eine Linie = gleiche Fahrzeugart, Fracht und Stationsfolge (`LineKey`), auch ohne geteilte Aufträge: Im Spielstand vom 31.12. teilte kein Fahrzeug
+  seine Aufträge, 15 Fahrzeuge sind dort 4 Linien.
+- Auslastung: Mittel der fahrenden Fahrzeuge über höchstens 180 Wirtschaftstage, nur auf dem eigenen Rechner gesammelt, nicht gespeichert.
+- Hinweise nach Wichtigkeit in `LineHintType`, neue dort an der passenden Stelle einfügen. Schwellen stehen als Konstanten am Anfang der Datei.
+- „+“ nutzt den neuen Befehl `AddVehicleToLine` (`src/vehicle_cmd.cpp`): kopiert mit geteilten Aufträgen im nächsten Depot und startet. Host und Mitspieler
+  brauchen denselben Build. „-“ nutzt vorhandene Befehle und verkauft nie von selbst.
+- Geprüft auf einer Kopie des Spielstands vom 31.12.: Kaufen, Ins-Depot-Schicken, alle Spalten; neun der zehn Hinweise mit künstlichen Werten. Netzwerk auf einem Rechner
+  (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Nicht geprüft: Flugzeuge, lange Netzwerkspiele, Bedienung mit der Maus.
+
+## Jahreszeiten (Stand 01.01.2027, noch in keinem Release)
+`src/season.cpp`, Einstellung `gui.seasons` (ab Werk an). Vom Nutzer gewählt: dünner Schnee, Gras bleibt sichtbar. Nur Anzeige, keine Wirkung auf Spielstand und Mehrspieler.
+- 24 Stufen, je ein halber Monat (`_season_looks`). Nur gemäßigtes Klima, nicht im Editor und Hauptmenü.
+- Gefärbt wird beim Laden der Sprites (`ApplySeasonToSprite` in `ReadSprite`), nur mit 32-Bit-Grafik. Beim Stufenwechsel werden nur die betroffenen Sprites neu
+  geladen, gemessen rund 20 ms für ein Bild von 1080 × 840 Pixeln.
+- Was gefärbt wird, bestimmt die Stelle, die zeichnet: alles über `DrawGroundSpriteAt` ist Boden, dazu Straßenbäume und Forste. Gebäude, Dächer und Fahrzeuge bleiben.
+- Laubbäume nutzen die vorhandenen Bilder für welkende und kahle Bäume (`GetSeasonalTreeSprite`). Nummern 0x628 bis 0x6B3, sieben Stufen je Art.
+- Schneemuster: wiederholt sich je Feld nahtlos. Harte Punkte sahen wie Konfetti aus, deshalb weiche Übergänge.
 
 ## Automatische Wartung
 - Intervall: `GetNewCompanySettings` (`src/settings.cpp`) ersetzt für neue Firmen Werte, die nicht zur Zeiteinheit des

@@ -1,0 +1,440 @@
+diff --git a/src/clear_cmd.cpp b/src/clear_cmd.cpp
+index 69c38d1ff9..11e3e616d0 100644
+--- a/src/clear_cmd.cpp
++++ b/src/clear_cmd.cpp
+@@ -62,6 +62,14 @@ static CommandCost ClearTile_Clear(TileIndex tile, DoCommandFlags flags)
+ 	return price;
+ }
+ 
++extern int _proto_season;
++static bool ProtoSnow(const TileInfo *ti)
++{
++	if (_proto_season != 2 || ti->tile == INVALID_TILE) return false;
++	DrawGroundSprite(_clear_land_sprites_snow_desert[2] + SlopeToSpriteOffset(ti->tileh), PAL_NONE);
++	return true;
++}
++
+ /**
+  * Draw a ClearGround::Grass tile.
+  * @param ti The tile to draw.
+@@ -69,6 +77,7 @@ static CommandCost ClearTile_Clear(TileIndex tile, DoCommandFlags flags)
+  */
+ void DrawClearLandTile(const TileInfo *ti, uint8_t density)
+ {
++	if (ProtoSnow(ti)) return;
+ 	DrawGroundSprite(_clear_land_sprites_grass[density] + SlopeToSpriteOffset(ti->tileh), PAL_NONE);
+ }
+ 
+@@ -78,6 +87,7 @@ void DrawClearLandTile(const TileInfo *ti, uint8_t density)
+  */
+ void DrawRoughLandTile(const TileInfo *ti)
+ {
++	if (ProtoSnow(ti)) return;
+ 	if (ti->tileh != SLOPE_FLAT) {
+ 		DrawGroundSprite(SPR_FLAT_ROUGH_LAND + SlopeToSpriteOffset(ti->tileh), PAL_NONE);
+ 	} else {
+diff --git a/src/spritecache.cpp b/src/spritecache.cpp
+index 354d79f1fa..dd2f76605e 100644
+--- a/src/spritecache.cpp
++++ b/src/spritecache.cpp
+@@ -441,6 +441,88 @@ static void *ReadRecolourSprite(SpriteFile &file, size_t file_pos, uint num, Spr
+ 	return dest;
+ }
+ 
++int _proto_season = 0; ///< Prototype: 0 = summer, 1 = autumn, 2 = winter, 3 = spring.
++
++static constexpr SpriteID PROTO_TREE_FIRST = 0x628, PROTO_TREE_LAST = 0x6DD;
++/* Species 0..11 of the temperate trees, filled in after looking at the sprites. */
++static bool ProtoIsConifer(uint species) { return GB(951371u, species, 1) != 0; }
++
++/** Replace the growth stage, so that leafless trees of the original set appear in winter. */
++SpriteID ProtoSeasonTree(SpriteID sprite, uint seed)
++{
++	if (_proto_season == 0 || sprite < 0x628 || sprite >= 0x6b4) return sprite;
++	uint species = (sprite - 0x628) / 7, stage = (sprite - 0x628) % 7;
++	if (ProtoIsConifer(species)) return sprite;
++	if (_proto_season == 2) return sprite - stage + 6;
++	if (_proto_season == 1) return stage < 2 || stage > 3 ? sprite : sprite - stage + ((seed * 2654435761u >> 28) < 11 ? 5 : 4);
++	/* Spring and summer: two species are orange all year round in the original. */
++	return (species == 9 || species == 13) && stage == 3 ? sprite - 1 : sprite;
++}
++
++static void ProtoSeasonSprite(SpriteLoader::SpriteCollection &sprite, ZoomLevels avail, SpriteID id, const std::string &file)
++{
++	for (std::string_view skip : {"trains", "rv", "shark", "ugui", "u_gui", "indtrak"}) if (file.find(skip) != std::string::npos) return;
++	const bool tree = id >= 0x628 && id < 0x6b4;
++	const uint species = tree ? (id - 0x628) / 7 : 0;
++	if (tree && _proto_season != 3 && !(_proto_season == 2 && ProtoIsConifer(species))) return;
++	const bool conifer = tree && ProtoIsConifer(species);
++
++	for (ZoomLevel z : avail) {
++		auto &s = sprite[z];
++		const int w = s.width, h = s.height;
++		std::vector<bool> top(w * h, false);
++		for (int x = 0; x < w; x++) {
++			int run = 0;
++			for (int y = 0; y < h; y++) {
++				if (s.data[y * w + x].a == 0) { run = 0; continue; }
++				top[y * w + x] = ++run <= 2;
++			}
++		}
++		for (int i = 0; i < w * h; i++) {
++			SpriteLoader::CommonPixel &p = s.data[i];
++			if (p.a == 0) continue;
++			int r = p.r, g = p.g, b = p.b;
++			if (p.m != 0) {
++				if (p.m >= 0xC6 && p.m <= 0xCD) continue; // company colour
++				if (p.m >= 0xE3) continue; // animated
++				Colour c = _cur_palette.palette[p.m];
++				if (std::max({r, g, b}) == 0) { r = c.r; g = c.g; b = c.b; } else {
++					int v = std::max({r, g, b}); r = std::min(255, c.r * v / 128); g = std::min(255, c.g * v / 128); b = std::min(255, c.b * v / 128);
++				}
++			}
++			const int mx = std::max({r, g, b}), mn = std::min({r, g, b});
++			const float sat = mx == 0 ? 0 : (float)(mx - mn) / mx, lum = (r * 0.35f + g * 0.5f + b * 0.15f) / 255.0f;
++			const bool green = g == mx && sat > 0.16f && g >= b * 1.15f;
++			float nr = r, ng = g, nb = b;
++			bool change = false;
++			if (_proto_season == 2 && id >= 4493 && id < 4569) {
++				/* Take the strong cyan out of the snow of the base set. */
++				if (b == mx && lum > 0.45f) { const float v = lum * 255.0f; nr = (r * 0.3f + v * 0.7f) * 0.93f; ng = (g * 0.3f + v * 0.7f) * 0.95f; nb = (b * 0.3f + v * 0.7f) * 0.98f; change = true; }
++			} else if (_proto_season == 2 && conifer) {
++				if (top[i] || ((i * 2654435761u >> 27) < 5 && lum > 0.25f)) { nr = r * 0.3f + 225 * 0.7f; ng = g * 0.3f + 232 * 0.7f; nb = b * 0.3f + 242 * 0.7f; change = true; }
++				else if (green) { nr = r * 0.85f; ng = g * 0.88f; nb = b * 1.05f; change = true; }
++			} else if (green && tree && !conifer && _proto_season == 1) {
++				/* Gold, orange and russet by species, brightness of the original pixel stays. */
++				static constexpr float tint[3][3] = {{1.55f, 1.12f, 0.28f}, {1.60f, 0.82f, 0.22f}, {1.30f, 1.05f, 0.35f}};
++				const float *t = tint[species % 3]; const float v = lum * 255.0f * 1.12f;
++				nr = v * t[0]; ng = v * t[1]; nb = v * t[2]; change = true;
++			} else if (green && !tree) {
++				const float v = lum * 255.0f;
++				switch (_proto_season) {
++					case 1: nr = v * 1.25f; ng = v * 1.10f; nb = v * 0.50f; nr = nr * 0.42f + r * 0.58f; ng = ng * 0.42f + g * 0.58f; nb = nb * 0.42f + b * 0.58f; break;
++					case 2: { float k = std::min(1.0f, 0.66f + lum * 0.55f); nr = 236 * k; ng = 241 * k; nb = 250 * k; break; }
++					case 3: nr = r * 1.10f; ng = g * 1.14f; nb = b * 0.95f; break;
++				}
++				change = true;
++			} else if (green && tree && _proto_season == 3 && !conifer) {
++				nr = r * 1.15f + 12; ng = g * 1.16f + 8; nb = b * 1.05f; change = true;
++			}
++			if (!change) continue;
++			p.r = std::clamp((int)nr, 1, 255); p.g = std::clamp((int)ng, 1, 255); p.b = std::clamp((int)nb, 1, 255); p.m = 0;
++		}
++	}
++}
++
+ /**
+  * Read a sprite from disk.
+  * @param sc          Location of sprite.
+@@ -518,6 +600,8 @@ static void *ReadSprite(const SpriteCache *sc, SpriteID id, SpriteType sprite_ty
+ 		return s;
+ 	}
+ 
++	if (_proto_season != 0 && _proto_season != 4 && sprite_type == SpriteType::Normal) ProtoSeasonSprite(sprite, sprite_avail, id, file.GetFilename());
++
+ 	if (!ResizeSprites(sprite, sprite_avail, encoder)) {
+ 		if (id == SPR_IMG_QUERY) UserError("Okay... something went horribly wrong. I couldn't resize the fallback sprite. What should I do?");
+ 		return (void*)GetRawSprite(SPR_IMG_QUERY, SpriteType::Normal, &allocator, encoder);
+diff --git a/src/tree_cmd.cpp b/src/tree_cmd.cpp
+index 7c1de240da..b51eb4f83e 100644
+--- a/src/tree_cmd.cpp
++++ b/src/tree_cmd.cpp
+@@ -687,6 +687,8 @@ static void DrawTile_Trees(TileInfo *ti)
+ 	for (uint i = 0; i < trees; i++) {
+ 		SpriteID sprite = s[0].sprite + to_underlying(i == trees - 1 ? GetTreeGrowth(ti->tile) : TreeGrowthStage::Grown);
+ 		PaletteID pal = s[0].pal;
++		extern SpriteID ProtoSeasonTree(SpriteID sprite, uint seed);
++		sprite = ProtoSeasonTree(sprite, ti->tile.base() * 7 + i * 3);
+ 
+ 		te[i].sprite = sprite;
+ 		te[i].pal    = pal;
+diff --git a/src/video/null_v.cpp b/src/video/null_v.cpp
+index d86d3d50b4..1333317265 100644
+--- a/src/video/null_v.cpp
++++ b/src/video/null_v.cpp
+@@ -12,6 +12,24 @@
+ #include "../blitter/factory.hpp"
+ #include "../saveload/saveload_func.h"
+ #include "../window_func.h"
++#include "../viewport_func.h"
++#include "../viewport_type.h"
++#include "../landscape.h"
++#include "../zoom_func.h"
++#include "../spritecache.h"
++#include "../map_func.h"
++#include "../tile_map.h"
++#include "../settings_type.h"
++#include "../core/backup_type.hpp"
++#include "../transparency.h"
++#include "../openttd.h"
++#include "../town.h"
++#include "../industry.h"
++#include "../company_base.h"
++#include "../vehicle_base.h"
++#include "../station_base.h"
++#include "../cargotype.h"
++#include "../table/sprites.h"
+ #include "null_v.h"
+ 
+ #include "../safeguards.h"
+@@ -46,6 +64,104 @@ void VideoDriver_Null::Stop() { }
+ 
+ void VideoDriver_Null::MakeDirty(int, int, int, int) {}
+ 
++#undef fprintf
++#undef sscanf
++#undef fscanf
++#undef fopen
++#undef getenv
++static long long PM(Money m) { return m.base(); }
++static void ProtoStats()
++{
++	FILE *f = fopen(getenv("PROTO_STATS"), "w");
++	if (f == nullptr) return;
++	for (const Town *t : Town::Iterate()) fprintf(f, "town %d %d %d %s\n", TileX(t->xy), TileY(t->xy), t->cache.population, t->GetCachedName().c_str());
++	for (const Industry *i : Industry::Iterate()) fprintf(f, "industry %d %d type %d\n", TileX(i->location.tile), TileY(i->location.tile), i->type);
++	for (const Company *c : Company::Iterate()) {
++		fprintf(f, "company %d money %lld loan %lld\n", (int)c->index.base(), (long long)PM(c->money), (long long)PM(c->current_loan));
++		for (size_t y = 0; y < c->yearly_expenses.size(); y++) {
++			fprintf(f, "  year-%d:", (int)y);
++			for (ExpensesType e = ExpensesType::Begin; e < ExpensesType::End; e = static_cast<ExpensesType>(to_underlying(e) + 1)) fprintf(f, " %lld", (long long)PM(c->yearly_expenses[y][e]));
++			fprintf(f, "\n");
++		}
++	}
++	for (const Vehicle *v : Vehicle::Iterate()) {
++		if (!v->IsPrimaryVehicle()) continue;
++		fprintf(f, "vehicle owner %d type %d profit_last %lld tile %d %d rel %d\n", (int)v->owner.base(), (int)to_underlying(v->type), (long long)PM(v->GetDisplayProfitLastYear()), TileX(v->tile), TileY(v->tile), v->reliability * 100 >> 16);
++	}
++	for (const Station *st : Station::Iterate()) {
++		int served = 0, rating = 0;
++		for (const GoodsEntry &ge : st->goods) if (ge.HasRating()) { served++; rating += ge.rating * 100 / 255; }
++		fprintf(f, "station owner %d at %d %d cargos %d avg_rating %d\n", (int)st->owner.base(), TileX(st->xy), TileY(st->xy), served, served ? rating / served : 0);
++	}
++	fclose(f);
++}
++
++extern int _proto_shadow, _proto_season;
++static constexpr int PROTO_MARGIN = 160;
++
++static void ProtoWrite(const char *name, const std::vector<uint32_t> &buf, int pitch, int mx, int my, int w, int h)
++{
++	FILE *f = fopen(name, "wb");
++	fprintf(f, "P6 %d %d 255\n", w, h);
++	for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
++		uint32_t c = buf[(y + my) * pitch + x + mx];
++		uint8_t rgb[3] = {(uint8_t)(c >> 16), (uint8_t)(c >> 8), (uint8_t)c};
++		fwrite(rgb, 1, 3, f);
++	}
++	fclose(f);
++}
++
++static void ProtoMap()
++{
++	const char *n = getenv("PROTO_MAP");
++	if (n == nullptr) return;
++	FILE *f = fopen(n, "wb");
++	fprintf(f, "%d %d\n", Map::SizeX(), Map::SizeY());
++	for (uint y = 0; y < Map::SizeY(); y++) for (uint x = 0; x < Map::SizeX(); x++) fputc((int)to_underlying(GetTileType(TileXY(x, y))), f);
++	fclose(f);
++}
++
++static void ProtoShots()
++{
++	ProtoMap();
++	if (getenv("PROTO_STATS") != nullptr) ProtoStats();
++	const char *list = getenv("PROTO_LIST");
++	if (list == nullptr) return;
++	BlitterFactory::SelectBlitter("32bpp-optimized");
++	GfxClearSpriteCache();
++	FILE *f = fopen(list, "r");
++	char name[512]; int tx, ty, w, h, zoom, season, shadow;
++	while (fscanf(f, "%500s %d %d %d %d %d %d %d", name, &tx, &ty, &w, &h, &zoom, &season, &shadow) == 8) {
++		_proto_season = season; _proto_shadow = shadow;
++		GfxClearSpriteCache();
++		const int fw = w + 2 * PROTO_MARGIN, fh = h + 2 * PROTO_MARGIN;
++		std::vector<uint32_t> buf(fw * fh, 0xFF000000);
++		ZoomLevel z = static_cast<ZoomLevel>(zoom);
++		DrawPixelInfo dpi{.dst_ptr = buf.data(), .left = 0, .top = 0, .width = fw, .height = fh, .pitch = fw, .zoom = ZoomLevel::Min};
++		AutoRestoreBackup screen_backup(_screen, dpi);
++		AutoRestoreBackup anim(_screen_disable_anim, true);
++		AutoRestoreBackup dpi_backup(_cur_dpi, &dpi);
++		if (tx < 0) {
++			/* Sprite sheet: ty = first sprite, 7 columns. */
++			for (int i = 0; i < 84; i++) DrawSprite(ty + i, PAL_NONE, 200 + (i % 14) * w / 14, 310 + (i / 14) * h / 6, nullptr, z);
++		} else {
++			Point pt = RemapCoords(tx * TILE_SIZE, ty * TILE_SIZE, TilePixelHeight(TileXY(tx, ty)));
++			Viewport vp{};
++			vp.width = fw; vp.height = fh; vp.zoom = z;
++			vp.virtual_width = ScaleByZoom(fw, z); vp.virtual_height = ScaleByZoom(fh, z);
++			vp.virtual_left = pt.x - vp.virtual_width / 2; vp.virtual_top = pt.y - vp.virtual_height / 2;
++			auto t0 = std::chrono::steady_clock::now();
++			ViewportDoDraw(vp, vp.virtual_left, vp.virtual_top, vp.virtual_left + vp.virtual_width, vp.virtual_top + vp.virtual_height);
++			auto t1 = std::chrono::steady_clock::now();
++			ViewportDoDraw(vp, vp.virtual_left, vp.virtual_top, vp.virtual_left + vp.virtual_width, vp.virtual_top + vp.virtual_height);
++			auto t2 = std::chrono::steady_clock::now();
++			fprintf(stderr, "%s: first %.1f ms, second %.1f ms\n", name, std::chrono::duration<double, std::milli>(t1 - t0).count(), std::chrono::duration<double, std::milli>(t2 - t1).count());
++		}
++		ProtoWrite(name, buf, fw, PROTO_MARGIN, PROTO_MARGIN, w, h);
++	}
++	fclose(f);
++}
++
+ void VideoDriver_Null::MainLoop()
+ {
+ 	uint i;
+@@ -56,6 +172,8 @@ void VideoDriver_Null::MainLoop()
+ 		::UpdateWindows();
+ 	}
+ 
++	ProtoShots();
++
+ 	/* If requested, make a save just before exit. The normal exit-flow is
+ 	 * not triggered from this driver, so we have to do this manually. */
+ 	if (_settings_client.gui.autosave_on_exit) {
+diff --git a/src/viewport.cpp b/src/viewport.cpp
+index b6e6ca7ce6..bc3b157775 100644
+--- a/src/viewport.cpp
++++ b/src/viewport.cpp
+@@ -123,6 +123,9 @@ struct StringSpriteToDraw {
+ 	int32_t y;
+ };
+ 
++int _proto_shadow = 0;
++static uint8_t _proto_cast = 0;
++
+ struct TileSpriteToDraw {
+ 	SpriteID image;
+ 	PaletteID pal;
+@@ -739,6 +742,7 @@ void AddSortableSpriteToDraw(SpriteID image, PaletteID pal, int x, int y, int z,
+ 	ps.zmax = z + bounds.extent.z - 1;
+ 
+ 	ps.first_child = LAST_CHILD_NONE;
++	ps.cast[0] = _proto_cast;
+ 
+ 	_vd.last_child = LAST_CHILD_PARENT;
+ 
+@@ -1312,7 +1316,13 @@ static void ViewportAddLandscape()
+ 				_vd.last_foundation_child[FoundationPart::Normal] = LAST_CHILD_NONE;
+ 				_vd.last_foundation_child[FoundationPart::Halftile] = LAST_CHILD_NONE;
+ 
++				switch (tile_type) {
++					case TileType::House: case TileType::Industry: case TileType::Object: case TileType::Station: _proto_cast = 1; break;
++					case TileType::Trees: _proto_cast = 2; break;
++					default: _proto_cast = 0; break;
++				}
+ 				_tile_type_procs[tile_type]->draw_tile_proc(&_cur_ti);
++				_proto_cast = 0;
+ 				if (_cur_ti.tile != INVALID_TILE) DrawTileSelection(&_cur_ti);
+ 			}
+ 		}
+@@ -1811,6 +1821,81 @@ static void ViewportDrawStrings(ZoomLevel zoom, const StringSpriteToDrawVector *
+ 	}
+ }
+ 
++#undef sscanf
++/** Prototype: cast the silhouettes of buildings, trees and vehicles on the ground. */
++static void ProtoShadowPass()
++{
++	const DrawPixelInfo *area = _cur_dpi;
++	const ZoomLevel zoom = area->zoom;
++	const int w = UnScaleByZoom(area->width, zoom), h = UnScaleByZoom(area->height, zoom);
++	std::vector<uint8_t> mask(w * h, 0);
++	std::vector<uint32_t> tmp;
++	const char *env = getenv("PROTO_SUN");
++	float kx = 0.55f, ky = -0.12f;
++	if (env != nullptr) sscanf(env, "%f,%f", &kx, &ky);
++
++	auto cast = [&](SpriteID image, PaletteID pal, int px, int py, const SubSprite *sub, bool billboard) {
++		if (image == SPR_EMPTY_BOUNDING_BOX || HasBit(image, PALETTE_MODIFIER_TRANSPARENT)) return;
++		const Sprite *spr = GetSprite(image & SPRITE_MASK, SpriteType::Normal);
++		int sw = UnScaleByZoom(spr->width, zoom) + 2, sh = UnScaleByZoom(spr->height, zoom) + 2;
++		if (sw > 2000 || sh > 2000) return;
++		tmp.assign(sw * sh, 0);
++		DrawPixelInfo dpi{.dst_ptr = tmp.data(), .left = px, .top = py, .width = ScaleByZoom(sw, zoom), .height = ScaleByZoom(sh, zoom), .pitch = sw, .zoom = zoom};
++		{
++			AutoRestoreBackup d(_cur_dpi, &dpi);
++			AutoRestoreBackup p(_screen.pitch, sw);
++			DrawSpriteViewport(image, pal, px - spr->x_offs, py - spr->y_offs, sub);
++		}
++		int ox = UnScaleByZoom(px - area->left, zoom), oy = UnScaleByZoom(py - area->top, zoom);
++		int lowest = -1;
++		for (int y = sh - 1; y >= 0 && lowest < 0; y--) for (int x = 0; x < sw; x++) if (tmp[y * sw + x] != 0) { lowest = y; break; }
++		for (int x = 0; x < sw; x++) {
++			int base = -1;
++			for (int y = sh - 1; y >= 0; y--) if (tmp[y * sw + x] != 0) { base = y; break; }
++			if (base < 0) continue;
++			if (billboard) base = lowest;
++			for (int y = base; y >= 0; y--) {
++				if (tmp[y * sw + x] == 0) continue;
++				int up = base - y;
++				int mx = ox + x + (int)(up * kx), my = oy + base + (int)(up * ky);
++				for (int i = 0; i < 2; i++) if (mx + i >= 0 && mx + i < w && my >= 0 && my < h) mask[my * w + mx + i] = 255;
++			}
++		}
++	};
++
++	for (const ParentSpriteToDraw &ps : _vd.parent_sprites_to_draw) {
++		if (ps.cast[0] == 0) continue;
++		bool tree = ps.cast[0] == 2;
++		/* ps.x and ps.y are without the sprite offsets, ps.left and ps.top with them. */
++		if (ps.image != SPR_EMPTY_BOUNDING_BOX) cast(ps.image, ps.pal, ps.left, ps.top, ps.sub, tree);
++		for (int i = ps.first_child; i >= 0; ) {
++			const ChildScreenSpriteToDraw *cs = &_vd.child_screen_sprites_to_draw[i];
++			i = cs->next;
++			const Sprite *spr = GetSprite(cs->image & SPRITE_MASK, SpriteType::Normal);
++			int cx = (cs->relative ? ps.left : ps.x) + cs->x, cy = (cs->relative ? ps.top : ps.y) + cs->y;
++			cast(cs->image, cs->pal, cx + spr->x_offs, cy + spr->y_offs, cs->sub, tree);
++		}
++	}
++
++	for (int pass = 0; pass < 2; pass++) {
++		std::vector<uint8_t> src = mask;
++		for (int y = 1; y < h - 1; y++) for (int x = 1; x < w - 1; x++) {
++			int sum = 0;
++			for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) sum += src[(y + j) * w + x + i];
++			mask[y * w + x] = sum / 9;
++		}
++	}
++	uint32_t *dst = static_cast<uint32_t *>(area->dst_ptr);
++	for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
++		int m = mask[y * w + x];
++		if (m == 0) continue;
++		uint32_t &c = dst[y * _screen.pitch + x];
++		int b = c & 0xFF, g = (c >> 8) & 0xFF, r = (c >> 16) & 0xFF;
++		r = r * (255 - m * 42 / 100) / 255; g = g * (255 - m * 40 / 100) / 255; b = b * (255 - m * 32 / 100) / 255;
++		c = 0xFF000000 | r << 16 | g << 8 | b;
++	}
++}
++
+ void ViewportDoDraw(const Viewport &vp, int left, int top, int right, int bottom)
+ {
+ 	_vd.dpi.zoom = vp.zoom;
+@@ -1832,13 +1917,16 @@ void ViewportDoDraw(const Viewport &vp, int left, int top, int right, int bottom
+ 	AutoRestoreBackup dpi_backup(_cur_dpi, &_vd.dpi);
+ 
+ 	ViewportAddLandscape();
++	_proto_cast = 3;
+ 	ViewportAddVehicles(&_vd.dpi);
++	_proto_cast = 0;
+ 
+ 	ViewportAddKdtreeSigns(&_vd.dpi);
+ 
+ 	DrawTextEffects(&_vd.dpi);
+ 
+ 	if (!_vd.tile_sprites_to_draw.empty()) ViewportDrawTileSprites(&_vd.tile_sprites_to_draw);
++	if (_proto_shadow != 0) ProtoShadowPass();
+ 
+ 	for (auto &psd : _vd.parent_sprites_to_draw) {
+ 		_vd.parent_sprites_to_sort.push_back(&psd);
+diff --git a/src/viewport_sprite_sorter.h b/src/viewport_sprite_sorter.h
+index c7f8c1fabd..3fb4dfb2cf 100644
+--- a/src/viewport_sprite_sorter.h
++++ b/src/viewport_sprite_sorter.h
+@@ -35,6 +35,7 @@ struct ParentSpriteToDraw {
+ 
+ 	int32_t first_child;              ///< the first child to draw.
+ 	uint32_t order;                   ///< Used during sprite sorting
++	uint8_t cast[16]; ///< Prototype, padded to 16 bytes: 1 = building, 2 = tree, 3 = vehicle.
+ };
+ 
+ typedef std::vector<ParentSpriteToDraw*> ParentSpriteToSortVector;

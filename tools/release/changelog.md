@@ -8,6 +8,14 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Schiffe kosten viermal so viel, Häfen sechzehnmal, der Betrieb das Doppelte. Bisher war ein Schiff oft schon nach wenigen Minuten bezahlt.
 - Laufende Spiele behalten ihre Preise.
 
+**Jahreszeiten**
+- Die Landschaft wechselt mit dem Kalender: buntes Laub im Herbst, dünner Schnee im Winter, frisches Grün im Frühling. Eine Jahreszeit dauert auf den Karten Braunschweig, Nordsee und Steiermark 5 Minuten, sonst 15.
+- Das ändert nur die Grafik. Abschalten: Einstellungen → Oberfläche → Kartenansichten → „Jahreszeiten in der Landschaft“.
+
+**Linienübersicht**
+- Neues Fenster mit allen Linien (Strg+L oder Menü der Finanzen): Gewinn, Auslastung, wartende Fracht und ein Hinweis, was nicht stimmt. Zum Beispiel Verlust, volles Lager, verirrte oder zu alte Fahrzeuge.
+- „+ Fahrzeug“ kauft ein weiteres Fahrzeug im nächsten Depot und schickt es los. „- Fahrzeug“ schickt eines ins Depot, ein zweiter Klick verkauft es, sobald es dort steht.
+
 **Oberfläche**
 - Die Kaufliste für Fahrzeuge öffnet mit bis zu sieben statt fünf Zeilen.
 
