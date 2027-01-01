@@ -143,6 +143,7 @@ Knopf „Abstand“ in der Linienübersicht, Etappe C des Konzepts. Der Kern ste
 
 - `netztest.py niedersachsen … --pendeln --abstand`: keine Blockade mit 2 und 4 Zügen je Linie auf drei Ausweichgleisen und mit 4 und 8 zweigleisig. Bei 8 Zügen
   zweigleisig rund 31 statt 23 Fahrten je Linie und Jahr (je ein Lauf), sonst kein klarer Unterschied.
+- Hinweis „Fahren im Pulk“: ab 60 % Streuung der Ankünfte an der ersten Station (`IsLineBunched`), nach zwölf Ankünften, nur ohne Abstand. Nur Anzeige auf dem eigenen Rechner.
 - Nicht geprüft: Schiffe mit Abstand, Deutschlandkarte, Bedienung mit der Maus.
 
 ## Spielskript: Städte versorgen, Lieferverträge und Großprojekte (nur `braunschweig`, Stand 01.01.2027, ab v0.7)
@@ -300,7 +301,7 @@ beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auc
 - `umladetest.py [Erz|Fahrgaeste] [--echt]` (umladen auf eine Haltestelle mit einem Feld, die niemand bedient), alle vier Läufe bestanden.
   Bewertung fest auf 100 %: Erz steigt beim Umladen bis 340 t, nach dem Halt der Lkw binnen 30 Tagen auf 300 t, danach in 180 Tagen auf 94,3 %
   (erwartet 94,1 %). Fahrgäste: nach 60 Tagen ohne Zufluss noch 25 % (36 auf 9, erwartet 25 %), höchstens 115 an einer Haltestelle.
-- Haltbare Fracht (`IsDurableCargo`: alles außer Fahrgästen, Post und Vieh) verschwindet seit v0.8 nicht mehr wegen schlechter Bewertung, auf Wunsch des
+- Haltbare Fracht (`IsDurableCargo`: alles außer Fahrgästen, Post und Vieh) verschwindet seit v0.71 nicht mehr wegen schlechter Bewertung, auf Wunsch des
   Nutzers. Die Regel ab Werk ließ an einer Umladestation ohne Abholung (`--echt`) von 195 t Erz in 180 Tagen 44 übrig, jetzt von 297 t in 200 Tagen 272.
 - Nicht im Spiel getestet: Mehrspieler, volle Haltestellen mit Fahrgästen.
 

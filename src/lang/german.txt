@@ -3717,8 +3717,10 @@ STR_LINES_DETAILS_STOPPED                                       :{RED}{NUM} Fahr
 STR_LINES_DETAILS_LOSS                                          :{RED}Die Linie hat im Vorjahr Verlust gemacht
 STR_LINES_DETAILS_INDUSTRY_FULL                                 :{RED}Das Lager von {INDUSTRY} ist voll, es zahlt nur ein Viertel: weniger oder woandershin liefern
 STR_LINES_DETAILS_STORAGE_FULL                                  :{BLACK}{STATION} ist voll ({CARGO_LONG}): Mehr Fahrzeuge bringen hier mehr Geld
+STR_LINES_DETAILS_STORAGE_FULL_WAREHOUSE                        :{BLACK}{STATION} ist voll ({CARGO_LONG}): Mehr Fahrzeuge bringen hier mehr Geld, eine Lagerhalle schafft Platz
 STR_LINES_DETAILS_QUEUE                                         :{BLACK}{NUM} Fahrzeuge warten in {STATION} auf Ladung: Weniger reichen aus
 STR_LINES_DETAILS_INDUSTRY_WEAK                                 :{BLACK}{INDUSTRY} bekam im Vorjahr wenig und wird zurückgebaut, wenn das so bleibt
+STR_LINES_DETAILS_BUNCHED                                       :{BLACK}Die Fahrzeuge fahren oft dicht hintereinander: „Abstand“ einschalten
 STR_LINES_DETAILS_POOR_RATING                                   :{BLACK}{STATION} hat nur {NUM} % Bewertung: öfter halten oder auf volle Ladung warten
 STR_LINES_DETAILS_OLD                                           :{BLACK}{NUM} Fahrzeug{P " ist" "e sind"} zu alt und {P 0 bleibt bleiben} öfter liegen: ersetzen
 STR_LINES_HINT_NO_ORDERS                                        :Keine Aufträge
@@ -3729,6 +3731,7 @@ STR_LINES_HINT_INDUSTRY_FULL                                    :Werk voll
 STR_LINES_HINT_STORAGE_FULL                                     :Station voll
 STR_LINES_HINT_QUEUE                                            :{NUM} warten auf Ladung
 STR_LINES_HINT_INDUSTRY_WEAK                                    :Werk vor Rückbau
+STR_LINES_HINT_BUNCHED                                          :Fahren im Pulk
 STR_LINES_HINT_POOR_RATING                                      :Bewertung {NUM} %
 STR_LINES_HINT_OLD                                              :{NUM} zu alt
 STR_LINES_HINT_MORE                                             :{STRING} (+{NUM})

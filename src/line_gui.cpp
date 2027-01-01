@@ -33,6 +33,7 @@
 #include "vehicle_gui.h"
 #include "vehiclelist.h"
 #include "viewport_func.h"
+#include "warehouse_gui.h"
 #include "window_func.h"
 #include "window_gui.h"
 
@@ -52,6 +53,7 @@ enum class LineHintType : uint8_t {
 	StorageFull, ///< The station with the waiting cargo cannot take more.
 	Queue, ///< Most of the vehicles wait for cargo.
 	IndustryWeak, ///< The industry at the destination is about to shrink.
+	Bunched, ///< The vehicles drive close together instead of keeping their distance.
 	PoorRating, ///< The station only gets a small part of the cargo.
 	Old, ///< Vehicles reached their maximum age.
 };
@@ -87,6 +89,9 @@ static constexpr uint LINE_STORAGE_FULL_PERCENT = 90; ///< From this share of it
 static constexpr uint LINE_POOR_RATING_PERCENT = 40; ///< Ratings below this get a hint.
 static constexpr uint LINE_QUEUE_VEHICLES = 3; ///< Minimum number of waiting vehicles for a hint.
 static constexpr uint LINE_LOAD_DAYS = 180; ///< Number of days over which the load factor is averaged.
+static constexpr uint LINE_BUNCHED_PERCENT = 60; ///< From this standard deviation of the time between two arrivals, in percent of the average, vehicles count as bunched.
+static constexpr uint LINE_BUNCHED_ARRIVALS = 12; ///< Number of arrivals to watch before there is a hint.
+static constexpr uint LINE_ARRIVALS = 24; ///< Number of arrivals over which the time between them is averaged.
 
 /** Average load factor of a vehicle. */
 struct VehicleLoad {
@@ -101,14 +106,74 @@ struct VehicleLoad {
  */
 static std::map<VehicleID, VehicleLoad> _vehicle_loads;
 
-/** Collect the load factor of all vehicles which are on their way. */
+/** How regularly the vehicles of a line arrive at its first station. */
+struct LineArrivals {
+	std::map<VehicleID, StationID> last_visited{}; ///< The station each vehicle visited last.
+	TimerGameEconomy::Date last{}; ///< Date of the last arrival.
+	uint count = 0; ///< Number of arrivals that were counted.
+	float days = 0; ///< Average number of days between two arrivals.
+	float square = 0; ///< Average square of that number.
+};
+
+/** Arrivals of the lines of the local company, only collected for showing a hint like #_vehicle_loads. */
+static std::map<LineKey, LineArrivals> _line_arrivals;
+
+/** Look for vehicles which arrived since yesterday. */
+static void CollectLineArrivals()
+{
+	std::map<LineKey, std::vector<const Vehicle *>> lines;
+	for (const Vehicle *v : Vehicle::Iterate()) {
+		if (v->owner == _local_company && v->IsPrimaryVehicle()) lines[LineKey(v)].push_back(v);
+	}
+	std::erase_if(_line_arrivals, [&lines](const auto &entry) { return !lines.contains(entry.first); });
+
+	for (const auto &[key, vehicles] : lines) {
+		if (vehicles.size() < 2 || key.stations.size() < 2) continue;
+		LineArrivals &arrivals = _line_arrivals[key];
+		std::map<VehicleID, StationID> visited;
+		for (const Vehicle *v : vehicles) {
+			visited[v->index] = v->last_station_visited;
+			auto it = arrivals.last_visited.find(v->index);
+			if (it == arrivals.last_visited.end() || it->second == v->last_station_visited || v->last_station_visited != key.stations.front()) continue;
+
+			if (arrivals.last != TimerGameEconomy::Date{}) {
+				const float days = static_cast<float>((TimerGameEconomy::date - arrivals.last).base());
+				arrivals.count++;
+				const uint weight = std::min(arrivals.count, LINE_ARRIVALS);
+				arrivals.days += (days - arrivals.days) / weight;
+				arrivals.square += (days * days - arrivals.square) / weight;
+			}
+			arrivals.last = TimerGameEconomy::date;
+		}
+		arrivals.last_visited = std::move(visited);
+	}
+}
+
+/**
+ * Check whether the vehicles of a line arrive in bunches.
+ * @param v Any vehicle of the line.
+ * @return Whether the time between two arrivals varies a lot.
+ */
+static bool IsLineBunched(const Vehicle *v)
+{
+	auto it = _line_arrivals.find(LineKey(v));
+	if (it == _line_arrivals.end() || it->second.count < LINE_BUNCHED_ARRIVALS) return false;
+	const LineArrivals &arrivals = it->second;
+	const float limit = arrivals.days * LINE_BUNCHED_PERCENT / 100;
+	return arrivals.square - arrivals.days * arrivals.days >= limit * limit;
+}
+
+/** Collect the load factor of all vehicles which are on their way, and the arrivals of all lines. */
 static const IntervalTimer<TimerGameEconomy> _vehicle_load_daily({TimerGameEconomy::Trigger::Day, TimerGameEconomy::Priority::None}, [](auto)
 {
 	static TimerGameEconomy::Date last_date{};
 	static CompanyID last_company = CompanyID::Invalid();
 
 	/* Another game or company: the numbers belong to other vehicles now. */
-	if (TimerGameEconomy::date != last_date + 1 || _local_company != last_company) _vehicle_loads.clear();
+	if (TimerGameEconomy::date != last_date + 1 || _local_company != last_company) {
+		_vehicle_loads.clear();
+		_line_arrivals.clear();
+	}
 	last_date = TimerGameEconomy::date;
 	last_company = _local_company;
 	if (!Company::IsValidID(_local_company)) return;
@@ -117,6 +182,8 @@ static const IntervalTimer<TimerGameEconomy> _vehicle_load_daily({TimerGameEcono
 		const Vehicle *v = Vehicle::GetIfValid(entry.first);
 		return v == nullptr || !v->IsPrimaryVehicle() || v->owner != _local_company || v->economy_age < entry.second.age;
 	});
+
+	CollectLineArrivals();
 
 	for (const Vehicle *v : Vehicle::Iterate()) {
 		if (v->owner != _local_company || !v->IsPrimaryVehicle()) continue;
@@ -232,6 +299,10 @@ static void CheckLineVehicles(Line &line)
 	for (const LineHint &hint : {lost, stopped, old}) {
 		if (hint.amount > 0) line.hints.push_back(hint);
 	}
+	const Vehicle *front = Vehicle::Get(line.vehicles.front());
+	if (!line.keep_distance && line.vehicles.size() >= 2 && CanKeepDistance(front) && IsLineBunched(front)) {
+		line.hints.emplace_back(LineHintType::Bunched, front->tile);
+	}
 	if (profit < 0) line.hints.emplace_back(LineHintType::Loss, Vehicle::Get(line.vehicles.front())->tile);
 }
 
@@ -309,6 +380,7 @@ static std::string GetHintText(const LineHint &hint)
 		case LineHintType::StorageFull: return GetString(STR_LINES_HINT_STORAGE_FULL);
 		case LineHintType::Queue: return GetString(STR_LINES_HINT_QUEUE, hint.amount);
 		case LineHintType::IndustryWeak: return GetString(STR_LINES_HINT_INDUSTRY_WEAK);
+		case LineHintType::Bunched: return GetString(STR_LINES_HINT_BUNCHED);
 		case LineHintType::PoorRating: return GetString(STR_LINES_HINT_POOR_RATING, hint.amount);
 		case LineHintType::Old: return GetString(STR_LINES_HINT_OLD, hint.amount);
 		default: NOT_REACHED();
@@ -329,9 +401,13 @@ static std::string GetHintDetails(const Line &line, const LineHint &hint)
 		case LineHintType::Stopped: return GetString(STR_LINES_DETAILS_STOPPED, hint.amount);
 		case LineHintType::Loss: return GetString(STR_LINES_DETAILS_LOSS);
 		case LineHintType::IndustryFull: return GetString(STR_LINES_DETAILS_INDUSTRY_FULL, hint.industry);
-		case LineHintType::StorageFull: return GetString(STR_LINES_DETAILS_STORAGE_FULL, hint.station, line.cargo, hint.amount);
+		case LineHintType::StorageFull: {
+			const bool warehouse = IsDurableCargo(CargoSpec::Get(line.cargo)) && HasWarehouses();
+			return GetString(warehouse ? STR_LINES_DETAILS_STORAGE_FULL_WAREHOUSE : STR_LINES_DETAILS_STORAGE_FULL, hint.station, line.cargo, hint.amount);
+		}
 		case LineHintType::Queue: return GetString(STR_LINES_DETAILS_QUEUE, hint.amount, hint.station);
 		case LineHintType::IndustryWeak: return GetString(STR_LINES_DETAILS_INDUSTRY_WEAK, hint.industry);
+		case LineHintType::Bunched: return GetString(STR_LINES_DETAILS_BUNCHED);
 		case LineHintType::PoorRating: return GetString(STR_LINES_DETAILS_POOR_RATING, hint.station, hint.amount);
 		case LineHintType::Old: return GetString(STR_LINES_DETAILS_OLD, hint.amount);
 		default: NOT_REACHED();

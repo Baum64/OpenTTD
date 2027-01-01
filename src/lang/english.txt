@@ -3818,8 +3818,10 @@ STR_LINES_DETAILS_STOPPED                                       :{RED}{NUM} vehi
 STR_LINES_DETAILS_LOSS                                          :{RED}The line lost money last year
 STR_LINES_DETAILS_INDUSTRY_FULL                                 :{RED}The stockpile of {INDUSTRY} is full, it only pays a quarter: deliver less or elsewhere
 STR_LINES_DETAILS_STORAGE_FULL                                  :{BLACK}{STATION} is full ({CARGO_LONG}): more vehicles can earn more here
+STR_LINES_DETAILS_STORAGE_FULL_WAREHOUSE                        :{BLACK}{STATION} is full ({CARGO_LONG}): more vehicles can earn more here, a warehouse makes room
 STR_LINES_DETAILS_QUEUE                                         :{BLACK}{NUM} vehicles wait for cargo in {STATION}: fewer are enough
 STR_LINES_DETAILS_INDUSTRY_WEAK                                 :{BLACK}{INDUSTRY} got little last year and will shrink if that continues
+STR_LINES_DETAILS_BUNCHED                                       :{BLACK}The vehicles often drive close together: switch on "Distance"
 STR_LINES_DETAILS_POOR_RATING                                   :{BLACK}{STATION} has a rating of only {NUM}%: stop more often or wait for full load
 STR_LINES_DETAILS_OLD                                           :{BLACK}{NUM} vehicle{P " is" "s are"} too old and {P 0 breaks break} down more often: replace {P 0 it them}
 STR_LINES_HINT_NO_ORDERS                                        :No valid orders
@@ -3830,6 +3832,7 @@ STR_LINES_HINT_INDUSTRY_FULL                                    :Industry full
 STR_LINES_HINT_STORAGE_FULL                                     :Station full
 STR_LINES_HINT_QUEUE                                            :{NUM} wait for cargo
 STR_LINES_HINT_INDUSTRY_WEAK                                    :Industry shrinks
+STR_LINES_HINT_BUNCHED                                          :Bunched vehicles
 STR_LINES_HINT_POOR_RATING                                      :Rating {NUM}%
 STR_LINES_HINT_OLD                                              :{NUM} too old
 STR_LINES_HINT_MORE                                             :{RAW_STRING} (+{NUM})
