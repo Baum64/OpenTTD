@@ -3,6 +3,7 @@
 SCHRITT=einsetzen  uebernimmt die NewGRF-Liste der openttd.cfg in das geladene Szenario, mit denselben
                    Funktionen wie das NewGRF-Fenster, und speichert es.
 SCHRITT=pruefen    liest nur, was im Szenario steht.
+SCHRITT=skript     uebernimmt das Spielskript der openttd.cfg in das Szenario und speichert es (skript_einsetzen.py).
 """
 
 import hashlib
@@ -48,6 +49,12 @@ def newgrfs(pruefen=True):
     return liste
 
 
+def skript(einstellungen):
+    """Name des Spielskripts in _settings_game oder _settings_newgame, leer ohne Skript."""
+    zeiger = gdb.parse_and_eval(f"*(GameConfig **)&{einstellungen}.script_config.game")
+    return zeiger["name"]["_M_dataplus"]["_M_p"].string() if int(zeiger.cast(gdb.lookup_type("unsigned long"))) else ""
+
+
 def bestand():
     """Alles, was sich nicht aendern darf. Vom Gelaende Hoehe, Feldart und Wasserart als Pruefsumme."""
     feld = gdb.lookup_type("Tile::TileBase")
@@ -83,8 +90,16 @@ try:
         if ergebnis["industrien"] and neu[:len(vorhanden)] != vorhanden:
             raise gdb.error("Das Szenario enthaelt schon Industrie, NewGRFs lassen sich nur hinten anhaengen")
         gdb.execute("call ReloadNewGRFData()")
+    if SCHRITT == "skript":
+        if not skript("_settings_newgame"):
+            raise gdb.error("Das Spiel findet das Skript nicht")
+        # Zeiger tauschen statt Funktionen aufrufen: So gehoert jede Einstellung weiter genau einem Besitzer.
+        alt, neu = (f"*(GameConfig **)&_settings_{n}.script_config.game" for n in ("game", "newgame"))
+        for befehl in (f"set $alt = {alt}", f"set var {alt} = {neu}", f"set var {neu} = $alt"):
+            gdb.execute(befehl)
     ergebnis["newgrfs"] = newgrfs()
-    if SCHRITT == "einsetzen":
+    ergebnis["skript"] = skript("_settings_game")
+    if SCHRITT in ("einsetzen", "skript"):
         gdb.execute("set var _switch_mode = SwitchMode::SaveGame")
         gdb.execute("continue")
     else:

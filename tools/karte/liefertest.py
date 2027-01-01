@@ -459,7 +459,8 @@ def werke_finden(k, ketten=None):
     return werke
 
 
-def main():
+def main(ordner="liefertest", vor_start=None, **start):
+    """vor_start(arbeit) laeuft direkt vor dem Spiel, start geht an spiel_starten (liefervertragstest.py)."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("region", nargs="?", default="niedersachsen")
     p.add_argument("--preise", action="store_true")
@@ -468,7 +469,7 @@ def main():
     a = p.parse_args()
     region = a.region
     karte.region_setzen(region)
-    arbeit, ki = schiffstest.ordner_anlegen(f"liefertest_{region}" + (f"_{a.nur}" if a.nur else "") + ("_autobahn" if a.autobahn else ""), f"{region}_industrie", "Liefertest",
+    arbeit, ki = schiffstest.ordner_anlegen(f"{ordner}_{region}" + (f"_{a.nur}" if a.nur else "") + ("_autobahn" if a.autobahn else ""), f"{region}_industrie", "Liefertest",
                                             region if a.preise else None)
     (arbeit / "lesen.cfg").write_text("[network]\nparticipate_survey = no\n")
     k = karte_lesen(arbeit)
@@ -482,7 +483,9 @@ def main():
     (ki / "daten.nut").write_text(f"JAHRE <- {JAHRE};\nAUTOBAHN <- {str(a.autobahn).lower()};\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(INFO)
     (ki / "main.nut").write_text(HAUPT + BEOBACHTEN)
-    schiffstest.spiel_starten(arbeit, 74 * 366 * (JAHRE + 1))
+    if vor_start:
+        vor_start(arbeit)
+    schiffstest.spiel_starten(arbeit, 74 * 366 * (JAHRE + 1), **start)
 
 
 if __name__ == "__main__":

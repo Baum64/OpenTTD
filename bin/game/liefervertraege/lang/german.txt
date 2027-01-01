@@ -1,0 +1,33 @@
+##plural 0
+STR_TITEL_ANGEBOTE   :Lieferverträge: Angebote
+STR_TITEL_VERTRAEGE  :Lieferverträge: deine Verträge
+STR_EINLEITUNG       :Werke suchen Spediteure. Nimm ein Angebot an und liefere die vereinbarte Menge, dreimal innerhalb von je 12 Minuten. Die Zeit läuft erst ab deiner ersten Lieferung. Es gibt nur Prämien: Schaffst du ein Ziel nicht, entfällt nur dessen Prämie. Bis zu {NUM} Verträge gleichzeitig, sie stehen auf der nächsten Seite.
+STR_LAUFENDE         :{NUM} von höchstens {NUM} Verträgen. Den Fortschritt zeigt auch die Zielliste.
+STR_ANGEBOTE         :ANGEBOTE
+STR_ANGEBOT_NAH      :Kurze Strecke: {INDUSTRY} braucht {CARGO_LONG} alle 12 Minuten.{}Erste Lieferung: {CURRENCY_LONG}{}Je erreichtem Ziel: {CURRENCY_LONG}, am Ende noch einmal je {CURRENCY_LONG}
+STR_ANGEBOT_WEIT     :Lange Strecke: {INDUSTRY} braucht {CARGO_LONG} alle 12 Minuten.{}Erste Lieferung: {CURRENCY_LONG}{}Je erreichtem Ziel: {CURRENCY_LONG}, am Ende noch einmal je {CURRENCY_LONG}
+STR_ANGEBOT_NEU      :Neuer Kunde: {INDUSTRY} braucht {CARGO_LONG} alle 12 Minuten.{}Erste Lieferung: {CURRENCY_LONG}{}Je erreichtem Ziel: {CURRENCY_LONG}, am Ende noch einmal je {CURRENCY_LONG}
+STR_ORT_ZIEL         :Kunde: {INDUSTRY}
+STR_ORT_QUELLE       :Nächste Quelle: {INDUSTRY}, {NUM} Felder
+STR_KNOPF_ANNEHMEN   :Annehmen
+STR_KNOPF_ABLEHNEN   :Anderes Angebot
+STR_KNOPF_KUENDIGEN  :Vertrag kündigen
+STR_VERTRAG          :{INDUSTRY}, Prämie je Ziel: {CURRENCY_LONG}
+STR_STAND_WARTET     :Wartet auf die erste Lieferung. Braucht {CARGO_LONG} alle 12 Minuten
+STR_STAND            :Ziel {NUM} von {NUM}: {CARGO_LONG} von {CARGO_LONG}, noch {NUM} Minute{P "" n}
+STR_STAND_ERFUELLT   :Ziel {NUM} von {NUM} erreicht: {CARGO_LONG} von {CARGO_LONG}. Das nächste beginnt in {NUM} Minute{P "" n}, was zu viel ist, zählt dafür
+STR_ZIEL             :Vertrag: {CARGO_LIST} für {INDUSTRY}
+STR_FORTSCHRITT      :{NUM} % von Ziel {NUM}/{NUM}
+STR_FRAGE_VOLL       :Du hast schon {NUM} Verträge. Erfülle oder kündige erst einen davon.
+STR_NEWS_ANGEBOTE    :Werke bieten dir Lieferverträge an. Du findest sie in der Chronik
+STR_NEWS_ERSTE_LIEFERUNG :Erste Vertragslieferung an {INDUSTRY}: {CURRENCY_LONG} Prämie. Ab jetzt läuft die Zeit
+STR_NEWS_ERFUELLT    :{INDUSTRY}: Ziel {NUM} von {NUM} erreicht, {CURRENCY_LONG} Prämie
+STR_NEWS_ENDE_GANZ   :Vertrag mit {INDUSTRY} erfüllt, {NUM} von {NUM} Zielen erreicht. Schlussprämie: {CURRENCY_LONG}. Neue Angebote werden größer
+STR_NEWS_ENDE        :Vertrag mit {INDUSTRY} beendet, {NUM} von {NUM} Zielen erreicht. Schlussprämie: {CURRENCY_LONG}
+STR_NEWS_GESCHLOSSEN :Ein Vertrag ist beendet, weil das Werk geschlossen hat. Schlussprämie: {CURRENCY_LONG}
+STR_KEINE_VERTRAEGE  :Du hast noch keinen Vertrag. Angebote stehen auf der vorigen Seite.
+STR_ANGEBOTE_BALD    :Die ersten Angebote kommen nach rund zwei Minuten.
+STR_KEIN_ANGEBOT     :Gerade gibt es hier kein Angebot.
+STR_LEER             :-
+STR_NEWS_ANGENOMMEN  :Vertrag mit {INDUSTRY} angenommen. Die Zeit läuft ab deiner ersten Lieferung
+STR_FRAGE_KUENDIGEN  :Vertrag mit {INDUSTRY} wirklich kündigen? Der Fortschritt und die Schlussprämie gehen verloren.

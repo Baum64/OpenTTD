@@ -14,7 +14,13 @@ set(GS_COMPAT_SOURCE_FILES
 	${CMAKE_CURRENT_SOURCE_DIR}/compat_14.nut
 	${CMAKE_CURRENT_SOURCE_DIR}/compat_15.nut
 	${CMAKE_CURRENT_SOURCE_DIR}/compat_16.nut
+	${CMAKE_CURRENT_SOURCE_DIR}/liefervertraege/info.nut
+	${CMAKE_CURRENT_SOURCE_DIR}/liefervertraege/main.nut
+	${CMAKE_CURRENT_SOURCE_DIR}/liefervertraege/lang/english.txt
+	${CMAKE_CURRENT_SOURCE_DIR}/liefervertraege/lang/german.txt
 )
+
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/game/liefervertraege/lang)
 
 foreach(GS_COMPAT_SOURCE_FILE IN LISTS GS_COMPAT_SOURCE_FILES)
     string(REPLACE "${CMAKE_SOURCE_DIR}/bin/" "" GS_COMPAT_SOURCE_FILE_NAME "${GS_COMPAT_SOURCE_FILE}")
