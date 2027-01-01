@@ -22,7 +22,21 @@ void ModifyStationRatingAround(TileIndex tile, Owner owner, int amount, uint rad
 
 void ShowStationViewWindow(StationID station);
 
-uint GetStationCargoCapacity(const Station *st);
+/** Room for waiting cargo at a station. */
+struct StationStorage {
+	uint general = 0; ///< Room for each type of cargo, without warehouses.
+	uint warehouse = 0; ///< Additional room in warehouses for each type of durable cargo.
+
+	uint GetWarehouseCapacity(const struct CargoSpec *cs) const;
+	uint GetCapacity(const struct CargoSpec *cs) const;
+};
+
+StationStorage GetStationStorage(const Station *st);
+bool IsDurableCargo(const struct CargoSpec *cs);
+
+bool IsWarehouseSpec(const struct StationSpec *spec);
+bool IsWarehouseTile(TileIndex tile);
+Money GetWarehouseBuildCost();
 void UpdateAllStationVirtCoords();
 void ClearAllStationCachedNames();
 

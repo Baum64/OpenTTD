@@ -28,6 +28,8 @@ enum RailToolbarWidgets : WidgetID {
 	WID_RAT_BUILD_TUNNEL,   ///< Build a tunnel.
 	WID_RAT_REMOVE,         ///< Bulldozer to remove rail.
 	WID_RAT_CONVERT_RAIL,   ///< Convert other rail to this type.
+	WID_RAT_WAREHOUSE,      ///< Build warehouses.
+	WID_RAT_WAREHOUSE_SEL,  ///< Hides the warehouse button if there are no warehouses.
 };
 
 /** Widgets of the #BuildRailStationWindow class. */

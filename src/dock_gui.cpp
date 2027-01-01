@@ -14,6 +14,7 @@
 #include "economy_func.h"
 #include "station_gui.h"
 #include "command_func.h"
+#include "warehouse_gui.h"
 #include "water.h"
 #include "window_func.h"
 #include "vehicle_func.h"
@@ -104,7 +105,9 @@ struct BuildDocksToolbarWindow : Window {
 
 	BuildDocksToolbarWindow(WindowDesc &desc, WindowNumber window_number) : Window(desc)
 	{
-		this->InitNested(window_number);
+		this->CreateNestedTree();
+		if (NWidgetStacked *sel = this->GetWidget<NWidgetStacked>(WID_DT_WAREHOUSE_SEL); sel != nullptr) sel->SetDisplayedPlane(HasWarehouses() ? 0 : SZSP_NONE);
+		this->FinishInitNested(window_number);
 		this->OnInvalidateData();
 		if (_settings_client.gui.link_terraform_toolbar) ShowTerraformToolbar(this);
 	}
@@ -152,6 +155,10 @@ struct BuildDocksToolbarWindow : Window {
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
 		switch (widget) {
+			case WID_DT_WAREHOUSE:
+				ToggleBuildWarehouseWindow(this);
+				return;
+
 			case WID_DT_CANAL: // Build canal button
 				if (_game_mode == GameMode::Editor) {
 					HandlePlacePushButton(this, WID_DT_CANAL, SPR_CURSOR_CANAL, HT_RECT);
@@ -355,6 +362,9 @@ static constexpr std::initializer_list<NWidgetPart> _nested_build_docks_toolbar_
 		NWidget(WWT_IMGBTN, Colours::DarkGreen, WID_DT_STATION), SetToolbarMinimalSize(1), SetFill(0, 1), SetSpriteTip(SPR_IMG_SHIP_DOCK, STR_WATERWAYS_TOOLBAR_BUILD_DOCK_TOOLTIP),
 		NWidget(WWT_IMGBTN, Colours::DarkGreen, WID_DT_BUOY), SetToolbarMinimalSize(1), SetFill(0, 1), SetSpriteTip(SPR_IMG_BUOY, STR_WATERWAYS_TOOLBAR_BUOY_TOOLTIP),
 		NWidget(WWT_IMGBTN, Colours::DarkGreen, WID_DT_BUILD_AQUEDUCT), SetToolbarMinimalSize(1), SetFill(0, 1), SetSpriteTip(SPR_IMG_AQUEDUCT, STR_WATERWAYS_TOOLBAR_BUILD_AQUEDUCT_TOOLTIP),
+		NWidget(NWID_SELECTION, Colours::Invalid, WID_DT_WAREHOUSE_SEL),
+			NWidget(WWT_PUSHTXTBTN, Colours::DarkGreen, WID_DT_WAREHOUSE), SetFill(0, 1), SetStringTip(STR_WAREHOUSE_BUTTON, STR_WAREHOUSE_BUTTON_TOOLTIP),
+		EndContainer(),
 	EndContainer(),
 };
 

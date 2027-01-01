@@ -9,7 +9,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
   Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge,
-  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie, Jahreszeiten, Linienübersicht.
+  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie, Jahreszeiten, Linienübersicht, Lagerhallen.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -246,10 +246,10 @@ Standard ist Euro, ein interner Betrag erscheint als das Dreißigfache (`src/cur
   nur mit fester Größe, nicht beim Aufziehen. Noch nicht am Bildschirm geprüft (31.12.2026).
 - Alle Geldbeträge in dieser Datei sind interne Werte (Anzeige mit ursprünglich Faktor 1 in Pfund). In Euro im Spiel: mal 30.
 
-## Lager an Stationen (Stand 30.12.2026, noch in keinem Release)
+## Lager an Stationen (Stand 01.01.2027)
 Ab Werk sammelten sich Tausende Einheiten an, egal wie klein die Station ist. C++ ist nötig, weil eine NewGRF nur die Bewertung
 beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auch in alten Spielständen.
-- Kapazität je Frachtart (`GetStationCargoCapacity`): 200 + 100 je Stationsfeld, höchstens 32.768. Bohrinseln zählen die Felder des Werks,
+- Kapazität je Frachtart (`GetStationStorage`): 200 + 100 je Stationsfeld, 500 je Lagerhalle, höchstens 32.768. Bohrinseln zählen die Felder des Werks,
   weil man sie nicht ausbauen kann. Eine volle Station nimmt nichts mehr an, „transportiert“ sinkt.
 - Umgeladene Fracht darf darüber liegen. Vom Überschuss verschwindet alle 2,5 Tage ein Viertel.
 - Schwund im Monat (`GetCargoDecayRate`): Fahrgäste 50 %, Post und Vieh 30 %, Getreide 10 %, Güter 5 %, Wertsachen 0, übrige 1 %.
@@ -262,9 +262,20 @@ beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auc
 - `umladetest.py [Erz|Fahrgaeste] [--echt]` (umladen auf eine Haltestelle mit einem Feld, die niemand bedient), alle vier Läufe bestanden.
   Bewertung fest auf 100 %: Erz steigt beim Umladen bis 340 t, nach dem Halt der Lkw binnen 30 Tagen auf 300 t, danach in 180 Tagen auf 94,3 %
   (erwartet 94,1 %). Fahrgäste: nach 60 Tagen ohne Zufluss noch 25 % (36 auf 9, erwartet 25 %), höchstens 115 an einer Haltestelle.
-- Mit normaler Bewertung (`--echt`) verliert eine Umladestation, die niemand bedient, deutlich mehr: Erz in 180 Tagen von 195 auf 44 t.
-  Das macht die Regel ab Werk für schlecht bewertete Stationen, nicht der neue Schwund.
+- Haltbare Fracht (`IsDurableCargo`: alles außer Fahrgästen, Post und Vieh) verschwindet seit v0.8 nicht mehr wegen schlechter Bewertung, auf Wunsch des
+  Nutzers. Die Regel ab Werk ließ an einer Umladestation ohne Abholung (`--echt`) von 195 t Erz in 180 Tagen 44 übrig, jetzt von 297 t in 200 Tagen 272.
 - Nicht im Spiel getestet: Mehrspieler, volle Haltestellen mit Fahrgästen.
+
+### Lagerhalle (Stand 01.01.2027, noch in keinem Release)
+Auf Wunsch des Nutzers, Etappe C des Konzepts. Vier Gebäude aus „Industrial Stations Renewal“ (Nummern 112 bis 115, `IsWarehouseSpec`), gebaut über den Knopf
+„Lagerhalle“ in den Leisten für Straße, Bahn und Hafen (`src/warehouse_gui.cpp`). Technisch ein Bahnhofsfeld ohne Gleis, das Spielstandformat bleibt gleich.
+- 500 Einheiten je Feld und haltbarer Frachtart. Was in die Halle passt, verschlechtert die Bewertung nicht. Fahrgäste, Post und Vieh haben nichts davon.
+- Preis 4.950 (149 k€) je Feld plus Räumen, kein Unterhalt (`GetWarehouseBuildCost`). Sie muss an eine eigene Station grenzen, erweitert das Einzugsgebiet nicht und steht
+  nicht auf Wasser: Das Meer überflutete eine Testhalle neben einem Hafen. Dynamit entfernt nur das getroffene Feld.
+- Die vier Gebäude zählen auch dann als Halle, wenn sie über die normale Bahnhofsauswahl gebaut sind, auch in alten Spielständen.
+- Geprüft auf Kopien von Spielständen: Preis, Platz, Abriss, Ablehnung ohne Station, Speichern und Laden. 30.000 Ticks (13,5 Monate) ohne Abholung: Kohle 900 statt 400 t,
+  Eisenerz 709 statt 300 t. Netzwerk auf einem Rechner: Mitspieler baut sieben Hallen, rund 45 Sekunden ohne Abweichung.
+- Nicht geprüft: Bedienung mit der Maus, Wirkung auf den Gewinn.
 
 ## Transportkosten (nur `braunschweig*`, Stand 30.12.2026)
 Ziel: Verhältnisse näher an der Wirklichkeit, ohne echte Gewinnspannen von wenigen Prozent. Kosten aus Betrieb und Kaufpreis je Tonne

@@ -315,6 +315,9 @@ static uint GetTileCatchmentRadius(TileIndex tile, const Station *st)
 {
 	assert(IsTileType(tile, TileType::Station));
 
+	/* Otherwise a warehouse would be a cheap way to enlarge the catchment area of a truck stop. */
+	if (IsWarehouseTile(tile)) return CA_NONE;
+
 	if (_settings_game.station.modified_catchment) {
 		switch (GetStationType(tile)) {
 			case StationType::Rail:    return CA_TRAIN;

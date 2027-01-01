@@ -4,7 +4,7 @@
 Aufruf: lagertest.py [niedersachsen|deutschland|braunschweig] [Kette]
 
 Ein einziger Lkw holt viel zu wenig ab, die Haltestelle laeuft deshalb voll. Eine Haltestelle mit einem Feld
-fasst 200 + 100 = 300 Einheiten, siehe GetStationCargoCapacity in src/station_cmd.cpp.
+fasst 200 + 100 = 300 Einheiten, siehe GetStationStorage in src/station_cmd.cpp.
 """
 
 import re

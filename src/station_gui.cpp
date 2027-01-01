@@ -1950,6 +1950,10 @@ struct StationViewWindow : public Window {
 					ToPercent8(ge->rating)));
 			tr.top += GetCharacterHeight(FontSize::Normal);
 		}
+
+		const StationStorage storage = GetStationStorage(st);
+		DrawString(tr, storage.warehouse == 0 ? GetString(STR_STATION_VIEW_STORAGE, storage.general) : GetString(STR_STATION_VIEW_STORAGE_WAREHOUSE, storage.general, storage.warehouse));
+		tr.top += GetCharacterHeight(FontSize::Normal);
 		return CeilDiv(tr.top - r.top - WidgetDimensions::scaled.framerect.top, GetCharacterHeight(FontSize::Normal));
 	}
 

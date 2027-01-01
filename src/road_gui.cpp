@@ -17,6 +17,7 @@
 #include "road_cmd.h"
 #include "station_func.h"
 #include "waypoint_func.h"
+#include "warehouse_gui.h"
 #include "window_func.h"
 #include "vehicle_func.h"
 #include "sound_func.h"
@@ -449,6 +450,7 @@ struct BuildRoadToolbarWindow : Window {
 			RoadType motorway = GetRoadTypeByLabel(ROADTYPE_LABEL_MOTORWAY, false);
 			sel->SetDisplayedPlane(motorway != INVALID_ROADTYPE && HasRoadTypeAvail(_local_company, motorway) ? 0 : SZSP_NONE);
 		}
+		if (NWidgetStacked *sel = this->GetWidget<NWidgetStacked>(WID_ROT_WAREHOUSE_SEL); sel != nullptr) sel->SetDisplayedPlane(HasWarehouses() ? 0 : SZSP_NONE);
 		this->UpdateMotorwayButton();
 	}
 
@@ -606,6 +608,11 @@ struct BuildRoadToolbarWindow : Window {
 
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
+		if (widget == WID_ROT_WAREHOUSE) {
+			ToggleBuildWarehouseWindow(this);
+			return;
+		}
+
 		if (widget == WID_ROT_MOTORWAY) {
 			bool enable = !this->IsWidgetLowered(WID_ROT_MOTORWAY);
 			SndClickBeep();
@@ -1048,6 +1055,9 @@ static constexpr std::initializer_list<NWidgetPart> _nested_build_road_widgets =
 		NWidget(NWID_SELECTION, Colours::Invalid, WID_ROT_MOTORWAY_SEL),
 			NWidget(WWT_TEXTBTN, Colours::DarkGreen, WID_ROT_MOTORWAY),
 						SetFill(0, 1), SetStringTip(STR_ROAD_TOOLBAR_MOTORWAY, STR_ROAD_TOOLBAR_TOOLTIP_MOTORWAY),
+		EndContainer(),
+		NWidget(NWID_SELECTION, Colours::Invalid, WID_ROT_WAREHOUSE_SEL),
+			NWidget(WWT_PUSHTXTBTN, Colours::DarkGreen, WID_ROT_WAREHOUSE), SetFill(0, 1), SetStringTip(STR_WAREHOUSE_BUTTON, STR_WAREHOUSE_BUTTON_TOOLTIP),
 		EndContainer(),
 	EndContainer(),
 };

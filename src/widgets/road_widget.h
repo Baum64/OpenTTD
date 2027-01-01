@@ -29,6 +29,8 @@ enum RoadToolbarWidgets : WidgetID {
 	WID_ROT_CONVERT_ROAD,   ///< Convert road.
 	WID_ROT_MOTORWAY,       ///< Switch between road and motorway.
 	WID_ROT_MOTORWAY_SEL,   ///< Hides the motorway button if there is no motorway.
+	WID_ROT_WAREHOUSE,      ///< Build warehouses.
+	WID_ROT_WAREHOUSE_SEL,  ///< Hides the warehouse button if there are no warehouses.
 };
 
 /** Widgets of the #BuildRoadDepotWindow class. */

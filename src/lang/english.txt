@@ -2847,6 +2847,12 @@ STR_STATION_BUILD_ACCEPTS_CARGO                                 :{BLACK}Accepts:
 STR_STATION_BUILD_SUPPLIES_CARGO                                :{BLACK}Supplies: {GOLD}{CARGO_LIST}
 STR_STATION_BUILD_COST                                          :{BLACK}Cost: {GOLD}from {CURRENCY_LONG}
 STR_STATION_BUILD_COST_PER_STOP                                 :{BLACK}Cost: {GOLD}from {CURRENCY_LONG} per stop
+STR_WAREHOUSE_BUTTON                                            :{BLACK}Warehouse
+STR_WAREHOUSE_BUTTON_TOOLTIP                                    :{BLACK}Add a warehouse to a station. It offers more room for freight, and whatever fits in does not worsen the rating. Not for passengers, mail and livestock
+STR_WAREHOUSE_CAPTION                                           :{WHITE}Warehouse
+STR_WAREHOUSE_LOOK_TOOLTIP                                      :{BLACK}Select building and orientation. Then place or drag it next to a station of your own. Ctrl+Click allows to select a station nearby
+STR_WAREHOUSE_ROOM                                              :{BLACK}Room: {GOLD}500 per tile and type of cargo
+STR_WAREHOUSE_COST                                              :{BLACK}Cost: {GOLD}{CURRENCY_LONG} per tile
 STR_STATION_BUILD_INFRASTRUCTURE_COST_YEAR                      :{BLACK}Maintenance cost: {GOLD}{CURRENCY_SHORT}/year
 STR_STATION_BUILD_INFRASTRUCTURE_COST_PERIOD                    :{BLACK}Maintenance cost: {GOLD}{CURRENCY_SHORT}/period
 
@@ -3307,6 +3313,7 @@ STR_LAI_TREE_NAME_RAINFOREST                                    :Rainforest
 STR_LAI_TREE_NAME_CACTUS_PLANTS                                 :Cactus plants
 
 STR_LAI_STATION_DESCRIPTION_RAILROAD_STATION                    :Railway station
+STR_LAI_STATION_DESCRIPTION_WAREHOUSE                           :Warehouse
 STR_LAI_STATION_DESCRIPTION_AIRCRAFT_HANGAR                     :Aircraft hangar
 STR_LAI_STATION_DESCRIPTION_AIRPORT                             :Airport
 STR_LAI_STATION_DESCRIPTION_TRUCK_LOADING_AREA                  :Lorry station
@@ -4281,6 +4288,8 @@ STR_STATION_VIEW_RATINGS_TOOLTIP                                :{BLACK}Show sta
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Supply per month and local rating:
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Supply per minute and local rating:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
+STR_STATION_VIEW_STORAGE                                        :{WHITE}Room per type of cargo: {YELLOW}{COMMA}
+STR_STATION_VIEW_STORAGE_WAREHOUSE                              :{WHITE}Room per type of cargo: {YELLOW}{COMMA} {WHITE}and in warehouses {YELLOW}{COMMA} {WHITE}(durable cargo only)
 
 STR_STATION_VIEW_GRAPH                                          :Graph
 STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Shows the graph of station cargo history
@@ -5595,6 +5604,8 @@ STR_ERROR_DRIVE_THROUGH_JUNCTION                                :drive through s
 # Station destruction related errors
 STR_ERROR_CAN_T_REMOVE_PART_OF_STATION                          :Can't remove part of station...
 STR_ERROR_MUST_REMOVE_RAILWAY_STATION_FIRST                     :must remove railway station first
+STR_ERROR_CAN_T_BUILD_WAREHOUSE                                 :{WHITE}Can't build warehouse here...
+STR_ERROR_WAREHOUSE_NEEDS_STATION                               :{WHITE}... a warehouse must be next to a station of your own
 STR_ERROR_CAN_T_REMOVE_BUS_STATION                              :Can't remove bus station...
 STR_ERROR_CAN_T_REMOVE_TRUCK_STATION                            :Can't remove lorry station...
 STR_ERROR_CAN_T_REMOVE_PASSENGER_TRAM_STATION                   :Can't remove passenger tram station...

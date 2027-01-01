@@ -2776,6 +2776,12 @@ STR_STATION_BUILD_ACCEPTS_CARGO                                 :{BLACK}Nimmt an
 STR_STATION_BUILD_SUPPLIES_CARGO                                :{BLACK}Liefert: {GOLD}{CARGO_LIST}
 STR_STATION_BUILD_COST                                          :{BLACK}Baukosten: {GOLD}ab {CURRENCY_LONG}
 STR_STATION_BUILD_COST_PER_STOP                                 :{BLACK}Baukosten: {GOLD}ab {CURRENCY_LONG} je Haltestelle
+STR_WAREHOUSE_BUTTON                                            :{BLACK}Lagerhalle
+STR_WAREHOUSE_BUTTON_TOOLTIP                                    :{BLACK}Lagerhalle an eine Station anbauen. Mehr Platz für Güter aller Art, und was hineinpasst, verschlechtert die Bewertung nicht. Nicht für Passagiere, Post und Vieh
+STR_WAREHOUSE_CAPTION                                           :{WHITE}Lagerhalle
+STR_WAREHOUSE_LOOK_TOOLTIP                                      :{BLACK}Gebäude und Ausrichtung wählen. Dann neben eine eigene Station setzen oder ziehen. Mit Strg lässt sich auch eine Station in der Nähe auswählen
+STR_WAREHOUSE_ROOM                                              :{BLACK}Platz: {GOLD}500 je Feld und Frachtart
+STR_WAREHOUSE_COST                                              :{BLACK}Baukosten: {GOLD}{CURRENCY_LONG} je Feld
 STR_STATION_BUILD_INFRASTRUCTURE_COST_YEAR                      :{BLACK}Unterhaltskosten: {GOLD}{CURRENCY_SHORT}/Jahr
 STR_STATION_BUILD_INFRASTRUCTURE_COST_PERIOD                    :{BLACK}Wartungskosten: {GOLD}{CURRENCY_SHORT}/Zyklus
 
@@ -3212,6 +3218,7 @@ STR_LAI_TREE_NAME_RAINFOREST                                    :Regenwald
 STR_LAI_TREE_NAME_CACTUS_PLANTS                                 :Kakteen
 
 STR_LAI_STATION_DESCRIPTION_RAILROAD_STATION                    :Bahnhof
+STR_LAI_STATION_DESCRIPTION_WAREHOUSE                           :Lagerhalle
 STR_LAI_STATION_DESCRIPTION_AIRCRAFT_HANGAR                     :Flugzeughangar
 STR_LAI_STATION_DESCRIPTION_AIRPORT                             :Flughafen
 STR_LAI_STATION_DESCRIPTION_TRUCK_LOADING_AREA                  :Lkw-Ladeplatz
@@ -4180,6 +4187,8 @@ STR_STATION_VIEW_RATINGS_TOOLTIP                                :{BLACK}Stations
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Versorgung pro Monat und lokale Bewertung
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Versorgung pro Minute und lokale Bewertung:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
+STR_STATION_VIEW_STORAGE                                        :{WHITE}Lagerplatz je Fracht: {YELLOW}{COMMA}
+STR_STATION_VIEW_STORAGE_WAREHOUSE                              :{WHITE}Lagerplatz je Fracht: {YELLOW}{COMMA} {WHITE}und in Lagerhallen {YELLOW}{COMMA} {WHITE}(nur Haltbares)
 
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Gruppieren nach
@@ -5460,6 +5469,8 @@ STR_ERROR_DRIVE_THROUGH_JUNCTION                                :{WHITE}... Bus-
 # Station destruction related errors
 STR_ERROR_CAN_T_REMOVE_PART_OF_STATION                          :{WHITE}Dieser Teil der Station kann nicht entfernt werden ...
 STR_ERROR_MUST_REMOVE_RAILWAY_STATION_FIRST                     :{WHITE}Bahnhof muss erst abgerissen werden
+STR_ERROR_CAN_T_BUILD_WAREHOUSE                                 :{WHITE}Lagerhalle kann hier nicht gebaut werden ...
+STR_ERROR_WAREHOUSE_NEEDS_STATION                               :{WHITE}... eine Lagerhalle muss an eine eigene Station grenzen
 STR_ERROR_CAN_T_REMOVE_BUS_STATION                              :{WHITE}Bushaltestelle kann nicht entfernt werden ...
 STR_ERROR_CAN_T_REMOVE_TRUCK_STATION                            :{WHITE}Lkw-Ladestelle kann nicht entfernt werden ...
 STR_ERROR_CAN_T_REMOVE_PASSENGER_TRAM_STATION                   :{WHITE}Straßenbahnhaltestelle kann nicht entfernt werden ...

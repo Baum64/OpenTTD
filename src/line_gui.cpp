@@ -174,7 +174,7 @@ static void CheckLineStations(Line &line, const Vehicle *front)
 			const uint waiting = ge.TotalCount();
 			line.waiting = std::max(line.waiting.value_or(0), waiting);
 
-			if (waiting * 100 >= GetStationCargoCapacity(st) * LINE_STORAGE_FULL_PERCENT) {
+			if (waiting * 100 >= GetStationStorage(st).GetCapacity(CargoSpec::Get(line.cargo)) * LINE_STORAGE_FULL_PERCENT) {
 				line.hints.emplace_back(LineHintType::StorageFull, st->xy, waiting, st->index);
 			} else {
 				uint queue = 0;

@@ -18,6 +18,7 @@
 #include "viewport_func.h"
 #include "command_func.h"
 #include "waypoint_func.h"
+#include "warehouse_gui.h"
 #include "newgrf_badge_gui.h"
 #include "newgrf_station.h"
 #include "company_base.h"
@@ -448,6 +449,7 @@ struct BuildRailToolbarWindow : Window {
 	BuildRailToolbarWindow(WindowDesc &desc, RailType railtype) : Window(desc), railtype(railtype)
 	{
 		this->CreateNestedTree();
+		if (NWidgetStacked *sel = this->GetWidget<NWidgetStacked>(WID_RAT_WAREHOUSE_SEL); sel != nullptr) sel->SetDisplayedPlane(HasWarehouses() ? 0 : SZSP_NONE);
 		this->FinishInitNested(TransportType::Rail);
 		this->DisableWidget(WID_RAT_REMOVE);
 		this->OnInvalidateData();
@@ -634,6 +636,11 @@ struct BuildRailToolbarWindow : Window {
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
 		if (widget < WID_RAT_BUILD_NS) return;
+
+		if (widget == WID_RAT_WAREHOUSE) {
+			ToggleBuildWarehouseWindow(this);
+			return;
+		}
 
 		_remove_button_clicked = false;
 
@@ -951,6 +958,9 @@ static constexpr std::initializer_list<NWidgetPart> _nested_build_rail_widgets =
 						SetFill(0, 1), SetToolbarMinimalSize(1), SetSpriteTip(SPR_IMG_REMOVE, STR_RAIL_TOOLBAR_TOOLTIP_TOGGLE_BUILD_REMOVE_FOR),
 		NWidget(WWT_IMGBTN, Colours::DarkGreen, WID_RAT_CONVERT_RAIL),
 						SetFill(0, 1), SetToolbarMinimalSize(1), SetSpriteTip(SPR_IMG_CONVERT_RAIL, STR_RAIL_TOOLBAR_TOOLTIP_CONVERT_RAIL),
+		NWidget(NWID_SELECTION, Colours::Invalid, WID_RAT_WAREHOUSE_SEL),
+			NWidget(WWT_PUSHTXTBTN, Colours::DarkGreen, WID_RAT_WAREHOUSE), SetFill(0, 1), SetStringTip(STR_WAREHOUSE_BUTTON, STR_WAREHOUSE_BUTTON_TOOLTIP),
+		EndContainer(),
 	EndContainer(),
 };
 

@@ -1077,7 +1077,10 @@ static CommandCost CheckFlatLandRailStation(TileIndex tile_cur, TileIndex north_
 				}
 			}
 		}
-		ret = Command<Commands::LandscapeClear>::Do(flags, tile_cur);
+		/* The sea would take back the land below a warehouse. */
+		DoCommandFlags clear_flags = flags;
+		if (IsWarehouseSpec(statspec)) clear_flags.Set(DoCommandFlag::NoWater);
+		ret = Command<Commands::LandscapeClear>::Do(clear_flags, tile_cur);
 		if (ret.Failed()) return ret;
 		cost.AddCost(ret.GetCost());
 	}
@@ -1361,10 +1364,17 @@ static CommandCost CalculateRailStationCost(TileArea tile_area, DoCommandFlags f
 	bool length_price_ready = true;
 	uint8_t tracknum = 0;
 	int allowed_z = -1;
+	const bool warehouse = IsWarehouseSpec(StationClass::Get(spec_class)->GetSpec(spec_index));
 	for (TileIndex cur_tile : tile_area) {
 		/* Clear the land below the station. */
 		CommandCost ret = CheckFlatLandRailStation(cur_tile, tile_area.tile, allowed_z, flags, axis, station, rt, affected_vehicles, spec_class, spec_index, plat_len, numtracks);
 		if (ret.Failed()) return ret;
+
+		if (warehouse) {
+			if (!IsRailStationTile(cur_tile)) cost.AddCost(ret.GetCost());
+			if (!IsWarehouseTile(cur_tile)) cost.AddCost(GetWarehouseBuildCost());
+			continue;
+		}
 
 		/* Only add _price[Price::BuildStationRailLength] once for each valid plat_len. */
 		if (tracknum == numtracks) {
@@ -1480,6 +1490,9 @@ CommandCost CmdBuildRailStation(DoCommandFlags flags, TileIndex tile_org, RailTy
 	Station *st = nullptr;
 	ret = FindJoiningStation(est, station_to_join, adjacent, new_location, &st);
 	if (ret.Failed()) return ret;
+
+	/* A warehouse can't be served on its own. */
+	if (st == nullptr && IsWarehouseSpec(cls->GetSpec(spec_index))) return CommandCost(STR_ERROR_WAREHOUSE_NEEDS_STATION);
 
 	ret = BuildStationPart(&st, flags, reuse, new_location, StationNaming::Rail);
 	if (ret.Failed()) return ret;
@@ -1924,8 +1937,8 @@ CommandCost RemoveRailStation(T *st, DoCommandFlags flags, Money removal_cost)
 	CommandCost cost(ExpensesType::Construction);
 	/* clear all areas of the station */
 	for (TileIndex tile : ta) {
-		/* only remove tiles that are actually train station tiles */
-		if (st->TileBelongsToRailStation(tile)) {
+		/* Only remove tiles that are actually train station tiles. Warehouses may serve other parts of the station. */
+		if (st->TileBelongsToRailStation(tile) && !IsWarehouseTile(tile)) {
 			std::vector<T*> affected_stations; // dummy
 			CommandCost ret = RemoveFromRailBaseStation(TileArea(tile, 1, 1), affected_stations, flags, removal_cost, false);
 			if (ret.Failed()) return ret;
@@ -1948,6 +1961,8 @@ static CommandCost RemoveRailStation(TileIndex tile, DoCommandFlags flags)
 	if (_current_company == OWNER_WATER) {
 		return Command<Commands::RemoveFromRailStation>::Do(DoCommandFlag::Execute, tile, TileIndex{}, false);
 	}
+
+	if (IsWarehouseTile(tile)) return Command<Commands::RemoveFromRailStation>::Do(flags, tile, TileIndex{}, false);
 
 	Station *st = Station::GetByTile(tile);
 	CommandCost cost = RemoveRailStation(st, flags, _price[Price::ClearStationRail]);
@@ -3652,7 +3667,7 @@ static void GetTileDesc_Station(TileIndex tile, TileDesc &td)
 	StringID str;
 	switch (GetStationType(tile)) {
 		default: NOT_REACHED();
-		case StationType::Rail:     str = STR_LAI_STATION_DESCRIPTION_RAILROAD_STATION; break;
+		case StationType::Rail:     str = IsWarehouseTile(tile) ? STR_LAI_STATION_DESCRIPTION_WAREHOUSE : STR_LAI_STATION_DESCRIPTION_RAILROAD_STATION; break;
 		case StationType::Airport:
 			str = (IsHangar(tile) ? STR_LAI_STATION_DESCRIPTION_AIRCRAFT_HANGAR : STR_LAI_STATION_DESCRIPTION_AIRPORT);
 			break;
@@ -3962,27 +3977,99 @@ static void TruncateCargo(const CargoSpec *cs, GoodsEntry *ge, uint amount = UIN
 }
 
 /**
- * Get the capacity of a station, which applies to each cargo type separately.
- * It is not cached, so it needs no savegame changes and is the same for all network clients.
- * @param st The station to get the capacity of.
- * @return Capacity per cargo type, in cargo units.
+ * Check whether cargo keeps in a storage. Passengers, mail and livestock don't.
+ * @param cs The type of cargo.
+ * @return True iff the cargo is durable.
  */
-uint GetStationCargoCapacity(const Station *st)
+bool IsDurableCargo(const CargoSpec *cs)
+{
+	return !cs->classes.Any({CargoClass::Passengers, CargoClass::Mail}) && cs->label != CT_LIVESTOCK;
+}
+
+/**
+ * Check whether a custom rail station is one of the warehouses of the NewGRF "Industrial Stations Renewal".
+ * None of them has any track.
+ * @param spec The station specification, or \c nullptr.
+ * @return True iff it is a warehouse.
+ */
+bool IsWarehouseSpec(const StationSpec *spec)
+{
+	static const GrfID WAREHOUSE_GRFID{"\x4A\x43\x00\x02"}; ///< Industrial Stations Renewal.
+	static const uint FIRST_WAREHOUSE = 112; ///< Local ID of the large warehouse, followed by the small, modern and brick ones.
+	static const uint LAST_WAREHOUSE = 115; ///< Local ID of the brick warehouse.
+
+	return spec != nullptr && spec->grf_prop.grfid == WAREHOUSE_GRFID && IsInsideMM(spec->grf_prop.local_id, FIRST_WAREHOUSE, LAST_WAREHOUSE + 1);
+}
+
+/**
+ * Check whether a tile is a warehouse.
+ * @param tile The tile to check.
+ * @return True iff it is a warehouse of any station.
+ */
+bool IsWarehouseTile(TileIndex tile)
+{
+	return IsTileType(tile, TileType::Station) && IsRailStation(tile) && IsWarehouseSpec(GetStationSpec(tile));
+}
+
+/**
+ * Get the price of a warehouse.
+ * @return Cost for each tile, without clearing the land.
+ */
+Money GetWarehouseBuildCost()
+{
+	static const int WAREHOUSE_COST_FACTOR = 33; ///< Compared to a tile of a rail station.
+	return _price[Price::BuildStationRail] * WAREHOUSE_COST_FACTOR;
+}
+
+/**
+ * Get the additional room in warehouses.
+ * @param cs The type of cargo.
+ * @return Number of units, 0 for cargo that doesn't keep.
+ */
+uint StationStorage::GetWarehouseCapacity(const CargoSpec *cs) const
+{
+	return IsDurableCargo(cs) ? this->warehouse : 0;
+}
+
+/**
+ * Get the maximum amount of cargo that can be stored at a station.
+ * Additional cargo is refused. Transferred cargo may exceed the capacity for a short time.
+ * @param cs The type of cargo.
+ * @return Number of units.
+ */
+uint StationStorage::GetCapacity(const CargoSpec *cs) const
+{
+	static const uint MAX_CAPACITY = 1 << 15; ///< Upper limit for very large stations.
+	return std::min(this->general + this->GetWarehouseCapacity(cs), MAX_CAPACITY);
+}
+
+/**
+ * Get the room for waiting cargo at a station.
+ * @param st The station to check.
+ * @return The room for each type of cargo.
+ */
+StationStorage GetStationStorage(const Station *st)
 {
 	static const uint BASE_CAPACITY = 200; ///< Capacity independent of the size of the station.
 	static const uint CAPACITY_PER_TILE = 100; ///< Additional capacity for each station tile.
-	static const uint MAX_CAPACITY = 1 << 15; ///< Upper limit for very large stations.
+	static const uint CAPACITY_PER_WAREHOUSE = 500; ///< Additional capacity for each tile with a warehouse.
 
-	uint tiles = 0;
+	StationStorage storage{.general = BASE_CAPACITY};
 	if (st->industry != nullptr) {
 		/* Players can't extend neutral stations (oil rigs), so use the size of the industry. */
-		tiles = st->industry->location.w * st->industry->location.h;
-	} else {
-		for (TileIndex tile : st->spread) {
-			if (IsTileType(tile, TileType::Station) && GetStationIndex(tile) == st->index) tiles++;
+		storage.general += st->industry->location.w * st->industry->location.h * CAPACITY_PER_TILE;
+		return storage;
+	}
+
+	for (TileIndex tile : st->spread) {
+		if (!IsTileType(tile, TileType::Station) || GetStationIndex(tile) != st->index) continue;
+		if (IsWarehouseTile(tile)) {
+			storage.warehouse += CAPACITY_PER_WAREHOUSE;
+		} else {
+			storage.general += CAPACITY_PER_TILE;
 		}
 	}
-	return std::min(BASE_CAPACITY + tiles * CAPACITY_PER_TILE, MAX_CAPACITY);
+	return storage;
 }
 
 /**
@@ -4035,7 +4122,7 @@ static bool DecayCargo(const CargoSpec *cs, GoodsEntry *ge)
 static void UpdateStationRating(Station *st)
 {
 	bool waiting_changed = false;
-	const uint capacity = GetStationCargoCapacity(st);
+	const StationStorage storage = GetStationStorage(st);
 
 	byte_inc_sat(&st->time_since_load);
 	byte_inc_sat(&st->time_since_unload);
@@ -4060,8 +4147,11 @@ static void UpdateStationRating(Station *st)
 		if (ge->time_since_pickup == 255 && _settings_game.order.selectgoods) {
 			ge->status.Reset(GoodsEntry::State::Rating);
 			ge->last_speed = 0;
-			ge->GetOrCreateHistory().lost += ge->TotalCount();
-			TruncateCargo(cs, ge);
+			/* Durable cargo waits for a later pickup, but no more is added. */
+			if (!IsDurableCargo(cs)) {
+				ge->GetOrCreateHistory().lost += ge->TotalCount();
+				TruncateCargo(cs, ge);
+			}
 			waiting_changed = true;
 			continue;
 		}
@@ -4069,6 +4159,8 @@ static void UpdateStationRating(Station *st)
 		bool skip = false;
 		int rating = 0;
 		uint waiting = ge->AvailableCount();
+		const uint capacity = storage.GetCapacity(cs);
+		const bool durable = IsDurableCargo(cs);
 
 		/* num_dests is at least 1 if there is any cargo as
 		 * StationID::Invalid() is also a destination.
@@ -4082,6 +4174,10 @@ static void UpdateStationRating(Station *st)
 		 * StationID::Invalid() is the only destination.
 		 */
 		uint waiting_avg = waiting / (num_dests + 1);
+
+		/* Cargo in a warehouse doesn't annoy anybody. */
+		uint stored = storage.GetWarehouseCapacity(cs);
+		uint waiting_outside = (waiting > stored ? waiting - stored : 0) / (num_dests + 1);
 
 		if (_cheats.station_rating.value) {
 			ge->rating = rating = MAX_STATION_RATING;
@@ -4142,8 +4238,9 @@ static void UpdateStationRating(Station *st)
 			ge->rating = rating = ClampTo<uint8_t>(or_ + Clamp(rating - or_, -2, 2));
 
 			/* if rating is <= 64 and more than 100 items waiting on average per destination,
-			 * remove some random amount of goods from the station */
-			if (rating <= 64 && waiting_avg >= 100) {
+			 * remove some random amount of goods from the station.
+			 * Durable cargo doesn't vanish just because the service is bad. */
+			if (!durable && rating <= 64 && waiting_avg >= 100) {
 				int dec = Random() & 0x1F;
 				if (waiting_avg < 200) dec &= 7;
 				waiting -= (dec + 1) * num_dests;
@@ -4151,7 +4248,7 @@ static void UpdateStationRating(Station *st)
 			}
 
 			/* if rating is <= 127 and there are any items waiting, maybe remove some goods. */
-			if (rating <= 127 && waiting != 0) {
+			if (!durable && rating <= 127 && waiting != 0) {
 				uint32_t r = Random();
 				if (rating <= (int)GB(r, 0, 7)) {
 					/* Need to have int, otherwise it will just overflow etc. */
@@ -4181,7 +4278,7 @@ static void UpdateStationRating(Station *st)
 				TruncateCargo(cs, ge, old_waiting - waiting);
 			} else {
 				/* If the average number per next hop is low, be more forgiving. */
-				ge->max_waiting_cargo = waiting_avg;
+				ge->max_waiting_cargo = waiting_outside;
 			}
 		}
 
@@ -4528,7 +4625,7 @@ static uint UpdateStationWaiting(Station *st, CargoType cargo, uint amount, Sour
 	if (amount == 0) return 0;
 
 	/* A full station refuses new cargo. */
-	uint capacity = GetStationCargoCapacity(st);
+	uint capacity = GetStationStorage(st).GetCapacity(CargoSpec::Get(cargo));
 	uint stored = ge.TotalCount();
 	if (stored >= capacity) return 0;
 	amount = std::min(amount, capacity - stored);

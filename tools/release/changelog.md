@@ -2,6 +2,15 @@
 
 Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-deutschland.yml`).
 
+## v0.8
+
+**Lagerhallen (alle Karten, auch in laufenden Spielen)**
+- Neuer Knopf „Lagerhalle“ in den Bauleisten für Straße, Bahn und Hafen, mit vier Gebäuden zur Auswahl. Eine Halle muss an eine eigene Station grenzen und kostet 149 k€ je Feld.
+- Sie fasst 500 Einheiten je Frachtart zusätzlich. Was in der Halle liegt, verschlechtert die Bewertung nicht. Fahrgäste, Post und Vieh haben nichts davon.
+
+**Weniger Schwund**
+- Erz, Kohle, Stahl und andere haltbare Fracht geht nicht mehr verloren, nur weil eine Station schlecht bewertet ist. Es bleibt bei etwa 1 % im Monat (Getreide 10 %, Güter 5 %).
+
 ## v0.7
 
 **Schiffe (Karten Braunschweig, Nordsee, Steiermark, nur in neuen Spielen)**
