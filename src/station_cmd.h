@@ -48,4 +48,6 @@ DEF_CMD_TRAIT(Commands::OpenCloseAirport, CmdOpenCloseAirport, {}, CommandType::
 
 void CcMoveStationName(Commands, const CommandCost &result, StationID station_id);
 
+CommandCallback CcWarehouse;
+
 #endif /* STATION_CMD_H */

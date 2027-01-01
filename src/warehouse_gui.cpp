@@ -81,7 +81,12 @@ static RailType GetWarehouseRailType()
 	return RAILTYPE_RAIL;
 }
 
-static void CcWarehouse(Commands, const CommandCost &result, TileIndex tile)
+/**
+ * Callback after building a warehouse. Must be listed in network_command.cpp, like all command callbacks.
+ * @param result The result of the command.
+ * @param tile The tile of the warehouse.
+ */
+void CcWarehouse(Commands, const CommandCost &result, TileIndex tile)
 {
 	if (result.Failed()) return;
 	if (_settings_client.sound.confirm) SndPlayTileFx(SND_20_CONSTRUCTION_RAIL, tile);

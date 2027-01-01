@@ -314,7 +314,11 @@ Auf Wunsch des Nutzers, Etappe C des Konzepts. Vier Gebäude aus „Industrial S
 - Die vier Gebäude zählen auch dann als Halle, wenn sie über die normale Bahnhofsauswahl gebaut sind, auch in alten Spielständen.
 - Geprüft auf Kopien von Spielständen: Preis, Platz, Abriss, Ablehnung ohne Station, Speichern und Laden. 30.000 Ticks (13,5 Monate) ohne Abholung: Kohle 900 statt 400 t,
   Eisenerz 709 statt 300 t. Netzwerk auf einem Rechner: Mitspieler baut sieben Hallen, rund 45 Sekunden ohne Abweichung.
-- Nicht geprüft: Bedienung mit der Maus, Wirkung auf den Gewinn.
+- Absturz beim ersten Bau mit der Maus (01.01.2027, behoben): `CcWarehouse` fehlte in der Liste `_callback_tuple` (`src/network/network_command.cpp`). Jeder neue Callback
+  eines Befehls muss dort stehen. Fenster deshalb in einem Build mit Asserts über `OnPlaceMouseUp` testen, nicht nur den Befehl.
+- Danach über das Fenster geprüft: alle drei Leisten, beide Richtungen, Stationsauswahl mit Strg, als Mitspieler im Netzwerk.
+- Wie bei normalen Bahnhofsfeldern gilt: Eine Halle über einen eigenen Bahnsteig gezogen ersetzt ihn.
+- Nicht geprüft: Wirkung auf den Gewinn.
 
 ## Transportkosten (nur `braunschweig*`, Stand 30.12.2026)
 Ziel: Verhältnisse näher an der Wirklichkeit, ohne echte Gewinnspannen von wenigen Prozent. Kosten aus Betrieb und Kaufpreis je Tonne
