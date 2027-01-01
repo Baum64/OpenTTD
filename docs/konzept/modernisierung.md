@@ -1,6 +1,6 @@
 # Konzept: Das Spiel weiter modernisieren
 
-Stand 01.01.2027. **Etappe A ist eingebaut** (Jahreszeiten und Linienübersicht, siehe `CLAUDE.md`), alles andere ist ein Vorschlag.
+Stand 01.01.2027. **Etappe A ist eingebaut** (Jahreszeiten und Linienübersicht, siehe `CLAUDE.md`), aus Etappe B die Lieferverträge für Braunschweig. Alles andere ist ein Vorschlag.
 
 ## Kurzfassung
 
@@ -71,7 +71,11 @@ Quelle anklicken, Ziel anklicken, fertig. Der Assistent zeigt vorher, was es kos
 
 ## 2. Wirtschaft: Ziele, für die sich Geld lohnt
 
-### 2.1 Lieferverträge (Aufwand: mittel, ohne C++)
+### 2.1 Lieferverträge (eingebaut für Braunschweig, ohne C++)
+
+![Angebote und laufende Verträge in der Chronik](bilder/liefervertraege.png)
+
+Anders als unten vorgeschlagen kommt die Anzahlung erst mit der ersten Lieferung, sonst könnte man zusagen, kassieren und nie liefern. Auch die Zeit läuft erst ab dann. Verträge, um die zwei Firmen wetteifern, gibt es noch nicht. Das Skript steckt fest im Szenario, laufende Spielstände lassen sich nicht nachrüsten. Es folgt der ursprüngliche Vorschlag.
 
 Werke bieten Verträge an, du wählst aus:
 
@@ -184,7 +188,6 @@ Etappe A macht das Spiel sofort schöner und übersichtlicher, ohne das Gleichge
 
 ## Was du entscheiden musst
 
-Entschieden am 01.01.2027: Etappe A zuerst, dünner Schnee.
+Entschieden am 01.01.2027: Etappe A zuerst, dünner Schnee. Verträge nur mit Prämien, wie empfohlen.
 
-1. **Verträge:** Nur Prämien oder auch Strafen? Ich empfehle nur Prämien.
-2. **C++:** Sind die Ausnahmen auch für Schatten, Assistent, Lagerhalle und Abstand in Ordnung?
+1. **C++:** Sind die Ausnahmen auch für Schatten, Assistent, Lagerhalle und Abstand in Ordnung?

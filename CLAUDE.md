@@ -118,7 +118,23 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 - „+“ nutzt den neuen Befehl `AddVehicleToLine` (`src/vehicle_cmd.cpp`): kopiert mit geteilten Aufträgen im nächsten Depot und startet. Host und Mitspieler
   brauchen denselben Build. „-“ nutzt vorhandene Befehle und verkauft nie von selbst.
 - Geprüft auf einer Kopie des Spielstands vom 31.12.: Kaufen, Ins-Depot-Schicken, alle Spalten; neun der zehn Hinweise mit künstlichen Werten. Netzwerk auf einem Rechner
-  (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Nicht geprüft: Flugzeuge, lange Netzwerkspiele, Bedienung mit der Maus.
+  (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Fluglinien erscheinen richtig (Spielstand vom 01.01.).
+
+## Lieferverträge (nur `braunschweig`, Stand 01.01.2027, noch in keinem Release)
+Spielskript `bin/game/liefervertraege/` (Squirrel, kein C++), Etappe B des Konzepts. Werke bieten jeder Firma drei Verträge an, bedient wird alles in der Chronik
+(Seiten „Angebote“ und „deine Verträge“), den Fortschritt zeigt auch die Zielliste. Nur Prämien, keine Strafen (so vorgeschlagen, vom Nutzer nicht beanstandet).
+- Ein Vertrag: dreimal je 12 Minuten eine Menge zum Werk liefern, egal woher. Die Zeit läuft ab der ersten Lieferung, Überschuss zählt fürs nächste Ziel.
+- Menge: 40 % der Förderung der nächsten Quelle, höchstens 1.200, je erfülltem Vertrag mehr. Prämie je Ziel: 12 % des Fuhrlohns (Erz, 1.000 t, 37 Felder: 105 k€).
+  Anzahlung: halbe Prämie bei der ersten Lieferung, nicht bei Zusage, sonst wäre Zusagen ohne Liefern lohnend. Am Ende noch einmal eine Prämie je erreichtem Ziel.
+- Angeboten werden nur Werke, die in den letzten 12 Minuten niemand mit der Fracht beliefert hat. Werte stehen als Konstanten am Anfang von `main.nut`.
+- Das Szenario speichert nur den Namen des Skripts. Nach jedem Neubau (`industrie_bauen.py`, `wald_bauen.py`) als Letztes `skript_einsetzen.py braunschweig_industrie`.
+  Laufende Spielstände bekommen keine Verträge. Das Skript läuft nur beim Host, die Texte kommen mit dem Spielstand zum Mitspieler.
+- Spielstände merken sich die Version aus `info.nut`. Ändert sich der Aufbau der gespeicherten Daten, `GetVersion` erhöhen und `Load` alte Daten lesen lassen.
+- Seiten nie komplett neu aufbauen: Jeder Befehl kostet einen Tick, und das Fenster der Chronik merkt sich Zeiger auf gelöschte Zeilen bis zum nächsten Bild.
+- Die Förderung des ersten Monats ist erst nach dem zweiten abrufbar, deshalb kommen die ersten Angebote nach rund zwei Minuten.
+- `liefervertragstest.py` (auch `nordsee`, `steiermark`): Zahlungen, Ende, Speichern und Laden, bestanden auf allen drei Karten. Netzwerk auf einem Rechner: Mitspieler
+  tauscht ein Angebot und kündigt, keine Abweichung. Schließt ein Werk oder geht eine Firma pleite, läuft das Skript weiter (Ereignisse künstlich ausgelöst).
+  Nicht geprüft: Spielspaß und Höhe der Prämien im echten Spiel, Bedienung mit der Maus.
 
 ## Jahreszeiten (Stand 01.01.2027, noch in keinem Release)
 `src/season.cpp`, Einstellung `gui.seasons` (ab Werk an). Vom Nutzer gewählt: dünner Schnee, Gras bleibt sichtbar. Nur Anzeige, keine Wirkung auf Spielstand und Mehrspieler.
@@ -339,6 +355,8 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/wikidata/schutzgebiete_abrufen.py        # Nationalparks und Naturschutzgebiete, mit --neu frisch
 ../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
+../.venv/bin/python tools/karte/skript_einsetzen.py braunschweig_industrie   # Lieferverträge, nur Braunschweig, nach wald_bauen.py
+../.venv/bin/python tools/karte/liefervertragstest.py             # Zahlungen, Speichern und Laden der Lieferverträge
 ../.venv/bin/python tools/karte/industrietest.py niedersachsen     # alle Industrien nach drei Jahren noch da, alle Quellen fördern
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein
@@ -589,6 +607,11 @@ Vor v0.6 (31.12.2026) bestanden: Industrietest auf allen fünf Karten, Schutztes
 Liefer-, Zug- und Lagertest auf allen fünf Karten, Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest (Niedersachsen: netz,
 zweigleisig, uebergang), Umlade-, Autobahn-, Bezahl- und Stufentest, ctest 105/105. Im Schiffstest `braunschweig aller` finden zwei Schiffe
 wie zuvor nicht aus der Werft in Braunschweig, Westrand–Hannover läuft. Ein Netzwerkspiel wurde nicht wiederholt.
+
+Vor v0.7 (01.01.2027) bestanden: Industrietest und Lagertest (Nordsee mit `Getreide`) auf allen fünf Karten, Schutztest (ohne Steiermark, siehe dort), Schiffstest
+auf neun Strecken, Liefer- und Zugtest auf allen fünf Karten, Liefervertragstest (drei Karten), Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest
+(Niedersachsen: netz, zweigleisig, uebergang), Umlade-, Autobahn-, Bohrinsel-, Bezahl- und Stufentest, ctest 109/109. Netzwerkspiel auf einem
+Rechner: Server und ein Mitspieler, vier Minuten mit 20 Fahrzeugen ohne Abweichung.
 
 ## Auswertung des ersten Spiels zu zweit (29.12.2026)
 Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. Endstand: Firma A 482.939 ohne Kredit,

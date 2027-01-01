@@ -12,11 +12,17 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Die Landschaft wechselt mit dem Kalender: buntes Laub im Herbst, dünner Schnee im Winter, frisches Grün im Frühling. Eine Jahreszeit dauert auf den Karten Braunschweig, Nordsee und Steiermark 5 Minuten, sonst 15.
 - Das ändert nur die Grafik. Abschalten: Einstellungen → Oberfläche → Kartenansichten → „Jahreszeiten in der Landschaft“.
 
+**Lieferverträge (Karte Braunschweig, nur in neuen Spielen)**
+- Werke bieten dir Verträge an: dreimal innerhalb von je 12 Minuten eine Menge liefern. Dafür gibt es Prämien bei der ersten Lieferung, je erreichtem Ziel und am Ende. Strafen gibt es nicht.
+- Du findest sie in der Chronik. Drei Angebote stehen immer zur Wahl, bis zu drei Verträge laufen gleichzeitig. Nach jedem voll erfüllten Vertrag werden die neuen größer.
+- Zu zweit bekommt jede Firma ihre eigenen Angebote.
+
 **Linienübersicht**
 - Neues Fenster mit allen Linien (Strg+L oder Menü der Finanzen): Gewinn, Auslastung, wartende Fracht und ein Hinweis, was nicht stimmt. Zum Beispiel Verlust, volles Lager, verirrte oder zu alte Fahrzeuge.
 - „+ Fahrzeug“ kauft ein weiteres Fahrzeug im nächsten Depot und schickt es los. „- Fahrzeug“ schickt eines ins Depot, ein zweiter Klick verkauft es, sobald es dort steht.
 
 **Oberfläche**
+- Die Meldung zur kurzen Landebahn erklärt jetzt, was sie bedeutet: Düsenflugzeuge stürzen auf kleinen Flughäfen viel häufiger ab.
 - Die Kaufliste für Fahrzeuge öffnet mit bis zu sieben statt fünf Zeilen.
 
 ## v0.6
