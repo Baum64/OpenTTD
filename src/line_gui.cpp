@@ -16,6 +16,7 @@
 #include "gfx_func.h"
 #include "gui.h"
 #include "industry.h"
+#include "line.h"
 #include "order_base.h"
 #include "palette_func.h"
 #include "station_base.h"
@@ -68,6 +69,7 @@ struct LineHint {
 struct Line {
 	std::vector<VehicleID> vehicles{}; ///< The vehicles.
 	bool shared = true; ///< Whether all of them share their orders.
+	bool keep_distance = false; ///< Whether they keep their distance.
 	VehicleType type = VehicleType::Invalid; ///< Type of the vehicles.
 	CargoType cargo = INVALID_CARGO; ///< Cargo with the largest capacity.
 	StationID from = StationID::Invalid(); ///< First station.
@@ -234,48 +236,6 @@ static void CheckLineVehicles(Line &line)
 }
 
 /**
- * Get the cargo a vehicle has the largest capacity for.
- * @param v The vehicle.
- * @return The cargo, or #INVALID_CARGO if it cannot carry anything.
- */
-static CargoType GetMainCargo(const Vehicle *v)
-{
-	CargoArray capacity{};
-	for (const Vehicle *u = v; u != nullptr; u = u->Next()) {
-		if (IsValidCargoType(u->cargo_type)) capacity[u->cargo_type] += u->cargo_cap;
-	}
-	auto most = std::ranges::max_element(capacity);
-	return *most > 0 ? static_cast<CargoType>(std::distance(std::begin(capacity), most)) : INVALID_CARGO;
-}
-
-/** What vehicles need to have in common to belong to the same line. */
-struct LineKey {
-	VehicleType type; ///< Type of the vehicle.
-	CargoType cargo; ///< Cargo with the largest capacity.
-	std::vector<StationID> stations; ///< Stations in the order they are visited, starting with the lowest number.
-	VehicleID single; ///< The first vehicle of the shared orders when there are no stations to compare, otherwise invalid.
-
-	auto operator<=>(const LineKey &) const = default;
-
-	/**
-	 * Create the key of a vehicle.
-	 * @param v The vehicle.
-	 */
-	LineKey(const Vehicle *v) : type(v->type), cargo(GetMainCargo(v)), single(VehicleID::Invalid())
-	{
-		for (const Order &order : v->Orders()) {
-			if (order.IsType(OT_GOTO_STATION)) this->stations.push_back(order.GetDestination().ToStationID());
-		}
-		if (this->stations.size() < 2) {
-			this->single = v->FirstShared()->index;
-		} else {
-			/* It does not matter where the orders start. */
-			std::ranges::rotate(this->stations, std::ranges::min_element(this->stations));
-		}
-	}
-};
-
-/**
  * Collect everything about a line.
  * @param vehicles The vehicles of the line, there must be at least one.
  * @return The line.
@@ -293,6 +253,7 @@ static Line BuildLine(const std::vector<const Vehicle *> &vehicles)
 	for (const Vehicle *v : vehicles) {
 		line.vehicles.push_back(v->index);
 		line.shared &= v->FirstShared() == front->FirstShared();
+		line.keep_distance |= v->vehicle_flags.Test(VehicleFlag::KeepDistance);
 		line.profit_this_year += v->GetDisplayProfitThisYear();
 		line.profit_last_year += v->GetDisplayProfitLastYear();
 		if (auto it = _vehicle_loads.find(v->index); it != _vehicle_loads.end()) {
@@ -486,6 +447,9 @@ struct LineOverviewWindow : Window {
 		this->SetWidgetsDisabledState(line == nullptr, WID_LO_LOCATE, WID_LO_VEHICLES, WID_LO_ORDERS);
 		this->SetWidgetDisabledState(WID_LO_ADD, line == nullptr || line->stations < 2);
 		this->SetWidgetDisabledState(WID_LO_REMOVE, line == nullptr || GetVehicleToRemove(*line) == nullptr);
+		const Vehicle *front = line == nullptr ? nullptr : Vehicle::GetIfValid(line->vehicles.front());
+		this->SetWidgetDisabledState(WID_LO_SPACING, front == nullptr || (!line->keep_distance && !CanKeepDistance(front)));
+		this->SetWidgetLoweredState(WID_LO_SPACING, line != nullptr && line->keep_distance);
 		this->SetWidgetLoweredState(WID_LO_PROBLEMS_ONLY, problems_only);
 	}
 
@@ -541,6 +505,26 @@ struct LineOverviewWindow : Window {
 	}
 
 	/**
+	 * Get the text about the distance between the vehicles of a line.
+	 * @param line The line.
+	 * @return The text.
+	 */
+	static std::string GetSpacingText(const Line &line)
+	{
+		auto it = std::ranges::find_if(line.vehicles, [](VehicleID id) {
+			const Vehicle *v = Vehicle::GetIfValid(id);
+			return v != nullptr && v->vehicle_flags.Test(VehicleFlag::KeepDistance);
+		});
+		if (it == line.vehicles.end()) return {};
+		const Vehicle *v = Vehicle::Get(*it);
+		if (!CanKeepDistance(v)) return GetString(STR_LINES_DETAILS_SPACING_NO_EFFECT);
+		if (line.vehicles.size() < 2) return GetString(STR_LINES_DETAILS_SPACING_SINGLE);
+		const LineSpacing spacing = GetLineSpacing(v);
+		if (spacing.interval == 0) return GetString(STR_LINES_DETAILS_SPACING_MEASURING, spacing.station);
+		return GetString(STR_LINES_DETAILS_SPACING, std::max(1, spacing.interval / Ticks::DAY_TICKS), spacing.station);
+	}
+
+	/**
 	 * Get the text about the selected line.
 	 * @return The text.
 	 */
@@ -551,6 +535,7 @@ struct LineOverviewWindow : Window {
 
 		std::string text = GetString(STR_LINES_DETAILS, line->name, line->vehicles.size(), line->profit_this_year, line->profit_last_year);
 		if (!line->shared) text += "\n" + GetString(STR_LINES_DETAILS_NOT_SHARED);
+		if (line->keep_distance) text += "\n" + GetSpacingText(*line);
 		for (const LineHint &hint : line->hints) text += "\n" + GetHintDetails(*line, hint);
 		if (line->hints.empty()) text += "\n" + GetString(STR_LINES_DETAILS_NONE);
 		return text;
@@ -730,6 +715,10 @@ struct LineOverviewWindow : Window {
 				if (v != nullptr) Command<Commands::AddVehicleToLine>::Post(GetCmdBuildVehMsg(v->type), v->index);
 				break;
 
+			case WID_LO_SPACING:
+				if (v != nullptr) Command<Commands::SetLineSpacing>::Post(STR_ERROR_CAN_T_CHANGE_LINE, v->index, !line->keep_distance);
+				break;
+
 			case WID_LO_REMOVE:
 				if (line == nullptr) return;
 				if (line->vehicles.size() == 1) {
@@ -792,6 +781,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_line_overview_widget
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_LO_LOCATE), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_LINES_LOCATE, STR_LINES_LOCATE_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_LO_VEHICLES), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_LINES_VEHICLES, STR_LINES_VEHICLES_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_LO_ORDERS), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_LINES_ORDERS, STR_LINES_ORDERS_TOOLTIP),
+			NWidget(WWT_TEXTBTN, Colours::Grey, WID_LO_SPACING), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_LINES_SPACING, STR_LINES_SPACING_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_LO_ADD), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_LINES_ADD, STR_LINES_ADD_TOOLTIP),
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_LO_REMOVE), SetFill(1, 0), SetResize(1, 0), SetStringTip(STR_LINES_REMOVE, STR_LINES_REMOVE_TOOLTIP),
 		EndContainer(),

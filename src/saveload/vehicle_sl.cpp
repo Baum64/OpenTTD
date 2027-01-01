@@ -780,6 +780,11 @@ public:
 		SaveLoad::Variable<VarFileType::U64>("depot_unbunching_last_departure", SLE_OBJECT_ADDRESS(Vehicle, depot_unbunching_last_departure), SaveLoadVersion::DepotUnbunching),
 		SaveLoad::Variable<VarFileType::U64>("depot_unbunching_next_departure", SLE_OBJECT_ADDRESS(Vehicle, depot_unbunching_next_departure), SaveLoadVersion::DepotUnbunching),
 		SaveLoad::Variable<VarFileType::I32>("round_trip_time", SLE_OBJECT_ADDRESS(Vehicle, round_trip_time), SaveLoadVersion::DepotUnbunching),
+
+		/* Fields are found by name, savegames without these just keep the defaults. */
+		SaveLoad::Variable<VarFileType::U64>("line_departure", SLE_OBJECT_ADDRESS(Vehicle, line_departure), SaveLoadVersion::DepotUnbunching),
+		SaveLoad::Variable<VarFileType::U64>("line_ready", SLE_OBJECT_ADDRESS(Vehicle, line_ready), SaveLoadVersion::DepotUnbunching),
+		SaveLoad::Variable<VarFileType::I32>("line_round_trip", SLE_OBJECT_ADDRESS(Vehicle, line_round_trip), SaveLoadVersion::DepotUnbunching),
 	};
 
 	static inline const SaveLoadCompatTable compat_description = _vehicle_common_sl_compat;

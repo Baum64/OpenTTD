@@ -27,6 +27,7 @@ enum class VehicleFlag : uint8_t {
 	ServiceIntervalIsCustom = 8, ///< Service interval is custom.
 	ServiceIntervalIsPercent = 9, ///< Service interval is percent.
 	DrivingBackwards = 10, ///< Vehicle is driving backwards.
+	KeepDistance = 11, ///< Vehicle keeps its distance to the others of its line.
 };
 
 /** Bitset of \c VehicleFlag elements. */
@@ -44,6 +45,10 @@ struct BaseConsist {
 	TimerGameTick::TickCounter depot_unbunching_last_departure{}; ///< When the vehicle last left its unbunching depot.
 	TimerGameTick::TickCounter depot_unbunching_next_departure{}; ///< When the vehicle will next try to leave its unbunching depot.
 	TimerGameTick::Ticks round_trip_time{}; ///< How many ticks for a single circumnavigation of the orders.
+
+	TimerGameTick::TickCounter line_departure{}; ///< When the vehicle last left the station where its line keeps the distance, 0 if unknown.
+	TimerGameTick::TickCounter line_ready{}; ///< Since when the vehicle could leave that station, 0 if it isn't there.
+	TimerGameTick::Ticks line_round_trip{}; ///< Ticks from leaving that station until being ready to leave it again, 0 if unknown.
 
 	uint16_t service_interval = 0; ///< The interval for (automatic) servicing; either in days or %.
 

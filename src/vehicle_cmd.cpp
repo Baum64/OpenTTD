@@ -1007,6 +1007,9 @@ std::tuple<CommandCost, VehicleID> CmdCloneVehicle(DoCommandFlags flags, TileInd
 			return { result, VehicleID::Invalid() };
 		}
 
+		/* Vehicles of a line also keep their distance together. */
+		w_front->vehicle_flags.Set(VehicleFlag::KeepDistance, v_front->vehicle_flags.Test(VehicleFlag::KeepDistance));
+
 		/* Now clone the vehicle's name, if it has one. */
 		if (!v_front->name.empty()) CloneVehicleName(v_front, w_front);
 

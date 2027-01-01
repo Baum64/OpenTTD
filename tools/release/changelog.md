@@ -8,6 +8,10 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Neuer Knopf „Lagerhalle“ in den Bauleisten für Straße, Bahn und Hafen, mit vier Gebäuden zur Auswahl. Eine Halle muss an eine eigene Station grenzen und kostet 149 k€ je Feld.
 - Sie fasst 500 Einheiten je Frachtart zusätzlich. Was in der Halle liegt, verschlechtert die Bewertung nicht. Fahrgäste, Post und Vieh haben nichts davon.
 
+**Automatischer Abstand (alle Karten, auch in laufenden Spielen)**
+- Neuer Knopf „Abstand“ in der Linienübersicht (Strg+L): Fährt ein Fahrzeug zu dicht hinter dem vorigen, wartet es kurz, statt im Pulk hinterherzufahren. In Tests verdienten die meisten Buslinien damit deutlich mehr.
+- Linien, die auf volle Ladung warten, brauchen ihn nicht. Müssten andere Fahrzeuge warten, geht die freie Strecke vor.
+
 **Weniger Schwund**
 - Erz, Kohle, Stahl und andere haltbare Fracht geht nicht mehr verloren, nur weil eine Station schlecht bewertet ist. Es bleibt bei etwa 1 % im Monat (Getreide 10 %, Güter 5 %).
 

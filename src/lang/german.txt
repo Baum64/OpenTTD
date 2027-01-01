@@ -3743,6 +3743,14 @@ STR_LINES_ADD_TOOLTIP                                           :{BLACK}Ein weit
 STR_LINES_REMOVE                                                :{BLACK}- Fahrzeug
 STR_LINES_REMOVE_TOOLTIP                                        :{BLACK}Ein Fahrzeug ins Depot schicken, möglichst ein leeres. Steht schon eines im Depot, wird es verkauft
 STR_LINES_REMOVE_LAST_QUERY                                     :{YELLOW}Das ist das letzte Fahrzeug der Linie. Ohne es gehen die Aufträge verloren. Fortfahren?
+STR_LINES_SPACING                                               :{BLACK}Abstand
+STR_LINES_SPACING_TOOLTIP                                       :{BLACK}Gleichmäßiger Abstand: Fährt ein Fahrzeug zu dicht hinter dem vorigen, wartet es kurz an einer Station der Linie. Nicht möglich, wenn die Linie auf volle Ladung wartet
+STR_LINES_DETAILS_SPACING                                       :{BLACK}Abstand: alle {COMMA} Tag{P "" e} eine Abfahrt, gewartet wird in {STATION}
+STR_LINES_DETAILS_SPACING_MEASURING                             :{BLACK}Abstand: Die Umlaufzeit wird noch gemessen, gewartet wird in {STATION}
+STR_LINES_DETAILS_SPACING_SINGLE                                :{BLACK}Abstand: wirkt ab zwei Fahrzeugen
+STR_LINES_DETAILS_SPACING_NO_EFFECT                             :{BLACK}Abstand: ohne Wirkung, denn Fahrzeuge dieser Linie warten auf volle Ladung oder werden im Depot entpulkt
+STR_ERROR_CAN_T_CHANGE_LINE                                     :{WHITE}Linie kann nicht geändert werden ...
+STR_ERROR_LINE_CAN_T_KEEP_DISTANCE                              :{WHITE}... dafür braucht die Linie zwei Stationen und darf nicht auf volle Ladung warten
 
 # Hotkeys window
 STR_HOTKEYS_CAPTION                                             :{WHITE}Tastenbelegung

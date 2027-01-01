@@ -51,6 +51,7 @@
 #include "tunnel_map.h"
 #include "depot_map.h"
 #include "gamelog.h"
+#include "line.h"
 #include "linkgraph/refresh.h"
 #include "framerate_type.h"
 #include "autoreplace_cmd.h"
@@ -2395,6 +2396,8 @@ void Vehicle::LeaveStation()
 	delete this->cargo_payment;
 	assert(this->cargo_payment == nullptr); // cleared by ~CargoPayment
 
+	NoteLineDeparture(this);
+
 	/* Only update the timetable if the vehicle was supposed to stop here. */
 	if (this->current_order.GetNonStopType().Any()) UpdateVehicleTimetable(this, false);
 
@@ -2477,6 +2480,7 @@ void Vehicle::HandleLoading(bool mode)
 
 			/* Not the first call for this tick, or still loading */
 			if (mode || !this->vehicle_flags.Test(VehicleFlag::LoadingFinished) || this->current_order_time < wait_time) return;
+			if (MustKeepDistance(this)) return;
 
 			this->PlayLeaveStationSound();
 

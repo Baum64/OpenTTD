@@ -3844,6 +3844,14 @@ STR_LINES_ADD_TOOLTIP                                           :{BLACK}Buy anot
 STR_LINES_REMOVE                                                :{BLACK}- Vehicle
 STR_LINES_REMOVE_TOOLTIP                                        :{BLACK}Send a vehicle to the depot, preferably an empty one. If one is already stopped in a depot, sell it
 STR_LINES_REMOVE_LAST_QUERY                                     :{YELLOW}This is the last vehicle of the line. Without it the orders are lost. Continue?
+STR_LINES_SPACING                                               :{BLACK}Distance
+STR_LINES_SPACING_TOOLTIP                                       :{BLACK}Even distance: a vehicle too close behind the one ahead waits for a short time at a station of the line. Not possible when the line waits for a full load
+STR_LINES_DETAILS_SPACING                                       :{BLACK}Distance: one departure every {COMMA} day{P "" s}, vehicles wait at {STATION}
+STR_LINES_DETAILS_SPACING_MEASURING                             :{BLACK}Distance: still measuring the round trip, vehicles wait at {STATION}
+STR_LINES_DETAILS_SPACING_SINGLE                                :{BLACK}Distance: needs two vehicles to have an effect
+STR_LINES_DETAILS_SPACING_NO_EFFECT                             :{BLACK}Distance: without effect, as vehicles of this line wait for a full load or get unbunched in a depot
+STR_ERROR_CAN_T_CHANGE_LINE                                     :{WHITE}Can't change line...
+STR_ERROR_LINE_CAN_T_KEEP_DISTANCE                              :{WHITE}... the line needs two stations and must not wait for a full load
 
 # Hotkeys window
 STR_HOTKEYS_CAPTION                                             :{WHITE}Hotkeys

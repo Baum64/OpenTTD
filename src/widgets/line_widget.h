@@ -26,6 +26,7 @@ enum LineOverviewWidgets : WidgetID {
 	WID_LO_LOCATE, ///< Move the main view to the place of the hint.
 	WID_LO_VEHICLES, ///< Show the vehicles of the line.
 	WID_LO_ORDERS, ///< Show the orders of the line.
+	WID_LO_SPACING, ///< Toggle whether the vehicles keep their distance.
 	WID_LO_ADD, ///< Add a vehicle to the line.
 	WID_LO_REMOVE, ///< Remove a vehicle from the line.
 };

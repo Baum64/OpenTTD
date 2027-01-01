@@ -73,6 +73,28 @@ def planen(k, werke, o):
     return [*tabellen, zug(STAHL_PEINE, 5, o.zuege, queren=True)]
 
 
+# Setzt bei jedem Fahrzeug, das eine KI startet, das Kennzeichen VehicleFlag::KeepDistance.
+ABSTAND = '''
+import gdb
+class Start(gdb.Breakpoint):
+    def stop(self):
+        try:
+            w = gdb.selected_frame().read_var("veh_id")
+            while w.type.strip_typedefs().code == gdb.TYPE_CODE_STRUCT:
+                f = w.type.strip_typedefs().fields()
+                w = w[([x for x in f if not x.is_base_class and hasattr(x, "bitpos")] or f)[0]]
+            feld = gdb.parse_and_eval(f"&((BaseConsist *)_vehicle_pool.data[{int(w)}])->vehicle_flags")
+            ort = gdb.selected_inferior()
+            alt = int.from_bytes(bytes(ort.read_memory(int(feld), 2)), "little")
+            ort.write_memory(int(feld), (alt | 1 << 11).to_bytes(2, "little"))
+            print("@abstand fuer Fahrzeug", int(w), flush=True)
+        except Exception as fehler:
+            print("@FEHLER Abstand:", fehler, flush=True)
+        return False
+Start("CmdStartStopVehicle")
+'''
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("region", choices=["niedersachsen", "deutschland"])
@@ -80,6 +102,7 @@ def main():
     p.add_argument("--pannen", type=int, choices=[0, 1, 2], default=0, help="0 keine, 1 reduziert (so stehen die Szenarien), 2 normal")
     p.add_argument("--zuege", type=int, default=2, help="Zuege je Linie")
     p.add_argument("--pendeln", action="store_true", help="Stahlzuege warten nicht auf volle Ladung")
+    p.add_argument("--abstand", action="store_true", help="Zuege halten den automatischen Abstand, nur mit --pendeln sinnvoll")
     p.add_argument("--ausweichgleise", type=int, default=3, help="Zahl der Ausweichgleise bei ausweichen")
     p.add_argument("--bahnsteige", type=int, choices=[2, 4], nargs=2, default=[2, 2], metavar=("QUELLE", "ZIEL"),
                    help="Bahnsteige je Bahnhof bei zweigleisig, 2 oder 4")
@@ -97,8 +120,9 @@ def main():
     (ki / "daten.nut").write_text(f"JAHRE <- {liefertest.JAHRE};\nZUGLAENGE <- 0;\nAUTOBAHN <- false;\nKETTEN <- [\n" + ",\n".join(tabellen) + "\n];\n", encoding="utf-8")
     (ki / "info.nut").write_text(liefertest.INFO)
     (ki / "main.nut").write_text(liefertest.HAUPT + zugtest.ZUG_KI + liefertest.BEOBACHTEN)
+    (arbeit / "abstand.py").write_text(ABSTAND)
     schiffstest.spiel_starten(arbeit, 74 * 366 * (liefertest.JAHRE + 1), pannen=o.pannen,
-                              viel_geld=o.pendeln or o.versuch == "dauerbetrieb")
+                              viel_geld=o.pendeln or o.versuch == "dauerbetrieb", skript=arbeit / "abstand.py" if o.abstand else None)
 
 
 if __name__ == "__main__":

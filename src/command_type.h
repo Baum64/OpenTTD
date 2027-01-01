@@ -351,6 +351,7 @@ enum class Commands : uint8_t {
 
 	CloneVehicle, ///< clone a vehicle
 	AddVehicleToLine, ///< clone a vehicle with shared orders in the nearest depot and start it
+	SetLineSpacing, ///< switch on or off that the vehicles of a line keep their distance
 	StartStopVehicle, ///< start or stop a vehicle
 	MassStartStop, ///< start/stop all vehicles (in a depot)
 	AutoreplaceVehicle, ///< replace/renew a vehicle while it is in a depot

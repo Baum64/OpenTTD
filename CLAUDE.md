@@ -9,7 +9,7 @@ Eigener Branch: `deutschland-karte` (abgezweigt von OpenTTD `37bd2743be`, Versio
   Tastenmenü, Tasten in Hilfetexten, Bauverbot in Naturschutzgebieten, automatische Wartung, Lager an Stationen,
   Höhe der Kaufliste, automatische Größe der Oberfläche, Autobahn direkt über Straßen bauen und ihr Knopf in der Straßenbau-Leiste,
   Einzugsgebiet der Bahnhöfe, Euro als Währung, Tempo und Leistung der Züge,
-  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie, Jahreszeiten, Linienübersicht, Lagerhallen.
+  Beträge in k€, Baukosten in den Stationsfenstern, Ausbaustufen der verarbeitenden Industrie, Jahreszeiten, Linienübersicht, Lagerhallen, automatischer Abstand.
 - Nur Daten und Grafiken mit GPL-v2-verträglicher Lizenz, keine Originaldateien aus Transport Tycoon Deluxe.
 - Kleine Commits, kein Push. Nichts an OpenTTD einreichen: Das Projekt lehnt KI-Beiträge ab (`AGENTS.md`).
 - Befehle mit sudo führt der Nutzer selbst aus.
@@ -119,6 +119,31 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
   brauchen denselben Build. „-“ nutzt vorhandene Befehle und verkauft nie von selbst.
 - Geprüft auf einer Kopie des Spielstands vom 31.12.: Kaufen, Ins-Depot-Schicken, alle Spalten; neun der zehn Hinweise mit künstlichen Werten. Netzwerk auf einem Rechner
   (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Fluglinien erscheinen richtig (Spielstand vom 01.01.).
+
+### Automatischer Abstand (Stand 01.01.2027, noch in keinem Release)
+Knopf „Abstand“ in der Linienübersicht, Etappe C des Konzepts. Der Kern steht in `src/line.cpp`, Host und Mitspieler brauchen denselben Build.
+- An der Station der Linie mit der kleinsten Nummer wartet ein fertig beladenes Fahrzeug, bis seit der letzten Abfahrt „Umlaufzeit geteilt durch Zahl der Fahrzeuge“
+  vergangen ist. Umlaufzeit = Median der gemessenen Umläufe ohne Wartezeit. Höchstens 60 Wirtschaftstage (2 Minuten) je Halt.
+- Kein Warten, wenn andere dahinter festsitzen könnten (`IsHoldingUpOthers`): stehende Züge im Umkreis von 20 Feldern, stehende Fahrzeuge anderer Linien im Umkreis
+  von 4, anfliegende Flugzeuge. Deshalb bleibt der Takt an vollen Haltestellen ungleichmäßiger.
+- Nicht für Linien mit voller Ladung oder Entpulken. Der Schalter gilt für alle Fahrzeuge der Linie, gekaufte und erneuerte übernehmen ihn.
+- Gespeichert als `VehicleFlag::KeepDistance` und drei benannte Felder je Fahrzeug, ohne neue Nummer des Spielstandformats. Alte Spielstände laden mit „aus“.
+- Gemessen auf Kopien von drei Spielständen, je sechs Startwerte, rund 3 Wirtschaftsjahre nach dem Einpendeln. Streuung = Abweichung der Abfahrten vom Mittel:
+
+| Linie | Fahrzeuge | Streuung ohne | mit | Gewinn |
+| --- | --- | --- | --- | --- |
+| Bus Wolfenbüttel | 3 | 93 % | 18 % | +59 % |
+| Bus Wolfenbüttel | 2 | 77 % | 34 % | +60 % |
+| Bus Hannover Abzweigung | 4 | 138 % | 102 % | +49 % |
+| Bus Reinbek | 2 | 67 % | 33 % | +37 % |
+| Bus Wolfenbüttel (anderer Spielstand) | 5 | 135 % | 67 % | +28 % |
+| Bus Wolfenbüttel (anderer Spielstand) | 2 | 89 % | 59 % | −3 % |
+| Zug Langenhagen | 2 | 24 % | 12 % | +5 % |
+| Flugzeug Hannover | 7 | 36 % | 10 % | −2 % |
+
+- `netztest.py niedersachsen … --pendeln --abstand`: keine Blockade mit 2 und 4 Zügen je Linie auf drei Ausweichgleisen und mit 4 und 8 zweigleisig. Bei 8 Zügen
+  zweigleisig rund 31 statt 23 Fahrten je Linie und Jahr (je ein Lauf), sonst kein klarer Unterschied.
+- Nicht geprüft: Schiffe mit Abstand, Deutschlandkarte, Bedienung mit der Maus.
 
 ## Spielskript: Städte versorgen und Lieferverträge (nur `braunschweig`, Stand 01.01.2027, ab v0.7)
 `bin/game/logistikspiel/` (Squirrel, kein C++), Etappe B des Konzepts. Ein Spiel kann nur ein Skript haben, deshalb steckt beides in einem: `staedte.nut` und `main.nut`.

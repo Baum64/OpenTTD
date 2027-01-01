@@ -27,6 +27,10 @@ void BaseConsist::CopyConsistPropertiesFrom(const BaseConsist *src)
 	this->lateness_counter = src->lateness_counter;
 	this->timetable_start = src->timetable_start;
 
+	this->line_departure = src->line_departure;
+	this->line_ready = src->line_ready;
+	this->line_round_trip = src->line_round_trip;
+
 	this->service_interval = src->service_interval;
 
 	this->cur_real_order_index = src->cur_real_order_index;
@@ -39,6 +43,7 @@ void BaseConsist::CopyConsistPropertiesFrom(const BaseConsist *src)
 		this->vehicle_flags.Flip(VehicleFlag::ServiceIntervalIsPercent);
 	}
 	if (src->vehicle_flags.Test(VehicleFlag::ServiceIntervalIsCustom)) this->vehicle_flags.Set(VehicleFlag::ServiceIntervalIsCustom);
+	if (src->vehicle_flags.Test(VehicleFlag::KeepDistance)) this->vehicle_flags.Set(VehicleFlag::KeepDistance);
 }
 
 /**
