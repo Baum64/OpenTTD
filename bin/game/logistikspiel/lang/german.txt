@@ -1,0 +1,42 @@
+##plural 0
+STR_TITEL_ANGEBOTE   :Lieferverträge: Angebote
+STR_TITEL_VERTRAEGE  :Lieferverträge: dein Vertrag
+STR_EINLEITUNG       :Ein kleines Zubrot, wenn du ohnehin etwas Neues bauen willst: Liefere die vereinbarte Menge dreimal innerhalb von je 12 Minuten. Die Zeit läuft erst ab deiner ersten Lieferung. Schaffst du ein Ziel nicht, entfällt nur dessen Prämie. Es läuft immer nur ein Vertrag, er steht auf der nächsten Seite.
+STR_LAUFENDE         :Den Fortschritt zeigt auch die Zielliste.
+STR_ANGEBOTE         :ANGEBOTE
+STR_ANGEBOT_NAH      :Kurze Strecke: {INDUSTRY} braucht {CARGO_LONG} alle 12 Minuten.{}Erste Lieferung: {CURRENCY_LONG}{}Je erreichtem Ziel: {CURRENCY_LONG}, am Ende noch einmal je {CURRENCY_LONG}
+STR_ANGEBOT_WEIT     :Lange Strecke: {INDUSTRY} braucht {CARGO_LONG} alle 12 Minuten.{}Erste Lieferung: {CURRENCY_LONG}{}Je erreichtem Ziel: {CURRENCY_LONG}, am Ende noch einmal je {CURRENCY_LONG}
+STR_ORT_ZIEL         :Kunde: {INDUSTRY}
+STR_ORT_QUELLE       :Nächste Quelle: {INDUSTRY}, {NUM} Felder
+STR_KNOPF_ANNEHMEN   :Annehmen
+STR_KNOPF_ABLEHNEN   :Anderes Angebot
+STR_KNOPF_KUENDIGEN  :Vertrag kündigen
+STR_VERTRAG          :{INDUSTRY}, Prämie je Ziel: {CURRENCY_LONG}
+STR_STAND_WARTET     :Wartet auf die erste Lieferung. Braucht {CARGO_LONG} alle 12 Minuten
+STR_STAND            :Ziel {NUM} von {NUM}: {CARGO_LONG} von {CARGO_LONG}, noch {NUM} Minute{P "" n}
+STR_STAND_ERFUELLT   :Ziel {NUM} von {NUM} erreicht: {CARGO_LONG} von {CARGO_LONG}. Das nächste beginnt in {NUM} Minute{P "" n}, was zu viel ist, zählt dafür
+STR_ZIEL             :Vertrag: {CARGO_LIST} für {INDUSTRY}
+STR_FORTSCHRITT      :{NUM} % von Ziel {NUM}/{NUM}
+STR_FRAGE_VOLL       :Du hast schon einen Vertrag. Erfülle oder kündige ihn zuerst.
+STR_NEWS_ENDE        :Vertrag mit {INDUSTRY} beendet, {NUM} von {NUM} Zielen erreicht. Schlussprämie: {CURRENCY_LONG}
+STR_NEWS_GESCHLOSSEN :Ein Vertrag ist beendet, weil das Werk geschlossen hat. Schlussprämie: {CURRENCY_LONG}
+STR_KEINE_VERTRAEGE  :Du hast noch keinen Vertrag. Angebote stehen auf der vorigen Seite.
+STR_ANGEBOTE_BALD    :Die ersten Angebote kommen nach rund zwei Minuten.
+STR_KEIN_ANGEBOT     :Gerade gibt es hier kein Angebot.
+STR_LEER             :-
+STR_FRAGE_KUENDIGEN  :Vertrag mit {INDUSTRY} wirklich kündigen? Der Fortschritt und die Schlussprämie gehen verloren.
+STR_TITEL_STAEDTE    :Städte versorgen
+STR_STAEDTE          :Je besser eine Stadt versorgt ist, desto schneller wächst sie, und mit ihr die Zahl der Passagiere. Es zählt, was alle Firmen zusammen in den letzten 12 Minuten dorthin gebracht haben, in Prozent der Einwohner. Das Stadtfenster zeigt, was für die nächste Stufe fehlt. Kommt 12 Minuten lang zu wenig an, fällt die Stadt eine Stufe.
+STR_STAEDTE_STUFE_2  :Stufe 2: Passagiere {NUM} %
+STR_STAEDTE_STUFE_3  :Stufe 3: Passagiere {NUM} %, Post {NUM} %
+STR_STAEDTE_STUFE_4  :Stufe 4: Passagiere {NUM} %, Post {NUM} %, Güter {NUM} % (nur größere Städte mit Läden in der Mitte)
+STR_STAEDTE_STUFE_5  :Stufe 5: Passagiere {NUM} %, Post {NUM} %, Güter {NUM} % (nur größere Städte mit Läden in der Mitte)
+STR_STADT_WEITER_1   :Versorgung: Stufe {NUM} von 5, höhere Stufen wachsen schneller{}Für Stufe {NUM} in 12 Minuten: Passagiere {COMMA} von {COMMA}
+STR_STADT_WEITER_2   :Versorgung: Stufe {NUM} von 5{}Für Stufe {NUM} in 12 Minuten: Passagiere {COMMA} von {COMMA}, Post {COMMA} von {COMMA}
+STR_STADT_WEITER_3   :Versorgung: Stufe {NUM} von 5{}Für Stufe {NUM} in 12 Minuten: Passagiere {COMMA} von {COMMA}, Post {COMMA} von {COMMA}, Güter {COMMA} von {COMMA}
+STR_STADT_HALTEN_1   :Versorgung: Stufe {NUM} von 5, sinkt in {NUM} Minute{P "" n}{}Zum Halten in 12 Minuten: Passagiere {COMMA} von {COMMA}
+STR_STADT_HALTEN_2   :Versorgung: Stufe {NUM} von 5, sinkt in {NUM} Minute{P "" n}{}Zum Halten in 12 Minuten: Passagiere {COMMA} von {COMMA}, Post {COMMA} von {COMMA}
+STR_STADT_HALTEN_3   :Versorgung: Stufe {NUM} von 5, sinkt in {NUM} Minute{P "" n}{}Zum Halten in 12 Minuten: Passagiere {COMMA} von {COMMA}, Post {COMMA} von {COMMA}, Güter {COMMA} von {COMMA}
+STR_STADT_HOECHSTE   :Versorgung: Stufe {NUM} von 5, die höchste
+STR_NEWS_STADT_AUF   :{TOWN} ist gut versorgt und wächst schneller: Stufe {NUM} von 5
+STR_NEWS_STADT_AB    :{TOWN} bekommt zu wenig und fällt auf Stufe {NUM} von 5

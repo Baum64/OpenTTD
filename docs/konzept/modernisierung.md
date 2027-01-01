@@ -1,6 +1,6 @@
 # Konzept: Das Spiel weiter modernisieren
 
-Stand 01.01.2027. **Etappe A ist eingebaut** (Jahreszeiten und Linienübersicht, siehe `CLAUDE.md`), aus Etappe B die Lieferverträge für Braunschweig. Alles andere ist ein Vorschlag.
+Stand 01.01.2027. **Etappe A ist eingebaut** (Jahreszeiten und Linienübersicht, siehe `CLAUDE.md`), **Etappe B ebenso**, für die Karte Braunschweig (Lieferverträge, Städte versorgen). Alles andere ist ein Vorschlag.
 
 ## Kurzfassung
 
@@ -73,9 +73,9 @@ Quelle anklicken, Ziel anklicken, fertig. Der Assistent zeigt vorher, was es kos
 
 ### 2.1 Lieferverträge (eingebaut für Braunschweig, ohne C++)
 
-![Angebote und laufende Verträge in der Chronik](bilder/liefervertraege.png)
+![Angebote in der Chronik](bilder/liefervertraege.png)
 
-Anders als unten vorgeschlagen kommt die Anzahlung erst mit der ersten Lieferung, sonst könnte man zusagen, kassieren und nie liefern. Auch die Zeit läuft erst ab dann. Verträge, um die zwei Firmen wetteifern, gibt es noch nicht. Das Skript steckt fest im Szenario, laufende Spielstände lassen sich nicht nachrüsten. Es folgt der ursprüngliche Vorschlag.
+Anders als unten vorgeschlagen kommt die Anzahlung erst mit der ersten Lieferung, sonst könnte man zusagen, kassieren und nie liefern. Auch die Zeit läuft erst ab dann. Auf deinen Wunsch spielen Verträge nur eine kleine Rolle: zwei Angebote, ein Vertrag zur Zeit, halb so hohe Prämien, sie werden nicht größer. Verträge, um die zwei Firmen wetteifern, gibt es nicht. Das Skript steckt fest im Szenario, laufende Spielstände lassen sich nicht nachrüsten. Es folgt der ursprüngliche Vorschlag.
 
 Werke bieten Verträge an, du wählst aus:
 
@@ -103,7 +103,11 @@ Für volle Konten, in mehreren Etappen, zu zweit auch gemeinsam. Vorbilder gibt 
 
 Jede Etappe bringt Geld und Ansehen bei den Städten, der Abschluss eine bleibende Belohnung, etwa eine höhere Werksstufe an der Strecke. Kanäle fehlen auf den Karten bisher ganz, das Bauen wäre also echte neue Arbeit.
 
-### 2.3 Städte versorgen (Aufwand: klein bis mittel, ohne C++)
+### 2.3 Städte versorgen (eingebaut für Braunschweig, ohne C++)
+
+![Stadtfenster und Seite in der Chronik](bilder/staedte_versorgen.png)
+
+Güter verlangt das Spiel nur in größeren Städten, denn kleine Orte haben keine Läden, die sie annehmen. Es folgt der ursprüngliche Vorschlag.
 
 Städte bekommen fünf Stufen wie die Industrie. Wer Fahrgäste, Post und Güter bringt, lässt die Stadt schneller wachsen. Das Stadtfenster zeigt, was für die nächste Stufe fehlt. Güter bekommen damit einen sichtbaren Zweck, und aus dem Wachstum entstehen neue Fahrgäste.
 

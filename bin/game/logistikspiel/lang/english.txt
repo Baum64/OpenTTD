@@ -1,0 +1,41 @@
+STR_TITEL_ANGEBOTE   :Delivery contracts: offers
+STR_TITEL_VERTRAEGE  :Delivery contracts: yours
+STR_EINLEITUNG       :A small extra if you want to build something new anyway: deliver the agreed amount three times within 12 minutes each. Time starts with your first delivery. If you miss a target, just its bonus is lost. Only one contract runs at a time, you find it on the next page.
+STR_LAUFENDE         :The goal list shows the progress as well.
+STR_ANGEBOTE         :OFFERS
+STR_ANGEBOT_NAH      :Short haul: {INDUSTRY} needs {CARGO_LONG} every 12 minutes.{}First delivery: {CURRENCY_LONG}{}Each target reached: {CURRENCY_LONG}, and the same again at the end: {CURRENCY_LONG}
+STR_ANGEBOT_WEIT     :Long haul: {INDUSTRY} needs {CARGO_LONG} every 12 minutes.{}First delivery: {CURRENCY_LONG}{}Each target reached: {CURRENCY_LONG}, and the same again at the end: {CURRENCY_LONG}
+STR_ORT_ZIEL         :Customer: {INDUSTRY}
+STR_ORT_QUELLE       :Nearest source: {INDUSTRY}, {NUM} tiles
+STR_KNOPF_ANNEHMEN   :Accept
+STR_KNOPF_ABLEHNEN   :Another offer
+STR_KNOPF_KUENDIGEN  :Cancel contract
+STR_VERTRAG          :{INDUSTRY}, bonus for each target: {CURRENCY_LONG}
+STR_STAND_WARTET     :Waiting for the first delivery. Needs {CARGO_LONG} every 12 minutes
+STR_STAND            :Target {NUM} of {NUM}: {CARGO_LONG} of {CARGO_LONG}, {NUM} minute{P "" s} left
+STR_STAND_ERFUELLT   :Target {NUM} of {NUM} reached: {CARGO_LONG} of {CARGO_LONG}. The next one starts in {NUM} minute{P "" s}, any surplus counts towards it
+STR_ZIEL             :Contract: {CARGO_LIST} for {INDUSTRY}
+STR_FORTSCHRITT      :{NUM} % of target {NUM}/{NUM}
+STR_FRAGE_VOLL       :You already have a contract. Finish or cancel it first.
+STR_NEWS_ENDE        :Contract with {INDUSTRY} has ended, {NUM} of {NUM} targets reached. Final bonus: {CURRENCY_LONG}
+STR_NEWS_GESCHLOSSEN :A contract has ended because the industry closed down. Final bonus: {CURRENCY_LONG}
+STR_KEINE_VERTRAEGE  :You have no contract yet. Offers are on the previous page.
+STR_ANGEBOTE_BALD    :The first offers arrive after about two minutes.
+STR_KEIN_ANGEBOT     :There is no offer here right now.
+STR_LEER             :-
+STR_FRAGE_KUENDIGEN  :Really cancel the contract with {INDUSTRY}? Progress and the final bonus will be lost.
+STR_TITEL_STAEDTE    :Supplying towns
+STR_STAEDTE          :The better a town is supplied, the faster it grows, and with it the number of passengers. What counts is everything all companies together brought there in the last 12 minutes, as a percentage of the population. The town window shows what is missing for the next level. If too little arrives for 12 minutes, the town drops one level.
+STR_STAEDTE_STUFE_2  :Level 2: passengers {NUM} %
+STR_STAEDTE_STUFE_3  :Level 3: passengers {NUM} %, mail {NUM} %
+STR_STAEDTE_STUFE_4  :Level 4: passengers {NUM} %, mail {NUM} %, goods {NUM} % (only larger towns with shops in the centre)
+STR_STAEDTE_STUFE_5  :Level 5: passengers {NUM} %, mail {NUM} %, goods {NUM} % (only larger towns with shops in the centre)
+STR_STADT_WEITER_1   :Supply: level {NUM} of 5, higher levels grow faster{}For level {NUM} within 12 minutes: passengers {COMMA} of {COMMA}
+STR_STADT_WEITER_2   :Supply: level {NUM} of 5{}For level {NUM} within 12 minutes: passengers {COMMA} of {COMMA}, mail {COMMA} of {COMMA}
+STR_STADT_WEITER_3   :Supply: level {NUM} of 5{}For level {NUM} within 12 minutes: passengers {COMMA} of {COMMA}, mail {COMMA} of {COMMA}, goods {COMMA} of {COMMA}
+STR_STADT_HALTEN_1   :Supply: level {NUM} of 5, drops in {NUM} minute{P "" s}{}To keep it within 12 minutes: passengers {COMMA} of {COMMA}
+STR_STADT_HALTEN_2   :Supply: level {NUM} of 5, drops in {NUM} minute{P "" s}{}To keep it within 12 minutes: passengers {COMMA} of {COMMA}, mail {COMMA} of {COMMA}
+STR_STADT_HALTEN_3   :Supply: level {NUM} of 5, drops in {NUM} minute{P "" s}{}To keep it within 12 minutes: passengers {COMMA} of {COMMA}, mail {COMMA} of {COMMA}, goods {COMMA} of {COMMA}
+STR_STADT_HOECHSTE   :Supply: level {NUM} of 5, the highest
+STR_NEWS_STADT_AUF   :{TOWN} is well supplied and grows faster: level {NUM} of 5
+STR_NEWS_STADT_AB    :{TOWN} gets too little and drops to level {NUM} of 5

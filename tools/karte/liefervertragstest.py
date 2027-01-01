@@ -20,8 +20,8 @@ MENGE = 150
 PRAEMIE = 3000
 # Haengt an der Kopie des Skripts und ersetzt einzelne Funktionen.
 ZUSATZ = '''
-Liefervertraege.PruefenOriginal <- Liefervertraege.AngebotePruefen;
-function Liefervertraege::AngebotePruefen(firma)
+Logistikspiel.PruefenOriginal <- Logistikspiel.AngebotePruefen;
+function Logistikspiel::AngebotePruefen(firma)
 {
 	this.PruefenOriginal(firma);
 	local daten = this.firmen[firma];
@@ -44,7 +44,7 @@ function Liefervertraege::AngebotePruefen(firma)
 	GSLog.Info("@Vertraege " + daten.vertraege.len());
 }
 
-function Liefervertraege::Zahlen(firma, v, betrag)
+function Logistikspiel::Zahlen(firma, v, betrag)
 {
 	local seiten = 0;
 	foreach (_, __ in GSStoryPageList(firma)) seiten++;
@@ -52,20 +52,20 @@ function Liefervertraege::Zahlen(firma, v, betrag)
 	local vorher = GSCompany.GetBankBalance(firma);
 	GSCompany.ChangeBankBalance(firma, betrag, GSCompany.EXPENSES_OTHER, GSIndustry.GetLocation(v.ziel));
 	GSLog.Info("@Zahlung " + betrag + ", auf dem Konto " + (GSCompany.GetBankBalance(firma) - vorher) + ", Jahr " + v.jahr + ", erfuellt " + v.erfuellt + ", geliefert " + v.geliefert);
-	if (v.jahr == 1 && v.bezahlt) GSGoal.Question(9, firma, GSText(GSText.STR_FRAGE_VOLL, 3), GSGoal.QT_INFORMATION, GSGoal.BUTTON_OK);
+	if (v.jahr == 1 && v.bezahlt) GSGoal.Question(9, firma, GSText(GSText.STR_FRAGE_VOLL), GSGoal.QT_INFORMATION, GSGoal.BUTTON_OK);
 }
 
-Liefervertraege.BeendenOriginal <- Liefervertraege.Beenden;
-function Liefervertraege::Beenden(firma, v)
+Logistikspiel.BeendenOriginal <- Logistikspiel.Beenden;
+function Logistikspiel::Beenden(firma, v)
 {
 	GSLog.Info("@Ende: erfuellt " + v.erfuellt + " in Jahr " + v.jahr);
 	this.BeendenOriginal(firma, v);
-	GSLog.Info("@Stufe " + this.firmen[firma].stufe);
 }
 
-function Liefervertraege::Load(version, daten)
+function Logistikspiel::Load(version, daten)
 {
 	this.firmen = daten.firmen;
+	this.staedte.Load(daten.staedte);
 	foreach (firma, d in this.firmen) foreach (v in d.vertraege) {
 		if (v.beginn != 0) GSLog.Info("@Geladen: Jahr " + v.jahr + ", erfuellt " + v.erfuellt + ", geliefert " + v.geliefert);
 	}
@@ -91,16 +91,9 @@ def main():
     region = sys.argv[1] if len(sys.argv) > 1 else "braunschweig"
     karte.region_setzen(region)
     kette = liefertest.KETTEN_REGION[region][0]
-    vorbereitung = karte.CACHE / f"liefervertrag_{region}_skript"
-    shutil.rmtree(vorbereitung, ignore_errors=True)
-    quelle = karte.ORDNER.parents[1] / "bin" / "game" / "liefervertraege"
-    shutil.copytree(quelle, vorbereitung)
-    info = (vorbereitung / "info.nut").read_text(encoding="utf-8")
-    (vorbereitung / "info.nut").write_text(info.replace('"Liefervertraege"; }\n	function GetShort', '"LiefervertraegeTest"; }\n	function GetShort').replace("LVTR", "LVTT"), encoding="utf-8")
-    with open(vorbereitung / "main.nut", "a", encoding="utf-8") as datei:
-        datei.write(f'FRACHT <- "{kette[1]}";\nTEST_MENGE <- {MENGE};\nTEST_PRAEMIE <- {PRAEMIE};\n{ZUSATZ}')
-    szenario = skript_einsetzen.einsetzen(karte.AUSGABE / f"{region}_industrie.scn", karte.CACHE / f"liefervertrag_{region}_szenario",
-                                          "LiefervertraegeTest", vorbereitung)
+    vorbereitung, szenario = skript_einsetzen.testkopie(
+        karte.AUSGABE / f"{region}_industrie.scn", karte.CACHE / f"liefervertrag_{region}",
+        f'FRACHT <- "{kette[1]}";\nTEST_MENGE <- {MENGE};\nTEST_PRAEMIE <- {PRAEMIE};\n{ZUSATZ}')
     ordner = []
 
     def vor_start(arbeit):
@@ -114,7 +107,7 @@ def main():
     liefertest.JAHRE = 4
     sys.argv = [sys.argv[0], region, "--nur", kette[0]]
     # Der Pfad steht erst in vor_start fest, deshalb liest gdb ihn aus dem Ordner des Tests.
-    liefertest.main("liefervertrag", vor_start, skript=karte.CACHE / f"liefervertrag_{region}_{kette[0]}" / "speichern.gdb")
+    liefertest.main("liefervertrag_spiel", vor_start, skript=karte.CACHE / f"liefervertrag_spiel_{region}_{kette[0]}" / "speichern.gdb")
     arbeit = ordner[0]
     erster = (arbeit / "log.txt").read_text(encoding="utf-8", errors="replace")
     shutil.copy(arbeit / "log.txt", arbeit / "log1.txt")
@@ -135,8 +128,8 @@ def main():
         probleme.append(f"Zahlungen nach dem Laden {nach_laden} statt {soll[2:]}")
     if "Angebote fehlen" in erster + zweiter:
         probleme.append("Angebote stehen nicht in der Chronik")
-    if set(re.findall(r"@Seiten (\d+)", erster + zweiter)) != {"2"}:
-        probleme.append("Nicht genau zwei Seiten in der Chronik")
+    if set(re.findall(r"@Seiten (\d+)", erster + zweiter)) != {"3"}:
+        probleme.append("Nicht genau drei Seiten in der Chronik")
     if "@Geladen: Jahr 1, erfuellt 1" not in zweiter:
         probleme.append("Vertrag nicht geladen")
     print("\n".join(probleme) if probleme else "bestanden")

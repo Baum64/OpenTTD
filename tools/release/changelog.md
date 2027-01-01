@@ -12,10 +12,13 @@ Der Abschnitt zur Version steht automatisch in den Release-Hinweisen (`release-d
 - Die Landschaft wechselt mit dem Kalender: buntes Laub im Herbst, dünner Schnee im Winter, frisches Grün im Frühling. Eine Jahreszeit dauert auf den Karten Braunschweig, Nordsee und Steiermark 5 Minuten, sonst 15.
 - Das ändert nur die Grafik. Abschalten: Einstellungen → Oberfläche → Kartenansichten → „Jahreszeiten in der Landschaft“.
 
+**Städte versorgen (Karte Braunschweig, nur in neuen Spielen)**
+- Jede Stadt hat fünf Stufen. Wer Passagiere, Post und in größeren Städten auch Güter bringt, hebt die Stufe, und die Stadt wächst schneller.
+- Das Stadtfenster zeigt, was für die nächste Stufe fehlt. Kommt 12 Minuten lang zu wenig an, fällt die Stadt eine Stufe. Zu zweit zählt, was beide bringen.
+
 **Lieferverträge (Karte Braunschweig, nur in neuen Spielen)**
-- Werke bieten dir Verträge an: dreimal innerhalb von je 12 Minuten eine Menge liefern. Dafür gibt es Prämien bei der ersten Lieferung, je erreichtem Ziel und am Ende. Strafen gibt es nicht.
-- Du findest sie in der Chronik. Drei Angebote stehen immer zur Wahl, bis zu drei Verträge laufen gleichzeitig. Nach jedem voll erfüllten Vertrag werden die neuen größer.
-- Zu zweit bekommt jede Firma ihre eigenen Angebote.
+- Ein kleines Zubrot: Werke bieten in der Chronik Verträge an. Wer dreimal innerhalb von je 12 Minuten eine Menge liefert, bekommt Prämien. Strafen gibt es nicht.
+- Es läuft immer nur ein Vertrag je Firma.
 
 **Linienübersicht**
 - Neues Fenster mit allen Linien (Strg+L oder Menü der Finanzen): Gewinn, Auslastung, wartende Fracht und ein Hinweis, was nicht stimmt. Zum Beispiel Verlust, volles Lager, verirrte oder zu alte Fahrzeuge.

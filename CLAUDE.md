@@ -120,21 +120,46 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 - Geprüft auf einer Kopie des Spielstands vom 31.12.: Kaufen, Ins-Depot-Schicken, alle Spalten; neun der zehn Hinweise mit künstlichen Werten. Netzwerk auf einem Rechner
   (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Fluglinien erscheinen richtig (Spielstand vom 01.01.).
 
-## Lieferverträge (nur `braunschweig`, Stand 01.01.2027, noch in keinem Release)
-Spielskript `bin/game/liefervertraege/` (Squirrel, kein C++), Etappe B des Konzepts. Werke bieten jeder Firma drei Verträge an, bedient wird alles in der Chronik
-(Seiten „Angebote“ und „deine Verträge“), den Fortschritt zeigt auch die Zielliste. Nur Prämien, keine Strafen (so vorgeschlagen, vom Nutzer nicht beanstandet).
-- Ein Vertrag: dreimal je 12 Minuten eine Menge zum Werk liefern, egal woher. Die Zeit läuft ab der ersten Lieferung, Überschuss zählt fürs nächste Ziel.
-- Menge: 40 % der Förderung der nächsten Quelle, höchstens 1.200, je erfülltem Vertrag mehr. Prämie je Ziel: 12 % des Fuhrlohns (Erz, 1.000 t, 37 Felder: 105 k€).
+## Spielskript: Städte versorgen und Lieferverträge (nur `braunschweig`, Stand 01.01.2027, noch in keinem Release)
+`bin/game/logistikspiel/` (Squirrel, kein C++), Etappe B des Konzepts. Ein Spiel kann nur ein Skript haben, deshalb steckt beides in einem: `staedte.nut` und `main.nut`.
+
+### Städte versorgen
+- Fünf Stufen je Stadt. Es zählt, was alle Firmen in zwölf Monaten (12 Minuten) dorthin brachten, in Prozent der Einwohner (`BEDARF`):
+  Stufe 2 Passagiere 10, Stufe 3 Passagiere 25 und Post 2, Stufe 4 50/5 und Güter 2, Stufe 5 100/10/5.
+- Güter zählen nur, wo ein Bahnhof in der Stadtmitte (Umkreis 5) sie annehmen würde: in Braunschweig am Anfang 8 von 87 Städten, nach 8 Jahren rund 20.
+- Wirkung: zusätzliche Häuser über `GSTown.ExpandTown` (`HAEUSER_JE_JAHR`, 2 bis 9 % im Jahr). Nicht `SetGrowthRate`, denn das schaltet das normale
+  Wachstum nach Zahl der Stationen ab. Keine Stadt wächst langsamer als ab Werk.
+- Abstieg um eine Stufe, wenn zwölf Monate in Folge weniger als 75 % des Bedarfs ankommen. Das Stadtfenster zeigt, was fehlt oder zum Halten nötig ist.
+- `staedtetest.py` (künstliche Lieferungen, acht Jahre, danach keine): alle Stufen richtig, Abstieg bis Stufe 1, bestanden. Zuwachs in acht Jahren, je ein Lauf,
+  Gruppen zu 17 oder 18 Städten, „ohne“ = `--ohne`:
+
+| Stufe | Häuser mit | Häuser ohne | Einwohner mit | Einwohner ohne |
+| --- | --- | --- | --- | --- |
+| 1 | −1 % | 0 % | 31 % | 37 % |
+| 2 | 8 % | 1 % | 33 % | 33 % |
+| 3 | 15 % | 1 % | 54 % | 22 % |
+| 4 | 20 % | 0 % | 59 % | 30 % |
+| 5 | 32 % | 1 % | 61 % | 22 % |
+
+- Auf Kopien von Spielständen vom 31.12. und 01.01.: Nach einem Jahr stehen die meisten bedienten Städte auf Stufe 2, zwei mit
+  Post auf 3, schwach bediente wie Hamburg auf 1. Für 4 und 5 fehlen Güter und Passagiere.
+- Laden des Spielstands und Netzwerk (Server und ein Mitspieler, 27 Fahrzeuge, 90 Sekunden) ohne Abweichung. Nicht geprüft: Spielspaß und Höhe der Schwellen im echten Spiel.
+
+### Lieferverträge
+Sollen auf Wunsch des Nutzers nur eine kleine Rolle spielen: ein Vertrag zur Zeit, zwei Angebote, kleine Prämien, eine Nachricht nur am Ende. Nicht ausbauen ohne Absprache.
+- Ein Vertrag: dreimal je 12 Minuten eine Menge zum Werk liefern, egal woher. Die Zeit läuft ab der ersten Lieferung, Überschuss zählt fürs nächste Ziel. Keine Strafen.
+- Menge: 40 % der Förderung der nächsten Quelle, höchstens 1.200. Prämie je Ziel: 6 % des Fuhrlohns (Öl, 322 Felder: 108 k€).
   Anzahlung: halbe Prämie bei der ersten Lieferung, nicht bei Zusage, sonst wäre Zusagen ohne Liefern lohnend. Am Ende noch einmal eine Prämie je erreichtem Ziel.
 - Angeboten werden nur Werke, die in den letzten 12 Minuten niemand mit der Fracht beliefert hat. Werte stehen als Konstanten am Anfang von `main.nut`.
+- Die Förderung des ersten Monats ist erst nach dem zweiten abrufbar, deshalb kommen die ersten Angebote nach rund zwei Minuten.
+- `liefervertragstest.py` (auch `nordsee`, `steiermark`): Zahlungen, Ende, Speichern und Laden, bestanden auf allen drei Karten. Mit der ersten Fassung (drei Verträge)
+  zusätzlich geprüft: Mitspieler tauscht im Netzwerk ein Angebot und kündigt, Werk schließt, Firma geht pleite. Nicht geprüft: Bedienung mit der Maus.
+
+### Technik
 - Das Szenario speichert nur den Namen des Skripts. Nach jedem Neubau (`industrie_bauen.py`, `wald_bauen.py`) als Letztes `skript_einsetzen.py braunschweig_industrie`.
-  Laufende Spielstände bekommen keine Verträge. Das Skript läuft nur beim Host, die Texte kommen mit dem Spielstand zum Mitspieler.
+  Laufende Spielstände bekommen es nicht. Das Skript läuft nur beim Host, die Texte kommen mit dem Spielstand zum Mitspieler.
 - Spielstände merken sich die Version aus `info.nut`. Ändert sich der Aufbau der gespeicherten Daten, `GetVersion` erhöhen und `Load` alte Daten lesen lassen.
 - Seiten nie komplett neu aufbauen: Jeder Befehl kostet einen Tick, und das Fenster der Chronik merkt sich Zeiger auf gelöschte Zeilen bis zum nächsten Bild.
-- Die Förderung des ersten Monats ist erst nach dem zweiten abrufbar, deshalb kommen die ersten Angebote nach rund zwei Minuten.
-- `liefervertragstest.py` (auch `nordsee`, `steiermark`): Zahlungen, Ende, Speichern und Laden, bestanden auf allen drei Karten. Netzwerk auf einem Rechner: Mitspieler
-  tauscht ein Angebot und kündigt, keine Abweichung. Schließt ein Werk oder geht eine Firma pleite, läuft das Skript weiter (Ereignisse künstlich ausgelöst).
-  Nicht geprüft: Spielspaß und Höhe der Prämien im echten Spiel, Bedienung mit der Maus.
 
 ## Jahreszeiten (Stand 01.01.2027, noch in keinem Release)
 `src/season.cpp`, Einstellung `gui.seasons` (ab Werk an). Vom Nutzer gewählt: dünner Schnee, Gras bleibt sichtbar. Nur Anzeige, keine Wirkung auf Spielstand und Mehrspieler.
@@ -355,8 +380,9 @@ tools/karte/szenario_bauen.sh niedersachsen 8                      # setzt Wasse
 ../.venv/bin/python tools/karte/industrie_bauen.py niedersachsen   # liest <Region>.scn, schreibt <Region>_industrie.scn
 ../.venv/bin/python tools/wikidata/schutzgebiete_abrufen.py        # Nationalparks und Naturschutzgebiete, mit --neu frisch
 ../.venv/bin/python tools/karte/wald_bauen.py niedersachsen        # Wald und Schutzgebiete in beide Szenarien, immer zuletzt
-../.venv/bin/python tools/karte/skript_einsetzen.py braunschweig_industrie   # Lieferverträge, nur Braunschweig, nach wald_bauen.py
+../.venv/bin/python tools/karte/skript_einsetzen.py braunschweig_industrie   # Spielskript, nur Braunschweig, nach wald_bauen.py
 ../.venv/bin/python tools/karte/liefervertragstest.py             # Zahlungen, Speichern und Laden der Lieferverträge
+../.venv/bin/python tools/karte/staedtetest.py                    # Stufen und Wachstum der Städte; --ohne zum Vergleich
 ../.venv/bin/python tools/karte/industrietest.py niedersachsen     # alle Industrien nach drei Jahren noch da, alle Quellen fördern
 ../.venv/bin/python tools/karte/schutztest.py niedersachsen        # Bauverbot in Schutzgebieten; auch: deutschland
 ../.venv/bin/python tools/karte/schiffstest.py niedersachsen elbe  # auch: niedersachsen weser, deutschland elbe, deutschland rhein

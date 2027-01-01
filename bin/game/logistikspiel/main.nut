@@ -1,42 +1,44 @@
 /*
- * Lieferverträge: Werke bieten jeder Firma drei Verträge an, angenommen wird in der Chronik.
+ * Spielskript für das Logistikspiel. Zwei Teile: Städte versorgen (staedte.nut) und Lieferverträge (diese Datei).
+ *
+ * Lieferverträge sind ein Zubrot: Werke bieten jeder Firma zwei zur Wahl an, einer läuft zur Zeit. Angenommen wird in der Chronik.
  * Es gibt nur Prämien, keine Strafen. Die Zeit läuft erst ab der ersten Lieferung.
  */
 
+require("staedte.nut");
+
 JAHR <- 360;            ///< Tage eines Wirtschaftsjahres mit Wanduhr, im Spiel 12 Minuten.
 LAUFZEIT <- 3;          ///< Jahre je Vertrag.
-HOECHSTENS <- 3;        ///< Verträge, die eine Firma gleichzeitig haben kann.
+HOECHSTENS <- 1;        ///< Verträge, die eine Firma gleichzeitig haben kann.
 PRUEFEN <- 5;           ///< Alle so viele Tage werden die Lieferungen gezählt.
 ANTEIL <- 40;           ///< Verlangte Menge in Prozent der Förderung der nächsten Quelle.
-ANTEIL_JE_STUFE <- 5;   ///< So viel mehr nach jedem ganz erfüllten Vertrag.
-GROESSTE_MENGE <- 1200;          ///< Mehr verlangt der erste Vertrag nie, auch nicht bei großen Gruben.
-GROESSTE_MENGE_JE_STUFE <- 300;  ///< So viel mehr nach jedem ganz erfüllten Vertrag.
-PRAEMIE <- 12;          ///< Jahresprämie in Prozent des Fuhrlohns für die verlangte Menge.
-PRAEMIE_JE_STUFE <- 2;  ///< So viel mehr nach jedem ganz erfüllten Vertrag.
-HOECHSTE_STUFE <- 5;
+GROESSTE_MENGE <- 1200; ///< Mehr verlangt ein Vertrag nie, auch nicht bei großen Gruben.
+PRAEMIE <- 6;           ///< Jahresprämie in Prozent des Fuhrlohns für die verlangte Menge.
 KLEINSTE_FOERDERUNG <- 20; ///< Quellen mit weniger Förderung im Monat zählen nicht.
 KUERZESTER_WEG <- 15;
 
 FRAGE_HINWEIS <- 0;     ///< Nummern der Rückfragen an den Spieler.
 FRAGE_KUENDIGEN <- 1;
 
-/** Arten der drei Angebote, zugleich ihr Platz in der Liste. */
-enum Art { NAH, WEIT, NEU }
+/** Arten der Angebote, zugleich ihr Platz in der Liste. */
+enum Art { NAH, WEIT }
 
-class Liefervertraege extends GSController {
-	firmen = null;  ///< Firma -> { angebote, vertraege, stufe }
+class Logistikspiel extends GSController {
+	staedte = null; ///< Siehe staedte.nut.
+	firmen = null;  ///< Firma -> { angebote, vertraege }
 	seiten = null;  ///< Firma -> Seiten in der Chronik, siehe SeitenAnlegen. Nach dem Laden neu aufgebaut.
 	geprueft = 0;   ///< Tag, an dem zuletzt Lieferungen gezählt wurden.
 	monat = -1;     ///< Monat, in dem zuletzt die Angebote geprüft wurden.
 
 	constructor()
 	{
+		this.staedte = Staedte();
 		this.firmen = {};
 		this.seiten = {};
 	}
 
-	function Save() { return { firmen = this.firmen }; }
-	function Load(version, daten) { this.firmen = daten.firmen; }
+	function Save() { return { firmen = this.firmen, staedte = this.staedte.Save() }; }
+	function Load(version, daten) { this.firmen = daten.firmen; this.staedte.Load(daten.staedte); }
 
 	function Start();
 	function Ereignisse();
@@ -70,9 +72,10 @@ function Position(liste, wert)
 	return -1;
 }
 
-function Liefervertraege::Start()
+function Logistikspiel::Start()
 {
 	/* Nach dem Laden stimmen Seiten und Ziele vielleicht nicht mehr mit den Daten überein, deshalb alles neu. */
+	foreach (seite, _ in GSStoryPageList(GSCompany.COMPANY_INVALID)) GSStoryPage.Remove(seite);
 	for (local firma = GSCompany.COMPANY_FIRST; firma < GSCompany.COMPANY_LAST; firma++) {
 		if (GSCompany.ResolveCompanyID(firma) == GSCompany.COMPANY_INVALID) continue;
 		foreach (seite, _ in GSStoryPageList(firma)) GSStoryPage.Remove(seite);
@@ -80,11 +83,18 @@ function Liefervertraege::Start()
 	for (local ziel = 0; ziel < 256; ziel++) if (GSGoal.IsValidGoal(ziel)) GSGoal.Remove(ziel);
 	foreach (daten in this.firmen) foreach (v in daten.vertraege) v.anzeige = -1;
 
+	local seite = GSStoryPage.New(GSCompany.COMPANY_INVALID, GSText(GSText.STR_TITEL_STAEDTE));
+	GSStoryPage.NewElement(seite, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_STAEDTE));
+	foreach (stufe, b in BEDARF) {
+		GSStoryPage.NewElement(seite, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_STAEDTE_STUFE_2 + stufe, b[0], b[1], b[2]));
+	}
+
 	while (true) {
 		this.Ereignisse();
 		local heute = GSDate.GetCurrentDate();
 		if (heute >= this.geprueft + PRUEFEN) {
 			this.geprueft = heute;
+			this.staedte.Pruefen();
 			this.FirmenPruefen();
 			local monat = GSDate.GetMonth(heute);
 			local neuer_monat = monat != this.monat;
@@ -98,7 +108,7 @@ function Liefervertraege::Start()
 	}
 }
 
-function Liefervertraege::Ereignisse()
+function Logistikspiel::Ereignisse()
 {
 	while (GSEventController.IsEventWaiting()) {
 		local e = GSEventController.GetNextEvent();
@@ -151,15 +161,15 @@ function Liefervertraege::Ereignisse()
 }
 
 /** Legt neue Firmen an. */
-function Liefervertraege::FirmenPruefen()
+function Logistikspiel::FirmenPruefen()
 {
 	for (local firma = GSCompany.COMPANY_FIRST; firma < GSCompany.COMPANY_LAST; firma++) {
 		if (GSCompany.ResolveCompanyID(firma) == GSCompany.COMPANY_INVALID) continue;
-		if (!(firma in this.firmen)) this.firmen[firma] <- { angebote = [null, null, null], vertraege = [], stufe = 0, begruesst = false };
+		if (!(firma in this.firmen)) this.firmen[firma] <- { angebote = [null, null], vertraege = [] };
 		if (!(firma in this.seiten)) {
 			this.SeitenAnlegen(firma);
 			/* Nach dem Laden gibt es schon Angebote. */
-			for (local art = Art.NAH; art <= Art.NEU; art++) this.AngebotZeigen(firma, art);
+			for (local art = Art.NAH; art <= Art.WEIT; art++) this.AngebotZeigen(firma, art);
 			this.AngebotePruefen(firma);
 			this.VertraegeZeigen(firma);
 		}
@@ -170,7 +180,7 @@ function Liefervertraege::FirmenPruefen()
  * Alle Werke mit einer Fracht, die sie brauchen, und der nächsten Quelle dafür.
  * @return Liste aus { ziel, fracht, quelle, weg, foerderung }, kurze Wege zuerst.
  */
-function Liefervertraege::ListeDerZiele()
+function Logistikspiel::ListeDerZiele()
 {
 	local liste = [];
 	foreach (fracht, _ in GSCargoList()) {
@@ -192,19 +202,19 @@ function Liefervertraege::ListeDerZiele()
 	return liste;
 }
 
-/** Hat jemand das Werk in den letzten Tagen mit der Fracht beliefert? Mit tage = null: jemals. */
-function Beliefert(z, tage)
+/** Hat jemand das Werk in den letzten zwölf Monaten mit der Fracht beliefert? */
+function Beliefert(z)
 {
 	local zuletzt = GSIndustry.GetCargoLastAcceptedDate(z.ziel, z.fracht);
 	if (!GSDate.IsValidDate(zuletzt) || zuletzt <= 0) return false;
-	return tage == null || zuletzt > GSDate.GetCurrentDate() - tage;
+	return zuletzt > GSDate.GetCurrentDate() - JAHR;
 }
 
 /**
- * Sucht ein Angebot: aus dem kurzen Drittel, dem langen Drittel oder ein Werk, das noch niemand mit dieser Fracht beliefert.
+ * Sucht ein Angebot: aus dem kurzen oder dem langen Drittel der Strecken.
  * Wer gerade beliefert wird, kommt nur dran, wenn es sonst nichts gibt. Ein Vertrag soll ein Grund sein, etwas Neues zu bauen.
  */
-function Liefervertraege::AngebotMachen(firma, art)
+function Logistikspiel::AngebotMachen(firma, art)
 {
 	local daten = this.firmen[firma];
 	local belegt = {};
@@ -215,27 +225,26 @@ function Liefervertraege::AngebotMachen(firma, art)
 	if (frei.len() == 0) return null;
 
 	local wahl = [];
-	foreach (z in frei) if (!Beliefert(z, art == Art.NEU ? null : JAHR)) wahl.append(z);
+	foreach (z in frei) if (!Beliefert(z)) wahl.append(z);
 	if (wahl.len() == 0) wahl = frei;
-	if (art != Art.NEU && wahl.len() >= 3) {
+	if (wahl.len() >= 3) {
 		local drittel = wahl.len() / 3;
 		wahl = art == Art.NAH ? wahl.slice(0, drittel) : wahl.slice(wahl.len() - drittel);
 	}
 
 	local z = wahl[GSBase.RandRange(wahl.len())];
-	local stufe = min(daten.stufe, HOECHSTE_STUFE);
-	local menge = min(Runden(z.foerderung * (ANTEIL + stufe * ANTEIL_JE_STUFE) / 100), GROESSTE_MENGE + stufe * GROESSTE_MENGE_JE_STUFE);
+	local menge = min(Runden(z.foerderung * ANTEIL / 100), GROESSTE_MENGE);
 	/* Fuhrlohn bei einem Tempo von rund zwei Tagen je drei Felder. */
 	local lohn = GSCargo.GetCargoIncome(z.fracht, z.weg, z.weg * 2 / 3) * menge;
 	return { art = art, ziel = z.ziel, fracht = z.fracht, quelle = z.quelle, weg = z.weg, menge = menge,
-			praemie = Runden(lohn * (PRAEMIE + stufe * PRAEMIE_JE_STUFE) / 100) };
+			praemie = Runden(lohn * PRAEMIE / 100) };
 }
 
 /** Ersetzt Angebote, deren Quelle nicht mehr fördert, und füllt leere Plätze. */
-function Liefervertraege::AngebotePruefen(firma)
+function Logistikspiel::AngebotePruefen(firma)
 {
 	local daten = this.firmen[firma];
-	for (local art = Art.NAH; art <= Art.NEU; art++) {
+	for (local art = Art.NAH; art <= Art.WEIT; art++) {
 		local a = daten.angebote[art];
 		if (a != null && GSIndustry.IsValidIndustry(a.ziel) && GSIndustry.IsValidIndustry(a.quelle) &&
 				GSIndustry.GetLastMonthProduction(a.quelle, a.fracht) > 0) continue;
@@ -243,18 +252,14 @@ function Liefervertraege::AngebotePruefen(firma)
 		daten.angebote[art] = this.AngebotMachen(firma, art);
 		if (a != null || daten.angebote[art] != null) this.AngebotZeigen(firma, art);
 	}
-	if (!daten.begruesst && daten.angebote[0] != null) {
-		daten.begruesst = true;
-		GSNews.Create(GSNews.NT_GENERAL, GSText(GSText.STR_NEWS_ANGEBOTE), firma, GSNews.NR_NONE, 0);
-	}
 }
 
-function Liefervertraege::Annehmen(firma, art)
+function Logistikspiel::Annehmen(firma, art)
 {
 	local daten = this.firmen[firma], a = daten.angebote[art];
 	if (a == null || !GSIndustry.IsValidIndustry(a.ziel)) return;
 	if (daten.vertraege.len() >= HOECHSTENS) {
-		GSGoal.Question(FRAGE_HINWEIS, firma, GSText(GSText.STR_FRAGE_VOLL, HOECHSTENS), GSGoal.QT_INFORMATION, GSGoal.BUTTON_OK);
+		GSGoal.Question(FRAGE_HINWEIS, firma, GSText(GSText.STR_FRAGE_VOLL), GSGoal.QT_INFORMATION, GSGoal.BUTTON_OK);
 		return;
 	}
 	daten.angebote[art] = null;
@@ -265,10 +270,9 @@ function Liefervertraege::Annehmen(firma, art)
 	daten.angebote[art] = this.AngebotMachen(firma, art);
 	this.AngebotZeigen(firma, art);
 	this.VertraegeZeigen(firma);
-	GSNews.Create(GSNews.NT_GENERAL, GSText(GSText.STR_NEWS_ANGENOMMEN, a.ziel), firma, GSNews.NR_INDUSTRY, a.ziel);
 }
 
-function Liefervertraege::Abgelehnt(firma, art)
+function Logistikspiel::Abgelehnt(firma, art)
 {
 	/* Das alte Angebot bleibt bis zum Schluss in der Liste, damit nicht dasselbe noch einmal kommt. */
 	local neu = this.AngebotMachen(firma, art);
@@ -277,7 +281,7 @@ function Liefervertraege::Abgelehnt(firma, art)
 	this.AngebotZeigen(firma, art);
 }
 
-function Liefervertraege::KuendigungErfragen(firma, nummer)
+function Logistikspiel::KuendigungErfragen(firma, nummer)
 {
 	local vertraege = this.firmen[firma].vertraege;
 	if (nummer >= vertraege.len()) return;
@@ -285,7 +289,7 @@ function Liefervertraege::KuendigungErfragen(firma, nummer)
 	GSGoal.Question(FRAGE_KUENDIGEN, firma, GSText(GSText.STR_FRAGE_KUENDIGEN, vertraege[nummer].ziel), GSGoal.QT_QUESTION, GSGoal.BUTTON_YES | GSGoal.BUTTON_NO);
 }
 
-function Liefervertraege::Kuendigen(firma)
+function Logistikspiel::Kuendigen(firma)
 {
 	if (!(firma in this.seiten) || this.seiten[firma].gekuendigt == null) return;
 	local v = this.seiten[firma].gekuendigt, vertraege = this.firmen[firma].vertraege;
@@ -298,13 +302,13 @@ function Liefervertraege::Kuendigen(firma)
 	this.VertraegeZeigen(firma);
 }
 
-function Liefervertraege::Zahlen(firma, v, betrag)
+function Logistikspiel::Zahlen(firma, v, betrag)
 {
 	GSCompany.ChangeBankBalance(firma, betrag, GSCompany.EXPENSES_OTHER, GSIndustry.GetLocation(v.ziel));
 }
 
 /** Zählt die Lieferungen und zahlt Prämien. Erst die Daten ändern, dann zahlen: Dazwischen kann gespeichert werden. */
-function Liefervertraege::LieferungenZaehlen(firma)
+function Logistikspiel::LieferungenZaehlen(firma)
 {
 	local daten = this.firmen[firma], heute = GSDate.GetCurrentDate();
 	for (local i = daten.vertraege.len() - 1; i >= 0; i--) {
@@ -317,13 +321,11 @@ function Liefervertraege::LieferungenZaehlen(firma)
 			if (v.geliefert == 0) continue;
 			v.beginn = heute;
 			this.Zahlen(firma, v, v.praemie / 2);
-			GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_ERSTE_LIEFERUNG, v.ziel, v.praemie / 2), firma, GSNews.NR_INDUSTRY, v.ziel);
 		}
 		if (!v.bezahlt && v.geliefert >= v.menge) {
 			v.bezahlt = true;
 			v.erfuellt++;
 			this.Zahlen(firma, v, v.praemie);
-			GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_ERFUELLT, v.ziel, v.jahr, LAUFZEIT, v.praemie), firma, GSNews.NR_INDUSTRY, v.ziel);
 		}
 		if (v.jahr == LAUFZEIT && v.bezahlt || heute >= v.beginn + v.jahr * JAHR && v.jahr == LAUFZEIT) {
 			this.Beenden(firma, v);
@@ -338,11 +340,10 @@ function Liefervertraege::LieferungenZaehlen(firma)
 }
 
 /** Zahlt die Schlussprämie: noch einmal so viel wie alle Jahresprämien zusammen. */
-function Liefervertraege::Beenden(firma, v)
+function Logistikspiel::Beenden(firma, v)
 {
 	local daten = this.firmen[firma];
 	daten.vertraege.remove(Position(daten.vertraege, v));
-	if (v.erfuellt == LAUFZEIT) daten.stufe++;
 	if (v.anzeige != -1) GSGoal.Remove(v.anzeige);
 	GSCargoMonitor.GetIndustryDeliveryAmount(firma, v.fracht, v.ziel, false);
 	if (!GSIndustry.IsValidIndustry(v.ziel)) {
@@ -351,8 +352,7 @@ function Liefervertraege::Beenden(firma, v)
 		return;
 	}
 	if (v.erfuellt > 0) this.Zahlen(firma, v, v.erfuellt * v.praemie);
-	local text = v.erfuellt == LAUFZEIT ? GSText.STR_NEWS_ENDE_GANZ : GSText.STR_NEWS_ENDE;
-	GSNews.Create(GSNews.NT_ECONOMY, GSText(text, v.ziel, v.erfuellt, LAUFZEIT, v.erfuellt * v.praemie), firma, GSNews.NR_INDUSTRY, v.ziel);
+	GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_ENDE, v.ziel, v.erfuellt, LAUFZEIT, v.erfuellt * v.praemie), firma, GSNews.NR_INDUSTRY, v.ziel);
 }
 
 /** Text mit dem Stand eines Vertrags. */
@@ -363,7 +363,7 @@ function StandDesVertrags(v)
 	return GSText(v.bezahlt ? GSText.STR_STAND_ERFUELLT : GSText.STR_STAND, v.jahr, LAUFZEIT, v.fracht, v.geliefert, v.fracht, v.menge, minuten);
 }
 
-function Liefervertraege::Knopf(firma, seite, farbe, beschriftung, aktion, nummer)
+function Logistikspiel::Knopf(firma, seite, farbe, beschriftung, aktion, nummer)
 {
 	local id = GSStoryPage.NewElement(seite, GSStoryPage.SPET_BUTTON_PUSH,
 			GSStoryPage.MakePushButtonReference(farbe, GSStoryPage.SPBF_NONE), GSText(beschriftung));
@@ -375,25 +375,25 @@ function Liefervertraege::Knopf(firma, seite, farbe, beschriftung, aktion, numme
  * Legt beide Seiten an: Angebote und laufende Verträge.
  * Später werden nur Texte ersetzt. Jeder Befehl kostet einen Tick, ein Neuaufbau würde sichtbar flackern.
  */
-function Liefervertraege::SeitenAnlegen(firma)
+function Logistikspiel::SeitenAnlegen(firma)
 {
-	local s = { knoepfe = {}, plaetze = [null, null, null], zeilen = [], angebote = -1, kopf = -1, vertraege = -1, stand = -1, gekuendigt = null };
+	local s = { knoepfe = {}, plaetze = [null, null], zeilen = [], angebote = -1, kopf = -1, vertraege = -1, stand = -1, gekuendigt = null };
 	this.seiten[firma] <- s;
 	s.angebote = GSStoryPage.New(firma, GSText(GSText.STR_TITEL_ANGEBOTE));
-	GSStoryPage.NewElement(s.angebote, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_EINLEITUNG, HOECHSTENS));
+	GSStoryPage.NewElement(s.angebote, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_EINLEITUNG));
 	s.kopf = GSStoryPage.NewElement(s.angebote, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_ANGEBOTE_BALD));
 	s.vertraege = GSStoryPage.New(firma, GSText(GSText.STR_TITEL_VERTRAEGE));
 	s.stand = GSStoryPage.NewElement(s.vertraege, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_KEINE_VERTRAEGE));
 }
 
-/** Zeigt ein Angebot. Die drei Plätze entstehen zusammen, damit ihre Reihenfolge stimmt. */
-function Liefervertraege::AngebotZeigen(firma, art)
+/** Zeigt ein Angebot. Die Plätze entstehen zusammen, damit ihre Reihenfolge stimmt. */
+function Logistikspiel::AngebotZeigen(firma, art)
 {
 	local s = this.seiten[firma], a = this.firmen[firma].angebote[art];
 	if (s.plaetze[0] == null) {
 		if (a == null) return;
 		GSStoryPage.UpdateElement(s.kopf, 0, GSText(GSText.STR_ANGEBOTE));
-		for (local i = Art.NAH; i <= Art.NEU; i++) {
+		for (local i = Art.NAH; i <= Art.WEIT; i++) {
 			local platz = {};
 			platz.text <- GSStoryPage.NewElement(s.angebote, GSStoryPage.SPET_TEXT, 0, GSText(GSText.STR_KEIN_ANGEBOT));
 			platz.ziel <- GSStoryPage.NewElement(s.angebote, GSStoryPage.SPET_LOCATION, GSIndustry.GetLocation(a.ziel), GSText(GSText.STR_LEER));
@@ -408,14 +408,14 @@ function Liefervertraege::AngebotZeigen(firma, art)
 		GSStoryPage.UpdateElement(platz.text, 0, GSText(GSText.STR_KEIN_ANGEBOT));
 		return;
 	}
-	local titel = [GSText.STR_ANGEBOT_NAH, GSText.STR_ANGEBOT_WEIT, GSText.STR_ANGEBOT_NEU][art];
+	local titel = art == Art.NAH ? GSText.STR_ANGEBOT_NAH : GSText.STR_ANGEBOT_WEIT;
 	GSStoryPage.UpdateElement(platz.text, 0, GSText(titel, a.ziel, a.fracht, a.menge, a.praemie / 2, a.praemie, a.praemie));
 	GSStoryPage.UpdateElement(platz.ziel, GSIndustry.GetLocation(a.ziel), GSText(GSText.STR_ORT_ZIEL, a.ziel));
 	GSStoryPage.UpdateElement(platz.quelle, GSIndustry.GetLocation(a.quelle), GSText(GSText.STR_ORT_QUELLE, a.quelle, a.weg));
 }
 
 /** Bringt die Seite der laufenden Verträge und die Zielliste auf den neuen Stand. */
-function Liefervertraege::VertraegeZeigen(firma)
+function Logistikspiel::VertraegeZeigen(firma)
 {
 	local s = this.seiten[firma], vertraege = this.firmen[firma].vertraege;
 	local anzahl_neu = vertraege.len() != s.zeilen.len();
@@ -444,6 +444,6 @@ function Liefervertraege::VertraegeZeigen(firma)
 		GSGoal.SetProgress(v.anzeige, GSText(GSText.STR_FORTSCHRITT, v.geliefert * 100 / v.menge, v.jahr, LAUFZEIT));
 	}
 	if (anzahl_neu) {
-		GSStoryPage.UpdateElement(s.stand, 0, vertraege.len() == 0 ? GSText(GSText.STR_KEINE_VERTRAEGE) : GSText(GSText.STR_LAUFENDE, vertraege.len(), HOECHSTENS));
+		GSStoryPage.UpdateElement(s.stand, 0, vertraege.len() == 0 ? GSText(GSText.STR_KEINE_VERTRAEGE) : GSText(GSText.STR_LAUFENDE));
 	}
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Setzt das Spielskript mit den Liefervertraegen in fertige Szenarien ein, alles andere bleibt.
+"""Setzt das Spielskript (Staedte versorgen, Liefervertraege) in fertige Szenarien ein, alles andere bleibt.
 
 Aufruf: skript_einsetzen.py <Szenario> ...    zum Beispiel: skript_einsetzen.py braunschweig_industrie
 Das Szenario speichert nur den Namen des Skripts. Beim Start sucht das Spiel es in game/ neben dem Programm.
@@ -11,7 +11,7 @@ import sys
 
 from newgrf_einsetzen import HIER, KOPF, spiel
 
-SKRIPT = "Liefervertraege"
+SKRIPT = "Logistikspiel"
 
 
 def einsetzen(quelle, arbeit, name=SKRIPT, ordner=None):
@@ -32,6 +32,22 @@ def einsetzen(quelle, arbeit, name=SKRIPT, ordner=None):
         if davor[was] != danach[was]:
             raise RuntimeError(f"{quelle}: {was} hat sich geaendert")
     return arbeit / "karte.scn"
+
+
+def testkopie(quelle, arbeit, zusatz):
+    """Kopie des Skripts namens LogistikspielTest mit zusatz am Ende von main.nut, dazu ein Szenario, das sie startet.
+
+    Liefert die Ordner von Skript und Szenario-Datei. Ein Test legt das Skript nach <Testordner>/game/.
+    """
+    ordner = arbeit / "skript"
+    shutil.rmtree(arbeit, ignore_errors=True)
+    shutil.copytree(HIER.parents[1] / "bin" / "game" / "logistikspiel", ordner)
+    info = (ordner / "info.nut").read_text(encoding="utf-8")
+    neu = info.replace('GetName()        { return "Logistikspiel"', 'GetName()        { return "LogistikspielTest"').replace("LGSP", "LGST")
+    (ordner / "info.nut").write_text(neu, encoding="utf-8")
+    with open(ordner / "main.nut", "a", encoding="utf-8") as datei:
+        datei.write(zusatz)
+    return ordner, einsetzen(quelle, arbeit / "szenario", "LogistikspielTest", ordner)
 
 
 def main():

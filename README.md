@@ -23,7 +23,8 @@ Langfristiges Ziel ist ein Logistik- und Infrastrukturspiel, zuerst für Deutsch
 | Fahrgäste und Post (nur Karten Braunschweig, Nordsee, Steiermark) | steigen irgendwo aus | haben feste Ziele, etwa gleich viele fahren zurück |
 | Grafik und Fahrzeuge | NewGRFs wählt der Spieler selbst | zwölf [NewGRF-Pakete](media/newgrf/README.md) sind eingebaut und in den Szenarien aktiv; auf den Karten Braunschweig, Nordsee und Steiermark dazu größere Symbole (U&GUI), zwei Preispakete und die Autobahn |
 | Jahreszeiten | keine | Laub, Wiesen und Felder ändern sich mit dem Kalender, im Winter liegt dünner Schnee; nur Grafik, abschaltbar |
-| Lieferverträge | gelegentliche Subventionen | Karte Braunschweig: Werke bieten Verträge mit Prämien für drei Lieferziele an, ohne Strafen; zu finden in der Chronik |
+| Städte versorgen | Wachstum nach Zahl der Stationen | Karte Braunschweig: fünf Stufen je Stadt, mit Passagieren, Post und Gütern wächst sie schneller; das Stadtfenster zeigt, was fehlt |
+| Lieferverträge | gelegentliche Subventionen | Karte Braunschweig: ein kleiner Vertrag je Firma mit Prämien, ohne Strafen; zu finden in der Chronik |
 | Linienübersicht | nur Listen einzelner Fahrzeuge | Fenster mit Gewinn, Auslastung und Hinweisen je Linie (Strg+L), Fahrzeuge mit einem Klick dazukaufen |
 | Deutsche Übersetzung | Original | Rechtschreibung und Kommas korrigiert |
 | Kamera | Pfeiltasten | zusätzlich W, A, S und D (Linux und Windows, abschaltbar mit der Einstellung „Karte mit W, A, S und D bewegen“) |
