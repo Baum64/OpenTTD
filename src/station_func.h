@@ -21,6 +21,8 @@
 void ModifyStationRatingAround(TileIndex tile, Owner owner, int amount, uint radius);
 
 void ShowStationViewWindow(StationID station);
+
+uint GetStationCargoCapacity(const Station *st);
 void UpdateAllStationVirtCoords();
 void ClearAllStationCachedNames();
 

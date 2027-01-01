@@ -3778,6 +3778,66 @@ STR_NEWGRF_SCAN_CAPTION                                         :{WHITE}Scanning
 STR_NEWGRF_SCAN_MESSAGE                                         :{BLACK}Scanning NewGRFs. Depending on the amount this can take a while...
 STR_NEWGRF_SCAN_STATUS                                          :{BLACK}{NUM} NewGRF{P "" s} scanned out of an estimated {NUM} NewGRF{P "" s}
 
+# Line overview window
+STR_LINES_CAPTION                                               :{WHITE}Line overview
+STR_LINES_MENU                                                  :Line overview
+STR_LINES_PROBLEMS_ONLY                                         :{BLACK}Only with hints
+STR_LINES_PROBLEMS_ONLY_TOOLTIP                                 :{BLACK}Only show lines that need attention
+STR_LINES_SUMMARY                                               :{BLACK}{NUM} line{P "" s}, {NUM} with hints
+STR_LINES_COLUMN_NAME                                           :{BLACK}Line
+STR_LINES_COLUMN_VEHICLES                                       :{BLACK}Vehicles
+STR_LINES_COLUMN_PROFIT                                         :{BLACK}Last year
+STR_LINES_COLUMN_LOAD                                           :{BLACK}Load
+STR_LINES_COLUMN_LOAD_TOOLTIP                                   :{BLACK}Average load of the vehicles on their way. Freight usually returns empty, so 50% is the best possible value there{}{BLACK}Click to sort by it
+STR_LINES_COLUMN_WAITING                                        :{BLACK}Waiting
+STR_LINES_COLUMN_WAITING_TOOLTIP                                :{BLACK}Cargo waiting for this line, at the station with the most of it{}{BLACK}Click to sort by it
+STR_LINES_COLUMN_HINT                                           :{BLACK}Hint
+STR_LINES_COLUMN_HINT_TOOLTIP                                   :{BLACK}The most important thing to take care of. Red means the line stands still or loses money{}{BLACK}Click to sort by it
+STR_LINES_LIST_TOOLTIP                                          :{BLACK}Vehicles with the same cargo and stations are one line. Click to select, double-click to show the vehicles
+STR_LINES_NAME                                                  :{STRING}: {STATION} - {STATION}
+STR_LINES_NAME_VIA                                              :{STRING}: {STATION} - {STATION} (+{NUM})
+STR_LINES_NAME_NO_ORDERS                                        :{VEHICLE}
+STR_LINES_NO_CARGO                                              :No cargo
+STR_LINES_NONE                                                  :-
+STR_LINES_PERCENT                                               :{NUM}%
+STR_LINES_EMPTY                                                 :{BLACK}There are no vehicles yet
+STR_LINES_HELP                                                  :{BLACK}Select a line to see details and to change the number of its vehicles
+STR_LINES_DETAILS                                               :{WHITE}{RAW_STRING}{}{BLACK}{NUM} vehicle{P "" s}, profit this year {CURRENCY_LONG}, last year {CURRENCY_LONG}
+STR_LINES_DETAILS_NONE                                          :{BLACK}Everything is fine
+STR_LINES_DETAILS_NOT_SHARED                                    :{BLACK}The orders are not shared: changes only apply to a single vehicle
+STR_LINES_DETAILS_NO_ORDERS                                     :{RED}Less than two stations in the orders
+STR_LINES_DETAILS_LOST                                          :{RED}{NUM} vehicle{P " does" "s do"} not find the way: check tracks, roads and signals
+STR_LINES_DETAILS_STOPPED                                       :{RED}{NUM} vehicle{P " is" "s are"} stopped: start {P 0 it them}, or sell with "- Vehicle"
+STR_LINES_DETAILS_LOSS                                          :{RED}The line lost money last year
+STR_LINES_DETAILS_INDUSTRY_FULL                                 :{RED}The stockpile of {INDUSTRY} is full, it only pays a quarter: deliver less or elsewhere
+STR_LINES_DETAILS_STORAGE_FULL                                  :{BLACK}{STATION} is full ({CARGO_LONG}): more vehicles can earn more here
+STR_LINES_DETAILS_QUEUE                                         :{BLACK}{NUM} vehicles wait for cargo in {STATION}: fewer are enough
+STR_LINES_DETAILS_INDUSTRY_WEAK                                 :{BLACK}{INDUSTRY} got little last year and will shrink if that continues
+STR_LINES_DETAILS_POOR_RATING                                   :{BLACK}{STATION} has a rating of only {NUM}%: stop more often or wait for full load
+STR_LINES_DETAILS_OLD                                           :{BLACK}{NUM} vehicle{P " is" "s are"} too old and {P 0 breaks break} down more often: replace {P 0 it them}
+STR_LINES_HINT_NO_ORDERS                                        :No valid orders
+STR_LINES_HINT_LOST                                             :{NUM} lost
+STR_LINES_HINT_STOPPED                                          :{NUM} stopped
+STR_LINES_HINT_LOSS                                             :Loss
+STR_LINES_HINT_INDUSTRY_FULL                                    :Industry full
+STR_LINES_HINT_STORAGE_FULL                                     :Station full
+STR_LINES_HINT_QUEUE                                            :{NUM} wait for cargo
+STR_LINES_HINT_INDUSTRY_WEAK                                    :Industry shrinks
+STR_LINES_HINT_POOR_RATING                                      :Rating {NUM}%
+STR_LINES_HINT_OLD                                              :{NUM} too old
+STR_LINES_HINT_MORE                                             :{RAW_STRING} (+{NUM})
+STR_LINES_LOCATE                                                :{BLACK}Show place
+STR_LINES_LOCATE_TOOLTIP                                        :{BLACK}Move the main view to the place of the hint. Click again for the next hint
+STR_LINES_VEHICLES                                              :{BLACK}Vehicles
+STR_LINES_VEHICLES_TOOLTIP                                      :{BLACK}Show all vehicles of the line
+STR_LINES_ORDERS                                                :{BLACK}Orders
+STR_LINES_ORDERS_TOOLTIP                                        :{BLACK}Show the orders of the line
+STR_LINES_ADD                                                   :{BLACK}+ Vehicle
+STR_LINES_ADD_TOOLTIP                                           :{BLACK}Buy another vehicle for the line in the nearest depot and start it
+STR_LINES_REMOVE                                                :{BLACK}- Vehicle
+STR_LINES_REMOVE_TOOLTIP                                        :{BLACK}Send a vehicle to the depot, preferably an empty one. If one is already stopped in a depot, sell it
+STR_LINES_REMOVE_LAST_QUERY                                     :{YELLOW}This is the last vehicle of the line. Without it the orders are lost. Continue?
+
 # Hotkeys window
 STR_HOTKEYS_CAPTION                                             :{WHITE}Hotkeys
 STR_HOTKEYS_LIST_TOOLTIP                                        :{BLACK}Select a command. Double-click to change its key. Red: the key is assigned twice or blocked
@@ -3849,6 +3909,7 @@ STR_HOTKEY_ACTION_TOWN_LIST                                     :Town directory
 STR_HOTKEY_ACTION_SUBSIDIES                                     :Subsidies
 STR_HOTKEY_ACTION_STATION_LIST                                  :Station list
 STR_HOTKEY_ACTION_FINANCES                                      :Finances
+STR_HOTKEY_ACTION_LINE_OVERVIEW                                 :Line overview
 STR_HOTKEY_ACTION_COMPANIES                                     :Company overview
 STR_HOTKEY_ACTION_STORY_BOOK                                    :Story book
 STR_HOTKEY_ACTION_GOAL_LIST                                     :Goal list

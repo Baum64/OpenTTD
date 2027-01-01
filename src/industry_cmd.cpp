@@ -3000,7 +3000,7 @@ static void UpdateIndustryThroughputLevel(Industry *i)
 	const uint throughput = i->GetYearlyThroughput();
 	const uint delivered = i->GetDeliveredInYear(0);
 	const uint8_t base = (PRODLEVEL_DEFAULT / 2) << (level - 1);
-	const bool weak_before = HasBit(i->prod_level, 0);
+	const bool weak_before = i->IsThroughputWeak();
 	StringID str;
 
 	if (delivered * 100 >= throughput * INDUSTRY_THROUGHPUT_GROW_PERCENT) {

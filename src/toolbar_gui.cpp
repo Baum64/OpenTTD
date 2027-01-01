@@ -58,6 +58,7 @@
 #include "screenshot_gui.h"
 #include "misc_cmd.h"
 #include "league_gui.h"
+#include "line_gui.h"
 #include "league_base.h"
 #include "timer/timer.h"
 #include "timer/timer_window.h"
@@ -161,6 +162,7 @@ static void PopupMainToolbarMenu(Window *w, WidgetID widget, const std::initiali
 static const int CTMN_CLIENT_LIST = MAX_COMPANIES; ///< Indicates the "all connected players" entry.
 static const int CTMN_SPECTATE = COMPANY_SPECTATOR.base(); ///< Indicates the "become spectator" entry.
 static const int CTMN_SPECTATOR = CompanyID::Invalid().base(); ///< Indicates that a window is being opened for the spectator.
+static const int CTMN_LINES = MAX_COMPANIES + 1; ///< Indicates the "line overview" entry.
 
 /**
  * Pop up a generic company list menu.
@@ -183,6 +185,12 @@ static void PopupMainCompanyToolbMenu(Window *w, WidgetID widget, CompanyMask gr
 				list.push_back(MakeDropDownListStringItem(STR_NETWORK_COMPANY_LIST_SPECTATE, CTMN_SPECTATE));
 			}
 			break;
+		case WID_TN_FINANCES:
+			if (_local_company == COMPANY_SPECTATOR) break;
+			list.push_back(MakeDropDownListStringItem(STR_LINES_MENU, CTMN_LINES));
+			list.push_back(MakeDropDownListDividerItem());
+			break;
+
 		case WID_TN_STORY:
 			list.push_back(MakeDropDownListStringItem(STR_STORY_BOOK_SPECTATOR, CTMN_SPECTATOR));
 			break;
@@ -579,7 +587,11 @@ static CallBackFunction ToolbarFinancesClick(Window *w)
  */
 static CallBackFunction MenuClickFinances(int index)
 {
-	ShowCompanyFinances((CompanyID)index);
+	if (index == CTMN_LINES) {
+		ShowLineOverview();
+	} else {
+		ShowCompanyFinances((CompanyID)index);
+	}
 	return CallBackFunction::None;
 }
 
@@ -2062,7 +2074,7 @@ struct MainToolbarWindow : Window {
 			case WID_TN_TOWNS: return FindHotkeys(&hotkeys, {MTHK_TOWNDIRECTORY});
 			case WID_TN_SUBSIDIES: return FindHotkeys(&hotkeys, {MTHK_SUBSIDIES});
 			case WID_TN_STATIONS: return FindHotkeys(&hotkeys, {MTHK_STATIONS});
-			case WID_TN_FINANCES: return FindHotkeys(&hotkeys, {MTHK_FINANCES});
+			case WID_TN_FINANCES: return FindHotkeys(&hotkeys, {MTHK_FINANCES, MTHK_LINES});
 			case WID_TN_COMPANIES: return FindHotkeys(&hotkeys, {MTHK_COMPANIES, MTHK_CLIENT_LIST});
 			case WID_TN_STORY: return FindHotkeys(&hotkeys, {MTHK_STORY});
 			case WID_TN_GOAL: return FindHotkeys(&hotkeys, {MTHK_GOAL});
@@ -2101,6 +2113,7 @@ struct MainToolbarWindow : Window {
 			case MTHK_SUBSIDIES: ShowSubsidiesList(); break;
 			case MTHK_STATIONS: ShowCompanyStations(_local_company); break;
 			case MTHK_FINANCES: ShowCompanyFinances(_local_company); break;
+			case MTHK_LINES: if (_local_company != COMPANY_SPECTATOR) ShowLineOverview(); break;
 			case MTHK_COMPANIES: ShowCompany(_local_company); break;
 			case MTHK_STORY: ShowStoryBook(_local_company); break;
 			case MTHK_GOAL: ShowGoalsList(_local_company); break;
@@ -2192,6 +2205,7 @@ struct MainToolbarWindow : Window {
 		Hotkey(WKC_F6, "subsidies", MTHK_SUBSIDIES),
 		Hotkey(WKC_F7, "station_list", MTHK_STATIONS),
 		Hotkey(WKC_F8, "finances", MTHK_FINANCES),
+		Hotkey(WKC_CTRL | 'L', "line_overview", MTHK_LINES),
 		Hotkey(WKC_F9, "companies", MTHK_COMPANIES),
 		Hotkey(0, "story_book", MTHK_STORY),
 		Hotkey(0, "goal_list", MTHK_GOAL),

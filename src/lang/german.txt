@@ -3677,6 +3677,66 @@ STR_NEWGRF_SCAN_CAPTION                                         :{WHITE}NewGRFs 
 STR_NEWGRF_SCAN_MESSAGE                                         :{BLACK}NewGRFs werden eingelesen. Je nach deren Anzahl könnte dies eine Weile dauern ...
 STR_NEWGRF_SCAN_STATUS                                          :{BLACK}{NUM} NewGRF{P "" s} von geschätzten {NUM} NewGRF{P "" s} eingelesen
 
+# Line overview window
+STR_LINES_CAPTION                                               :{WHITE}Linienübersicht
+STR_LINES_MENU                                                  :Linienübersicht
+STR_LINES_PROBLEMS_ONLY                                         :{BLACK}Nur mit Hinweis
+STR_LINES_PROBLEMS_ONLY_TOOLTIP                                 :{BLACK}Nur Linien zeigen, um die man sich kümmern sollte
+STR_LINES_SUMMARY                                               :{BLACK}{NUM} Linie{P "" n}, {NUM} mit Hinweis
+STR_LINES_COLUMN_NAME                                           :{BLACK}Linie
+STR_LINES_COLUMN_VEHICLES                                       :{BLACK}Fahrzeuge
+STR_LINES_COLUMN_PROFIT                                         :{BLACK}Vorjahr
+STR_LINES_COLUMN_LOAD                                           :{BLACK}Auslastung
+STR_LINES_COLUMN_LOAD_TOOLTIP                                   :{BLACK}Mittlere Ladung der fahrenden Fahrzeuge. Güter fahren meist leer zurück, dort sind 50 % der beste Wert{}{BLACK}Klicken zum Sortieren
+STR_LINES_COLUMN_WAITING                                        :{BLACK}Wartet
+STR_LINES_COLUMN_WAITING_TOOLTIP                                :{BLACK}Fracht, die auf diese Linie wartet, an der Station mit der größten Menge{}{BLACK}Klicken zum Sortieren
+STR_LINES_COLUMN_HINT                                           :{BLACK}Hinweis
+STR_LINES_COLUMN_HINT_TOOLTIP                                   :{BLACK}Das Wichtigste, um das man sich kümmern sollte. Rot heißt: Die Linie steht oder verliert Geld{}{BLACK}Klicken zum Sortieren
+STR_LINES_LIST_TOOLTIP                                          :{BLACK}Fahrzeuge mit gleicher Fracht und gleichen Stationen sind eine Linie. Klicken wählt aus, Doppelklick zeigt die Fahrzeuge
+STR_LINES_NAME                                                  :{STRING}: {STATION} - {STATION}
+STR_LINES_NAME_VIA                                              :{STRING}: {STATION} - {STATION} (+{NUM})
+STR_LINES_NAME_NO_ORDERS                                        :{VEHICLE}
+STR_LINES_NO_CARGO                                              :Ohne Fracht
+STR_LINES_NONE                                                  :-
+STR_LINES_PERCENT                                               :{NUM} %
+STR_LINES_EMPTY                                                 :{BLACK}Es gibt noch keine Fahrzeuge
+STR_LINES_HELP                                                  :{BLACK}Eine Linie auswählen, um Einzelheiten zu sehen und die Zahl der Fahrzeuge zu ändern
+STR_LINES_DETAILS                                               :{WHITE}{STRING}{}{BLACK}{NUM} Fahrzeug{P "" e}, Gewinn in diesem Jahr {CURRENCY_LONG}, im Vorjahr {CURRENCY_LONG}
+STR_LINES_DETAILS_NONE                                          :{BLACK}Alles in Ordnung
+STR_LINES_DETAILS_NOT_SHARED                                    :{BLACK}Die Aufträge sind nicht geteilt: Änderungen gelten nur für ein einzelnes Fahrzeug
+STR_LINES_DETAILS_NO_ORDERS                                     :{RED}Weniger als zwei Stationen in den Aufträgen
+STR_LINES_DETAILS_LOST                                          :{RED}{NUM} Fahrzeug{P " findet" "e finden"} den Weg nicht: Strecke und Signale prüfen
+STR_LINES_DETAILS_STOPPED                                       :{RED}{NUM} Fahrzeug{P " steht" "e stehen"} still: starten oder mit „- Fahrzeug“ verkaufen
+STR_LINES_DETAILS_LOSS                                          :{RED}Die Linie hat im Vorjahr Verlust gemacht
+STR_LINES_DETAILS_INDUSTRY_FULL                                 :{RED}Das Lager von {INDUSTRY} ist voll, es zahlt nur ein Viertel: weniger oder woandershin liefern
+STR_LINES_DETAILS_STORAGE_FULL                                  :{BLACK}{STATION} ist voll ({CARGO_LONG}): Mehr Fahrzeuge bringen hier mehr Geld
+STR_LINES_DETAILS_QUEUE                                         :{BLACK}{NUM} Fahrzeuge warten in {STATION} auf Ladung: Weniger reichen aus
+STR_LINES_DETAILS_INDUSTRY_WEAK                                 :{BLACK}{INDUSTRY} bekam im Vorjahr wenig und wird zurückgebaut, wenn das so bleibt
+STR_LINES_DETAILS_POOR_RATING                                   :{BLACK}{STATION} hat nur {NUM} % Bewertung: öfter halten oder auf volle Ladung warten
+STR_LINES_DETAILS_OLD                                           :{BLACK}{NUM} Fahrzeug{P " ist" "e sind"} zu alt und {P 0 bleibt bleiben} öfter liegen: ersetzen
+STR_LINES_HINT_NO_ORDERS                                        :Keine Aufträge
+STR_LINES_HINT_LOST                                             :{NUM} ohne Weg
+STR_LINES_HINT_STOPPED                                          :{NUM} {P steht stehen} still
+STR_LINES_HINT_LOSS                                             :Verlust
+STR_LINES_HINT_INDUSTRY_FULL                                    :Werk voll
+STR_LINES_HINT_STORAGE_FULL                                     :Station voll
+STR_LINES_HINT_QUEUE                                            :{NUM} warten auf Ladung
+STR_LINES_HINT_INDUSTRY_WEAK                                    :Werk vor Rückbau
+STR_LINES_HINT_POOR_RATING                                      :Bewertung {NUM} %
+STR_LINES_HINT_OLD                                              :{NUM} zu alt
+STR_LINES_HINT_MORE                                             :{STRING} (+{NUM})
+STR_LINES_LOCATE                                                :{BLACK}Ort zeigen
+STR_LINES_LOCATE_TOOLTIP                                        :{BLACK}Die Karte an den Ort des Hinweises bewegen. Nochmal klicken für den nächsten Hinweis
+STR_LINES_VEHICLES                                              :{BLACK}Fahrzeuge
+STR_LINES_VEHICLES_TOOLTIP                                      :{BLACK}Alle Fahrzeuge der Linie zeigen
+STR_LINES_ORDERS                                                :{BLACK}Aufträge
+STR_LINES_ORDERS_TOOLTIP                                        :{BLACK}Die Aufträge der Linie zeigen
+STR_LINES_ADD                                                   :{BLACK}+ Fahrzeug
+STR_LINES_ADD_TOOLTIP                                           :{BLACK}Ein weiteres Fahrzeug für die Linie im nächsten Depot kaufen und losschicken
+STR_LINES_REMOVE                                                :{BLACK}- Fahrzeug
+STR_LINES_REMOVE_TOOLTIP                                        :{BLACK}Ein Fahrzeug ins Depot schicken, möglichst ein leeres. Steht schon eines im Depot, wird es verkauft
+STR_LINES_REMOVE_LAST_QUERY                                     :{YELLOW}Das ist das letzte Fahrzeug der Linie. Ohne es gehen die Aufträge verloren. Fortfahren?
+
 # Hotkeys window
 STR_HOTKEYS_CAPTION                                             :{WHITE}Tastenbelegung
 STR_HOTKEYS_LIST_TOOLTIP                                        :{BLACK}Befehl auswählen. Ein Doppelklick ändert die Taste. Rot: Die Taste ist doppelt belegt oder gesperrt
@@ -3748,6 +3808,7 @@ STR_HOTKEY_ACTION_TOWN_LIST                                     :Städteliste
 STR_HOTKEY_ACTION_SUBSIDIES                                     :Subventionen
 STR_HOTKEY_ACTION_STATION_LIST                                  :Stationsliste
 STR_HOTKEY_ACTION_FINANCES                                      :Finanzen
+STR_HOTKEY_ACTION_LINE_OVERVIEW                                 :Linienübersicht
 STR_HOTKEY_ACTION_COMPANIES                                     :Firmenübersicht
 STR_HOTKEY_ACTION_STORY_BOOK                                    :Geschichtsbuch
 STR_HOTKEY_ACTION_GOAL_LIST                                     :Zielliste

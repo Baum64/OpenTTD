@@ -55,6 +55,7 @@ static constexpr HotkeyActionInfo _hotkey_actions[] = {
 	{"", "subsidies", STR_HOTKEY_ACTION_SUBSIDIES},
 	{"", "station_list", STR_HOTKEY_ACTION_STATION_LIST},
 	{"", "finances", STR_HOTKEY_ACTION_FINANCES},
+	{"", "line_overview", STR_HOTKEY_ACTION_LINE_OVERVIEW},
 	{"", "companies", STR_HOTKEY_ACTION_COMPANIES},
 	{"", "story_book", STR_HOTKEY_ACTION_STORY_BOOK},
 	{"", "goal_list", STR_HOTKEY_ACTION_GOAL_LIST},

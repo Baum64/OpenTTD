@@ -14,6 +14,7 @@
 #include "command_func.h"
 #include "company_func.h"
 #include "train.h"
+#include "station_base.h"
 #include "aircraft.h"
 #include "newgrf_text.h"
 #include "vehicle_func.h"
@@ -1019,6 +1020,59 @@ std::tuple<CommandCost, VehicleID> CmdCloneVehicle(DoCommandFlags flags, TileInd
 	}
 
 	return { total_cost, new_veh_id };
+}
+
+/**
+ * Find a depot in which another vehicle for a line can be built.
+ * @param v Any vehicle of the line.
+ * @return Tile of the depot, or #INVALID_TILE if there is none.
+ */
+static TileIndex FindDepotForLine(Vehicle *v)
+{
+	static constexpr uint MAX_SEARCHES = 8; ///< Number of vehicles to search a depot from, as each search takes some time.
+
+	for (const Vehicle *u = v->FirstShared(); u != nullptr; u = u->NextShared()) {
+		if (u->IsStoppedInDepot()) return u->tile;
+	}
+
+	uint searches = 0;
+	for (Vehicle *u = v->FirstShared(); u != nullptr && searches < MAX_SEARCHES; u = u->NextShared()) {
+		if (u->vehstatus.Test(VehState::Crashed)) continue;
+		searches++;
+		ClosestDepot depot = u->FindClosestDepot();
+		if (!depot.found) continue;
+		if (v->type != VehicleType::Aircraft) return depot.location;
+		const Station *st = Station::GetIfValid(depot.destination.ToStationID());
+		if (st != nullptr && st->airport.HasHangar()) return st->airport.GetHangarTile(0);
+	}
+	return INVALID_TILE;
+}
+
+/**
+ * Add a vehicle to a line: clone one of its vehicles with shared orders in the nearest depot and start it.
+ * @param flags The flags of the command.
+ * @param veh_id Any vehicle of the line.
+ * @return The cost of this operation + the new vehicle ID or an error.
+ */
+std::tuple<CommandCost, VehicleID> CmdAddVehicleToLine(DoCommandFlags flags, VehicleID veh_id)
+{
+	Vehicle *v = Vehicle::GetIfValid(veh_id);
+	if (v == nullptr || !IsCompanyBuildableVehicleType(v) || !v->IsPrimaryVehicle()) return { CMD_ERROR, VehicleID::Invalid() };
+
+	CommandCost ret = CheckOwnership(v->owner);
+	if (ret.Failed()) return { ret, VehicleID::Invalid() };
+
+	TileIndex depot = FindDepotForLine(v);
+	if (depot == INVALID_TILE) {
+		return { CommandCost(v->type == VehicleType::Aircraft ? STR_ERROR_UNABLE_TO_FIND_LOCAL_HANGAR : STR_ERROR_UNABLE_TO_FIND_LOCAL_DEPOT), VehicleID::Invalid() };
+	}
+
+	auto [cost, new_veh_id] = Command<Commands::CloneVehicle>::Do(flags, depot, veh_id, true);
+	if (cost.Succeeded() && flags.Test(DoCommandFlag::Execute) && Vehicle::IsValidID(new_veh_id)) {
+		/* When it does not start, it stays in the depot like any other new vehicle. */
+		Command<Commands::StartStopVehicle>::Do(flags, new_veh_id, false);
+	}
+	return { cost, new_veh_id };
 }
 
 /**

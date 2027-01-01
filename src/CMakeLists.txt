@@ -263,6 +263,8 @@ add_files(
     league_gui.cpp
     league_type.h
     library_loader.h
+    line_gui.cpp
+    line_gui.h
     livery.h
     main_gui.cpp
     map.cpp

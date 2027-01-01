@@ -350,6 +350,7 @@ enum class Commands : uint8_t {
 	SetAutoreplace, ///< set an autoreplace entry
 
 	CloneVehicle, ///< clone a vehicle
+	AddVehicleToLine, ///< clone a vehicle with shared orders in the nearest depot and start it
 	StartStopVehicle, ///< start or stop a vehicle
 	MassStartStop, ///< start/stop all vehicles (in a depot)
 	AutoreplaceVehicle, ///< replace/renew a vehicle while it is in a depot

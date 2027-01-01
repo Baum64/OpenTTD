@@ -153,6 +153,13 @@ struct Industry : IndustryPool::PoolItem<&_industry_pool> {
 	uint GetYearlyThroughput() const;
 	uint GetStockpileCapacity() const;
 	uint GetDeliveredInYear(uint age) const;
+
+	/**
+	 * Will the throughput shrink if this year becomes as weak as the last one?
+	 * @return \c true iff the last year was weak.
+	 */
+	inline bool IsThroughputWeak() const { return this->HasLimitedThroughput() && HasBit(this->prod_level, 0); }
+
 	void ProcessStockpile();
 
 	/**

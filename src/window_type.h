@@ -755,6 +755,12 @@ enum class WindowClass : uint16_t {
 	 */
 	Hotkeys,
 
+	/**
+	 * Line overview window; %Window numbers:
+	 *   - 0 = #LineOverviewWidgets
+	 */
+	LineOverview,
+
 	Invalid = 0xFFFF, ///< Invalid window.
 };
 

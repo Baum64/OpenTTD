@@ -3967,7 +3967,7 @@ static void TruncateCargo(const CargoSpec *cs, GoodsEntry *ge, uint amount = UIN
  * @param st The station to get the capacity of.
  * @return Capacity per cargo type, in cargo units.
  */
-static uint GetStationCargoCapacity(const Station *st)
+uint GetStationCargoCapacity(const Station *st)
 {
 	static const uint BASE_CAPACITY = 200; ///< Capacity independent of the size of the station.
 	static const uint CAPACITY_PER_TILE = 100; ///< Additional capacity for each station tile.
