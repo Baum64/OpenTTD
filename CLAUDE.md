@@ -120,7 +120,7 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 - Geprüft auf einer Kopie des Spielstands vom 31.12.: Kaufen, Ins-Depot-Schicken, alle Spalten; neun der zehn Hinweise mit künstlichen Werten. Netzwerk auf einem Rechner
   (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Fluglinien erscheinen richtig (Spielstand vom 01.01.).
 
-### Automatischer Abstand (Stand 01.01.2027, noch in keinem Release)
+### Automatischer Abstand (Stand 01.01.2027, ab v0.71)
 Knopf „Abstand“ in der Linienübersicht, Etappe C des Konzepts. Der Kern steht in `src/line.cpp`, Host und Mitspieler brauchen denselben Build.
 - An der Station der Linie mit der kleinsten Nummer wartet ein fertig beladenes Fahrzeug, bis seit der letzten Abfahrt „Umlaufzeit geteilt durch Zahl der Fahrzeuge“
   vergangen ist. Umlaufzeit = Median der gemessenen Umläufe ohne Wartezeit. Höchstens 60 Wirtschaftstage (2 Minuten) je Halt.
@@ -182,7 +182,7 @@ Sollen auf Wunsch des Nutzers nur eine kleine Rolle spielen: ein Vertrag zur Zei
 - `liefervertragstest.py` (auch `nordsee`, `steiermark`): Zahlungen, Ende, Speichern und Laden, bestanden auf allen drei Karten. Mit der ersten Fassung (drei Verträge)
   zusätzlich geprüft: Mitspieler tauscht im Netzwerk ein Angebot und kündigt, Werk schließt, Firma geht pleite. Nicht geprüft: Bedienung mit der Maus.
 
-### Großprojekte (noch in keinem Release)
+### Großprojekte (ab v0.71)
 Freiwillig, eines zur Zeit, Seite „Großprojekte“ in der Chronik. Mehrere Firmen können mitmachen und teilen sich die Prämie. Tabelle `PROJEKTE` in `projekte.nut`.
 - Mittellandkanal: Hannover–Peine, Peine–Braunschweig, Braunschweig–Wolfsburg, dann 2.000 t Fracht per Schiff in die vier Städte. A2: Hannover–Braunschweig, Braunschweig–Magdeburg.
 - Eine Etappe zählt, wenn ein Fahrzeug der Teilnehmer wirklich von Stadt zu Stadt gefahren ist (Stationen bis 20 Felder um die Mitte), bei der A2 zu mindestens 80 % auf
@@ -305,7 +305,7 @@ beeinflussen kann. Alles in `src/station_cmd.cpp`, gilt auf allen Karten und auc
   Nutzers. Die Regel ab Werk ließ an einer Umladestation ohne Abholung (`--echt`) von 195 t Erz in 180 Tagen 44 übrig, jetzt von 297 t in 200 Tagen 272.
 - Nicht im Spiel getestet: Mehrspieler, volle Haltestellen mit Fahrgästen.
 
-### Lagerhalle (Stand 01.01.2027, noch in keinem Release)
+### Lagerhalle (Stand 01.01.2027, ab v0.71)
 Auf Wunsch des Nutzers, Etappe C des Konzepts. Vier Gebäude aus „Industrial Stations Renewal“ (Nummern 112 bis 115, `IsWarehouseSpec`), gebaut über den Knopf
 „Lagerhalle“ in den Leisten für Straße, Bahn und Hafen (`src/warehouse_gui.cpp`). Technisch ein Bahnhofsfeld ohne Gleis, das Spielstandformat bleibt gleich.
 - 500 Einheiten je Feld und haltbarer Frachtart. Was in die Halle passt, verschlechtert die Bewertung nicht. Fahrgäste, Post und Vieh haben nichts davon.
@@ -693,6 +693,11 @@ Vor v0.7 (01.01.2027) bestanden: Industrietest und Lagertest (Nordsee mit `Getre
 auf neun Strecken, Liefer- und Zugtest auf allen fünf Karten, Liefervertragstest (drei Karten), Wartungs- und Flugtest (Niedersachsen, Braunschweig), Netztest
 (Niedersachsen: netz, zweigleisig, uebergang), Umlade-, Autobahn-, Bohrinsel-, Bezahl- und Stufentest, ctest 109/109. Netzwerkspiel auf einem
 Rechner: Server und ein Mitspieler, vier Minuten mit 20 Fahrzeugen ohne Abweichung.
+
+Vor v0.71 (01.01.2027) bestanden: dieselbe Runde wie vor v0.7, dazu Projekttest (Autobahn, Straße, Schiff), Städtetest und Netztest (zweigleisig, `--pendeln --abstand`),
+ctest 109/109. Im Schiffstest `braunschweig aller` finden wie bisher zwei Schiffe nicht aus der Werft. Netzwerkspiel auf einem Rechner: ein Mitspieler baut Hallen
+und schaltet den Abstand ein, rund 40 Sekunden ohne Abweichung.
+- Während der Testrunde nicht bauen: Solange `build/openttd` neu geschrieben wird, scheitern startende Tests. Der Schiffstest meldet dann trotzdem Code 0.
 
 ## Auswertung des ersten Spiels zu zweit (29.12.2026)
 Knapp 3 Stunden, Niedersachsen, 15 Wirtschaftsjahre, Kalender 1950 bis 1952. Endstand: Firma A 482.939 ohne Kredit,
