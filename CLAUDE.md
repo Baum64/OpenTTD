@@ -109,7 +109,7 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 - Automatische Größe (`GetAutomaticScale` in `src/gfx.cpp`): Bezug 800 × 600 statt 640 × 480, damit weniger Karte verdeckt ist. Fenster 2048 × 1080:
   175 statt 225 %. Unter 200 % nimmt das Spiel die kleineren Symbole. Der Regler in den Spieloptionen hat Vorrang.
 
-## Linienübersicht (Stand 01.01.2027, noch in keinem Release)
+## Linienübersicht (Stand 01.01.2027, ab v0.7)
 `src/line_gui.cpp`, Strg+L oder Menü der Finanzen. Auf Wunsch des Nutzers, erster Teil des Konzepts in `docs/konzept/modernisierung.md`.
 - Eine Linie = gleiche Fahrzeugart, Fracht und Stationsfolge (`LineKey`), auch ohne geteilte Aufträge: Im Spielstand vom 31.12. teilte kein Fahrzeug
   seine Aufträge, 15 Fahrzeuge sind dort 4 Linien.
@@ -120,7 +120,7 @@ Alle Karten nutzen OpenGFX+. Braunschweig hat zusätzlich U&GUI 2.2 (größere, 
 - Geprüft auf einer Kopie des Spielstands vom 31.12.: Kaufen, Ins-Depot-Schicken, alle Spalten; neun der zehn Hinweise mit künstlichen Werten. Netzwerk auf einem Rechner
   (Server und ein Mitspieler, rund 20 Sekunden, drei Käufe) ohne Abweichung. Fluglinien erscheinen richtig (Spielstand vom 01.01.).
 
-## Spielskript: Städte versorgen und Lieferverträge (nur `braunschweig`, Stand 01.01.2027, noch in keinem Release)
+## Spielskript: Städte versorgen und Lieferverträge (nur `braunschweig`, Stand 01.01.2027, ab v0.7)
 `bin/game/logistikspiel/` (Squirrel, kein C++), Etappe B des Konzepts. Ein Spiel kann nur ein Skript haben, deshalb steckt beides in einem: `staedte.nut` und `main.nut`.
 
 ### Städte versorgen
@@ -161,7 +161,7 @@ Sollen auf Wunsch des Nutzers nur eine kleine Rolle spielen: ein Vertrag zur Zei
 - Spielstände merken sich die Version aus `info.nut`. Ändert sich der Aufbau der gespeicherten Daten, `GetVersion` erhöhen und `Load` alte Daten lesen lassen.
 - Seiten nie komplett neu aufbauen: Jeder Befehl kostet einen Tick, und das Fenster der Chronik merkt sich Zeiger auf gelöschte Zeilen bis zum nächsten Bild.
 
-## Jahreszeiten (Stand 01.01.2027, noch in keinem Release)
+## Jahreszeiten (Stand 01.01.2027, ab v0.7)
 `src/season.cpp`, Einstellung `gui.seasons` (ab Werk an). Vom Nutzer gewählt: dünner Schnee, Gras bleibt sichtbar. Nur Anzeige, keine Wirkung auf Spielstand und Mehrspieler.
 - 24 Stufen, je ein halber Monat (`_season_looks`). Nur gemäßigtes Klima, nicht im Editor und Hauptmenü.
 - Gefärbt wird beim Laden der Sprites (`ApplySeasonToSprite` in `ReadSprite`), nur mit 32-Bit-Grafik. Beim Stufenwechsel werden nur die betroffenen Sprites neu
@@ -296,7 +296,7 @@ Jahre, bis Strecke und Fahrzeuge verdient sind (Gewinn der Jahre 2 bis 4, je ein
   Ladestrafe 73.800. Stahl mit zwei Zügen (Bahnsteige 5 Felder): 37.800 bei 5 Feldern, 36.800 bei 10. Lang lohnt sich nur bei großen Mengen.
 - Unterhalt für Strecken ist noch nicht entschieden, nicht ohne Absprache einbauen.
 
-### Schiffspreise (Paket 1.3, Stand 31.12.2026, noch in keinem Release)
+### Schiffspreise (Paket 1.3, Stand 31.12.2026, ab v0.7)
 Auf Wunsch des Nutzers, weil Schiffe zu viel verdienten: Kauf × 4, Hafen × 16 (4.200), Betrieb wie ab Werk (vorher halb so viel). Gilt für alle
 drei Karten mit `newgrf.cfg`. Paket 1.2 bleibt liegen: Spielstände aus v0.5 und v0.6 behalten ihre Preise (mit altem Szenario geprüft).
 `schiffsgewinntest.py`, Kohle, Karte Nordsee, je zwei Startwerte. „Jahre“: bis Schiff und halber Bau (zwei Häfen, Werft) verdient sind.
